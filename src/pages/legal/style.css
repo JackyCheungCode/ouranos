@@ -30,11 +30,9 @@ body.legal-page { color-scheme: light; background: var(--pds-theme-light-backgro
 .privacy-form__grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 18px; }
 .privacy-field { display: grid; gap: 8px; min-width: 0; }
 .privacy-field label { font-size: 13px; font-weight: 600; }
-.privacy-field input,.privacy-field select,.privacy-field textarea { width: 100%; min-height: 48px; border: 1px solid #a9acab; border-radius: 2px; padding: 12px 14px; background: #fff; color: #202124; font: inherit; font-size: 14px; }
-.privacy-field textarea { min-height: 140px; resize: vertical; }
-.privacy-field input:focus,.privacy-field select:focus,.privacy-field textarea:focus { outline: 2px solid #202124; outline-offset: 2px; }
-.privacy-consent { display: flex; gap: 12px; align-items: flex-start; color: #55595a; font-size: 13px; line-height: 1.6; }
-.privacy-consent input { margin-top: 4px; }
+p-input-text, p-input-email, p-select, p-textarea { width: 100%; }
+.privacy-field p-textarea { min-height: 150px; }
+.privacy-consent { color: #55595a; font-size: 13px; line-height: 1.6; }
 .privacy-status { min-height: 24px; font-size: 13px; color: #45494a; }
 .privacy-status[data-state="error"] { color: #a32626; }
 .privacy-status[data-state="success"] { color: #176b42; }
