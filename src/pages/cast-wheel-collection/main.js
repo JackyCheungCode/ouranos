@@ -1,4 +1,5 @@
 import { castProducts } from './demo-products.js';
+import { attachProductPagination } from '../../components/product-pagination.js';
 import './style.css';
 
 const grid=document.querySelector('#wheels-grid');
@@ -7,6 +8,7 @@ const empty=document.querySelector('#wheels-empty');
 const modelFilter=document.querySelector('#filter-model');
 const diameterFilter=document.querySelector('#filter-diameter');
 const sortSelect=document.querySelector('#sort-products');
+const pagination=attachProductPagination(grid,{pageSize:12,label:'Cast wheel products'});
 
 function escapeHtml(value){return String(value??'').replace(/[&<>"']/g,char=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));}
 function card(product){
@@ -30,6 +32,7 @@ function render(){
   count.textContent=items.length+' products';
   empty.hidden=items.length>0;
   grid.hidden=items.length===0;
+  pagination.refresh();
 }
 [modelFilter,diameterFilter,sortSelect].forEach(control=>control.addEventListener('change',render));
 render();
