@@ -56,7 +56,7 @@ test('fitment engineering report and technical support pages render shared site 
 
 test('forged product enquiry entry carries the selected product into the PDS form', async ({ page }) => {
   await page.goto('/wheel-product/?type=forged&id=fl', { waitUntil: 'domcontentloaded' });
-  await expect.poll(() => page.locator('#product-enquire').getAttribute('href')).toMatch(/wheel-enquiry\\/\\?type=forged&id=fl/);
+  await expect.poll(() => page.locator('#product-enquire').getAttribute('href')).toContain('/wheel-enquiry/?type=forged&id=fl');
   await page.locator('#product-enquire').click();
   await expect(page).toHaveURL(/wheel-enquiry\/\?type=forged&id=fl/);
   await expect.poll(() => page.locator('p-input-text[name="product_id"]').evaluate((el: any) => el.value)).toBe('fl');
