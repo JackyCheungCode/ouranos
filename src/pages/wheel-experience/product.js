@@ -26,8 +26,13 @@ if (!product) {
   const specs = type === 'cast' ? [['Construction','Cast'],['Model',product.model],['Diameter',product.diameter + ' inch'],['Finish',product.finish],...product.preview, ['Indicative stock',String(product.stock) + ' pcs']] : [['Construction','Forged'],['Model',product.model],['Architecture',product.construction],['Design',product.design],['Configuration','Bespoke specification'],['MOQ','4 wheels']];
   $('#product-specs').innerHTML = specs.map(([label,value]) => '<div class="spec-cell"><span>'+label+'</span><strong>'+safe(value)+'</strong></div>').join('');
   const enquiry = '/wheel-enquiry/?type='+type+'&id='+encodeURIComponent(product.id)+'&model='+encodeURIComponent(model)+'&stock='+encodeURIComponent(product.stock || 0);
-  $('#product-enquire').setAttribute('href', enquiry);
-  $('#product-enquire-bottom').setAttribute('href', enquiry);
+  for (const button of [$('#product-enquire'), $('#product-enquire-bottom')]) {
+    button.setAttribute('href', enquiry);
+    button.addEventListener('click', (event) => {
+      event.preventDefault();
+      location.assign(enquiry);
+    });
+  }
   $('#product-fitment').setAttribute('href', '/fitment-guide/?product='+encodeURIComponent(product.id));
 }
 document.documentElement.dataset.wheelProductReady = 'true';
