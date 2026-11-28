@@ -8,7 +8,7 @@
   </head>
   <body class="scheme-light">
     <!-- OURANOS:HEADER -->
-    <main class="grid-template gap-y-fluid-xl pb-fluid-2xl">
+    <main class="discover-page grid-template gap-y-fluid-xl pb-fluid-2xl">
       <section class="col-extended pt-[clamp(112px,16vh,190px)] grid gap-fluid-md" aria-labelledby="discover-title">
         <p-text size="xs" color="contrast-medium">OURANOS / WHEEL DISCOVERY</p-text>
         <p-heading id="discover-title" tag="h1" size="2xl">Discover Wheels.</p-heading>
@@ -41,76 +41,76 @@
         <p-text size="xs" color="contrast-medium">Development reference inventory. Product specifications, availability and vehicle compatibility must be confirmed before enquiry.</p-text>
       </section>
 
-      <section class="col-extended grid gap-fluid-lg" aria-label="Choose a discovery method">
-        <div class="discover-methods grid md:grid-cols-2 gap-fluid-md">
-          <button class="discover-method is-active" type="button" data-method="image" aria-pressed="true">
-            <span class="discover-method-number">01</span>
-            <span class="discover-method-icon" aria-hidden="true">↥</span>
-            <span class="discover-method-title">Search by image</span>
-            <span class="discover-method-description">Upload or paste a photo of the wheel you want.</span>
-          </button>
-          <button class="discover-method" type="button" data-method="url" aria-pressed="false">
-            <span class="discover-method-number">02</span>
-            <span class="discover-method-icon" aria-hidden="true">↗</span>
-            <span class="discover-method-title">Search by product link</span>
-            <span class="discover-method-description">Paste a product page from a wheel brand or retailer.</span>
-          </button>
+      <section id="discover-super-search" class="col-extended discover-super-search grid gap-fluid-lg" aria-labelledby="super-search-title">
+        <div class="discover-super-search__heading">
+          <div class="grid gap-static-sm">
+            <p-text size="xs" color="contrast-medium">01 / SUPER SEARCH</p-text>
+            <p-heading id="super-search-title" tag="h2" size="xl">Find your wheel.</p-heading>
+            <p-text color="contrast-medium">Search by keyword, paste a product link, or upload a reference image. Refine every catalogue result below.</p-text>
+          </div>
+          <p-text id="finder-count" size="sm" color="contrast-medium" aria-live="polite">40 reference designs</p-text>
         </div>
 
-        <div class="discover-workspace">
-          <section id="image-panel" class="discover-panel grid gap-fluid-md" aria-labelledby="image-heading">
-            <div class="grid gap-static-sm">
-              <p-heading id="image-heading" tag="h2" size="lg">Upload a reference image.</p-heading>
-              <p-text color="contrast-medium">Use a clear front or three-quarter view. JPG, PNG or WEBP · up to 10 MB.</p-text>
-            </div>
-            <label id="image-dropzone" class="discover-dropzone" for="wheel-image">
-              <input id="wheel-image" type="file" accept="image/jpeg,image/png,image/webp" hidden>
-              <span class="discover-upload-icon" aria-hidden="true">＋</span>
-              <span class="discover-drop-title">Drop your wheel image here</span>
-              <span class="discover-drop-hint">or choose a file from your device</span>
-              <span class="discover-browse">Choose image</span>
-            </label>
-            <div id="image-preview" class="discover-preview" hidden>
-              <img id="preview-image" alt="Selected wheel reference preview">
-              <div class="discover-preview-meta">
-                <strong id="preview-name"></strong>
-                <span id="preview-size"></span>
-                <button id="remove-image" class="discover-text-button" type="button">Remove image</button>
-              </div>
-            </div>
-            <div class="discover-actions">
-              <div class="discover-progress" id="image-progress" hidden><div class="discover-progress-meta"><span id="image-progress-step">Waiting to upload</span><span id="image-progress-value">0%</span></div><progress id="image-progress-bar" max="100" value="0" aria-label="Image discovery progress"></progress></div>
-              <p-text id="image-status" class="discover-status" color="contrast-medium" aria-live="polite">Your image stays in this browser until you choose to continue.</p-text>
-              <p-button id="image-submit" type="button" disabled>Find matching wheels</p-button>
-            </div>
-          </section>
-
-          <section id="url-panel" class="discover-panel grid gap-fluid-md" aria-labelledby="url-heading" hidden>
-            <div class="grid gap-static-sm">
-              <p-heading id="url-heading" tag="h2" size="lg">Paste a product link.</p-heading>
-              <p-text color="contrast-medium">Use the original product page URL from a wheel brand, retailer or marketplace.</p-text>
-            </div>
-            <label class="discover-field-label" for="product-url">Product page URL</label>
-            <div class="discover-url-row">
-              <input id="product-url" type="url" inputmode="url" autocomplete="url" placeholder="https://www.example.com/product/wheel" aria-describedby="url-help url-status">
-              <p-button id="url-submit" type="button" disabled>Analyse link</p-button>
-            </div>
-            <p-text id="url-help" size="xs" color="contrast-medium">Only public product pages can be analysed. Pages requiring sign-in or blocking automated access may need a reference image instead.</p-text>
-            <div class="discover-progress" id="url-progress" hidden><div class="discover-progress-meta"><span id="url-progress-step">Waiting to analyse</span><span id="url-progress-value">0%</span></div><progress id="url-progress-bar" max="100" value="0" aria-label="Product link analysis progress"></progress></div>
-            <p-text id="url-status" class="discover-status" color="contrast-medium" aria-live="polite">Paste a product page URL to extract its image and specifications before searching.</p-text>
-            <section id="url-product-preview" class="discover-product-preview" hidden aria-live="polite">
-              <img id="url-product-image" alt="Extracted reference product image" hidden>
-              <div class="discover-product-details">
-                <p-text size="xs" color="contrast-medium">EXTRACTED PRODUCT INFORMATION</p-text>
-                <h3 id="url-product-title"></h3>
-                <dl id="url-product-fields" class="discover-product-fields"></dl>
-                <p-text id="url-product-source" size="xs" color="contrast-medium"></p-text>
-                <p-text size="sm" color="contrast-medium">Please review the extracted details. OURANOS catalogue search will only start after you confirm.</p-text>
-                <p-button id="url-confirm-search" type="button">Search OURANOS catalogue</p-button>
-              </div>
-            </section>
-          </section>
+        <div class="discover-super-search__bar">
+          <label class="discover-super-search__input">
+            <span class="sr-only">Search OURANOS wheels</span>
+            <p-input-text id="finder-keyword" type="search" placeholder="Search by model, design, size — or paste a product link" aria-label="Search by keyword or product link"></p-input-text>
+          </label>
+          <p-button id="super-search-submit" type="button" variant="primary">Search</p-button>
+          <p-button id="super-image-trigger" type="button" variant="secondary" icon="camera" aria-label="Search by image">Image</p-button>
+          <input id="wheel-image" type="file" accept="image/jpeg,image/png,image/webp" hidden>
         </div>
+
+        <div class="discover-super-search__feedback">
+          <div id="image-preview" class="discover-preview" hidden>
+            <img id="preview-image" alt="Selected wheel reference preview">
+            <div class="discover-preview-meta">
+              <strong id="preview-name"></strong>
+              <span id="preview-size"></span>
+              <button id="remove-image" class="discover-text-button" type="button">Remove image</button>
+            </div>
+          </div>
+          <div class="discover-actions">
+            <div class="discover-progress" id="image-progress" hidden><div class="discover-progress-meta"><span id="image-progress-step">Waiting to upload</span><span id="image-progress-value">0%</span></div><progress id="image-progress-bar" max="100" value="0" aria-label="Image discovery progress"></progress></div>
+            <p-text id="image-status" class="discover-status" color="contrast-medium" aria-live="polite">Search by keyword, paste a product URL, or select Image to upload a reference.</p-text>
+            <p-button id="image-submit" type="button" disabled>Search by image</p-button>
+          </div>
+          <div class="discover-progress" id="url-progress" hidden><div class="discover-progress-meta"><span id="url-progress-step">Waiting to analyse</span><span id="url-progress-value">0%</span></div><progress id="url-progress-bar" max="100" value="0" aria-label="Product link analysis progress"></progress></div>
+          <p-text id="url-status" class="discover-status" color="contrast-medium" aria-live="polite">Product links are analysed first; catalogue matching starts after you confirm the extracted details.</p-text>
+          <section id="url-product-preview" class="discover-product-preview" hidden aria-live="polite">
+            <img id="url-product-image" alt="Extracted reference product image" hidden>
+            <div class="discover-product-details">
+              <p-text size="xs" color="contrast-medium">EXTRACTED PRODUCT INFORMATION</p-text>
+              <h3 id="url-product-title"></h3>
+              <dl id="url-product-fields" class="discover-product-fields"></dl>
+              <p-text id="url-product-source" size="xs" color="contrast-medium"></p-text>
+              <p-text size="sm" color="contrast-medium">Review the extracted details. OURANOS catalogue search starts after confirmation.</p-text>
+              <p-button id="url-confirm-search" type="button">Search OURANOS catalogue</p-button>
+            </div>
+          </section>
+          <input id="product-url" type="url" hidden>
+          <p-button id="url-submit" type="button" hidden>Analyse link</p-button>
+        </div>
+
+        <div class="discover-filter-panel" aria-label="Refine wheel search">
+          <label><span>Wheel type</span><p-select id="finder-type" compact="true" value="all" aria-label="Filter by wheel type"><p-select-option value="all">All wheel types</p-select-option><p-select-option value="forged">Forged</p-select-option><p-select-option value="cast">Cast</p-select-option></p-select></label>
+          <label><span>Construction</span><p-select id="finder-construction" compact="true" value="all" aria-label="Filter by construction"><p-select-option value="all">All constructions</p-select-option><p-select-option value="One-Piece">One-Piece</p-select-option><p-select-option value="Two-Piece">Two-Piece</p-select-option></p-select></label>
+          <label><span>Design language</span><p-select id="finder-design" compact="true" value="all" aria-label="Filter by design language"><p-select-option value="all">All designs</p-select-option><p-select-option value="Five-Spoke">Five-Spoke</p-select-option><p-select-option value="Seven-Spoke">Seven-Spoke</p-select-option><p-select-option value="Cross-Spoke">Cross-Spoke</p-select-option><p-select-option value="Mesh">Mesh</p-select-option><p-select-option value="Multi-Spoke">Multi-Spoke</p-select-option><p-select-option value="Split-Spoke">Split-Spoke</p-select-option><p-select-option value="Performance Design">Performance Design</p-select-option><p-select-option value="Utility Design">Utility Design</p-select-option><p-select-option value="Motorsport Design">Motorsport Design</p-select></label>
+          <label><span>Diameter</span><p-select id="finder-diameter" compact="true" value="all" aria-label="Filter by diameter"><p-select-option value="all">All diameters</p-select-option><p-select-option value="16">16 inch</p-select-option><p-select-option value="17">17 inch</p-select-option><p-select-option value="18">18 inch</p-select-option><p-select-option value="19">19 inch</p-select-option><p-select-option value="20">20 inch</p-select></p-select></label>
+          <p-button id="finder-reset" type="button" variant="secondary">Reset filters</p-button>
+        </div>
+        <div id="finder-results" class="discover-finder-grid" aria-live="polite"></div>
+        <div id="finder-empty" class="discover-finder-empty" hidden>
+          <p-heading tag="h3" size="lg">No matching references.</p-heading>
+          <p-text color="contrast-medium">Try a different search or broaden your filters.</p-text>
+        </div>
+        <div id="discover-api-results"></div>
+        <p-text size="xs" color="contrast-medium">Development reference inventory. Product specifications, availability and vehicle compatibility must be confirmed before enquiry.</p-text>
+      </section>
+
+      <section id="discover-hidden-workflows" class="discover-hidden-workflows" aria-hidden="true">
+        <div id="image-panel"></div>
+        <div id="url-panel"></div>
       </section>
 
       <section class="col-extended discover-process grid gap-fluid-md" aria-labelledby="process-heading">
