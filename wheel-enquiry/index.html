@@ -5,10 +5,32 @@
 <!-- OURANOS:HEADER -->
 <main class="experience-shell">
 <section class="experience-page-hero"><p-text size="xs" color="contrast-medium">OURANOS / ENQUIRY</p-text><p-heading tag="h1" size="2xl">A clearer brief.<br>A better response.</p-heading><p-text size="lg">Tell us about the wheel, vehicle and programme. Our team will review the requirements and respond with the next steps.</p-text></section>
-<section class="experience-form-wrap"><form id="wheel-enquiry-form" class="experience-form">
-<div class="form-section"><p-text size="xs" color="contrast-medium">01 / PRODUCT</p-text><h2>What are you enquiring about?</h2><label>Product type<select name="construction" required><option value="Forged">Forged wheel</option><option value="Cast">Cast wheel</option></select></label><label>Model / reference<input name="product_model" required maxlength="100" placeholder="Wheel model or reference"></label><label>Product ID<input name="product_id" required maxlength="80" pattern="[A-Za-z0-9][A-Za-z0-9-]*" placeholder="Product reference"></label><label>Quantity (sets)<input name="quantity" type="number" min="1" max="10000" value="4" required></label></div>
-<div class="form-section"><p-text size="xs" color="contrast-medium">02 / VEHICLE & SPECIFICATION</p-text><h2>Application details</h2><div class="form-grid"><label>Vehicle make<input name="vehicle_make" placeholder="e.g. Porsche"></label><label>Vehicle model<input name="vehicle_model" placeholder="e.g. 911 Carrera"></label><label>Model year<input name="vehicle_year" placeholder="Year"></label><label>Front specification<input name="front_spec" placeholder="e.g. 20 × 9J ET35"></label><label>Rear specification<input name="rear_spec" placeholder="e.g. 21 × 11J ET45"></label><label>PCD / centre bore<input name="pcd_cb" placeholder="If known"></label></div><label>Finish, colour and personalisation<textarea name="finish_details" rows="3" placeholder="Surface treatment, colour, engraving, centre cap..."></textarea></label><label>Project notes<textarea name="notes" rows="4" placeholder="Tell us about your requirements, intended use or OEM / ODM programme."></textarea></label></div>
-<div class="form-section"><p-text size="xs" color="contrast-medium">03 / CONTACT</p-text><h2>Where should we reach you?</h2><div class="form-grid"><label>Name<input name="customer_name" required maxlength="120"></label><label>Company<input name="customer_company" maxlength="160"></label><label>Email<input name="customer_email" type="email" maxlength="254"></label><label>WhatsApp / phone<input name="customer_phone" maxlength="80"></label></div><label>Enquiry type<select name="customer_type"><option value="owner">Individual / vehicle owner</option><option value="trade">Trade / distributor / OEM</option></select></label></div>
+<section class="experience-form-wrap"><form id="wheel-enquiry-form" class="experience-form" novalidate>
+<div class="form-section"><p-text size="xs" color="contrast-medium">01 / PRODUCT</p-text><h2>What are you enquiring about?</h2>
+<p-select name="construction" label="Product type" value="Forged" required><p-select-option value="Forged">Forged wheel</p-select-option><p-select-option value="Cast">Cast wheel</p-select-option></p-select>
+<p-input-text name="product_model" label="Model / reference" required max-length="100" placeholder="Wheel model or reference"></p-input-text>
+<p-input-text name="product_id" label="Product ID" required max-length="80" placeholder="Product reference"></p-input-text>
+<p-input-number name="quantity" label="Quantity (sets)" min="4" max="10000" value="4" required controls></p-input-number>
+</div>
+<div class="form-section"><p-text size="xs" color="contrast-medium">02 / VEHICLE & SPECIFICATION</p-text><h2>Application details</h2><div class="form-grid">
+<p-input-text name="vehicle_make" label="Vehicle make" placeholder="e.g. Porsche"></p-input-text>
+<p-input-text name="vehicle_model" label="Vehicle model" placeholder="e.g. 911 Carrera"></p-input-text>
+<p-input-text name="vehicle_year" label="Model year" placeholder="Year"></p-input-text>
+<p-input-text name="front_spec" label="Front specification" placeholder="e.g. 20 × 9J ET35"></p-input-text>
+<p-input-text name="rear_spec" label="Rear specification" placeholder="e.g. 21 × 11J ET45"></p-input-text>
+<p-input-text name="pcd_cb" label="PCD / centre bore" placeholder="If known"></p-input-text>
+</div>
+<p-textarea name="finish_details" label="Finish & personalisation" rows="3" placeholder="Surface treatment, colour, engraving, centre cap..."></p-textarea>
+<p-textarea name="notes" label="Project notes" rows="4" placeholder="Tell us about your requirements, intended use or OEM / ODM programme."></p-textarea>
+</div>
+<div class="form-section"><p-text size="xs" color="contrast-medium">03 / CONTACT</p-text><h2>Where should we reach you?</h2><div class="form-grid">
+<p-input-text name="customer_name" label="Name" required max-length="120"></p-input-text>
+<p-input-text name="customer_company" label="Company" max-length="160"></p-input-text>
+<p-input-email name="customer_email" label="Email" max-length="254"></p-input-email>
+<p-input-tel name="customer_phone" label="WhatsApp / phone" max-length="80"></p-input-tel>
+</div>
+<p-select name="customer_type" label="Enquiry type" value="owner"><p-select-option value="owner">Individual / vehicle owner</p-select-option><p-select-option value="trade">Trade / distributor / OEM</p-select-option></p-select>
+</div>
 <p class="form-consent">By submitting, you agree that OURANOS may use these details to respond to this enquiry. Do not submit sensitive personal information.</p>
 <div class="experience-actions"><p-button type="submit" id="submit-enquiry" variant="primary">Submit enquiry</p-button><p-button href="/contact/" variant="secondary">Other contact options</p-button></div><p id="enquiry-status" class="form-status" role="status" aria-live="polite"></p>
 </form><aside class="enquiry-aside"><p-text size="xs" color="contrast-medium">HOW IT WORKS</p-text><h2>From brief to engineering review.</h2><ol><li>We review the product reference and requested quantity.</li><li>Vehicle and dimensional requirements are checked where supplied.</li><li>Any unresolved technical risks are escalated for manual review.</li><li>Availability, feasibility and commercial terms are confirmed before order commitment.</li></ol><p>Forged wheels are bespoke and generally require a minimum order of four. Cast wheel production orders require a minimum of 100; smaller quantities may be considered for confirmed in-stock references.</p></aside></section>
