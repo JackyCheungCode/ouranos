@@ -4,6 +4,7 @@ import { forgedReferenceProducts } from '../forged-wheel-collection/products.js'
 import { castProducts } from '../cast-wheel-collection/demo-products.js';
 
 const finderGrid = document.querySelector('#finder-results');
+const finderKeyword = document.querySelector('#finder-keyword');
 if (finderGrid) {
   const finderType = document.querySelector('#finder-type');
   const finderConstruction = document.querySelector('#finder-construction');
@@ -11,7 +12,6 @@ if (finderGrid) {
   const finderDiameter = document.querySelector('#finder-diameter');
   const finderCount = document.querySelector('#finder-count');
   const finderEmpty = document.querySelector('#finder-empty');
-  const finderKeyword = document.querySelector('#finder-keyword');
   const finderPagination = attachProductPagination(finderGrid, { pageSize: 12, label: 'Wheel search results' });
   const escapeFinder = (value) => String(value ?? '').replace(/[&<>"']/g, (char) => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' })[char]);
   const finderItems = [
