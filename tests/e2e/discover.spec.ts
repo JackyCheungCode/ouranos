@@ -140,7 +140,7 @@ test('Discover Wheels keyword search and pagination work with multidimensional f
   const cards = page.locator('#finder-results .discover-finder-card');
   await expect(cards).toHaveCount(40);
   await expect(page.locator('.product-pagination')).toBeVisible();
-  await expect(cards.filter({ has: page.locator(':scope') })).toHaveCount(40);
+  await expect(page.locator('#finder-results article:not([hidden])')).toHaveCount(12);
   await expect(page.locator('.product-pagination__status')).toContainText('Page 1 of 4');
   await page.locator('.product-pagination p-button').last().evaluate((el: HTMLElement) => el.click());
   await expect(page.locator('.product-pagination__status')).toContainText('Page 2 of 4');
