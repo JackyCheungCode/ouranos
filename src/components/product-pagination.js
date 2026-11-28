@@ -39,7 +39,9 @@ export function attachProductPagination(grid, { pageSize = 12, label = 'Products
 
   function renderPageButtons(totalPages) {
     pageList.replaceChildren();
-    const visible = new Set([1, totalPages, page - 1, page, page + 1].filter((value) => value >= 1 && value <= totalPages));
+    const visible = totalPages <= 7
+      ? Array.from({ length: totalPages }, (_, index) => index + 1)
+      : [...new Set([1, totalPages, page - 1, page, page + 1].filter((value) => value >= 1 && value <= totalPages))];
     const ordered = [...visible].sort((a, b) => a - b);
     let previousPage = 0;
     for (const pageNumber of ordered) {
