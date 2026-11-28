@@ -188,7 +188,6 @@ function clearImage() {
   imageInput.value = '';
   setPdsDisabled(imageSubmit, true);
   preview.hidden = true;
-  dropzone.hidden = false;
   if (previewUrl) URL.revokeObjectURL(previewUrl);
   previewUrl = null;
   previewImage.removeAttribute('src');
@@ -218,33 +217,10 @@ function acceptImage(file) {
 
 imageInput.addEventListener('change', () => acceptImage(imageInput.files?.[0]));
 document.querySelector('#remove-image').addEventListener('click', clearImage);
-dropzone.addEventListener('dragover', (event) => {
-  event.preventDefault();
-  dropzone.classList.add('is-dragging');
-});
-dropzone.addEventListener('dragleave', () => dropzone.classList.remove('is-dragging'));
-dropzone.addEventListener('drop', (event) => {
-  event.preventDefault();
-  dropzone.classList.remove('is-dragging');
-  acceptImage(event.dataTransfer?.files?.[0]);
-});
 document.addEventListener('paste', (event) => {
   const file = [...(event.clipboardData?.items || [])]
     .find((item) => item.type.startsWith('image/'))?.getAsFile();
-  if (file && !imagePanel.hidden) acceptImage(file);
-});
-
-document.querySelectorAll('[data-method]').forEach((button) => {
-  button.addEventListener('click', () => {
-    const isImage = button.dataset.method === 'image';
-    document.querySelectorAll('[data-method]').forEach((item) => {
-      const active = item === button;
-      item.classList.toggle('is-active', active);
-      item.setAttribute('aria-pressed', String(active));
-    });
-    imagePanel.hidden = !isImage;
-    urlPanel.hidden = isImage;
-  });
+  if (file) acceptImage(file);
 });
 
 urlInput.addEventListener('input', () => {
