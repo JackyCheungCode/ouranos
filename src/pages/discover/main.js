@@ -1,4 +1,5 @@
 import './style.css';
+import { attachProductPagination } from '../../components/product-pagination.js';
 import { forgedReferenceProducts } from '../forged-wheel-collection/products.js';
 import { castProducts } from '../cast-wheel-collection/demo-products.js';
 
@@ -10,6 +11,8 @@ if (finderGrid) {
   const finderDiameter = document.querySelector('#finder-diameter');
   const finderCount = document.querySelector('#finder-count');
   const finderEmpty = document.querySelector('#finder-empty');
+  const finderKeyword = document.querySelector('#finder-keyword');
+  const finderPagination = attachProductPagination(finderGrid, { pageSize: 12, label: 'Wheel search results' });
   const escapeFinder = (value) => String(value ?? '').replace(/[&<>"']/g, (char) => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' })[char]);
   const finderItems = [
     ...forgedReferenceProducts.map((p) => ({ id:p.id, model:p.model, type:'forged', construction:p.construction, design:p.design, diameter:'', image:p.image, description:p.description })),
@@ -20,11 +23,13 @@ if (finderGrid) {
     const construction = finderConstruction.value || 'all';
     const design = finderDesign.value || 'all';
     const diameter = finderDiameter.value || 'all';
+    const keyword = (finderKeyword?.value || '').trim().toLocaleLowerCase();
     const items = finderItems.filter((p) =>
       (type === 'all' || p.type === type) &&
       (construction === 'all' || p.construction === construction) &&
       (design === 'all' || p.design === design) &&
-      (diameter === 'all' || p.diameter === diameter)
+      (diameter === 'all' || p.diameter === diameter) &&
+      (!keyword || [p.model, p.description, p.design, p.construction, p.type, p.id].join(' ').toLocaleLowerCase().includes(keyword))
     );
     finderGrid.innerHTML = items.map((p) => {
       const route = '/wheel-product/?type=' + p.type + '&id=' + encodeURIComponent(p.id);
@@ -38,10 +43,14 @@ if (finderGrid) {
     finderCount.textContent = items.length + (items.length === 1 ? ' reference' : ' references');
     finderEmpty.hidden = items.length > 0;
     finderGrid.hidden = items.length === 0;
+    finderPagination.refresh();
   }
   [finderType, finderConstruction, finderDesign, finderDiameter].forEach((control) => control.addEventListener('change', renderFinder));
+  finderKeyword?.addEventListener('input', renderFinder);
   document.querySelector('#finder-reset').addEventListener('click', () => {
-    finderType.value = 'all'; finderConstruction.value = 'all'; finderDesign.value = 'all'; finderDiameter.value = 'all'; renderFinder();
+    finderType.value = 'all'; finderConstruction.value = 'all'; finderDesign.value = 'all'; finderDiameter.value = 'all';
+    if (finderKeyword) finderKeyword.value = '';
+    renderFinder();
   });
   renderFinder();
 }
@@ -113,6 +122,7 @@ function renderDiscoveryMatches(matches, target = imagePanel) {
     section.append(item);
   }
   target.append(section);
+  attachProductPagination(section, { pageSize: 12, label: 'Visual match results' });
 }
 
 async function pollDiscoveryJob(jobId) {
