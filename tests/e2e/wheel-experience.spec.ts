@@ -9,7 +9,7 @@ test('wheel product detail resolves a forged product and connects the enquiry fl
   await expect(page.locator('.ouranos-header')).toBeVisible();
   await expect(page.locator('main.product-detail-shell')).toBeVisible();
   await expect(page.locator('#product-title')).toHaveText('FL');
-  await expect(page.locator('#product-enquire')).toHaveAttribute('href', /wheel-enquiry\\/\\?type=forged&id=fl/);
+  await expect(page.locator('#product-enquire')).toHaveAttribute('href', /wheel-enquiry\/\?type=forged&id=fl/);
   await expect(page.locator('#product-fitment')).toHaveAttribute('href', /fitment-guide/);
   await expect(page.locator('#product-specs .spec-cell')).toHaveCount(6);
 });
@@ -61,7 +61,7 @@ test('fitment engineering report and technical support pages render shared site 
 test('forged product enquiry entry carries the selected product into the PDS form', async ({ page }) => {
   await page.goto('/wheel-product/?type=forged&id=fl', { waitUntil: 'domcontentloaded' });
   await page.locator('#product-enquire').click();
-  await expect(page).toHaveURL(/wheel-enquiry\\/\\?type=forged&id=fl/);
+  await expect(page).toHaveURL(/wheel-enquiry\/\?type=forged&id=fl/);
   await expect(page.locator('p-input-text[name="product_id"]')).toHaveValue('fl');
   await expect(page.locator('p-input-text[name="product_model"]')).toHaveValue('FL');
 });
@@ -69,5 +69,5 @@ test('forged product enquiry entry carries the selected product into the PDS for
 test('cast collection exposes a contextual enquiry entry', async ({ page }) => {
   await page.goto('/cast-wheel-collection/', { waitUntil: 'domcontentloaded' });
   await expect(page.locator('.wheel-card__actions p-button').first()).toBeVisible();
-  await expect(page.locator('.wheel-card__actions p-button').nth(1)).toHaveAttribute('href', /wheel-enquiry\\/\\?type=cast/);
+  await expect(page.locator('.wheel-card__actions p-button').nth(1)).toHaveAttribute('href', /wheel-enquiry\/\?type=cast/);
 });
