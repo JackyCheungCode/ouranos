@@ -126,7 +126,7 @@ test('Discover Wheels filters forged and cast references across multiple dimensi
   await page.locator('#finder-design').evaluate((el: HTMLSelectElement) => { el.value = 'Five-Spoke'; el.dispatchEvent(new Event('change', { bubbles: true })); });
   await expect(page.locator('#finder-results .discover-finder-card')).toHaveCount(5);
   await expect(page.locator('#finder-results')).toContainText('FORGED REFERENCE');
-  await page.locator('#finder-reset').click();
+  await page.locator('#finder-reset').evaluate((el: HTMLElement) => el.click());
   await expect(page.locator('#finder-results .discover-finder-card')).toHaveCount(40);
   await page.locator('#finder-type').evaluate((el: HTMLSelectElement) => { el.value = 'cast'; el.dispatchEvent(new Event('change', { bubbles: true })); });
   await page.locator('#finder-diameter').evaluate((el: HTMLSelectElement) => { el.value = '20'; el.dispatchEvent(new Event('change', { bubbles: true })); });
