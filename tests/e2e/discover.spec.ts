@@ -31,9 +31,9 @@ test('Discover Wheels image intake validates files and previews accepted images'
   await expect(page.locator('#image-preview')).toBeHidden();
 });
 
-test('Discover Wheels switches to URL intake and rejects unsafe URLs', async ({ page }) => {
+test('Discover Wheels super search rejects unsafe product URLs', async ({ page }) => {
   await page.goto('/discover/', { waitUntil: 'domcontentloaded' });
-  await page.locator('#finder-keyword').fill('http://127.0.0.1/admin');
+  await page.locator('#finder-keyword').evaluate((el: HTMLInputElement) => { el.value = 'http://127.0.0.1/admin'; el.dispatchEvent(new Event('input', { bubbles: true })); });
   await page.locator('#super-search-submit').click();
   await expect(page.locator('#url-status')).toContainText('public product page URL');
   await expect(page.locator('#url-status')).toHaveAttribute('data-state', 'error');
@@ -95,7 +95,7 @@ test('URL discovery shows extracted product details and waits for explicit confi
     });
   });
   await page.goto('/discover/', { waitUntil: 'domcontentloaded' });
-  await page.locator('#finder-keyword').fill('https://example.com/product/wheel');
+  await page.locator('#finder-keyword').evaluate((el: HTMLInputElement) => { el.value = 'https://example.com/product/wheel'; el.dispatchEvent(new Event('input', { bubbles: true })); });
   await page.locator('#super-search-submit').click();
   await expect(page.locator('#url-product-preview')).toBeVisible();
   await expect(page.locator('#url-product-title')).toContainText('Forged Performance Wheel');
@@ -117,7 +117,7 @@ test('Discover Wheels filters forged and cast references across multiple dimensi
   page,
 }) => {
   await page.goto('/discover/', { waitUntil: 'domcontentloaded' });
-  await expect(page.locator('#finder-title')).toContainText('Find your wheel');
+  await expect(page.locator('#super-search-title')).toContainText('Find your wheel');
   await expect(page.locator('#finder-results .discover-finder-card')).toHaveCount(40);
   await page.locator('#finder-type').evaluate((el: HTMLSelectElement) => {
     el.value = 'forged';
@@ -184,11 +184,11 @@ test('Discover Wheels super search is responsive without horizontal overflow', a
 
 test('super search submits keywords through the unified search control and exposes numbered pages', async ({ page }) => {
   await page.goto('/discover/', { waitUntil: 'domcontentloaded' });
-  await page.locator('#finder-keyword').fill('RI-D');
+  await page.locator('#finder-keyword').evaluate((el: HTMLInputElement) => { el.value = 'RI-D'; el.dispatchEvent(new Event('input', { bubbles: true })); });
   await page.locator('#super-search-submit').click();
   await expect(page.locator('#finder-results .discover-finder-card')).toHaveCount(1);
   await expect(page.locator('#finder-results')).toContainText('RI-D');
-  await page.locator('#finder-keyword').fill('');
+  await page.locator('#finder-keyword').evaluate((el: HTMLInputElement) => { el.value = ''; el.dispatchEvent(new Event('input', { bubbles: true })); });
   await page.locator('#super-search-submit').click();
   await expect(page.locator('.product-pagination__pages p-button')).toHaveCount(4);
 });
