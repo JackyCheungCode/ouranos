@@ -15,6 +15,31 @@
         <p-text class="max-w-[680px]" size="lg">Found a wheel you love? Show us the design. We’ll help you find the closest match in the OURANOS collection.</p-text>
       </section>
 
+
+      <section class="col-extended discover-finder grid gap-fluid-lg" aria-labelledby="finder-title">
+        <div class="discover-finder-heading">
+          <div class="grid gap-static-sm">
+            <p-text size="xs" color="contrast-medium">01 / MULTI-DIMENSIONAL SEARCH</p-text>
+            <p-heading id="finder-title" tag="h2" size="xl">Find your wheel.</p-heading>
+            <p-text color="contrast-medium">Refine the OURANOS wheel references by construction, design language and size. Select more than one parameter to narrow the collection.</p-text>
+          </div>
+          <p-text id="finder-count" size="sm" color="contrast-medium" aria-live="polite">40 reference designs</p-text>
+        </div>
+        <div class="discover-filter-panel">
+          <label><span>Wheel type</span><p-select id="finder-type" compact="true" value="all" aria-label="Filter by wheel type"><p-select-option value="all">All wheel types</p-select-option><p-select-option value="forged">Forged</p-select-option><p-select-option value="cast">Cast</p-select-option></p-select></label>
+          <label><span>Construction</span><p-select id="finder-construction" compact="true" value="all" aria-label="Filter by construction"><p-select-option value="all">All constructions</p-select-option><p-select-option value="One-Piece">One-Piece</p-select-option><p-select-option value="Two-Piece">Two-Piece</p-select-option></p-select></label>
+          <label><span>Design language</span><p-select id="finder-design" compact="true" value="all" aria-label="Filter by design language"><p-select-option value="all">All designs</p-select-option><p-select-option value="Five-Spoke">Five-Spoke</p-select-option><p-select-option value="Seven-Spoke">Seven-Spoke</p-select-option><p-select-option value="Cross-Spoke">Cross-Spoke</p-select-option><p-select-option value="Mesh">Mesh</p-select-option><p-select-option value="Multi-Spoke">Multi-Spoke</p-select-option><p-select-option value="Split-Spoke">Split-Spoke</p-select-option><p-select-option value="Performance Design">Performance Design</p-select-option><p-select-option value="Utility Design">Utility Design</p-select-option><p-select-option value="Motorsport Design">Motorsport Design</p-select-option></p-select></label>
+          <label><span>Diameter</span><p-select id="finder-diameter" compact="true" value="all" aria-label="Filter by diameter"><p-select-option value="all">All diameters</p-select-option><p-select-option value="16">16 inch</p-select-option><p-select-option value="17">17 inch</p-select-option><p-select-option value="18">18 inch</p-select-option><p-select-option value="19">19 inch</p-select-option><p-select-option value="20">20 inch</p-select-option></p-select></label>
+          <p-button id="finder-reset" variant="tertiary" icon="reset">Reset filters</p-button>
+        </div>
+        <div id="finder-results" class="discover-finder-grid" aria-live="polite"></div>
+        <div id="finder-empty" class="discover-finder-empty" hidden>
+          <p-heading tag="h3" size="lg">No matching references.</p-heading>
+          <p-text color="contrast-medium">Try widening your selection or resetting the filters.</p-text>
+        </div>
+        <p-text size="xs" color="contrast-medium">Development reference inventory. Product specifications, availability and vehicle compatibility must be confirmed before enquiry.</p-text>
+      </section>
+
       <section class="col-extended grid gap-fluid-lg" aria-label="Choose a discovery method">
         <div class="discover-methods grid md:grid-cols-2 gap-fluid-md">
           <button class="discover-method is-active" type="button" data-method="image" aria-pressed="true">

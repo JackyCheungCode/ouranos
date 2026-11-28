@@ -115,3 +115,21 @@ test('URL discovery shows extracted product details and waits for explicit confi
   await expect(page.locator('#url-panel')).toContainText('OURANOS Test Wheel');
   await expect(page.locator('#url-panel')).toContainText('specification similar');
 });
+
+
+test('Discover Wheels filters forged and cast references across multiple dimensions', async ({ page }) => {
+  await page.goto('/discover/', { waitUntil: 'domcontentloaded' });
+  await expect(page.locator('#finder-title')).toContainText('Find your wheel');
+  await expect(page.locator('#finder-results .discover-finder-card')).toHaveCount(40);
+  await page.locator('#finder-type').selectOption('forged');
+  await expect(page.locator('#finder-results .discover-finder-card')).toHaveCount(20);
+  await page.locator('#finder-design').selectOption('Five-Spoke');
+  await expect(page.locator('#finder-results .discover-finder-card')).toHaveCount(5);
+  await expect(page.locator('#finder-results')).toContainText('FORGED REFERENCE');
+  await page.locator('#finder-reset').click();
+  await expect(page.locator('#finder-results .discover-finder-card')).toHaveCount(40);
+  await page.locator('#finder-type').selectOption('cast');
+  await page.locator('#finder-diameter').selectOption('20');
+  await expect(page.locator('#finder-results .discover-finder-card')).toHaveCount(2);
+  await expect(page.locator('#finder-results a').first()).toHaveAttribute('href', /type=cast/);
+});
