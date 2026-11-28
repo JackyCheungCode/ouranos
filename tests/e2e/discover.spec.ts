@@ -133,3 +133,22 @@ test('Discover Wheels filters forged and cast references across multiple dimensi
   await expect(page.locator('#finder-results .discover-finder-card')).toHaveCount(2);
   await expect(page.locator('#finder-results a').first()).toHaveAttribute('href', /type=cast/);
 });
+
+
+test('Discover Wheels keyword search and pagination work with multidimensional filters', async ({ page }) => {
+  await page.goto('/discover/', { waitUntil: 'domcontentloaded' });
+  const cards = page.locator('#finder-results .discover-finder-card');
+  await expect(cards).toHaveCount(40);
+  await expect(page.locator('.product-pagination')).toBeVisible();
+  await expect(cards.filter({ has: page.locator(':scope') })).toHaveCount(40);
+  await expect(page.locator('.product-pagination__status')).toContainText('Page 1 of 4');
+  await page.locator('.product-pagination p-button').last().evaluate((el: HTMLElement) => el.click());
+  await expect(page.locator('.product-pagination__status')).toContainText('Page 2 of 4');
+  await page.locator('#finder-keyword').evaluate((el: HTMLInputElement) => {
+    el.value = 'RI-D';
+    el.dispatchEvent(new Event('input', { bubbles: true }));
+  });
+  await expect(cards).toHaveCount(1);
+  await expect(cards.first()).toContainText('RI-D');
+  await expect(page.locator('.product-pagination')).toBeHidden();
+});
