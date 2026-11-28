@@ -75,7 +75,7 @@ superSearchSubmit?.addEventListener('click', () => {
   const term = finderKeyword?.value.trim() || '';
   if (!term) return;
   const productUrl = validateProductUrl(term);
-  if (/^https?:\\/\\//i.test(term) && !productUrl) {
+  if (/^https?:\/\//i.test(term) && !productUrl) {
     urlStatus.textContent = 'Enter a public product page URL using HTTP or HTTPS.';
     urlStatus.dataset.state = 'error';
     return;
