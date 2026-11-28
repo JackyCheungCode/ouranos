@@ -43,7 +43,7 @@ if (finderGrid) {
     finderCount.textContent = items.length + (items.length === 1 ? ' reference' : ' references');
     finderEmpty.hidden = items.length > 0;
     finderGrid.hidden = items.length === 0;
-    finderPagination.refresh();
+    finderPagination.refresh({ resetPage: true });
   }
   [finderType, finderConstruction, finderDesign, finderDiameter].forEach((control) => control.addEventListener('change', renderFinder));
   finderKeyword?.addEventListener('input', renderFinder);
@@ -57,7 +57,6 @@ if (finderGrid) {
 
 
 const imageInput = document.querySelector('#wheel-image');
-const dropzone = document.querySelector('#image-dropzone');
 const preview = document.querySelector('#image-preview');
 const previewImage = document.querySelector('#preview-image');
 const previewName = document.querySelector('#preview-name');
@@ -69,6 +68,29 @@ const urlSubmit = document.querySelector('#url-submit');
 const urlStatus = document.querySelector('#url-status');
 const imageProgress = progressUI('image');
 const urlProgress = progressUI('url');
+
+const superSearchSubmit = document.querySelector('#super-search-submit');
+const superImageTrigger = document.querySelector('#super-image-trigger');
+superSearchSubmit?.addEventListener('click', () => {
+  const term = finderKeyword?.value.trim() || '';
+  if (!term) return;
+  const productUrl = validateProductUrl(term);
+  if (productUrl) {
+    urlInput.value = productUrl.toString();
+    urlSubmit.click();
+    return;
+  }
+  finderKeyword.dispatchEvent(new Event('input', { bubbles: true }));
+  document.querySelector('#finder-results')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+});
+finderKeyword?.addEventListener('keydown', (event) => {
+  if (event.key === 'Enter') {
+    event.preventDefault();
+    superSearchSubmit?.click();
+  }
+});
+superImageTrigger?.addEventListener('click', () => imageInput?.click());
+
 
 function progressUI(prefix) {
   const root = document.querySelector('#' + prefix + '-progress');
@@ -98,7 +120,7 @@ let selectedFile = null;
 let previewUrl = null;
 let activeJobId = null;
 
-function renderDiscoveryMatches(matches, target = imagePanel) {
+function renderDiscoveryMatches(matches, target = document.querySelector('#discover-api-results')) {
   const old = document.querySelector('#discovery-results');
   if (old) old.remove();
   const section = document.createElement('section');
@@ -121,7 +143,7 @@ function renderDiscoveryMatches(matches, target = imagePanel) {
     item.append(title, detail);
     section.append(item);
   }
-  target.append(section);
+  target.replaceChildren(section);
   attachProductPagination(section, { pageSize: 12, label: 'Visual match results' });
 }
 
@@ -192,7 +214,6 @@ function acceptImage(file) {
   previewName.textContent = file.name;
   previewSize.textContent = (file.size / 1024 / 1024).toFixed(2) + ' MB';
   preview.hidden = false;
-  dropzone.hidden = true;
   setPdsDisabled(imageSubmit, false);
   setImageStatus('Reference image ready. Select Find matching wheels to submit it securely.');
 }
@@ -305,7 +326,7 @@ async function pollUrlDiscoveryJob(jobId, waitForMatching = false) {
       urlProgress.set(100, 'Catalogue search complete', 'success');
       urlStatus.textContent = 'OURANOS catalogue search complete.';
       urlStatus.dataset.state = 'success';
-      renderDiscoveryMatches(data.matches || [], urlPanel);
+      renderDiscoveryMatches(data.matches || []);
       return;
     }
     if (data.job.status === 'failed') throw new Error(data.job.error_message || 'Product page analysis failed.');
