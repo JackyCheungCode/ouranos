@@ -21,7 +21,9 @@ test('legal pages load with the shared OURANOS shell and legal footer links', as
   }
 });
 
-test('privacy request form submits its PDS form data and displays the receipt reference', async ({ page }) => {
+test('privacy request form submits its PDS form data and displays the receipt reference', async ({
+  page,
+}) => {
   await page.route('**/api/privacy-requests', async (route) => {
     await route.fulfill({
       status: 201,
@@ -46,8 +48,13 @@ test('privacy request form submits its PDS form data and displays the receipt re
     setValue('#privacy-email', 'alex@example.com');
     setValue('#privacy-country', 'Taiwan');
     setValue('#privacy-type', 'access');
-    setValue('#privacy-details', 'Please provide a copy of the personal information associated with my wheel enquiry.');
-    const acknowledgement = document.querySelector('p-checkbox[name="acknowledgement"]') as HTMLElement & { checked: boolean };
+    setValue(
+      '#privacy-details',
+      'Please provide a copy of the personal information associated with my wheel enquiry.',
+    );
+    const acknowledgement = document.querySelector(
+      'p-checkbox[name="acknowledgement"]',
+    ) as HTMLElement & { checked: boolean };
     acknowledgement.checked = true;
   });
   await page.locator('p-button[type="submit"]').click();

@@ -1257,9 +1257,14 @@ Use selection blocks whenever the user must choose between wheel sizes, diameter
   }
 }
 
-
 const PRIVACY_REQUEST_TYPES = new Set([
-  'access', 'correction', 'deletion', 'restriction', 'portability', 'withdrawal', 'other',
+  'access',
+  'correction',
+  'deletion',
+  'restriction',
+  'portability',
+  'withdrawal',
+  'other',
 ]);
 
 async function createPrivacyRequest(request: Request, env: Env): Promise<Response> {
@@ -1289,24 +1294,31 @@ async function createPrivacyRequest(request: Request, env: Env): Promise<Respons
     details.length < 10 ||
     acknowledgement !== 'yes'
   ) {
-    return json({
-      error: 'INVALID_PRIVACY_REQUEST',
-      message: 'Please provide your name, a valid email address, a request type and at least 10 characters of detail, then confirm the acknowledgement.',
-    }, 400);
+    return json(
+      {
+        error: 'INVALID_PRIVACY_REQUEST',
+        message:
+          'Please provide your name, a valid email address, a request type and at least 10 characters of detail, then confirm the acknowledgement.',
+      },
+      400,
+    );
   }
   const reference = 'PR-' + crypto.randomUUID().slice(0, 8).toUpperCase();
   try {
     await env.DB.prepare(
       'INSERT INTO privacy_requests (id, reference, request_type, full_name, email, country, details) VALUES (?, ?, ?, ?, ?, ?, ?)',
-    ).bind(
-      crypto.randomUUID(), reference, requestType, fullName, email, country || null, details,
-    ).run();
+    )
+      .bind(crypto.randomUUID(), reference, requestType, fullName, email, country || null, details)
+      .run();
     return json({ ok: true, reference }, 201);
   } catch {
-    return json({
-      error: 'PRIVACY_REQUEST_STORAGE_FAILED',
-      message: 'Your request could not be stored. Please email xg.y@outlook.com.',
-    }, 503);
+    return json(
+      {
+        error: 'PRIVACY_REQUEST_STORAGE_FAILED',
+        message: 'Your request could not be stored. Please email xg.y@outlook.com.',
+      },
+      503,
+    );
   }
 }
 
