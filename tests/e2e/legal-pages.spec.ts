@@ -21,7 +21,14 @@ test('legal pages load with the shared OURANOS shell and legal footer links', as
   }
 });
 
-test('privacy request form submits through PDS controls and records a request', async ({ page }) => {
+test('privacy request form submits its PDS form data and displays the receipt reference', async ({ page }) => {
+  await page.route('**/api/privacy-requests', async (route) => {
+    await route.fulfill({
+      status: 201,
+      contentType: 'application/json',
+      body: JSON.stringify({ ok: true, reference: 'PR-TEST1234' }),
+    });
+  });
   await page.goto('/privacy-request/', { waitUntil: 'domcontentloaded' });
   await page.evaluate(async () => {
     await Promise.all(
@@ -45,5 +52,11 @@ test('privacy request form submits through PDS controls and records a request', 
   });
   await page.locator('p-button[type="submit"]').click();
   await expect(page.locator('[data-form-status]')).toContainText('Your request has been received.');
-  await expect(page.locator('[data-form-status]')).toContainText('PR-');
+  await expect(page.locator('[data-form-status]')).toContainText('PR-TEST1234');
+});
+
+test('privacy request endpoint rejects incomplete submissions', async ({ request }) => {
+  const response = await request.post('/api/privacy-requests', { data: {} });
+  expect(response.status()).toBe(400);
+  await expect(response.json()).resolves.toMatchObject({ error: 'INVALID_PRIVACY_REQUEST' });
 });
