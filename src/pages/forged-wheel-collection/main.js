@@ -65,7 +65,7 @@ function render() {
   count.textContent = visible.length + (visible.length === 1 ? ' model' : ' models');
   empty.hidden = visible.length > 0;
   grid.hidden = visible.length === 0;
-  pagination.refresh();
+  pagination.refresh({ resetPage: true });
 }
 
 [constructionFilter, designFilter, sortSelect].forEach((control) => {

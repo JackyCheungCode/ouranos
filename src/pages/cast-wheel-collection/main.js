@@ -32,7 +32,7 @@ function render(){
   count.textContent=items.length+' products';
   empty.hidden=items.length>0;
   grid.hidden=items.length===0;
-  pagination.refresh();
+  pagination.refresh({ resetPage: true });
 }
 [modelFilter,diameterFilter,sortSelect].forEach(control=>control.addEventListener('change',render));
 render();

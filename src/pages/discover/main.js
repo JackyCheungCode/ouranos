@@ -4,6 +4,7 @@ import { forgedReferenceProducts } from '../forged-wheel-collection/products.js'
 import { castProducts } from '../cast-wheel-collection/demo-products.js';
 
 const finderGrid = document.querySelector('#finder-results');
+const finderKeyword = document.querySelector('#finder-keyword');
 if (finderGrid) {
   const finderType = document.querySelector('#finder-type');
   const finderConstruction = document.querySelector('#finder-construction');
@@ -11,7 +12,6 @@ if (finderGrid) {
   const finderDiameter = document.querySelector('#finder-diameter');
   const finderCount = document.querySelector('#finder-count');
   const finderEmpty = document.querySelector('#finder-empty');
-  const finderKeyword = document.querySelector('#finder-keyword');
   const finderPagination = attachProductPagination(finderGrid, { pageSize: 12, label: 'Wheel search results' });
   const escapeFinder = (value) => String(value ?? '').replace(/[&<>"']/g, (char) => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' })[char]);
   const finderItems = [
@@ -43,7 +43,7 @@ if (finderGrid) {
     finderCount.textContent = items.length + (items.length === 1 ? ' reference' : ' references');
     finderEmpty.hidden = items.length > 0;
     finderGrid.hidden = items.length === 0;
-    finderPagination.refresh();
+    finderPagination.refresh({ resetPage: true });
   }
   [finderType, finderConstruction, finderDesign, finderDiameter].forEach((control) => control.addEventListener('change', renderFinder));
   finderKeyword?.addEventListener('input', renderFinder);
@@ -57,7 +57,6 @@ if (finderGrid) {
 
 
 const imageInput = document.querySelector('#wheel-image');
-const dropzone = document.querySelector('#image-dropzone');
 const preview = document.querySelector('#image-preview');
 const previewImage = document.querySelector('#preview-image');
 const previewName = document.querySelector('#preview-name');
@@ -69,6 +68,36 @@ const urlSubmit = document.querySelector('#url-submit');
 const urlStatus = document.querySelector('#url-status');
 const imageProgress = progressUI('image');
 const urlProgress = progressUI('url');
+
+const superSearchSubmit = document.querySelector('#super-search-submit');
+const superImageTrigger = document.querySelector('#super-image-trigger');
+superSearchSubmit?.addEventListener('click', () => {
+  const term = finderKeyword?.value.trim() || '';
+  if (!term) return;
+  const productUrl = validateProductUrl(term);
+  if (/^https?:\/\//i.test(term) && !productUrl) {
+    urlStatus.textContent = 'Enter a public product page URL using HTTP or HTTPS.';
+    urlStatus.dataset.state = 'error';
+    return;
+  }
+  if (productUrl) {
+    document.querySelector('#discover-api-results')?.replaceChildren();
+    urlInput.value = productUrl.toString();
+    urlSubmit.click();
+    return;
+  }
+  document.querySelector('#discover-api-results')?.replaceChildren();
+  finderKeyword.dispatchEvent(new Event('input', { bubbles: true }));
+  document.querySelector('#finder-results')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+});
+finderKeyword?.addEventListener('keydown', (event) => {
+  if (event.key === 'Enter') {
+    event.preventDefault();
+    superSearchSubmit?.click();
+  }
+});
+superImageTrigger?.addEventListener('click', () => imageInput?.click());
+
 
 function progressUI(prefix) {
   const root = document.querySelector('#' + prefix + '-progress');
@@ -92,13 +121,11 @@ function intakeError(data, fallback) {
   }
   return (data && (data.message || data.error)) || fallback;
 }
-const imagePanel = document.querySelector('#image-panel');
-const urlPanel = document.querySelector('#url-panel');
 let selectedFile = null;
 let previewUrl = null;
 let activeJobId = null;
 
-function renderDiscoveryMatches(matches, target = imagePanel) {
+function renderDiscoveryMatches(matches, target = document.querySelector('#discover-api-results')) {
   const old = document.querySelector('#discovery-results');
   if (old) old.remove();
   const section = document.createElement('section');
@@ -121,7 +148,7 @@ function renderDiscoveryMatches(matches, target = imagePanel) {
     item.append(title, detail);
     section.append(item);
   }
-  target.append(section);
+  target.replaceChildren(section);
   attachProductPagination(section, { pageSize: 12, label: 'Visual match results' });
 }
 
@@ -168,7 +195,6 @@ function clearImage() {
   imageInput.value = '';
   setPdsDisabled(imageSubmit, true);
   preview.hidden = true;
-  dropzone.hidden = false;
   if (previewUrl) URL.revokeObjectURL(previewUrl);
   previewUrl = null;
   previewImage.removeAttribute('src');
@@ -192,40 +218,16 @@ function acceptImage(file) {
   previewName.textContent = file.name;
   previewSize.textContent = (file.size / 1024 / 1024).toFixed(2) + ' MB';
   preview.hidden = false;
-  dropzone.hidden = true;
   setPdsDisabled(imageSubmit, false);
   setImageStatus('Reference image ready. Select Find matching wheels to submit it securely.');
 }
 
 imageInput.addEventListener('change', () => acceptImage(imageInput.files?.[0]));
 document.querySelector('#remove-image').addEventListener('click', clearImage);
-dropzone.addEventListener('dragover', (event) => {
-  event.preventDefault();
-  dropzone.classList.add('is-dragging');
-});
-dropzone.addEventListener('dragleave', () => dropzone.classList.remove('is-dragging'));
-dropzone.addEventListener('drop', (event) => {
-  event.preventDefault();
-  dropzone.classList.remove('is-dragging');
-  acceptImage(event.dataTransfer?.files?.[0]);
-});
 document.addEventListener('paste', (event) => {
   const file = [...(event.clipboardData?.items || [])]
     .find((item) => item.type.startsWith('image/'))?.getAsFile();
-  if (file && !imagePanel.hidden) acceptImage(file);
-});
-
-document.querySelectorAll('[data-method]').forEach((button) => {
-  button.addEventListener('click', () => {
-    const isImage = button.dataset.method === 'image';
-    document.querySelectorAll('[data-method]').forEach((item) => {
-      const active = item === button;
-      item.classList.toggle('is-active', active);
-      item.setAttribute('aria-pressed', String(active));
-    });
-    imagePanel.hidden = !isImage;
-    urlPanel.hidden = isImage;
-  });
+  if (file) acceptImage(file);
 });
 
 urlInput.addEventListener('input', () => {
@@ -296,7 +298,7 @@ async function pollUrlDiscoveryJob(jobId, waitForMatching = false) {
     if (!response.ok) throw new Error(data.error || 'Unable to retrieve discovery status.');
     if (!waitForMatching && data.job.status === 'completed' && data.reference?.confirmation_status === 'pending') {
       urlProgress.set(100, 'Product details extracted', 'success');
-      urlStatus.textContent = 'Product details extracted. Review the image and specifications, then confirm to search the OURANOS catalogue.';
+      urlStatus.textContent = 'Product details extracted. Review the extracted details, then confirm to search the OURANOS catalogue.';
       urlStatus.dataset.state = 'success';
       renderExtractedProduct(data.reference);
       return;
@@ -305,7 +307,7 @@ async function pollUrlDiscoveryJob(jobId, waitForMatching = false) {
       urlProgress.set(100, 'Catalogue search complete', 'success');
       urlStatus.textContent = 'OURANOS catalogue search complete.';
       urlStatus.dataset.state = 'success';
-      renderDiscoveryMatches(data.matches || [], urlPanel);
+      renderDiscoveryMatches(data.matches || []);
       return;
     }
     if (data.job.status === 'failed') throw new Error(data.job.error_message || 'Product page analysis failed.');
@@ -397,6 +399,7 @@ document.querySelector('#url-confirm-search').addEventListener('click', async ()
 
 imageSubmit.addEventListener('click', async () => {
   if (!selectedFile || imageSubmit.disabled) return;
+  document.querySelector('#discover-api-results')?.replaceChildren();
   setPdsDisabled(imageSubmit, true);
   imageProgress.set(8, 'Uploading image');
   setImageStatus('Uploading the image and creating the analysis job.', 'info');
