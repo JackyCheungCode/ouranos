@@ -116,33 +116,50 @@ test('URL discovery shows extracted product details and waits for explicit confi
   await expect(page.locator('#url-panel')).toContainText('specification similar');
 });
 
-
-test('Discover Wheels filters forged and cast references across multiple dimensions', async ({ page }) => {
+test('Discover Wheels filters forged and cast references across multiple dimensions', async ({
+  page,
+}) => {
   await page.goto('/discover/', { waitUntil: 'domcontentloaded' });
   await expect(page.locator('#finder-title')).toContainText('Find your wheel');
   await expect(page.locator('#finder-results .discover-finder-card')).toHaveCount(40);
-  await page.locator('#finder-type').evaluate((el: HTMLSelectElement) => { el.value = 'forged'; el.dispatchEvent(new Event('change', { bubbles: true })); });
+  await page.locator('#finder-type').evaluate((el: HTMLSelectElement) => {
+    el.value = 'forged';
+    el.dispatchEvent(new Event('change', { bubbles: true }));
+  });
   await expect(page.locator('#finder-results .discover-finder-card')).toHaveCount(20);
-  await page.locator('#finder-design').evaluate((el: HTMLSelectElement) => { el.value = 'Five-Spoke'; el.dispatchEvent(new Event('change', { bubbles: true })); });
+  await page.locator('#finder-design').evaluate((el: HTMLSelectElement) => {
+    el.value = 'Five-Spoke';
+    el.dispatchEvent(new Event('change', { bubbles: true }));
+  });
   await expect(page.locator('#finder-results .discover-finder-card')).toHaveCount(5);
   await expect(page.locator('#finder-results')).toContainText('FORGED REFERENCE');
   await page.locator('#finder-reset').evaluate((el: HTMLElement) => el.click());
   await expect(page.locator('#finder-results .discover-finder-card')).toHaveCount(40);
-  await page.locator('#finder-type').evaluate((el: HTMLSelectElement) => { el.value = 'cast'; el.dispatchEvent(new Event('change', { bubbles: true })); });
-  await page.locator('#finder-diameter').evaluate((el: HTMLSelectElement) => { el.value = '20'; el.dispatchEvent(new Event('change', { bubbles: true })); });
+  await page.locator('#finder-type').evaluate((el: HTMLSelectElement) => {
+    el.value = 'cast';
+    el.dispatchEvent(new Event('change', { bubbles: true }));
+  });
+  await page.locator('#finder-diameter').evaluate((el: HTMLSelectElement) => {
+    el.value = '20';
+    el.dispatchEvent(new Event('change', { bubbles: true }));
+  });
   await expect(page.locator('#finder-results .discover-finder-card')).toHaveCount(2);
   await expect(page.locator('#finder-results a').first()).toHaveAttribute('href', /type=cast/);
 });
 
-
-test('Discover Wheels keyword search and pagination work with multidimensional filters', async ({ page }) => {
+test('Discover Wheels keyword search and pagination work with multidimensional filters', async ({
+  page,
+}) => {
   await page.goto('/discover/', { waitUntil: 'domcontentloaded' });
   const cards = page.locator('#finder-results .discover-finder-card');
   await expect(cards).toHaveCount(40);
   await expect(page.locator('.product-pagination')).toBeVisible();
   await expect(page.locator('#finder-results article:not([hidden])')).toHaveCount(12);
   await expect(page.locator('.product-pagination__status')).toContainText('Page 1 of 4');
-  await page.locator('.product-pagination p-button').last().evaluate((el: HTMLElement) => el.click());
+  await page
+    .locator('.product-pagination p-button')
+    .last()
+    .evaluate((el: HTMLElement) => el.click());
   await expect(page.locator('.product-pagination__status')).toContainText('Page 2 of 4');
   await page.locator('#finder-keyword').evaluate((el: HTMLInputElement) => {
     el.value = 'RI-D';
