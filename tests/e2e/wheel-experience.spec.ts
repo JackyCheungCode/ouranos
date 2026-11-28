@@ -28,7 +28,7 @@ test('wheel enquiry form submits through the existing inquiry endpoint contract'
   await expect(page.locator('p-input-text[name="product_id"]')).toHaveValue('fl');
   await expect(page.locator('p-input-number[name="quantity"]')).toHaveValue('4');
   await expect(page.locator('p-select[name="construction"]')).toHaveValue('Forged');
-  await expect(page.locator('p-input-text')).toHaveCount(9);
+  await expect(page.locator('p-input-text')).toHaveCount(10);
   await expect(page.locator('p-input-email')).toHaveCount(1);
   await expect(page.locator('p-input-tel')).toHaveCount(1);
   await expect(page.locator('p-textarea')).toHaveCount(2);
