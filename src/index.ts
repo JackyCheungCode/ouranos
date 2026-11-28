@@ -1257,6 +1257,59 @@ Use selection blocks whenever the user must choose between wheel sizes, diameter
   }
 }
 
+
+const PRIVACY_REQUEST_TYPES = new Set([
+  'access', 'correction', 'deletion', 'restriction', 'portability', 'withdrawal', 'other',
+]);
+
+async function createPrivacyRequest(request: Request, env: Env): Promise<Response> {
+  if (request.method !== 'POST') return json({ error: 'METHOD_NOT_ALLOWED' }, 405);
+  const declaredLength = Number(request.headers.get('content-length') || 0);
+  if (declaredLength > 12_000) return json({ error: 'REQUEST_TOO_LARGE' }, 413);
+  let body: Record<string, unknown>;
+  try {
+    body = (await request.json()) as Record<string, unknown>;
+  } catch {
+    return json({ error: 'INVALID_JSON' }, 400);
+  }
+  const field = (key: string, max: number) =>
+    typeof body[key] === 'string' ? String(body[key]).trim().slice(0, max) : '';
+  // Honeypot: return a generic accepted response without storing automated submissions.
+  if (field('website', 200)) return json({ ok: true, reference: 'PR-RECEIVED' }, 202);
+  const fullName = field('full_name', 120);
+  const email = field('email', 254).toLowerCase();
+  const country = field('country', 100);
+  const requestType = field('request_type', 30);
+  const details = field('details', 3000);
+  const acknowledgement = field('acknowledgement', 8);
+  if (
+    !fullName ||
+    !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) ||
+    !PRIVACY_REQUEST_TYPES.has(requestType) ||
+    details.length < 10 ||
+    acknowledgement !== 'yes'
+  ) {
+    return json({
+      error: 'INVALID_PRIVACY_REQUEST',
+      message: 'Please provide your name, a valid email address, a request type and at least 10 characters of detail, then confirm the acknowledgement.',
+    }, 400);
+  }
+  const reference = 'PR-' + crypto.randomUUID().slice(0, 8).toUpperCase();
+  try {
+    await env.DB.prepare(
+      'INSERT INTO privacy_requests (id, reference, request_type, full_name, email, country, details) VALUES (?, ?, ?, ?, ?, ?, ?)',
+    ).bind(
+      crypto.randomUUID(), reference, requestType, fullName, email, country || null, details,
+    ).run();
+    return json({ ok: true, reference }, 201);
+  } catch {
+    return json({
+      error: 'PRIVACY_REQUEST_STORAGE_FAILED',
+      message: 'Your request could not be stored. Please email xg.y@outlook.com.',
+    }, 503);
+  }
+}
+
 const handler = {
   async queue(batch: DiscoveryQueueBatch, env: Env) {
     for (const message of batch.messages) {
@@ -1304,6 +1357,7 @@ const handler = {
   async fetch(request: Request, env: Env) {
     const url = new URL(request.url);
     if (url.pathname === '/api/wheel-inquiries') return createWheelInquiry(request, env);
+    if (url.pathname === '/api/privacy-requests') return createPrivacyRequest(request, env);
     if (url.pathname === '/api/ai/chat') return aiAssistantRequest(request, env);
     if (url.pathname === '/api/discover/image') return createImageDiscovery(request, env);
     if (url.pathname === '/api/discover/url') return createUrlDiscovery(request, env);
