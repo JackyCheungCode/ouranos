@@ -21,11 +21,12 @@
           <div class="grid gap-static-sm">
             <p-text size="xs" color="contrast-medium">01 / MULTI-DIMENSIONAL SEARCH</p-text>
             <p-heading id="finder-title" tag="h2" size="xl">Find your wheel.</p-heading>
-            <p-text color="contrast-medium">Refine the OURANOS wheel references by construction, design language and size. Select more than one parameter to narrow the collection.</p-text>
+            <p-text color="contrast-medium">Search by keyword, reference image or product link, then refine the results by wheel construction, design language and size.</p-text>
           </div>
           <p-text id="finder-count" size="sm" color="contrast-medium" aria-live="polite">40 reference designs</p-text>
         </div>
         <div class="discover-filter-panel">
+          <label class="discover-keyword-field"><span>Keyword search</span><p-input-text id="finder-keyword" type="search" placeholder="Model, design, specification..." aria-label="Search wheel keywords"></p-input-text></label>
           <label><span>Wheel type</span><p-select id="finder-type" compact="true" value="all" aria-label="Filter by wheel type"><p-select-option value="all">All wheel types</p-select-option><p-select-option value="forged">Forged</p-select-option><p-select-option value="cast">Cast</p-select-option></p-select></label>
           <label><span>Construction</span><p-select id="finder-construction" compact="true" value="all" aria-label="Filter by construction"><p-select-option value="all">All constructions</p-select-option><p-select-option value="One-Piece">One-Piece</p-select-option><p-select-option value="Two-Piece">Two-Piece</p-select-option></p-select></label>
           <label><span>Design language</span><p-select id="finder-design" compact="true" value="all" aria-label="Filter by design language"><p-select-option value="all">All designs</p-select-option><p-select-option value="Five-Spoke">Five-Spoke</p-select-option><p-select-option value="Seven-Spoke">Seven-Spoke</p-select-option><p-select-option value="Cross-Spoke">Cross-Spoke</p-select-option><p-select-option value="Mesh">Mesh</p-select-option><p-select-option value="Multi-Spoke">Multi-Spoke</p-select-option><p-select-option value="Split-Spoke">Split-Spoke</p-select-option><p-select-option value="Performance Design">Performance Design</p-select-option><p-select-option value="Utility Design">Utility Design</p-select-option><p-select-option value="Motorsport Design">Motorsport Design</p-select-option></p-select></label>
