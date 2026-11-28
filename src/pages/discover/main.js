@@ -75,11 +75,18 @@ superSearchSubmit?.addEventListener('click', () => {
   const term = finderKeyword?.value.trim() || '';
   if (!term) return;
   const productUrl = validateProductUrl(term);
+  if (/^https?:\\/\\//i.test(term) && !productUrl) {
+    urlStatus.textContent = 'Enter a public product page URL using HTTP or HTTPS.';
+    urlStatus.dataset.state = 'error';
+    return;
+  }
   if (productUrl) {
+    document.querySelector('#discover-api-results')?.replaceChildren();
     urlInput.value = productUrl.toString();
     urlSubmit.click();
     return;
   }
+  document.querySelector('#discover-api-results')?.replaceChildren();
   finderKeyword.dispatchEvent(new Event('input', { bubbles: true }));
   document.querySelector('#finder-results')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
 });
@@ -392,6 +399,7 @@ document.querySelector('#url-confirm-search').addEventListener('click', async ()
 
 imageSubmit.addEventListener('click', async () => {
   if (!selectedFile || imageSubmit.disabled) return;
+  document.querySelector('#discover-api-results')?.replaceChildren();
   setPdsDisabled(imageSubmit, true);
   imageProgress.set(8, 'Uploading image');
   setImageStatus('Uploading the image and creating the analysis job.', 'info');
