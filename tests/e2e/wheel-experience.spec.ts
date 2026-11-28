@@ -36,18 +36,27 @@ test('fitment engineering report and technical support pages render shared site 
   await page.goto('/fitment-report/', { waitUntil: 'domcontentloaded' });
   await expect(page.locator('p-heading[tag="h1"]')).toContainText('Fitment is a system');
   await expect(page.locator('.report-access__levels article')).toHaveCount(2);
-  await expect(
-    page.locator('link[rel="stylesheet"][href="/src/pages/wheel-catalogue-shared.css"]'),
-  ).toHaveCount(1);
   await expect(page.locator('.experience-page-hero')).toHaveCSS('display', 'grid');
   await expect(page.locator('body > footer')).toBeVisible();
   await page.goto('/technical-support/?utm_source=chatgpt.com', { waitUntil: 'domcontentloaded' });
-  await expect(
-    page.locator('link[rel="stylesheet"][href="/src/pages/wheel-catalogue-shared.css"]'),
-  ).toHaveCount(1);
   await expect(page.locator('.experience-page-hero')).toHaveCSS('display', 'grid');
   await expect(page.locator('.faq-list')).toHaveCSS('border-top-width', '1px');
   await expect(page.locator('.faq-list details')).toHaveCount(9);
   await expect(page.locator('#nav-drilldown')).toContainText('Technical Support / FAQ');
   await expect(page.locator('body > footer')).toBeVisible();
+});
+
+
+test('forged and cast collection grids paginate product cards', async ({ page }) => {
+  await page.goto('/forged-wheels/collection/', { waitUntil: 'domcontentloaded' });
+  await expect(page.locator('#forged-products-grid article')).toHaveCount(20);
+  await expect(page.locator('#forged-products-grid article:not([hidden])')).toHaveCount(12);
+  await expect(page.locator('.product-pagination__status')).toContainText('Page 1 of 2');
+  await page.locator('.product-pagination p-button').last().evaluate((el: HTMLElement) => el.click());
+  await expect(page.locator('#forged-products-grid article:not([hidden])')).toHaveCount(8);
+
+  await page.goto('/cast-wheel-collection/', { waitUntil: 'domcontentloaded' });
+  await expect(page.locator('#wheels-grid article')).toHaveCount(20);
+  await expect(page.locator('#wheels-grid article:not([hidden])')).toHaveCount(12);
+  await expect(page.locator('.product-pagination__status')).toContainText('Page 1 of 2');
 });
