@@ -298,7 +298,7 @@ async function pollUrlDiscoveryJob(jobId, waitForMatching = false) {
     if (!response.ok) throw new Error(data.error || 'Unable to retrieve discovery status.');
     if (!waitForMatching && data.job.status === 'completed' && data.reference?.confirmation_status === 'pending') {
       urlProgress.set(100, 'Product details extracted', 'success');
-      urlStatus.textContent = 'Product details extracted. Review the image and specifications, then confirm to search the OURANOS catalogue.';
+      urlStatus.textContent = 'Product details extracted. Review the extracted details, then confirm to search the OURANOS catalogue.';
       urlStatus.dataset.state = 'success';
       renderExtractedProduct(data.reference);
       return;
