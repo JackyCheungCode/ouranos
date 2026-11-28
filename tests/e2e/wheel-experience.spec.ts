@@ -27,9 +27,9 @@ test('wheel enquiry form submits through the existing inquiry endpoint contract'
 }) => {
   await page.goto('/wheel-enquiry/?type=forged&id=fl&model=FL', { waitUntil: 'domcontentloaded' });
   await expect(page.locator('#wheel-enquiry-form')).toBeVisible();
-  await expect.poll(() => page.locator('p-input-text[name="product_id"]').evaluate((el: any) => el.value)).toBe('fl');
-  await expect.poll(() => page.locator('p-input-number[name="quantity"]').evaluate((el: any) => el.value)).toBe('4');
-  await expect.poll(() => page.locator('p-select[name="construction"]').evaluate((el: any) => el.value)).toBe('Forged');
+  await expect.poll(() => page.locator('p-input-text[name="product_id"]').evaluate((el) => (el as HTMLElement & { value: string }).value)).toBe('fl');
+  await expect.poll(() => page.locator('p-input-number[name="quantity"]').evaluate((el) => (el as HTMLElement & { value: string }).value)).toBe('4');
+  await expect.poll(() => page.locator('p-select[name="construction"]').evaluate((el) => (el as HTMLElement & { value: string }).value)).toBe('Forged');
   await expect(page.locator('p-input-text')).toHaveCount(10);
   await expect(page.locator('p-input-email')).toHaveCount(1);
   await expect(page.locator('p-input-tel')).toHaveCount(1);
@@ -59,8 +59,8 @@ test('forged product enquiry entry carries the selected product into the PDS for
   await expect.poll(() => page.locator('#product-enquire').getAttribute('href')).toContain('/wheel-enquiry/?type=forged&id=fl');
   await page.locator('#product-enquire').click();
   await expect(page).toHaveURL(/wheel-enquiry\/\?type=forged&id=fl/);
-  await expect.poll(() => page.locator('p-input-text[name="product_id"]').evaluate((el: any) => el.value)).toBe('fl');
-  await expect.poll(() => page.locator('p-input-text[name="product_model"]').evaluate((el: any) => el.value)).toBe('FL');
+  await expect.poll(() => page.locator('p-input-text[name="product_id"]').evaluate((el) => (el as HTMLElement & { value: string }).value)).toBe('fl');
+  await expect.poll(() => page.locator('p-input-text[name="product_model"]').evaluate((el) => (el as HTMLElement & { value: string }).value)).toBe('FL');
 });
 
 test('cast collection exposes a contextual enquiry entry', async ({ page }) => {
