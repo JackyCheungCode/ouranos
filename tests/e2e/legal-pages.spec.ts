@@ -21,14 +21,28 @@ test('legal pages load with the shared OURANOS shell and legal footer links', as
   }
 });
 
-test('privacy request form validates and records a request', async ({ page }) => {
+test('privacy request form submits through PDS controls and records a request', async ({ page }) => {
   await page.goto('/privacy-request/', { waitUntil: 'domcontentloaded' });
-  await page.locator('#privacy-name').fill('Alex Example');
-  await page.locator('#privacy-email').fill('alex@example.com');
-  await page.locator('#privacy-country').fill('Taiwan');
-  await page.locator('#privacy-type').selectOption('access');
-  await page.locator('#privacy-details').fill('Please provide a copy of the personal information associated with my wheel enquiry.');
-  await page.locator('input[name="acknowledgement"]').check();
+  await page.evaluate(async () => {
+    await Promise.all(
+      ['p-input-text', 'p-input-email', 'p-select', 'p-textarea', 'p-checkbox'].map((tag) =>
+        customElements.whenDefined(tag),
+      ),
+    );
+    const setValue = (selector: string, value: string) => {
+      const element = document.querySelector(selector) as HTMLElement & { value: string };
+      element.value = value;
+      element.dispatchEvent(new Event('input', { bubbles: true, composed: true }));
+      element.dispatchEvent(new Event('change', { bubbles: true, composed: true }));
+    };
+    setValue('#privacy-name', 'Alex Example');
+    setValue('#privacy-email', 'alex@example.com');
+    setValue('#privacy-country', 'Taiwan');
+    setValue('#privacy-type', 'access');
+    setValue('#privacy-details', 'Please provide a copy of the personal information associated with my wheel enquiry.');
+    const acknowledgement = document.querySelector('p-checkbox[name="acknowledgement"]') as HTMLElement & { checked: boolean };
+    acknowledgement.checked = true;
+  });
   await page.locator('p-button[type="submit"]').click();
   await expect(page.locator('[data-form-status]')).toContainText('Your request has been received.');
   await expect(page.locator('[data-form-status]')).toContainText('PR-');
