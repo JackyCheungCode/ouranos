@@ -1,4 +1,5 @@
 import { forgedReferenceProducts } from './products.js';
+import { attachProductPagination } from '../../components/product-pagination.js';
 import './style.css';
 
 const grid = document.querySelector('#forged-products-grid');
@@ -7,6 +8,7 @@ const empty = document.querySelector('#forged-products-empty');
 const constructionFilter = document.querySelector('#filter-construction');
 const designFilter = document.querySelector('#filter-design');
 const sortSelect = document.querySelector('#sort-products');
+const pagination = attachProductPagination(grid, { pageSize: 12, label: 'Forged wheel products' });
 
 const escapeHtml = (value) => String(value ?? '').replace(/[&<>"']/g, (char) => ({
   '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;',
@@ -63,6 +65,7 @@ function render() {
   count.textContent = visible.length + (visible.length === 1 ? ' model' : ' models');
   empty.hidden = visible.length > 0;
   grid.hidden = visible.length === 0;
+  pagination.refresh();
 }
 
 [constructionFilter, designFilter, sortSelect].forEach((control) => {
