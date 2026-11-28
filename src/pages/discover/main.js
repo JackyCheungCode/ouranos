@@ -114,8 +114,6 @@ function intakeError(data, fallback) {
   }
   return (data && (data.message || data.error)) || fallback;
 }
-const imagePanel = document.querySelector('#image-panel');
-const urlPanel = document.querySelector('#url-panel');
 let selectedFile = null;
 let previewUrl = null;
 let activeJobId = null;
