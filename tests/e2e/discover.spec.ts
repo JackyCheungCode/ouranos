@@ -5,9 +5,10 @@ test('Discover Wheels is served as a standalone PDS page', async ({ page }) => {
   await expect(page).toHaveTitle('OURANOS | Discover Wheels');
   await expect(page.locator('#discover-title')).toContainText('Discover Wheels');
   await expect(page.locator('#nav-drilldown')).toHaveCount(1);
-  await expect(page.locator('[data-method="image"]')).toHaveAttribute('aria-pressed', 'true');
-  await expect(page.locator('#image-panel')).toBeVisible();
-  await expect(page.locator('#url-panel')).toBeHidden();
+  await expect(page.locator('#super-search-submit')).toBeVisible();
+  await expect(page.locator('#super-image-trigger')).toBeVisible();
+  await expect(page.locator('#finder-keyword')).toBeVisible();
+  await expect(page.locator('[data-method]')).toHaveCount(0);
 });
 
 test('Discover Wheels image intake validates files and previews accepted images', async ({
@@ -27,16 +28,13 @@ test('Discover Wheels image intake validates files and previews accepted images'
   await expect(page.locator('#image-preview')).toBeVisible();
   await page.locator('#remove-image').click();
   await expect(page.locator('#image-submit')).toHaveAttribute('disabled', '');
-  await expect(page.locator('#image-dropzone')).toBeVisible();
+  await expect(page.locator('#image-preview')).toBeHidden();
 });
 
 test('Discover Wheels switches to URL intake and rejects unsafe URLs', async ({ page }) => {
   await page.goto('/discover/', { waitUntil: 'domcontentloaded' });
-  await page.locator('[data-method="url"]').click();
-  await expect(page.locator('#url-panel')).toBeVisible();
-  await expect(page.locator('#image-panel')).toBeHidden();
-  await page.locator('#product-url').fill('http://127.0.0.1/admin');
-  await page.locator('#url-submit').click();
+  await page.locator('#finder-keyword').fill('http://127.0.0.1/admin');
+  await page.locator('#super-search-submit').click();
   await expect(page.locator('#url-status')).toContainText('public product page URL');
   await expect(page.locator('#url-status')).toHaveAttribute('data-state', 'error');
 });
@@ -97,9 +95,8 @@ test('URL discovery shows extracted product details and waits for explicit confi
     });
   });
   await page.goto('/discover/', { waitUntil: 'domcontentloaded' });
-  await page.locator('[data-method="url"]').click();
-  await page.locator('#product-url').fill('https://example.com/product/wheel');
-  await page.locator('#url-submit').click();
+  await page.locator('#finder-keyword').fill('https://example.com/product/wheel');
+  await page.locator('#super-search-submit').click();
   await expect(page.locator('#url-product-preview')).toBeVisible();
   await expect(page.locator('#url-product-title')).toContainText('Forged Performance Wheel');
   await expect(page.locator('#url-product-image')).toHaveAttribute(
@@ -108,12 +105,12 @@ test('URL discovery shows extracted product details and waits for explicit confi
   );
   await expect(page.locator('#url-product-fields')).toContainText('Example Wheels');
   await expect(page.locator('#url-product-fields')).toContainText('5 × 112');
-  await expect(page.locator('#url-status')).toContainText('Review the image and specifications');
+  await expect(page.locator('#url-status')).toContainText('Review the extracted details');
   await expect(page.locator('#discovery-results')).toHaveCount(0);
   await page.locator('#url-confirm-search').click();
   await expect.poll(() => confirmed).toBe(true);
-  await expect(page.locator('#url-panel')).toContainText('OURANOS Test Wheel');
-  await expect(page.locator('#url-panel')).toContainText('specification similar');
+  await expect(page.locator('#discover-api-results')).toContainText('OURANOS Test Wheel');
+  await expect(page.locator('#discover-api-results')).toContainText('specification similar');
 });
 
 test('Discover Wheels filters forged and cast references across multiple dimensions', async ({
@@ -168,4 +165,30 @@ test('Discover Wheels keyword search and pagination work with multidimensional f
   await expect(cards).toHaveCount(1);
   await expect(cards.first()).toContainText('RI-D');
   await expect(page.locator('.product-pagination')).toBeHidden();
+});
+
+
+test('Discover Wheels super search is responsive without horizontal overflow', async ({ page }) => {
+  await page.setViewportSize({ width: 375, height: 812 });
+  await page.goto('/discover/', { waitUntil: 'domcontentloaded' });
+  await expect(page.locator('#discover-super-search')).toBeVisible();
+  const dimensions = await page.evaluate(() => ({
+    viewport: document.documentElement.clientWidth,
+    document: document.documentElement.scrollWidth,
+    body: document.body.scrollWidth,
+  }));
+  expect(dimensions.document).toBeLessThanOrEqual(dimensions.viewport);
+  expect(dimensions.body).toBeLessThanOrEqual(dimensions.viewport);
+  await expect(page.locator('#finder-results article:not([hidden])')).toHaveCount(12);
+});
+
+test('super search submits keywords through the unified search control and exposes numbered pages', async ({ page }) => {
+  await page.goto('/discover/', { waitUntil: 'domcontentloaded' });
+  await page.locator('#finder-keyword').fill('RI-D');
+  await page.locator('#super-search-submit').click();
+  await expect(page.locator('#finder-results .discover-finder-card')).toHaveCount(1);
+  await expect(page.locator('#finder-results')).toContainText('RI-D');
+  await page.locator('#finder-keyword').fill('');
+  await page.locator('#super-search-submit').click();
+  await expect(page.locator('.product-pagination__pages p-button')).toHaveCount(4);
 });
