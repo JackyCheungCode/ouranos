@@ -61,7 +61,6 @@ async function renderPublishedProduct() {
     const media = Array.isArray(data.media) ? data.media : [];
     const type = product.product_type;
     const model = product.model || product.product_name;
-    const first = specs[0] || {};
     $('#product-kicker').textContent = 'OURANOS / ' + String(type).toUpperCase() + ' WHEEL';
     $('#product-title').textContent = model;
     $('#product-description').textContent = product.summary || product.description || 'Product specifications and configuration details.';
