@@ -14,12 +14,14 @@ const pagination=attachProductPagination(grid,{pageSize:12,label:'Cast wheel pro
 
 function escapeHtml(value){return String(value??'').replace(/[&<>"']/g,char=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));}
 function card(product){
+  const stockStatus=product.stock_status||(Number(product.stock)>0?'in_stock':'out_of_stock');
+  const minimumOrder=product.minimum_order_qty||(stockStatus==='in_stock'?1:100);
   const specs=product.preview.map(([label,value])=>'<div class="wheel-card__spec"><span>'+escapeHtml(label)+'</span><strong>'+escapeHtml(value)+'</strong></div>').join('');
   return '<article class="wheels-product-card" data-product="'+escapeHtml(product.id)+'">'
     +'<div class="wheel-card__image"><img src="'+escapeHtml(product.image)+'" alt="'+escapeHtml(product.brand||'BBS')+' '+escapeHtml(product.model)+' cast wheel" width="900" height="900" loading="lazy" decoding="async"></div>'
     +'<div class="wheel-card__body"><div><p class="wheel-card__eyebrow">'+escapeHtml(product.family)+'</p><h3 class="wheel-card__title">'+escapeHtml(product.model)+' <span>'+escapeHtml(product.part)+'</span></h3><p class="wheel-card__design">'+escapeHtml(product.finish)+'</p></div>'
     +'<div class="wheel-card__specs">'+specs+'</div>'
-    +'<div class="wheel-card__stock"><div class="wheel-card__stock-main"><span>Availability</span><strong>'+(product.stock_status==='in_stock'?'In stock · '+escapeHtml(product.stock)+' pcs':product.stock_status==='made_to_order'?'Made to order':'Out of stock')+'</strong></div><small class="wheel-card__minimum-order">Minimum order · '+escapeHtml(product.minimum_order_qty||100)+' pcs</small></div>'
+    +'<div class="wheel-card__stock"><div class="wheel-card__stock-main"><span>Availability</span><strong>'+(stockStatus==='in_stock'?'In stock · '+escapeHtml(product.stock)+' pcs':stockStatus==='made_to_order'?'Made to order':'Out of stock')+'</strong></div><small class="wheel-card__minimum-order">Minimum order · '+escapeHtml(minimumOrder)+' pcs</small></div>'
     +'<div class="wheel-card__actions"><p-button href="/wheel-product/?type=cast&id='+encodeURIComponent(product.id)+'" variant="primary">DISCOVER</p-button><p-button href="/wheel-enquiry/?type=cast&id='+encodeURIComponent(product.id)+'&model='+encodeURIComponent(product.part)+'&stock='+encodeURIComponent(product.stock)+'" variant="secondary">ENQUIRE</p-button></div></div></article>';
 }
 function render(){
