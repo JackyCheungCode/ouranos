@@ -9,6 +9,8 @@ const publicPages = [
   '/contact/',
   '/configure/',
   '/about-us/',
+  '/my-garage/',
+  '/account/',
 ];
 
 test('every public page uses the shared Home overlay header and OURANOS script logo', async ({
