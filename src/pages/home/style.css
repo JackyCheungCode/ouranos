@@ -109,7 +109,7 @@
 .home-hero__index {
   position: absolute;
   z-index: 2;
-  top: clamp(132px, 14vh, 160px);
+  top: clamp(188px, 20vh, 220px);
   right: max(24px, calc((100vw - 1320px) / 2));
   color: rgb(255 255 255 / 78%);
   font-size: 10px;
