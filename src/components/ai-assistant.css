@@ -224,32 +224,14 @@ body.ouranos-ai-is-open {
   border: 1px solid #d8d8d8;
   border-radius: 10px;
 }
-.ouranos-ai-panel__form textarea {
+.ouranos-ai-panel__form p-textarea {
   flex: 1;
   min-width: 0;
-  resize: vertical;
-  border: 0;
-  outline: 0;
-  color: #171717;
-  background: transparent;
-  font: inherit;
-  font-size: 14px;
+  width: 100%;
+  --p-textarea-min-height: 5rem;
 }
-.ouranos-ai-panel__form button {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  padding: 10px 13px;
-  border: 0;
-  border-radius: 6px;
-  color: #fff;
-  background: #171717;
-  font-size: 13px;
-  cursor: pointer;
-}
-.ouranos-ai-panel__form button:disabled {
-  opacity: 0.5;
-  cursor: wait;
+.ouranos-ai-panel__form p-button {
+  flex: 0 0 auto;
 }
 .ouranos-ai-panel__disclaimer {
   margin: 12px 0 0;
