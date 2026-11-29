@@ -133,10 +133,9 @@
 }
 [data-ouranos-banner].customizer-hero {
   width: 100vw;
-  margin-left: calc(50% - 50vw);
-  margin-top: calc(-1 * clamp(28px, 5vw, 76px));
   min-height: clamp(560px, 78svh, 820px);
   margin: 0 0 clamp(34px, 5vw, 68px);
+  margin-left: calc(50% - 50vw);
   border: 0;
 }
 [data-ouranos-banner].experience-hero {
@@ -174,9 +173,6 @@
   padding-top: 0;
 }
 @media (max-width: 767px) {
-  [data-ouranos-banner].customizer-hero {
-    margin-top: -32px;
-  }
   .wheel-configure:has(> [data-ouranos-banner].configure-heading) > :not(.configure-heading) {
     width: calc(100% - 32px);
   }
