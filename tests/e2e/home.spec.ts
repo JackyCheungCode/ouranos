@@ -17,7 +17,7 @@ test('homepage presents the OURANOS brand and primary product journeys', async (
   await expect(page.locator('.ouranos-banner-video')).toHaveCount(1);
   const sharedHeroLayer = await page.evaluate(() => ({
     headerTop: document.querySelector('.ouranos-header')!.getBoundingClientRect().top,
-    videoTop: document.querySelector('.home-hero__video')!.getBoundingClientRect().top,
+    videoTop: document.querySelector('.ouranos-banner-video')!.getBoundingClientRect().top,
     headerZ: Number(getComputedStyle(document.querySelector('.ouranos-header')!).zIndex),
     heroZ: Number(getComputedStyle(document.querySelector('.home-hero')!).zIndex) || 0,
   }));
