@@ -178,6 +178,27 @@
   }
 }
 
+
+[data-ouranos-banner].account-shell {
+  width: 100vw;
+  max-width: none;
+  min-height: 100svh;
+  margin-left: calc(50% - 50vw);
+  display: grid;
+  place-items: center;
+  padding: clamp(150px, 19vh, 220px) 24px 80px;
+  background: transparent !important;
+}
+[data-ouranos-banner].account-shell .account-panel :is(p-heading, p-text, p, a, strong) {
+  color: #1b1b1b !important;
+}
+@media (max-width: 767px) {
+  [data-ouranos-banner].account-shell {
+    min-height: 100svh;
+    padding: 140px 16px 56px;
+  }
+}
+
 /* Personal services in the navigation drawer are visually separated from site navigation. */
 #nav-drilldown .nav-utility-link--first {
   margin-top: 20px;
