@@ -74,12 +74,13 @@
     linear-gradient(90deg, rgb(0 0 0 / 58%) 0%, rgb(0 0 0 / 30%) 52%, rgb(0 0 0 / 12%) 100%),
     linear-gradient(0deg, rgb(0 0 0 / 42%) 0%, rgb(0 0 0 / 8%) 62%, rgb(0 0 0 / 24%) 100%);
 }
-[data-ouranos-banner] :is(p-heading, p-display, p-text, p, .legal-meta, .contact-hero__index, .fitment-hero__index, .about-hero__index) {
+[data-ouranos-banner] :is(p-heading, p-display, p-text, p, a, .legal-meta, .contact-hero__index, .fitment-hero__index, .about-hero__index) {
   color: #fff !important;
 }
 [data-ouranos-banner] :is(.about-hero__visual, .wheels-hero__image, .contact-hero__visual, .fitment-hero__visual, .hero-image, .hero-shade) {
   display: none !important;
 }
+[data-ouranos-banner].home-hero,
 [data-ouranos-banner].about-hero,
 [data-ouranos-banner].wheels-hero,
 [data-ouranos-banner].contact-hero,
@@ -148,6 +149,31 @@
   }
   [data-ouranos-banner].legal-hero {
     min-height: 500px;
+  }
+}
+
+
+.wheel-configure:has(> [data-ouranos-banner].configure-heading) {
+  width: 100%;
+  margin: 0;
+  padding: 0 0 96px;
+}
+.wheel-configure:has(> [data-ouranos-banner].configure-heading) > :not(.configure-heading) {
+  width: min(calc(100% - 40px), 1240px);
+  margin-inline: auto;
+}
+.customizer-shell:has(> [data-ouranos-banner].customizer-hero) {
+  padding-top: 0;
+}
+.garage-shell:has(> [data-ouranos-banner].garage-hero) {
+  padding-top: 0;
+}
+@media (max-width: 767px) {
+  [data-ouranos-banner].customizer-hero {
+    margin-top: -32px;
+  }
+  .wheel-configure:has(> [data-ouranos-banner].configure-heading) > :not(.configure-heading) {
+    width: calc(100% - 32px);
   }
 }
 
