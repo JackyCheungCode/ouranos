@@ -1,3 +1,4 @@
+@import '../../design-system/ouranos-foundation.css';
 @import '@porsche-design-system/components-react';
 @import 'tailwindcss';
 @import '@porsche-design-system/components-react/tailwindcss';
