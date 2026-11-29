@@ -143,8 +143,8 @@
   align-items: center;
   gap: 32px;
   padding: clamp(28px, 5vw, 52px);
-  background: #202124;
-  color: #fff;
+  background: #f2f2f0;
+  color: #010205;
 }
 .garage-note > div {
   max-width: 650px;
@@ -154,8 +154,8 @@
 .garage-note p-heading {
   display: block;
 }
-.garage-note p-text {
-  color: #d4d4d4;
+ .garage-note p-text {
+  color: #555;
 }
 @media (max-width: 700px) {
   .garage-shell {
