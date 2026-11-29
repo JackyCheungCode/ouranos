@@ -7,7 +7,7 @@
     <title>Ouranos | Wheel Configurator</title>
     <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js"}}</script>
   </head>
-  <body class="scheme-dark customizer-page">
+  <body class="scheme-light customizer-page">
     <!-- OURANOS:HEADER -->
     <main class="customizer-shell">
       <section class="customizer-hero" aria-label="Ouranos bespoke forged wheel programme">
@@ -34,7 +34,7 @@
             <div class="zoom-controls" aria-label="3D model zoom controls">
               <p-button type="button" id="zoom-in" variant="secondary" compact="true" aria-label="Zoom in">+</p-button>
               <p-button type="button" id="zoom-out" variant="secondary" compact="true" aria-label="Zoom out">−</p-button>
-              <p-button type="button" id="zoom-reset" variant="secondary" compact="true" aria-label="Reset zoom">Reset</p-button>
+              <p-button-pure type="button" id="zoom-reset" icon="reset" aria-label="Reset view" title="Reset view"></p-button-pure>
             </div>
           </div>
 <div class="preview-caption">
@@ -68,9 +68,9 @@
                 <div class="model-library-meta"><span id="model-results-label">Loading model library</span><span>5 MODELS PER PAGE</span></div>
                 <div id="model-list" class="model-list" role="listbox" aria-label="Available wheel models"></div>
                 <div class="model-pagination" id="model-pagination" aria-label="Model pages">
-                  <p-button type="button" id="model-prev" variant="secondary" compact="true" disabled>Previous</p-button>
+                  <p-button type="button" id="model-prev" variant="secondary" compact="true" disabled aria-label="Previous model page">Previous</p-button>
                   <span id="model-page-label">PAGE 1 / 1</span>
-                  <p-button type="button" id="model-next" variant="secondary" compact="true" disabled>Next</p-button>
+                  <p-button type="button" id="model-next" variant="secondary" compact="true" disabled aria-label="Next model page">Next</p-button>
                 </div>
               </div>
             </section>
