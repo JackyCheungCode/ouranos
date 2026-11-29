@@ -108,6 +108,7 @@ function sharedLayoutPartials() {
         'experience-hero',
         'legal-hero',
         'garage-hero',
+        'account-shell',
       ];
       const bannerMarkup =
         '<video class="ouranos-banner-video" autoplay muted loop playsinline preload="metadata" aria-hidden="true" tabindex="-1" poster="https://cdn.sanity.io/images/c8ihu5xk/production/590d943606b38e22443193de2bfc803dced2ff64-7008x4672.jpg"><source src="/videos/mood-porsche-gts.mp4" type="video/mp4"></video>' +

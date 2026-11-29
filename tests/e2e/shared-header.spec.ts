@@ -59,6 +59,7 @@ test('all public banners use one shared Home video behind the page content', asy
     '/configure/',
     '/customize/',
     '/my-garage/',
+    '/account/',
     '/fitment-guide/',
     '/fitment-report/',
     '/contact/',
