@@ -51,7 +51,7 @@ test('Cast wheel catalogue filters by model and diameter and remains responsive'
   });
   await expect(page.locator('#wheels-grid [data-product]')).toHaveCount(5);
   await page.locator('#filter-diameter').evaluate((el) => {
-    el.value = '18';
+    el.value = '20';
     el.dispatchEvent(new Event('change', { bubbles: true }));
   });
   await expect(page.locator('#wheels-grid [data-product]')).toHaveCount(0);
