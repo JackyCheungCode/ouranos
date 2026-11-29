@@ -45,8 +45,8 @@ test('OURANOS AI renders structured content and carries confirmed selections int
 
   await page.goto('/', { waitUntil: 'domcontentloaded' });
   await page.locator('#ouranos-ai-open').click();
-  await page.locator('#ouranos-ai-input').fill('Show me wheel sizes.');
-  await page.locator('#ouranos-ai-form button[type="submit"]').click();
+  await page.locator('#ouranos-ai-input textarea').fill('Show me wheel sizes.');
+  await page.locator('#ouranos-ai-form p-button[type="submit"]').click();
   await expect(page.locator('#ouranos-ai-messages')).toContainText('Choose a wheel specification.');
   await expect(page.locator('.ouranos-ai-table')).toBeVisible();
   await page.locator('.ouranos-ai-choice input').first().check();
