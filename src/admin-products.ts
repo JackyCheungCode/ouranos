@@ -116,10 +116,11 @@ function normalizeProduct(body: Record<string, unknown>) {
   const model = text(body.model, 100);
   const slug = slugify(text(body.slug, 120) || productName + ' ' + model);
   const status = text(body.publication_status, 20) || 'draft';
-  const minOrder = Number(body.minimum_order_qty ?? (productType === 'cast' ? 100 : 4));
-  if (!['forged', 'cast'].includes(productType) || !productName || !model || !slug || !['draft', 'published', 'archived'].includes(status) || !Number.isInteger(minOrder) || minOrder < 1 || minOrder > 100000) throw new Error('INVALID_PRODUCT');
   const stockStatus = text(body.stock_status, 20) || (productType === 'cast' ? 'out_of_stock' : 'made_to_order');
   if (!['in_stock', 'out_of_stock', 'made_to_order'].includes(stockStatus)) throw new Error('INVALID_STOCK_STATUS');
+  const defaultMinOrder = productType === 'cast' ? (stockStatus === 'in_stock' ? 1 : 100) : 4;
+  const minOrder = Number(body.minimum_order_qty ?? defaultMinOrder);
+  if (!['forged', 'cast'].includes(productType) || !productName || !model || !slug || !['draft', 'published', 'archived'].includes(status) || !Number.isInteger(minOrder) || minOrder < 1 || minOrder > 100000) throw new Error('INVALID_PRODUCT');
   const stockQuantity = Number(body.stock_quantity ?? 0);
   if (!Number.isInteger(stockQuantity) || stockQuantity < 0 || stockQuantity > 1000000) throw new Error('INVALID_STOCK_QUANTITY');
   return {
