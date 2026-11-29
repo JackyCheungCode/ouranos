@@ -14,6 +14,8 @@
   --ouranos-text: var(--pds-theme-light-primary, #010205);
   --ouranos-text-muted: var(--pds-theme-light-primary-medium, #6b6b6b);
   --ouranos-border: var(--pds-theme-light-border-subtle, #d8d8d8);
+  --ouranos-state-success: var(--pds-theme-light-state-success, #176b45);
+  --ouranos-state-error: var(--pds-theme-light-state-error, #c40000);
   --ouranos-header-foreground: #fff;
   --ouranos-focus-ring: var(--pds-theme-light-primary, #010205);
 }
