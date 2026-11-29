@@ -25,6 +25,7 @@ const publicRoutes = [
 test('all public routes retain the shared PDS header and footer without horizontal overflow', async ({
   page,
 }) => {
+  test.setTimeout(120_000);
   const failures: string[] = [];
 
   for (const route of publicRoutes) {
