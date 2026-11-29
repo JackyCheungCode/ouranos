@@ -84,7 +84,7 @@ function sharedLayoutPartials() {
       // The shared header is transparent. A single Home video is mounted in
       // each page's actual banner so it fills the complete hero, not the 80px header.
       const headerMarkup = header.replace(
-        /<video class="ouranos-header__video"[\\s\\S]*?<\\/video>\\s*/i,
+        /<video class="ouranos-header__video"[\s\\S]*?<\\/video>\s*/i,
         '',
       );
 
@@ -104,17 +104,17 @@ function sharedLayoutPartials() {
         'garage-hero',
       ];
       const bannerOpeningTag = new RegExp(
-        `<([a-z][\\\\w:-]*)\\\\b(?=[^>]*\\\\bclass=["'][^"']*\\\\b(?:${bannerClasses.join('|')})\\\\b[^"']*["'])[^>]*>`,
+        `<([a-z][\\\w:-]*)\\\b(?=[^>]*\\\bclass=["'][^"']*\\\b(?:${bannerClasses.join('|')})\\\b[^"']*["'])[^>]*>`,
         'i',
       );
       const bannerMarkup = `<video class="ouranos-banner-video" autoplay muted loop playsinline preload="metadata" aria-hidden="true" tabindex="-1" poster="https://cdn.sanity.io/images/c8ihu5xk/production/590d943606b38e22443193de2bfc803dced2ff64-7008x4672.jpg"><source src="/videos/mood-porsche-gts.mp4" type="video/mp4"></video><div class="ouranos-banner-shade" aria-hidden="true"></div>`;
 
       let transformed = html.replace(
-        /<video\\b[^>]*class="[^"]*(?:home-hero__video|forged-collection-hero__video)[^"]*"[^>]*>[\\s\\S]*?<\\/video>\\s*/i,
+        /<video\b[^>]*class="[^"]*(?:home-hero__video|forged-collection-hero__video)[^"]*"[^>]*>[\s\\S]*?<\\/video>\s*/i,
         '',
       );
       transformed = transformed.replace(
-        /<div class="home-hero__shade"[^>]*><\\/div>\\s*/i,
+        /<div class="home-hero__shade"[^>]*><\\/div>\s*/i,
         '',
       );
       const bannerMatch = transformed.match(bannerOpeningTag);
