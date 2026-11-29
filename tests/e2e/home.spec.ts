@@ -61,3 +61,72 @@ test('homepage remains responsive without horizontal overflow', async ({ page })
   await expect(page.locator('.home-category--forged')).toBeVisible();
   await expect(page.locator('.home-category--cast')).toBeVisible();
 });
+
+
+test('homepage uses readable hero contrast, bounded section widths and loaded photography', async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 1440, height: 1000 });
+  await page.goto('/', { waitUntil: 'domcontentloaded' });
+
+  await expect
+    .poll(() => page.locator('.home-hero').evaluate((element) => getComputedStyle(element).color))
+    .toBe('rgb(255, 255, 255)');
+
+  const layout = await page.evaluate(() => {
+    const selectors = [
+      '.home-discovery',
+      '.home-engineering',
+      '.home-studio',
+    ];
+    return selectors.map((selector) => {
+      const rect = document.querySelector(selector)!.getBoundingClientRect();
+      return { width: rect.width, left: rect.left, right: rect.right };
+    });
+  });
+
+  for (const section of layout) {
+    expect(section.width).toBeLessThanOrEqual(1320);
+    expect(section.left).toBeGreaterThanOrEqual(20);
+    expect(section.right).toBeLessThanOrEqual(1420);
+  }
+
+  await page.locator('.ouranos-home img').evaluateAll((images) => {
+    images.forEach((image) => {
+      (image as HTMLImageElement).loading = 'eager';
+    });
+  });
+
+  await expect
+    .poll(
+      () =>
+        page.locator('.ouranos-home img').evaluateAll((images) =>
+          images.every((image) => (image as HTMLImageElement).complete &&
+            (image as HTMLImageElement).naturalWidth > 0),
+        ),
+      { timeout: 15000 },
+    )
+    .toBeTruthy();
+});
+
+test('homepage feature sections stack cleanly on mobile', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('/', { waitUntil: 'domcontentloaded' });
+
+  const layout = await page.evaluate(() =>
+    ['.home-discovery__visual', '.home-discovery__copy', '.home-bespoke__visual', '.home-bespoke__copy']
+      .map((selector) => {
+        const rect = document.querySelector(selector)!.getBoundingClientRect();
+        return { left: rect.left, right: rect.right, top: rect.top, width: rect.width };
+      }),
+  );
+
+  for (const item of layout) {
+    expect(item.left).toBeGreaterThanOrEqual(0);
+    expect(item.right).toBeLessThanOrEqual(390);
+    expect(item.width).toBeGreaterThan(300);
+  }
+
+  expect(layout[1].top).toBeGreaterThan(layout[0].top);
+  expect(layout[3].top).toBeGreaterThan(layout[2].top);
+});
