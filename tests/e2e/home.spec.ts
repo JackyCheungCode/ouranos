@@ -13,6 +13,16 @@ test('homepage presents the OURANOS brand and primary product journeys', async (
     'src',
     '/videos/mood-porsche-gts.mp4',
   );
+  await expect(page.locator('.ouranos-header__video')).toHaveCount(0);
+  await expect(page.locator('.home-hero__video')).toHaveCount(1);
+  const sharedHeroLayer = await page.evaluate(() => ({
+    headerTop: document.querySelector('.ouranos-header')!.getBoundingClientRect().top,
+    videoTop: document.querySelector('.home-hero__video')!.getBoundingClientRect().top,
+    headerZ: Number(getComputedStyle(document.querySelector('.ouranos-header')!).zIndex),
+    heroZ: Number(getComputedStyle(document.querySelector('.home-hero')!).zIndex) || 0,
+  }));
+  expect(sharedHeroLayer.videoTop).toBe(sharedHeroLayer.headerTop);
+  expect(sharedHeroLayer.headerZ).toBeGreaterThan(sharedHeroLayer.heroZ);
   await expect(page.locator('.home-hero p-button[href="/discover/"]')).toContainText(
     'Discover Wheels',
   );

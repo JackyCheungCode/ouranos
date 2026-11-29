@@ -9,11 +9,19 @@ test('forged wheel collection renders 20 BBS visual references with one shared c
   await expect(page.locator('.ouranos-header')).toHaveAttribute('data-header-variant', 'overlay');
   await expect(page.locator('#ouranos-ai-open')).toBeVisible();
   await expect(page.locator('#ouranos-language-trigger')).toHaveCount(0);
-  await expect(page.locator('.ouranos-header__video')).toBeVisible();
-  await expect(page.locator('.ouranos-header__video source')).toHaveAttribute(
+  await expect(page.locator('.ouranos-header__video')).toHaveCount(0);
+  await expect(page.locator('.forged-collection-hero__video')).toHaveCount(1);
+  await expect(page.locator('.forged-collection-hero__video source')).toHaveAttribute(
     'src',
     '/videos/mood-porsche-gts.mp4',
   );
+  const sharedHeroLayer = await page.evaluate(() => ({
+    headerTop: document.querySelector('.ouranos-header')!.getBoundingClientRect().top,
+    videoTop: document.querySelector('.forged-collection-hero__video')!.getBoundingClientRect().top,
+    headerZ: Number(getComputedStyle(document.querySelector('.ouranos-header')!).zIndex),
+  }));
+  expect(sharedHeroLayer.videoTop).toBe(sharedHeroLayer.headerTop);
+  expect(sharedHeroLayer.headerZ).toBeGreaterThan(0);
   await expect(page.locator('body > footer')).toBeVisible();
   await expect(page.locator('body > footer nav[aria-label="Footer"]')).toBeVisible();
 
