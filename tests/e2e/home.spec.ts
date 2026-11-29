@@ -147,3 +147,14 @@ test('hero index stays clear of the shared overlay header', async ({ page }) => 
 
   expect(positions.indexTop).toBeGreaterThan(positions.headerBottom + 24);
 });
+
+
+test('primary homepage photography is requested eagerly', async ({ page }) => {
+  await page.goto('/', { waitUntil: 'domcontentloaded' });
+
+  const loadingModes = await page
+    .locator('.home-discovery__visual img, .home-category__image img')
+    .evaluateAll((images) => images.map((image) => (image as HTMLImageElement).loading));
+
+  expect(loadingModes).toEqual(['eager', 'eager', 'eager']);
+});
