@@ -134,3 +134,27 @@ test('homepage feature sections stack cleanly on mobile', async ({ page }) => {
   expect(layout[1].top).toBeGreaterThan(layout[0].top);
   expect(layout[3].top).toBeGreaterThan(layout[2].top);
 });
+
+
+test('hero index stays clear of the shared overlay header', async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 900 });
+  await page.goto('/', { waitUntil: 'domcontentloaded' });
+
+  const positions = await page.evaluate(() => ({
+    headerBottom: document.querySelector('.ouranos-header')!.getBoundingClientRect().bottom,
+    indexTop: document.querySelector('.home-hero__index')!.getBoundingClientRect().top,
+  }));
+
+  expect(positions.indexTop).toBeGreaterThan(positions.headerBottom + 24);
+});
+
+
+test('primary homepage photography is requested eagerly', async ({ page }) => {
+  await page.goto('/', { waitUntil: 'domcontentloaded' });
+
+  const loadingModes = await page
+    .locator('.home-discovery__visual img, .home-category__image img')
+    .evaluateAll((images) => images.map((image) => (image as HTMLImageElement).loading));
+
+  expect(loadingModes).toEqual(['eager', 'eager', 'eager']);
+});
