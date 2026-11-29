@@ -14,16 +14,10 @@
 
   <!-- Personal services are intentionally separated from the primary site navigation. -->
   <p-drilldown-link class="nav-utility-link nav-utility-link--first">
-    <a href="/my-garage/" aria-label="Open My Vehicles">
-      <span class="nav-utility-meta">YOUR GARAGE</span>
-      <span>My Vehicles</span>
-    </a>
+    <a href="/my-garage/" aria-label="Open My Vehicles">My Vehicles</a>
   </p-drilldown-link>
   <p-drilldown-link class="nav-utility-link">
-    <a href="/account/" aria-label="Sign in or create an OURANOS account">
-      <span class="nav-utility-meta">PERSONAL ACCOUNT</span>
-      <span>Sign in / Register</span>
-    </a>
+    <a href="/account/" aria-label="Sign in or create an OURANOS account">Sign in / My Account</a>
   </p-drilldown-link>
 </p-drilldown>
 <style>
@@ -35,18 +29,6 @@
     border-top: 1px solid var(--pds-theme-light-border-subtle, #d8d8d8);
   }
   #nav-drilldown .nav-utility-link a {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 3px;
-    padding-block: 5px;
     text-decoration: none;
-  }
-  #nav-drilldown .nav-utility-meta {
-    color: var(--pds-theme-light-primary-medium, #6b6b6b);
-    font-size: 10px;
-    font-weight: 600;
-    letter-spacing: .12em;
-    line-height: 1.3;
   }
 </style>
