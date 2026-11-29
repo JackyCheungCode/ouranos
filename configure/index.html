@@ -27,41 +27,41 @@
       <section class="configure-section">
         <p-heading tag="h2" size="lg">01 / Wheel specifications</p-heading>
         <div class="configure-fields">
-          <label><span>Front diameter (inch)</span><input name="front_diameter" type="number" min="12" max="30" step="0.5" required></label>
-          <label><span>Front width (J)</span><input name="front_width" type="number" min="4" max="16" step="0.5" required></label>
-          <label><span>Front offset (ET)</span><input name="front_offset" type="number" step="1" required></label>
-          <label><span>Front PCD</span><input name="front_pcd" type="text" placeholder="e.g. 5×112" required></label>
-          <label><span>Front centre bore (mm)</span><input name="front_cb" type="number" min="30" max="130" step="0.01" required></label>
-          <label><span>Rear diameter (inch)</span><input name="rear_diameter" type="number" min="12" max="30" step="0.5"></label>
-          <label><span>Rear width (J)</span><input name="rear_width" type="number" min="4" max="16" step="0.5"></label>
-          <label><span>Rear offset (ET)</span><input name="rear_offset" type="number" step="1"></label>
-          <label><span>Rear PCD</span><input name="rear_pcd" type="text" placeholder="If different from front"></label>
-          <label><span>Rear centre bore (mm)</span><input name="rear_cb" type="number" min="30" max="130" step="0.1"></label>
+          <p-input-number label="Front diameter (inch)" name="front_diameter" min="12" max="30" step="0.5" required></p-input-number>
+          <p-input-number label="Front width (J)" name="front_width" min="4" max="16" step="0.5" required></p-input-number>
+          <p-input-number label="Front offset (ET)" name="front_offset" step="1" required></p-input-number>
+          <p-input-text label="Front PCD" name="front_pcd" placeholder="e.g. 5×112" required></p-input-text>
+          <p-input-number label="Front centre bore (mm)" name="front_cb" min="30" max="130" step="0.01" required></p-input-number>
+          <p-input-number label="Rear diameter (inch)" name="rear_diameter" min="12" max="30" step="0.5"></p-input-number>
+          <p-input-number label="Rear width (J)" name="rear_width" min="4" max="16" step="0.5"></p-input-number>
+          <p-input-number label="Rear offset (ET)" name="rear_offset" step="1"></p-input-number>
+          <p-input-text label="Rear PCD" name="rear_pcd" placeholder="If different from front"></p-input-text>
+          <p-input-number label="Rear centre bore (mm)" name="rear_cb" min="30" max="130" step="0.1"></p-input-number>
         </div>
       </section>
       <section class="configure-section">
         <p-heading tag="h2" size="lg">02 / Finish & colour</p-heading>
         <div class="configure-fields">
-          <label><span>Surface finish</span><select name="finish"><option value="">Select finish</option><option>Gloss</option><option>Satin</option><option>Matte</option><option>Brushed</option><option>Machined</option><option>Custom</option></select></label>
-          <label><span>Colour</span><input name="colour" type="text" placeholder="e.g. Satin Black"></label>
+          <p-select label="Surface finish" name="finish"><p-select-option value="">Select finish</p-select-option><p-select-option value="Gloss">Gloss</p-select-option><p-select-option value="Satin">Satin</p-select-option><p-select-option value="Matte">Matte</p-select-option><p-select-option value="Brushed">Brushed</p-select-option><p-select-option value="Machined">Machined</p-select-option><p-select-option value="Custom">Custom</p-select-option></p-select>
+          <p-input-text label="Colour" name="colour" placeholder="e.g. Satin Black"></p-input-text>
         </div>
-        <label class="configure-wide"><span>Finish details</span><textarea name="finish_details" rows="3" placeholder="Colour reference, machining or coating requirements"></textarea></label>
+        <p-textarea class="configure-wide" label="Finish details" name="finish_details" rows="3" placeholder="Colour reference, machining or coating requirements"></p-textarea>
       </section>
       <section class="configure-section">
         <p-heading tag="h2" size="lg">03 / Vehicle & contact</p-heading>
         <div class="configure-fields">
-          <label><span>Vehicle make</span><input name="vehicle_make" type="text"></label>
-          <label><span>Vehicle model</span><input name="vehicle_model" type="text"></label>
-          <label><span>Model year</span><input name="vehicle_year" type="number" min="1950" max="2100"></label>
-          <label><span>Your name</span><input name="customer_name" type="text" autocomplete="name" required></label>
-          <label><span>Email address</span><input name="customer_email" type="email" autocomplete="email" required></label>
-          <label><span>Required quantity (PCS)</span><input name="quantity" type="number" min="4" value="4" required></label>
+          <p-input-text label="Vehicle make" name="vehicle_make"></p-input-text>
+          <p-input-text label="Vehicle model" name="vehicle_model"></p-input-text>
+          <p-input-number label="Model year" name="vehicle_year" min="1950" max="2100"></p-input-number>
+          <p-input-text label="Your name" name="customer_name" autocomplete="name" required></p-input-text>
+          <p-input-email label="Email address" name="customer_email" autocomplete="email" required></p-input-email>
+          <p-input-number label="Required quantity (PCS)" name="quantity" min="4" value="4" required></p-input-number>
         </div>
-        <label class="configure-wide"><span>Additional requirements</span><textarea name="notes" rows="4" placeholder="Vehicle modifications, brake clearance, special requirements..."></textarea></label>
+        <p-textarea class="configure-wide" label="Additional requirements" name="notes" rows="4" placeholder="Vehicle modifications, brake clearance, special requirements..."></p-textarea>
       </section>
       <div class="configure-submit">
         <p-text size="xs" color="contrast-medium">This is an enquiry request, not a purchase or payment. Specifications are subject to engineering review.</p-text>
-        <button type="button" id="submit-wheel-enquiry" class="configure-submit-button">Submit enquiry</button>
+        <p-button type="button" id="submit-wheel-enquiry" variant="primary">Submit enquiry</p-button>
       </div>
       <div id="configure-status" role="status" aria-live="polite" hidden></div>
     </form>
