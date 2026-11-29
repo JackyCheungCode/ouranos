@@ -39,7 +39,7 @@
   align-items: end;
   overflow: hidden;
   isolation: isolate;
-  color: var(--pds-theme-dark-primary, #fff) !important;
+  color: #fff !important;
   color-scheme: dark;
   background: #17191b;
 }
