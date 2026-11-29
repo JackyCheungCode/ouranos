@@ -344,6 +344,11 @@ productForm.elements.namedItem('product_type').addEventListener('change', (event
   setField('stock_status', cast ? 'out_of_stock' : 'made_to_order');
   syncProductTypeFields(cast ? 'cast' : 'forged');
 });
+productForm.querySelector('[name="stock_status"]').addEventListener('change', (event) => {
+  if (productForm.querySelector('[name="product_type"]').value === 'cast') {
+    setField('minimum_order_qty', event.target.value === 'in_stock' ? 1 : 100);
+  }
+});
 $('#refresh-products').addEventListener('click', loadProducts);
 $('#page-prev').addEventListener('click', () => { state.page = Math.max(1, state.page - 1); loadProducts(); });
 $('#page-next').addEventListener('click', () => { state.page = Math.min(state.pages, state.page + 1); loadProducts(); });
@@ -422,7 +427,7 @@ function groupImportRows(rows) {
         summary: item.summary || '', description: item.description || '',
         design: item.design || '', construction: item.construction || '',
         material: item.material || '', manufacturing_method: item.manufacturing_method || '',
-        minimum_order_qty: item.minimum_order_qty || (productType === 'cast' ? 100 : 4),
+        minimum_order_qty: item.minimum_order_qty || (productType === 'cast' ? (String(item.stock_status || 'out_of_stock') === 'in_stock' ? 1 : 100) : 4),
         stock_status: item.stock_status || (productType === 'cast' ? 'out_of_stock' : 'made_to_order'),
         stock_quantity: item.stock_quantity || 0, finish: item.finish || '',
         publication_status: 'draft', customization: [],
