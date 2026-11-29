@@ -1,7 +1,7 @@
 import { forgedReferenceProducts } from './products.js';
 import { attachProductPagination } from '../../components/product-pagination.js';
 import './style.css';
-import { getActiveVehicle, subscribeToVehicleChanges } from '../../features/vehicle-fitment/vehicle-context.js';
+import { subscribeToVehicleChanges } from '../../features/vehicle-fitment/vehicle-context.js';
 
 const grid = document.querySelector('#forged-products-grid');
 const count = document.querySelector('#product-count');
