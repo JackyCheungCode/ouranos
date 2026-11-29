@@ -1,337 +1,145 @@
 <!doctype html>
-<html lang="en" class="scheme-light-dark bg-surface">
+<html lang="en" class="scheme-light">
   <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Admin Panel (Template)">
-    <title>Admin Panel (Template)</title>
+    <meta name="description" content="OURANOS product and catalogue administration">
+    <title>OURANOS | Admin Console</title>
   </head>
   <body>
     <p-canvas>
-      <a href="#" slot="title">Admin Panel</a>
-
-      <p-button
-        slot="header-end"
-        icon="search"
-        variant="secondary"
-        compact="true"
-        hide-label="true"
-        onclick="document.querySelector('p-modal').open = true;"
-      >
-        Open search
-      </p-button>
-
-      <p-button
-        slot="header-end"
-        icon="user"
-        variant="secondary"
-        compact="true"
-        hide-label="true"
-        onclick="document.querySelector('p-canvas').sidebarEndOpen = true;"
-      >
-        Open sidebar
-      </p-button>
-
-      <div class="@container grid grid-cols-12 gap-x-fluid-md">
-        <div class="col-span-full flex gap-static-md items-center">
-          <p-heading size="xl" tag="h1">Porsche Models</p-heading>
-          <p-button type="button" icon="plus" compact="true">Add model</p-button>
-        </div>
-
-        <p-tabs-bar class="col-span-full mt-fluid-lg" background="surface" active-tab-index="0">
-          <button type="button">Overview</button>
-          <button type="button">Drafts</button>
-        </p-tabs-bar>
-
-        <p-popover class="col-span-full mt-fluid-md justify-self-start">
-          <p-button slot="button" variant="secondary" type="button" compact="true" icon="filter">Filter</p-button>
-          <form class="space-y-fluid-sm m-fluid-sm ms-0">
-            <p-checkbox label="Some label" name="some-name"></p-checkbox>
-            <p-checkbox label="Some label" name="some-name"></p-checkbox>
-            <p-checkbox label="Some label" name="some-name"></p-checkbox>
-            <p-checkbox label="Some label" name="some-name"></p-checkbox>
-            <p-checkbox label="Some label" name="some-name"></p-checkbox>
-          </form>
-        </p-popover>
-
-        <p-table
-          class="[--p-table-scroll-indicator-top:64px] [--p-table-scroll-indicator-bottom:var(--spacing-static-md)] col-span-full mt-fluid-sm"
-          caption="Porsche Models"
-          sticky="true"
-        >
-          <p-table-head>
-            <p-table-head-row>
-              <p-table-head-cell>Model</p-table-head-cell>
-              <p-table-head-cell>Interest</p-table-head-cell>
-              <p-table-head-cell>VIN</p-table-head-cell>
-              <p-table-head-cell>Purchase Intention</p-table-head-cell>
-              <p-table-head-cell>Status</p-table-head-cell>
-              <p-table-head-cell>Comment</p-table-head-cell>
-              <p-table-head-cell>Lead ID</p-table-head-cell>
-              <p-table-head-cell>Action</p-table-head-cell>
-            </p-table-head-row>
-          </p-table-head>
-          <p-table-body>
-            <p-table-row>
-              <p-table-cell>
-                <img
-                  src="https://porsche-design-system.github.io/dummyasset/718.png"
-                  width="80"
-                  height="45"
-                  alt="Some alternative text for screen readers describing the media element"
-                >
-              </p-table-cell>
-              <p-table-cell>New Car</p-table-cell>
-              <p-table-cell>
-                <p-link-pure underline="true" icon="none"><a href="#">5GAKVCKD8EJ335750</a></p-link-pure>
-              </p-table-cell>
-              <p-table-cell>08/2021</p-table-cell>
-              <p-table-cell>Won</p-table-cell>
-              <p-table-cell class="min-w-[10rem]" multiline="true">-</p-table-cell>
-              <p-table-cell>
-                0000824402
-                <p-popover> <p-text>Some additional content</p-text> </p-popover>
-              </p-table-cell>
-              <p-table-cell class="flex gap-static-md">
-                <p-button-pure type="button" icon="edit">Edit</p-button-pure>
-                <p-button-pure type="button" icon="delete">Delete</p-button-pure>
-              </p-table-cell>
-            </p-table-row>
-            <p-table-row>
-              <p-table-cell>
-                <img
-                  src="https://porsche-design-system.github.io/dummyasset/911.png"
-                  width="80"
-                  height="45"
-                  alt="Some alternative text for screen readers describing the media element"
-                >
-              </p-table-cell>
-              <p-table-cell>Used Car</p-table-cell>
-              <p-table-cell>
-                <p-link-pure underline="true" icon="none"><a href="#">5GAKVCKD8EJ335750</a></p-link-pure>
-              </p-table-cell>
-              <p-table-cell>09/2021</p-table-cell>
-              <p-table-cell>Won</p-table-cell>
-              <p-table-cell class="min-w-[10rem]" multiline="true">-</p-table-cell>
-              <p-table-cell>
-                0000824408
-                <p-popover> <p-text>Some additional content</p-text> </p-popover>
-              </p-table-cell>
-              <p-table-cell class="flex gap-static-md">
-                <p-button-pure type="button" icon="edit">Edit</p-button-pure>
-                <p-button-pure type="button" icon="delete">Delete</p-button-pure>
-              </p-table-cell>
-            </p-table-row>
-          </p-table-body>
-        </p-table>
-
-        <div class="col-span-full mt-fluid-lg grid grid-cols-subgrid gap-y-fluid-lg">
-          <div class="col-span-full @2xl:col-span-4 grid gap-fluid-sm">
-            <p-heading size="md" tag="h2">Your Favorites</p-heading>
-            <ul class="grid gap-fluid-xs">
-              <li>
-                <p-link-pure><a href="#">New Relic</a></p-link-pure>
-              </li>
-              <li>
-                <p-link-pure><a href="#">Bise</a></p-link-pure>
-              </li>
-              <li>
-                <p-link-pure><a href="#">AWS</a></p-link-pure>
-              </li>
-              <li>
-                <p-link-pure><a href="#">GRBX Integration Manager</a></p-link-pure>
-              </li>
-              <li>
-                <p-link-pure><a href="#">Cloud Documentation</a></p-link-pure>
-              </li>
-            </ul>
-          </div>
-          <div class="col-span-full @2xl:col-span-4 grid gap-fluid-sm">
-            <p-heading size="md" tag="h2">Most Suggested</p-heading>
-            <ul class="grid gap-fluid-xs">
-              <li>
-                <p-link-pure><a href="#">Grafana</a></p-link-pure>
-              </li>
-              <li>
-                <p-link-pure><a href="#">New Relic</a></p-link-pure>
-              </li>
-              <li>
-                <p-link-pure><a href="#">BISE Scanners</a></p-link-pure>
-              </li>
-              <li>
-                <p-link-pure><a href="#">Integration Manager</a></p-link-pure>
-              </li>
-              <li>
-                <p-link-pure><a href="#">Prisma Cloud</a></p-link-pure>
-              </li>
-            </ul>
-          </div>
-          <div class="col-span-full @2xl:col-span-4 grid gap-fluid-sm">
-            <p-heading size="md" tag="h2">Quick Links</p-heading>
-            <ul class="grid gap-fluid-xs">
-              <li>
-                <p-link-pure><a href="#">Tools & Services</a></p-link-pure>
-              </li>
-              <li>
-                <p-link-pure><a href="#">Quick Guide</a></p-link-pure>
-              </li>
-              <li>
-                <p-link-pure><a href="#">Integration Manager</a></p-link-pure>
-              </li>
-              <li>
-                <p-link-pure><a href="#">Confluence</a></p-link-pure>
-              </li>
-              <li>
-                <p-link-pure><a href="#">News</a></p-link-pure>
-              </li>
-            </ul>
-          </div>
-        </div>
-      </div>
-
-      <div slot="sidebar-start">
-        <nav class="flex flex-col gap-static-sm" aria-label="Main">
-          <p-heading class="mt-static-md first:mt-0" size="2xs" color="contrast-medium">Some heading</p-heading>
-          <p-accordion class="[&>:not([slot]):not(:last-child)]:mb-static-sm" compact="true">
-            <p-heading slot="summary" tag="h2" size="sm" weight="semibold">Some category</p-heading>
-            <p-link-pure class="w-full ps-static-sm" icon="none"><a href="#">Some anchor</a></p-link-pure>
-            <p-link-pure class="w-full ps-static-sm" icon="none"><a href="#">Some anchor</a></p-link-pure>
-            <p-link-pure class="w-full ps-static-sm" icon="none"><a href="#">Some anchor</a></p-link-pure>
-          </p-accordion>
-          <p-accordion class="[&>:not([slot]):not(:last-child)]:mb-static-sm" compact="true">
-            <p-heading slot="summary" tag="h2" size="sm" weight="semibold">Some category</p-heading>
-            <p-link-pure class="w-full ps-static-sm" icon="none"><a href="#">Some anchor</a></p-link-pure>
-            <p-link-pure class="w-full ps-static-sm" icon="none"><a href="#">Some anchor</a></p-link-pure>
-            <p-link-pure class="w-full ps-static-sm" icon="none"><a href="#">Some anchor</a></p-link-pure>
-            <p-link-pure class="w-full ps-static-sm" icon="none"><a href="#">Some anchor</a></p-link-pure>
-          </p-accordion>
-          <p-accordion class="[&>:not([slot]):not(:last-child)]:mb-static-sm" compact="true">
-            <p-heading slot="summary" tag="h2" size="sm" weight="semibold">Some category</p-heading>
-            <p-link-pure class="w-full ps-static-sm" icon="none"><a href="#">Some anchor</a></p-link-pure>
-            <p-link-pure class="w-full ps-static-sm" icon="none"><a href="#">Some anchor</a></p-link-pure>
-            <p-link-pure class="w-full ps-static-sm" icon="none"><a href="#">Some anchor</a></p-link-pure>
-            <p-link-pure class="w-full ps-static-sm" icon="none"><a href="#">Some anchor</a></p-link-pure>
-            <p-link-pure class="w-full ps-static-sm" icon="none"><a href="#">Some anchor</a></p-link-pure>
-            <p-link-pure class="w-full ps-static-sm" icon="none"><a href="#">Some anchor</a></p-link-pure>
-          </p-accordion>
-          <p-heading class="mt-static-md first:mt-0" size="2xs" color="contrast-medium">Some heading</p-heading>
-          <p-accordion class="[&>:not([slot]):not(:last-child)]:mb-static-sm" compact="true">
-            <p-heading slot="summary" tag="h2" size="sm" weight="semibold">Some category</p-heading>
-            <p-link-pure class="w-full ps-static-sm" icon="none"><a href="#">Some anchor</a></p-link-pure>
-            <p-link-pure class="w-full ps-static-sm" icon="none"><a href="#">Some anchor</a></p-link-pure>
-            <p-link-pure class="w-full ps-static-sm" icon="none"><a href="#">Some anchor</a></p-link-pure>
-          </p-accordion>
-          <p-accordion class="[&>:not([slot]):not(:last-child)]:mb-static-sm" compact="true">
-            <p-heading slot="summary" tag="h2" size="sm" weight="semibold">Some category</p-heading>
-            <p-link-pure class="w-full ps-static-sm" icon="none"><a href="#">Some anchor</a></p-link-pure>
-            <p-link-pure class="w-full ps-static-sm" icon="none"><a href="#">Some anchor</a></p-link-pure>
-          </p-accordion>
-          <p-heading class="mt-static-md first:mt-0" size="2xs" color="contrast-medium">Some heading</p-heading>
-          <p-accordion class="[&>:not([slot]):not(:last-child)]:mb-static-sm" compact="true">
-            <p-heading slot="summary" tag="h2" size="sm" weight="semibold">Some category</p-heading>
-            <p-link-pure class="w-full ps-static-sm" icon="none"><a href="#">Some anchor</a></p-link-pure>
-            <p-link-pure class="w-full ps-static-sm" icon="none"><a href="#">Some anchor</a></p-link-pure>
-            <p-link-pure class="w-full ps-static-sm" icon="none"><a href="#">Some anchor</a></p-link-pure>
-          </p-accordion>
-          <p-accordion class="[&>:not([slot]):not(:last-child)]:mb-static-sm" compact="true">
-            <p-heading slot="summary" tag="h2" size="sm" weight="semibold">Some category</p-heading>
-            <p-link-pure class="w-full ps-static-sm" icon="none"><a href="#">Some anchor</a></p-link-pure>
-            <p-link-pure class="w-full ps-static-sm" icon="none"><a href="#">Some anchor</a></p-link-pure>
-          </p-accordion>
-          <p-accordion class="[&>:not([slot]):not(:last-child)]:mb-static-sm" compact="true">
-            <p-heading slot="summary" tag="h2" size="sm" weight="semibold">Some category</p-heading>
-            <p-link-pure class="w-full ps-static-sm" icon="none"><a href="#">Some anchor</a></p-link-pure>
-            <p-link-pure class="w-full ps-static-sm" icon="none"><a href="#">Some anchor</a></p-link-pure>
-          </p-accordion>
-          <p-accordion class="[&>:not([slot]):not(:last-child)]:mb-static-sm" compact="true">
-            <p-heading slot="summary" tag="h2" size="sm" weight="semibold">Some category</p-heading>
-            <p-link-pure class="w-full ps-static-sm" icon="none"><a href="#">Some anchor</a></p-link-pure>
-            <p-link-pure class="w-full ps-static-sm" icon="none"><a href="#">Some anchor</a></p-link-pure>
-          </p-accordion>
-          <p-accordion class="[&>:not([slot]):not(:last-child)]:mb-static-sm" compact="true">
-            <p-heading slot="summary" tag="h2" size="sm" weight="semibold">Some category</p-heading>
-            <p-link-pure class="w-full ps-static-sm" icon="none"><a href="#">Some anchor</a></p-link-pure>
-            <p-link-pure class="w-full ps-static-sm" icon="none"><a href="#">Some anchor</a></p-link-pure>
-          </p-accordion>
+      <a href="/admin-panel/" slot="title" class="admin-brand">OURANOS <span>ADMIN</span></a>
+      <div slot="sidebar-start" class="admin-sidebar">
+        <p-heading tag="h2" size="2xs" color="contrast-medium">WORKSPACE</p-heading>
+        <nav aria-label="Admin navigation">
+          <p-link-pure class="admin-nav-link" icon="dashboard"><a href="#overview">Overview</a></p-link-pure>
+          <p-link-pure class="admin-nav-link" icon="table"><a href="#products">All Products</a></p-link-pure>
+          <p-link-pure class="admin-nav-link" icon="add"><a href="#add-product" id="nav-add-product">Add Product</a></p-link-pure>
+          <p-link-pure class="admin-nav-link" icon="image"><a href="#media">Product Media</a></p-link-pure>
+          <p-link-pure class="admin-nav-link" icon="upload"><a href="#import">Import Products</a></p-link-pure>
         </nav>
-        <p-divider class="my-fluid-lg"></p-divider>
-        <footer class="grid gap-static-xs justify-items-start">
-          <p-text size="2xs" color="contrast-medium">
-            © 2026 Dr. Ing. h.c. F. Porsche AG.
-            <ul class="flex flex-col gap-fluid-xs mt-fluid-xs">
-              <li>
-                <p-link-pure icon="none" size="inherit" color="inherit" underline="true">
-                  <a href="#">Privacy Policy</a>
-                </p-link-pure>
-              </li>
-              <li>
-                <p-link-pure icon="none" size="inherit" color="inherit" underline="true">
-                  <a href="#">Legal Notice</a>
-                </p-link-pure>
-              </li>
-              <li>
-                <p-link-pure icon="none" size="inherit" color="inherit" underline="true">
-                  <a href="#">License</a>
-                </p-link-pure>
-              </li>
-              <li>
-                <p-link-pure icon="none" size="inherit" color="inherit" underline="true">
-                  <a href="#">Accessibility Statement</a>
-                </p-link-pure>
-              </li>
-            </ul>
-          </p-text>
-        </footer>
+        <p-divider class="my-fluid-md"></p-divider>
+        <p-heading tag="h2" size="2xs" color="contrast-medium">PRODUCT LINES</p-heading>
+        <nav aria-label="Product lines">
+          <p-link-pure class="admin-nav-link" icon="none"><a href="#products" data-type-filter="forged">Forged Wheels</a></p-link-pure>
+          <p-link-pure class="admin-nav-link" icon="none"><a href="#products" data-type-filter="cast">Cast Wheels</a></p-link-pure>
+        </nav>
+        <p-divider class="my-fluid-md"></p-divider>
+        <p-text size="xs" color="contrast-medium">OURANOS · PRODUCT OPERATIONS</p-text>
       </div>
 
-      <div slot="sidebar-end">
-        <div class="flex gap-fluid-sm items-center">
-          <span
-            class="w-16 h-16 aspect-square rounded-full bg-surface text-contrast-medium text-lg grid place-content-center"
-            >FP</span
-          >
-          <p-text>
-            Ferdinand Porsche
-            <br>
-            <span class="text-contrast-medium">Admin</span>
-          </p-text>
-        </div>
+      <div slot="sidebar-end" class="admin-account">
+        <p-heading tag="h2" size="sm">Admin session</p-heading>
+        <p-text size="sm" color="contrast-medium">Protected by Cloudflare Access</p-text>
         <p-divider class="my-fluid-md"></p-divider>
-        <p-link-pure class="my-static-xs w-full" icon="user"><a href="#">Account</a></p-link-pure>
-        <p-link-pure class="my-static-xs w-full" icon="configurate"><a href="#">Settings</a></p-link-pure>
-        <p-link-pure class="my-static-xs w-full" icon="chart"><a href="#">Analytics</a></p-link-pure>
-        <p-link-pure class="my-static-xs w-full" icon="information"><a href="#">Help</a></p-link-pure>
-        <p-divider class="my-fluid-md"></p-divider>
-        <p-select
-          name="color-scheme"
-          value="scheme-light-dark"
-          label="Color Scheme"
-          compact="true"
-          onchange="documentElement.classList.remove('scheme-light', 'scheme-dark', 'scheme-light-dark'); documentElement.classList.add(this.value)"
-        >
-          <p-select-option value="scheme-light">Light</p-select-option>
-          <p-select-option value="scheme-dark">Dark</p-select-option>
-          <p-select-option value="scheme-light-dark">Light Dark</p-select-option>
-        </p-select>
-        <p-divider class="my-fluid-md"></p-divider>
-        <p-button class="w-full" type="button" icon="none">Logout</p-button>
+        <p-link-pure icon="none"><a href="/" target="_blank" rel="noreferrer">Open public website</a></p-link-pure>
+        <p-link-pure icon="none"><a href="https://dash.cloudflare.com/" target="_blank" rel="noreferrer">Cloudflare Dashboard</a></p-link-pure>
       </div>
+
+      <main class="admin-main">
+        <section id="overview" class="admin-page-header">
+          <div>
+            <p-text size="xs" color="contrast-medium">OURANOS / MANAGEMENT</p-text>
+            <p-heading tag="h1" size="2xl">Product management</p-heading>
+            <p-text color="contrast-medium">Manage forged and cast wheel products, specifications and media.</p-text>
+          </div>
+          <div class="admin-actions">
+            <p-button id="reindex-discovery" type="button" variant="tertiary" icon="refresh">Rebuild discovery index</p-button>
+            <p-button id="open-import" type="button" variant="secondary" icon="upload">Import products</p-button>
+            <p-button id="open-create" type="button" icon="add">Add product</p-button>
+          </div>
+        </section>
+
+        <section class="admin-metrics" aria-label="Catalogue summary">
+          <article class="metric-card"><p-text size="xs" color="contrast-medium">TOTAL PRODUCTS</p-text><p-heading tag="p" size="2xl" id="metric-total">—</p-heading></article>
+          <article class="metric-card"><p-text size="xs" color="contrast-medium">FORGED</p-text><p-heading tag="p" size="2xl" id="metric-forged">—</p-heading></article>
+          <article class="metric-card"><p-text size="xs" color="contrast-medium">CAST</p-text><p-heading tag="p" size="2xl" id="metric-cast">—</p-heading></article>
+          <article class="metric-card"><p-text size="xs" color="contrast-medium">DRAFTS</p-text><p-heading tag="p" size="2xl" id="metric-drafts">—</p-heading></article>
+        </section>
+
+        <section id="products" class="admin-panel-section">
+          <div class="section-heading">
+            <div><p-heading tag="h2" size="lg">Products</p-heading><p-text size="sm" color="contrast-medium">Catalogue records stored in D1.</p-text></div>
+            <p-button id="refresh-products" type="button" variant="tertiary" icon="refresh" compact="true">Refresh</p-button>
+          </div>
+          <div class="admin-filters">
+            <div class="admin-field admin-search"><p-input-text id="search-products" type="search" label="Search products" placeholder="Product name, model or slug"></p-input-text></div>
+            <div class="admin-field"><p-select id="filter-type" label="Product line" value=""><p-select-option value="">All product lines</p-select-option><p-select-option value="forged">Forged</p-select-option><p-select-option value="cast">Cast</p-select-option></p-select></div>
+            <div class="admin-field"><p-select id="filter-status" label="Publication status" value=""><p-select-option value="">All statuses</p-select-option><p-select-option value="draft">Draft</p-select-option><p-select-option value="published">Published</p-select-option><p-select-option value="archived">Archived</p-select-option></p-select></div>
+          </div>
+          <div class="admin-table-wrap">
+            <p-table caption="OURANOS products" class="admin-table">
+              <p-table-head><p-table-head-row>
+                <p-table-head-cell>Product</p-table-head-cell>
+                <p-table-head-cell>Product line</p-table-head-cell>
+                <p-table-head-cell>MOQ</p-table-head-cell>
+                <p-table-head-cell>Specifications</p-table-head-cell>
+                <p-table-head-cell>Status</p-table-head-cell>
+                <p-table-head-cell>Updated</p-table-head-cell>
+                <p-table-head-cell>Actions</p-table-head-cell>
+              </p-table-head-row></p-table-head>
+              <p-table-body id="products-body">
+                <p-table-row><p-table-cell colspan="7">Loading catalogue…</p-table-cell></p-table-row>
+              </p-table-body>
+            </p-table>
+          </div>
+          <div class="admin-pagination"><p-text size="xs" color="contrast-medium" id="pagination-copy">—</p-text><div><p-button id="page-prev" type="button" variant="secondary" compact="true" disabled="true">Previous</p-button><p-button id="page-next" type="button" variant="secondary" compact="true" disabled="true">Next</p-button></div></div>
+        </section>
+        <section id="media" class="admin-note">
+          <p-icon name="image" aria-hidden="true"></p-icon>
+          <div><p-heading tag="h2" size="sm">Product media library</p-heading><p-text size="sm" color="contrast-medium">Images are stored in the existing Cloudflare R2 bucket under products/{product-id}/. Upload and manage images from each product record. After publishing, rebuild the discovery index to include images in Search by Image.</p-text></div>
+        </section>
+        <p-inline-notification id="admin-notice" type="info" dismiss-button="true" style="display:none"></p-inline-notification>
+      </main>
     </p-canvas>
 
-    <p-modal class="[--p-modal-width:min(50rem,80vw)]" open="false" aria="{ 'aria-label': 'Some heading' }">
-      <p-heading size="md" tag="h2">What are you looking for?</p-heading>
-      <p-input-search
-        class="mt-fluid-md"
-        name="some-name"
-        label="Search"
-        indicator="true"
-        clear="true"
-        placeholder="Search"
-        hide-label="true"
-      ></p-input-search>
+    <p-modal id="product-modal" class="admin-modal">
+      <div class="modal-heading"><div><p-text size="xs" color="contrast-medium">PRODUCT RECORD</p-text><p-heading tag="h2" size="xl" id="product-modal-title">Add product</p-heading></div><p-button-pure id="close-product" type="button" icon="close" hide-label="true">Close</p-button-pure></div>
+      <form id="product-form" class="admin-form">
+        <input type="hidden" name="id">
+        <div class="form-grid">
+          <div class="admin-field"><p-select name="product_type" label="Product line *" value="forged" required><p-select-option value="forged">Forged</p-select-option><p-select-option value="cast">Cast</p-select-option></p-select></div>
+          <div class="admin-field"><p-select name="publication_status" label="Publication status" value="draft"><p-select-option value="draft">Draft</p-select-option><p-select-option value="published">Published</p-select-option><p-select-option value="archived">Archived</p-select-option></p-select></div>
+          <div class="admin-field"><p-input-text name="product_name" label="Product name *" required max-length="160" placeholder="OURANOS Forged"></p-input-text></div>
+          <div class="admin-field"><p-input-text name="model" label="Model *" required max-length="100" placeholder="Model name"></p-input-text></div>
+          <div class="admin-field"><p-input-text name="slug" label="Slug" max-length="120" placeholder="Generated from product name and model"></p-input-text></div>
+          <div class="admin-field"><p-input-text name="design" label="Design" max-length="100" placeholder="Five-Spoke, Mesh…"></p-input-text></div>
+          <div class="admin-field"><p-select name="construction" label="Construction" value=""><p-select-option value="">Select construction</p-select-option><p-select-option value="One-Piece">One-Piece</p-select-option><p-select-option value="Two-Piece">Two-Piece</p-select-option><p-select-option value="Three-Piece">Three-Piece</p-select-option></p-select></div>
+          <div class="admin-field"><p-input-text name="material" label="Material" placeholder="6061-T6 aluminium"></p-input-text></div>
+          <div class="admin-field"><p-input-text name="manufacturing_method" label="Manufacturing method" placeholder="10,000-tonne-class forging"></p-input-text></div>
+          <div class="admin-field"><p-input-number name="minimum_order_qty" label="Minimum order quantity *" min="1" step="1" required value="4"></p-input-number></div>
+          <div class="admin-field" data-product-type="cast"><p-select name="stock_status" label="Stock status" value="made_to_order"><p-select-option value="made_to_order">Made to order</p-select-option><p-select-option value="in_stock">In stock</p-select-option><p-select-option value="out_of_stock">Out of stock</p-select-option></p-select></div>
+          <div class="admin-field" data-product-type="cast"><p-input-number name="stock_quantity" label="Stock quantity" min="0" step="1" value="0"></p-input-number></div>
+          <div class="admin-field form-span-2"><p-input-text name="finish" label="Finish / surface treatment" placeholder="Satin Black, Brushed Titanium…"></p-input-text></div>
+          <div class="admin-field form-span-2" data-product-type="forged"><p-input-text name="customization" label="Customization options (comma-separated)" placeholder="Diameter, Width, ET, PCD, CB, Colour, Engraving, Centre Cap"></p-input-text></div>
+          <div class="admin-field form-span-2"><p-input-text name="summary" label="Short summary" max-length="500" placeholder="Short product summary"></p-input-text></div>
+          <div class="admin-field form-span-2"><p-textarea name="description" label="Description" rows="4" max-length="10000" placeholder="Product description"></p-textarea></div>
+        </div>
+        <div class="subsection-heading"><div><p-heading tag="h3" size="md">Wheel specifications</p-heading><p-text size="xs" color="contrast-medium">Each SKU represents a distinct size / fitment specification.</p-text></div><p-button id="add-spec" type="button" variant="secondary" compact="true" icon="add">Add specification</p-button></div>
+        <div class="admin-table-wrap"><table class="spec-entry-table"><thead><tr><th>SKU *</th><th>Dia.</th><th>Width</th><th>PCD holes</th><th>PCD mm</th><th>ET</th><th>CB mm</th><th>Load kg</th><th>Axle</th><th>Finish code</th><th></th></tr></thead><tbody id="spec-rows"></tbody></table></div>
+        <div class="subsection-heading"><div><p-heading tag="h3" size="md">Product images</p-heading><p-text size="xs" color="contrast-medium">JPG, PNG or WebP · Maximum 12 MB per image · Uploaded directly to R2.</p-text></div></div>
+        <div class="upload-panel">
+          <div class="admin-field"><p-select id="upload-role" label="Media role" value="hero"><p-select-option value="hero">Hero image</p-select-option><p-select-option value="gallery">Gallery</p-select-option><p-select-option value="detail">Detail</p-select-option><p-select-option value="technical">Technical</p-select-option></p-select></div>
+          <label class="admin-field upload-picker"><span>Select images</span><input id="product-images" type="file" accept="image/jpeg,image/png,image/webp" multiple></label>
+          <div id="existing-media" class="media-grid"></div>
+          <p-text size="xs" color="contrast-medium" id="upload-status">Save the product first, then images will be uploaded to its R2 folder.</p-text>
+        </div>
+        <div class="modal-actions"><p-button id="cancel-product" type="button" variant="secondary">Cancel</p-button><p-button id="save-product" type="submit">Save product</p-button></div>
+      </form>
+    </p-modal>
+
+    <p-modal id="import-modal" class="admin-modal">
+      <div class="modal-heading"><div><p-text size="xs" color="contrast-medium">CATALOGUE IMPORT</p-text><p-heading tag="h2" size="xl">Import products</p-heading></div><p-button-pure id="close-import" type="button" icon="close" hide-label="true">Close</p-button-pure></div>
+      <div class="import-content">
+        <p-text>Upload an Excel workbook (.xlsx) or CSV file. One row represents one wheel specification. Rows sharing the same product slug (or product name + model) are grouped into one product.</p-text>
+        <p-text size="xs" color="contrast-medium">Required columns: product_type, product_name, model, sku. Optional columns: slug, summary, description, design, construction, material, manufacturing_method, minimum_order_qty, stock_status, stock_quantity, finish, diameter_in, width_in, pcd_holes, pcd_mm, offset_mm, center_bore_mm, load_rating_kg, axle_position, finish_code.</p-text>
+        <p-button id="download-template" type="button" variant="secondary" icon="download">Download import template</p-button>
+        <label class="admin-field upload-picker"><span>Excel / CSV file</span><input id="import-file" type="file" accept=".xlsx,.csv,text/csv,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"></label>
+        <div id="import-preview" class="import-preview" aria-live="polite"><p-text size="sm" color="contrast-medium">Choose a file to validate and preview the import.</p-text></div>
+        <div class="modal-actions"><p-button id="cancel-import" type="button" variant="secondary">Cancel</p-button><p-button id="run-import" type="button" disabled="true">Import products</p-button></div>
+      </div>
     </p-modal>
 
     <script type="module" src="main.js"></script>
-    <script type="module" src="/src/components/ai-assistant.js"></script>
   </body>
 </html>

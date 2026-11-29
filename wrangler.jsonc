@@ -62,6 +62,11 @@
   "ai": {
     "binding": "AI"
   },
+  "vars": {
+    "ACCESS_TEAM_DOMAIN": "sparkling-heart-9275.cloudflareaccess.com",
+    "ACCESS_AUD": "e25bd9d31f9400758eb861e349b2f00869ad4c848c71e13a95937c78ccf1e9f6",
+    "ADMIN_ALLOWED_EMAILS": "xg.y@outlook.com"
+  },
   "account_id": "ea4e98dce9c478d7dd5c07f10e5c722d",
   "browser": {
     "binding": "BROWSER"

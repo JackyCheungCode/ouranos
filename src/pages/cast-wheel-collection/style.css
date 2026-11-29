@@ -185,12 +185,20 @@ body.wheels-page {
   overflow-wrap: anywhere;
 }
 .wheel-card__stock {
+  display: grid;
+  gap: 6px;
+  padding-top: 12px;
+  border-top: 1px solid #e4e4e2;
+}
+.wheel-card__stock-main {
   display: flex;
   justify-content: space-between;
   align-items: center;
   gap: 12px;
-  padding-top: 12px;
-  border-top: 1px solid #e4e4e2;
+}
+.wheel-card__minimum-order {
+  color: #666;
+  font-size: 11px;
 }
 .wheel-card__stock span {
   font-size: 11px;
