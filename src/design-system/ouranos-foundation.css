@@ -6,6 +6,9 @@
   --ouranos-content-max: 82.5rem;
   --ouranos-content-gutter: clamp(1rem, 3vw, 2rem);
   --ouranos-section-space: clamp(4rem, 8vw, 7.5rem);
+  --ouranos-radius-control: 0.75rem;
+  --ouranos-radius-container: 1.5rem;
+  --ouranos-radius-compact: 0.5rem;
   --ouranos-surface: var(--pds-theme-light-background-base, #fff);
   --ouranos-surface-subtle: var(--pds-theme-light-background-surface, #f5f5f3);
   --ouranos-text: var(--pds-theme-light-primary, #010205);
@@ -182,4 +185,34 @@ textarea,
   :where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
     outline: 2px solid Highlight;
   }
+}
+
+
+/* Shared composition patterns follow PDS v4 tile and control radius tokens. */
+:where(
+  .discover-method,
+  .discover-workspace,
+  .discover-dropzone,
+  .wheels-product-card,
+  .forged-product-card,
+  .garage-vehicle,
+  .configure-product,
+  .account-panel,
+  .contact-location,
+  .enquiry-aside,
+  .admin-panel-section
+) {
+  border-radius: var(--ouranos-radius-container);
+}
+
+:where(.discover-method, .discover-dropzone, .garage-vehicle, .media-card) {
+  border-radius: var(--ouranos-radius-control);
+}
+
+:where(.ouranos-ai-message, .ouranos-ai-product, .ouranos-ai-selection, .ouranos-ai-panel__form) {
+  border-radius: var(--ouranos-radius-control);
+}
+
+:where(.home-hero, .forged-collection-hero, .wheels-hero, .fitment-hero, .contact-hero, .about-hero) {
+  border-radius: 0;
 }
