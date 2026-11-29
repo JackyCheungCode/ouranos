@@ -64,6 +64,6 @@
   color: var(--pds-theme-light-primary-medium, #6b6b6b);
   font-size: 10px;
   font-weight: 600;
-  letter-spacing: .12em;
+  letter-spacing: 0.12em;
   line-height: 1.3;
 }
