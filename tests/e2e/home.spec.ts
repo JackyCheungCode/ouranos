@@ -62,7 +62,6 @@ test('homepage remains responsive without horizontal overflow', async ({ page })
   await expect(page.locator('.home-category--cast')).toBeVisible();
 });
 
-
 test('homepage uses readable hero contrast, bounded section widths and loaded photography', async ({
   page,
 }) => {
@@ -74,11 +73,7 @@ test('homepage uses readable hero contrast, bounded section widths and loaded ph
     .toBe('rgb(255, 255, 255)');
 
   const layout = await page.evaluate(() => {
-    const selectors = [
-      '.home-discovery',
-      '.home-engineering',
-      '.home-studio',
-    ];
+    const selectors = ['.home-discovery', '.home-engineering', '.home-studio'];
     return selectors.map((selector) => {
       const rect = document.querySelector(selector)!.getBoundingClientRect();
       return { width: rect.width, left: rect.left, right: rect.right };
@@ -100,10 +95,15 @@ test('homepage uses readable hero contrast, bounded section widths and loaded ph
   await expect
     .poll(
       () =>
-        page.locator('.ouranos-home img').evaluateAll((images) =>
-          images.every((image) => (image as HTMLImageElement).complete &&
-            (image as HTMLImageElement).naturalWidth > 0),
-        ),
+        page
+          .locator('.ouranos-home img')
+          .evaluateAll((images) =>
+            images.every(
+              (image) =>
+                (image as HTMLImageElement).complete &&
+                (image as HTMLImageElement).naturalWidth > 0,
+            ),
+          ),
       { timeout: 15000 },
     )
     .toBeTruthy();
@@ -114,11 +114,15 @@ test('homepage feature sections stack cleanly on mobile', async ({ page }) => {
   await page.goto('/', { waitUntil: 'domcontentloaded' });
 
   const layout = await page.evaluate(() =>
-    ['.home-discovery__visual', '.home-discovery__copy', '.home-bespoke__visual', '.home-bespoke__copy']
-      .map((selector) => {
-        const rect = document.querySelector(selector)!.getBoundingClientRect();
-        return { left: rect.left, right: rect.right, top: rect.top, width: rect.width };
-      }),
+    [
+      '.home-discovery__visual',
+      '.home-discovery__copy',
+      '.home-bespoke__visual',
+      '.home-bespoke__copy',
+    ].map((selector) => {
+      const rect = document.querySelector(selector)!.getBoundingClientRect();
+      return { left: rect.left, right: rect.right, top: rect.top, width: rect.width };
+    }),
   );
 
   for (const item of layout) {
