@@ -166,14 +166,16 @@ $('garage-add-button').addEventListener('click', async () => {
       return Array.isArray(wheels) ? wheels : [record];
     };
     const parseAxle = (rim, record) => {
-      const size = String(rim?.size || rim?.title || '');
+      const source = rim?.rim || rim?.wheel || rim || {};
+      const technical = record?.technical || record?.specifications || {};
+      const size = String(source.size || source.title || source.oem_rim || '');
       const match = size.match(/([\\d.]+)\\s*J?\\s*[x×]\\s*([\\d.]+)(?:\\s*ET\\s*(-?[\\d.]+))?/i);
       return {
-        diameter: Number(rim?.diameter || rim?.rim_diameter || match?.[2] || 0) || null,
-        width: Number(rim?.width || rim?.rim_width || match?.[1] || 0) || null,
-        offset: Number(rim?.offset || rim?.rim_offset || rim?.et || match?.[3] || 0) || null,
-        pcd: String(rim?.bolt_pattern || rim?.pcd || record?.bolt_pattern || record?.pcd || ''),
-        cb: Number(rim?.centre_bore || rim?.center_bore || rim?.cb || record?.centre_bore || record?.center_bore || record?.cb || 0) || null
+        diameter: Number(source.diameter || source.rim_diameter || match?.[2] || 0) || null,
+        width: Number(source.width || source.rim_width || match?.[1] || 0) || null,
+        offset: Number(source.offset || source.rim_offset || source.et || match?.[3] || 0) || null,
+        pcd: String(source.bolt_pattern || source.pcd || technical.bolt_pattern || technical.pcd || record?.bolt_pattern || record?.pcd || ''),
+        cb: Number(source.centre_bore || source.center_bore || source.cb || technical.centre_bore || technical.center_bore || technical.cb || record?.centre_bore || record?.center_bore || record?.cb || 0) || null
       };
     };
     vehicle.factorySpecs = records.flatMap((record) => wheelsFor(record).flatMap((wheel) => {
