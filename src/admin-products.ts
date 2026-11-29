@@ -1,3 +1,5 @@
+import { vehicleCatalogAdminRequest } from './vehicle-catalog';
+
 interface AdminBucketObject {
   body: ReadableStream;
   size: number;
@@ -28,6 +30,7 @@ export interface AdminEnv {
   ACCESS_TEAM_DOMAIN?: string;
   ACCESS_AUD?: string;
   ADMIN_ALLOWED_EMAILS?: string;
+  WHEEL_SIZE_API_KEY?: string;
 }
 
 type AdminClaims = {
@@ -542,6 +545,8 @@ export async function adminProductsRequest(
   const url = new URL(request.url);
   const path = url.pathname;
   try {
+    if (path.startsWith('/api/admin/vehicle-catalog/'))
+      return vehicleCatalogAdminRequest(request, env, auth.email);
     if (path === '/api/admin/discovery/reindex' && request.method === 'POST') {
       if (!reindex) return json({ error: 'DISCOVERY_INDEX_UNAVAILABLE' }, 503);
       const result = await reindex();
