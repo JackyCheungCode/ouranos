@@ -146,3 +146,11 @@ test('garage and optional account entry are available from the shared sidebar', 
   await expect(page.getByText('Guest access is available')).toBeVisible();
   await expect(page.getByText('Email delivery setup is pending.')).toBeVisible();
 });
+
+test('garage account callout uses PDS dark scheme with readable heading and action', async ({ page }) => {
+  await page.goto('/my-garage/', { waitUntil: 'domcontentloaded' });
+  const callout = page.locator('.garage-note');
+  await expect(callout).toHaveClass(/scheme-dark/);
+  await expect(callout.locator('p-heading')).toHaveCSS('color', 'rgb(255, 255, 255)');
+  await expect(callout.locator('p-button')).toBeVisible();
+});
