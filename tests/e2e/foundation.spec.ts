@@ -6,9 +6,8 @@ test('Home page is served at the root with shared Ouranos layout', async ({ page
 
   await page.goto('/', { waitUntil: 'domcontentloaded' });
   await expect(page).toHaveTitle('Ouranos | Precision in Every Form');
-  await expect(page.locator('p-heading#heading-section-1')).toContainText(
-    'Precision in Every Form',
-  );
+  await expect(page.locator('p-heading#home-title')).toContainText('Precision in Every Form.');
+  await expect(page.locator('.home-hero__lead')).toContainText('Forged and cast wheels');
   await expect(page.locator('header a[aria-label="Ouranos Home"] svg title').first()).toHaveText(
     'Ouranos',
   );
@@ -39,38 +38,28 @@ test('Home page is served at the root with shared Ouranos layout', async ({ page
   expect(pageErrors).toEqual([]);
 });
 
-test('Home exposes the two primary entry tiles and five wheel collections', async ({ page }) => {
+test('Home presents Discover, Forged and Cast as the primary product journeys', async ({ page }) => {
   await page.goto('/', { waitUntil: 'domcontentloaded' });
 
-  await expect(page.locator('p-link-tile[label="Find Wheels for Your Vehicle"]')).toHaveAttribute(
-    'href',
-    '/fitment',
+  await expect(page.locator('.home-hero p-button[href="/discover/"]')).toContainText(
+    'Discover Wheels',
   );
-  await expect(page.locator('p-link-tile[label="Customize Your Wheels"]')).toHaveAttribute(
-    'href',
-    '/customize',
+  await expect(page.locator('.home-hero p-button[href="/forged-wheels/collection/"]')).toContainText(
+    'Explore Forged Wheels',
   );
-
-  const collections = [
-    ['Performance', 'Engineered for Driving Excellence'],
-    ['Luxury', 'Refined by Design'],
-    ['Street', 'Built for Individuality'],
-    ['Off-road', 'Beyond the Ordinary'],
-    ['Heritage', 'Timeless Automotive Design'],
-  ];
-
-  for (const [line, subtitle] of collections) {
-    const tile = page.locator(`p-carousel p-link-tile[label="${line}"]`);
-    await expect(tile).toHaveCount(1);
-    await expect(tile).toHaveAttribute('description', subtitle);
-    await expect(tile).not.toHaveAttribute('compact');
-    await expect(page.getByText(subtitle, { exact: true })).toBeVisible();
-  }
-
-  await expect(page.locator('p-carousel p-link-tile')).toHaveCount(5);
+  await expect(page.locator('.home-category--forged p-button')).toHaveAttribute(
+    'href',
+    '/forged-wheels/collection/',
+  );
+  await expect(page.locator('.home-category--cast p-button')).toHaveAttribute(
+    'href',
+    '/cast-wheel-collection/',
+  );
+  await expect(page.locator('.home-discovery__note')).toContainText('IMAGE SEARCH');
+  await expect(page.locator('main.ouranos-home > section')).toHaveCount(8);
 });
 
-test('Home header uses the white OURANOS script brand over the light page theme', async ({
+test('Home header retains the white OURANOS script brand over the light page theme', async ({
   page,
 }) => {
   await page.goto('/', { waitUntil: 'domcontentloaded' });
@@ -90,16 +79,7 @@ test('Home header uses the white OURANOS script brand over the light page theme'
     await expect(headerButtons.nth(index)).toHaveCSS('color', 'rgb(255, 255, 255)');
   }
   await expect(header.locator('#ouranos-language-trigger')).toHaveCount(0);
-
-  for (const tile of [
-    page.locator('p-link-tile[label="Find Wheels for Your Vehicle"]'),
-    page.locator('p-link-tile[label="Customize Your Wheels"]'),
-    page.locator('p-link-tile[label="Performance"]'),
-  ]) {
-    await expect(tile).toHaveAttribute('gradient', 'true');
-    const scheme = await tile.evaluate((element) => getComputedStyle(element).colorScheme);
-    expect(scheme).toContain('light');
-  }
+  await expect(page.locator('main.ouranos-home')).toHaveCSS('color-scheme', 'light only');
 });
 
 test('PDS font preload links are emitted into the Home document head', async ({ page }) => {
