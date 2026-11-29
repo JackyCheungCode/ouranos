@@ -74,7 +74,7 @@
   width: 100%;
   max-width: 880px;
   padding-block: clamp(160px, 22vh, 260px) clamp(72px, 9vh, 120px);
-  color: var(--pds-theme-dark-primary, #fff) !important;
+  color: #fff !important;
 }
 
 .home-hero__copy :is(p-heading, p-text) {
