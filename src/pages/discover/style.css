@@ -637,7 +637,6 @@ body {
   }
 }
 
-
 /* Discover: give the universal search the visual priority, then quiet the filters. */
 .discover-super-search {
   padding-top: clamp(36px, 5vw, 68px);
@@ -678,7 +677,9 @@ body {
   height: 100%;
   grid-template-rows: auto 1fr;
   border-color: #e2e3df;
-  transition: border-color 180ms ease, box-shadow 180ms ease;
+  transition:
+    border-color 180ms ease,
+    box-shadow 180ms ease;
 }
 .discover-finder-card:hover {
   border-color: #b8bbb5;
