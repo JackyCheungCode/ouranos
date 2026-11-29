@@ -2,16 +2,18 @@ import { expect, test, type Page } from '@playwright/test';
 
 async function mockVehicleCatalogue(page: Page) {
   await page.route('**/api/wheel-size/**', async (route) => {
-    const path = new URL(route.request().url()).pathname;
+    const requestUrl = new URL(route.request().url());
+    const path = requestUrl.pathname;
+    const url = requestUrl;
     const responses: Record<string, unknown> = {
-      '/api/wheel-size/makes': { data: [{ name: 'Porsche', slug: 'porsche' }] },
-      '/api/wheel-size/models': { data: [{ name: '911', slug: '911' }] },
-      '/api/wheel-size/years': { data: [{ name: '2025', slug: '2025' }] },
-      '/api/wheel-size/modifications': { data: [{ name: 'Carrera GTS', slug: 'carrera-gts' }] },
+      '/api/wheel-size/makes': { data: [{ name: 'Porsche', slug: 'porsche' }, { name: 'Toyota', slug: 'toyota' }] },
+      '/api/wheel-size/models': { data: [{ name: url.searchParams.get('make') === 'toyota' ? 'Supra' : '911', slug: url.searchParams.get('make') === 'toyota' ? 'supra' : '911' }] },
+      '/api/wheel-size/years': { data: [{ name: url.searchParams.get('model') === 'supra' ? '2024' : '2025', slug: url.searchParams.get('model') === 'supra' ? '2024' : '2025' }] },
+      '/api/wheel-size/modifications': { data: [{ name: url.searchParams.get('year') === '2024' ? '3.0 Premium' : 'Carrera GTS', slug: url.searchParams.get('year') === '2024' ? '3-0-premium' : 'carrera-gts' }] },
       '/api/wheel-size/search/by_model': {
         data: [{
           type: 'oe',
-          technical: { bolt_pattern: '5x130', centre_bore: 71.6 },
+          technical: { bolt_pattern: url.searchParams.get('make') === 'toyota' ? '5x112' : '5x130', centre_bore: 71.6 },
           wheels: [{
             front: { rim: { diameter: 20, width: 8.5, offset: 50 } },
             rear: { rim: { diameter: 21, width: 11.5, offset: 45 } }
@@ -61,6 +63,20 @@ test('guest can save multiple vehicles and set an active vehicle without signing
     expect.objectContaining({ diameter: 20, pcd: '5x130' }),
     expect.objectContaining({ diameter: 21, pcd: '5x130' })
   ]));
+
+  await choose(page, '#garage-make', 'toyota');
+  await expect(page.locator('#garage-model')).toBeEnabled();
+  await choose(page, '#garage-model', 'supra');
+  await expect(page.locator('#garage-year')).toBeEnabled();
+  await choose(page, '#garage-year', '2024');
+  await expect(page.locator('#garage-modification')).toBeEnabled();
+  await choose(page, '#garage-modification', '3-0-premium');
+  await page.locator('#garage-add-button').click();
+  await expect(page.locator('.garage-vehicle')).toHaveCount(2);
+  await page.locator('.garage-vehicle [data-activate]').first().click();
+  const multiVehicleGarage = await page.evaluate(() => JSON.parse(localStorage.getItem('ouranos.vehicle-garage.v1') || '{}'));
+  expect(multiVehicleGarage.vehicles).toHaveLength(2);
+  expect(multiVehicleGarage.activeId).toBe(multiVehicleGarage.vehicles[0].id);
 
   await page.goto('/discover/', { waitUntil: 'domcontentloaded' });
   await expect(page.locator('#finder-vehicle-status')).toContainText('2025 Porsche 911');
