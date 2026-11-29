@@ -6,6 +6,7 @@ if (params.has('type')) form.elements.construction.value = params.get('type') ==
 if (params.has('id')) form.elements.product_id.value = params.get('id');
 if (params.has('model')) form.elements.product_model.value = params.get('model');
 const stock = Number(params.get('stock') || 0);
+await Promise.all(['p-select', 'p-input-text', 'p-input-number'].map((tag) => customElements.whenDefined(tag)));
 const minQuantity = () => form.elements.construction.value === 'Forged' ? 4 : (params.get('type') === 'cast' && stock <= 0 ? 100 : 1);
 form.elements.quantity.min = String(minQuantity());
 form.elements.quantity.value = String(minQuantity());
