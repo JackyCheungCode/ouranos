@@ -58,7 +58,8 @@ async function getAccessKeys(domain: string): Promise<AdminJwk[]> {
   return data.keys;
 }
 export async function verifyAdminAccess(request: Request, env: AdminEnv): Promise<{ ok: true; email: string } | { ok: false; status: number; error: string }> {
-  const domain = (env.ACCESS_TEAM_DOMAIN || '').trim().replace(/^https?:\\/\\//, '').replace(/\\/$/, '');
+  const domainValue = (env.ACCESS_TEAM_DOMAIN || '').trim().replace('https://', '').replace('http://', '');
+  const domain = domainValue.endsWith('/') ? domainValue.slice(0, -1) : domainValue;
   const audience = (env.ACCESS_AUD || '').trim();
   const allowlist = (env.ADMIN_ALLOWED_EMAILS || '').split(',').map((value) => value.trim().toLowerCase()).filter(Boolean);
   if (!domain || !audience || !allowlist.length) return { ok: false, status: 503, error: 'ADMIN_ACCESS_NOT_CONFIGURED' };
