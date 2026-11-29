@@ -18,6 +18,9 @@ if (header) {
     });
   }
 
+  const accountButton = header.querySelector('#ouranos-account');
+  accountButton?.addEventListener('click', () => { window.location.href = '/account/'; });
+
   if (categoryTabs) {
     categoryTabs.addEventListener('update', (event) => {
       event.target.activeTabIndex = event.detail.activeTabIndex;

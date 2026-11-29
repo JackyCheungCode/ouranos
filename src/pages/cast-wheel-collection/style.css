@@ -439,3 +439,18 @@ body.wheels-page {
     transition-duration: 0.01ms !important;
   }
 }
+
+.wheels-catalogue__meta {
+  display: grid;
+  justify-items: end;
+  gap: 6px;
+  max-width: 360px;
+  text-align: right;
+}
+@media (max-width: 700px) {
+  .wheels-catalogue__meta {
+    justify-items: start;
+    max-width: none;
+    text-align: left;
+  }
+}

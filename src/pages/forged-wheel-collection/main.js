@@ -1,6 +1,7 @@
 import { forgedReferenceProducts } from './products.js';
 import { attachProductPagination } from '../../components/product-pagination.js';
 import './style.css';
+import { subscribeToVehicleChanges } from '../../features/vehicle-fitment/vehicle-context.js';
 
 const grid = document.querySelector('#forged-products-grid');
 const count = document.querySelector('#product-count');
@@ -79,4 +80,5 @@ document.querySelector('#clear-filters')?.addEventListener('click', () => {
 });
 
 render();
+subscribeToVehicleChanges(() => render());
 document.documentElement.dataset.forgedCollection = 'ready';
