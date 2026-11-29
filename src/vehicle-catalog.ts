@@ -157,9 +157,9 @@ export async function vehicleCatalogAdminRequest(
   const cacheKey = await getCacheKey(endpoint, params);
   const paramsJson = JSON.stringify(params);
   await env.DB.prepare(
-    "INSERT INTO vehicle_data_sync_runs (id, data_source_id, endpoint, request_params_json, run_status, started_at) VALUES (?, ?, ?, ?, 'running', CURRENT_TIMESTAMP)",
+    "INSERT INTO vehicle_data_sync_runs (id, data_source_id, endpoint, request_params_json, run_status, started_at, requested_by_email) VALUES (?, ?, ?, ?, 'running', CURRENT_TIMESTAMP, ?)",
   )
-    .bind(runId, sourceId, '/' + endpoint + '/', paramsJson)
+    .bind(runId, sourceId, '/' + endpoint + '/', paramsJson, adminEmail)
     .run();
 
   const upstream = new URL(API_BASE + '/' + endpoint + '/');
