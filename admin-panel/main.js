@@ -350,6 +350,19 @@ productForm.querySelector('[name="stock_status"]').addEventListener('change', (e
   }
 });
 $('#refresh-products').addEventListener('click', loadProducts);
+$('#reindex-discovery').addEventListener('click', async () => {
+  if (!confirm('Rebuild the visual discovery index from up to 500 published product images? This uses Workers AI and Vectorize resources.')) return;
+  const button = $('#reindex-discovery');
+  button.loading = true;
+  try {
+    const result = await api('/api/admin/discovery/reindex', { method: 'POST' });
+    notify('Discovery index rebuilt. Indexed: ' + result.indexed + ' · Skipped: ' + result.skipped + '.', 'success');
+  } catch (error) {
+    notify('Discovery index rebuild failed: ' + error.message, 'error');
+  } finally {
+    button.loading = false;
+  }
+});
 $('#page-prev').addEventListener('click', () => { state.page = Math.max(1, state.page - 1); loadProducts(); });
 $('#page-next').addEventListener('click', () => { state.page = Math.min(state.pages, state.page + 1); loadProducts(); });
 $('#search-products').addEventListener('input', (event) => {
