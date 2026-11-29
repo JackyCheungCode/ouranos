@@ -342,7 +342,7 @@ export async function publicProductsRequest(request: Request, env: AdminEnv): Pr
     if (['forged', 'cast'].includes(type)) { where.push('p.product_type = ?'); params.push(type); }
     const clause = 'WHERE ' + where.join(' AND ');
     const count = await env.DB.prepare('SELECT COUNT(*) AS total FROM products p ' + clause).bind(...params).first<{ total: number }>();
-    const rows = await env.DB.prepare(`SELECT p.*, (SELECT pm.id FROM product_media pm WHERE pm.product_id = p.id AND pm.media_role = 'hero' AND pm.publication_status = 'published' ORDER BY pm.sort_order LIMIT 1) AS hero_media_id FROM products p ${clause} ORDER BY p.sort_order ASC, p.updated_at DESC LIMIT ? OFFSET ?`)
+    const rows = await env.DB.prepare(`SELECT p.*, COALESCE((SELECT pm.id FROM product_media pm WHERE pm.product_id = p.id AND pm.media_role = 'hero' AND pm.publication_status = 'published' ORDER BY pm.sort_order LIMIT 1), (SELECT pm.id FROM product_media pm WHERE pm.product_id = p.id AND pm.publication_status = 'published' ORDER BY pm.sort_order LIMIT 1)) AS hero_media_id FROM products p ${clause} ORDER BY p.sort_order ASC, p.updated_at DESC LIMIT ? OFFSET ?`)
       .bind(...params, limit, (page - 1) * limit).all<Record<string, unknown>>();
     const products = await Promise.all((rows.results || []).map(async (product) => {
       const specs = await env.DB.prepare("SELECT id, sku, diameter_in, width_in, pcd_holes, pcd_mm, offset_mm, center_bore_mm, load_rating_kg, construction, structure, finish_code, axle_position FROM wheel_specs WHERE product_id = ? AND record_status = 'active' ORDER BY axle_position, diameter_in, width_in")
