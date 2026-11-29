@@ -96,7 +96,7 @@ test('the shared hero video respects reduced-motion preferences without a duplic
   await expect(page.locator('.ouranos-header__video')).toHaveCount(0);
   await expect
     .poll(() =>
-      page.locator('.home-hero__video').evaluate((video: HTMLVideoElement) => video.paused),
+      page.locator('.ouranos-banner-video').evaluate((video: HTMLVideoElement) => video.paused),
     )
     .toBeTruthy();
 });
