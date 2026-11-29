@@ -180,9 +180,14 @@
   letter-spacing: -0.03em;
   margin: 0;
 }
-.experience-form > :is(p-input-text, p-input-email, p-input-tel, p-input-number, p-select, p-textarea),
-.experience-form .form-section > :is(p-input-text, p-input-email, p-input-tel, p-input-number, p-select, p-textarea),
-.experience-form .form-grid > :is(p-input-text, p-input-email, p-input-tel, p-input-number, p-select, p-textarea) {
+.experience-form
+  > :is(p-input-text, p-input-email, p-input-tel, p-input-number, p-select, p-textarea),
+.experience-form
+  .form-section
+  > :is(p-input-text, p-input-email, p-input-tel, p-input-number, p-select, p-textarea),
+.experience-form
+  .form-grid
+  > :is(p-input-text, p-input-email, p-input-tel, p-input-number, p-select, p-textarea) {
   display: block;
   width: 100%;
   min-width: 0;
