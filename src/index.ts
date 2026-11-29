@@ -1372,9 +1372,15 @@ const handler = {
   },
   async fetch(request: Request, env: Env) {
     const url = new URL(request.url);
-    if (url.pathname.startsWith('/api/admin/')) return adminProductsRequest(request, env, () => indexPublishedProducts(env));
-    if (url.pathname === '/api/products' || url.pathname.startsWith('/api/products/')) return publicProductsRequest(request, env);
-    if (url.pathname === '/admin-panel' || url.pathname === '/admin-panel/' || url.pathname.startsWith('/admin-panel/')) {
+    if (url.pathname.startsWith('/api/admin/'))
+      return adminProductsRequest(request, env, () => indexPublishedProducts(env));
+    if (url.pathname === '/api/products' || url.pathname.startsWith('/api/products/'))
+      return publicProductsRequest(request, env);
+    if (
+      url.pathname === '/admin-panel' ||
+      url.pathname === '/admin-panel/' ||
+      url.pathname.startsWith('/admin-panel/')
+    ) {
       const access = await verifyAdminAccess(request, env);
       if (!access.ok) return json({ error: access.error }, access.status);
     }
