@@ -88,7 +88,7 @@ function sharedLayoutPartials() {
       const pageOwnsHeroVideo =
         /<video\b[^>]*class="[^"]*(?:home-hero__video|forged-collection-hero__video)/i.test(html);
       const headerMarkup = pageOwnsHeroVideo
-        ? header.replace(/<video class="ouranos-header__video"[\s\\S]*?<\/video>\s*/i, '')
+        ? header.replace(/<video class="ouranos-header__video"[\s\S]*?<\/video>\s*/i, '')
         : header;
 
       let transformed = html;
