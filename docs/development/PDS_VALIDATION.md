@@ -10,4 +10,4 @@ Validation is performed by:
 - Playwright smoke test that checks the compiled stylesheet contains PDS custom properties.
 - Playwright smoke test that verifies PDS font preload links are emitted.
 
-No page or shared UI component is part of this validation.
+Page-level browser coverage is maintained in `tests/e2e/sitewide-pds-audit.spec.ts`, including public route shell, shared navigation, footer, responsive overflow and browser errors.

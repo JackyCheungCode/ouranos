@@ -2,6 +2,7 @@
 @import 'tailwindcss';
 @import '@porsche-design-system/components-js/tailwindcss';
 @import '../../components/layout/header.css';
+@import '../../design-system/ouranos-foundation.css';
 
 :root {
   color-scheme: light;
@@ -21,7 +22,7 @@
   padding-bottom: clamp(64px, 8vw, 112px);
   overflow: clip;
   color: var(--pds-theme-light-primary, #17191b);
-  background: var(--pds-theme-light-background-base, #fff);
+  background: var(--pds-theme-light-background-base, var(--ouranos-surface, #fff));
 }
 
 .ouranos-home > section {
@@ -147,7 +148,7 @@
   min-width: 0;
   aspect-ratio: 16 / 10;
   overflow: hidden;
-  background: var(--pds-theme-light-background-surface, #f2f2f0);
+  background: var(--pds-theme-light-background-surface, var(--ouranos-surface-subtle, #f2f2f0));
 }
 
 .home-discovery__visual img,
@@ -196,7 +197,7 @@
 
 .home-discovery__note {
   margin-top: 4px;
-  color: var(--pds-theme-light-contrast-medium, #626262);
+  color: var(--pds-theme-light-contrast-medium, var(--ouranos-text-muted, #626262));
   font-size: 10px;
   line-height: 1.7;
   letter-spacing: 0.12em;
@@ -226,7 +227,7 @@
   display: grid;
   grid-template-rows: auto 1fr;
   min-width: 0;
-  background: var(--pds-theme-light-background-base, #fff);
+  background: var(--pds-theme-light-background-base, var(--ouranos-surface, #fff));
 }
 
 .home-category__image {
@@ -256,10 +257,10 @@
   gap: 8px 20px;
   margin: 0;
   padding: 16px 0;
-  border-top: 1px solid var(--pds-theme-light-contrast-low, #d7d7d7);
-  border-bottom: 1px solid var(--pds-theme-light-contrast-low, #d7d7d7);
+  border-top: 1px solid var(--pds-theme-light-contrast-low, var(--ouranos-border, #d7d7d7));
+  border-bottom: 1px solid var(--pds-theme-light-contrast-low, var(--ouranos-border, #d7d7d7));
   list-style: none;
-  color: var(--pds-theme-light-contrast-medium, #626262);
+  color: var(--pds-theme-light-contrast-medium, var(--ouranos-text-muted, #626262));
   font-size: 12px;
 }
 
@@ -349,7 +350,7 @@
 
 .home-engineering__visual figcaption {
   margin-top: 12px;
-  color: var(--pds-theme-light-contrast-medium, #626262);
+  color: var(--pds-theme-light-contrast-medium, var(--ouranos-text-muted, #626262));
   font-size: 10px;
   letter-spacing: 0.16em;
 }

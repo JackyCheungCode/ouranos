@@ -131,7 +131,7 @@ test('Fitment Guide decodes VIN and resolves the matching vehicle through the ca
   );
   await page.locator('.fitment-vin summary').click();
   await expect(page.locator('#vin')).toBeVisible();
-  await page.locator('#vin').fill('WP0AB2A99SS123456');
+  await page.locator('#vin input').fill('WP0AB2A99SS123456');
   await page.locator('#vin-decode').click();
   await expect(page.locator('#vehicle-title')).toContainText('2025 Porsche 911 Carrera GTS');
   await expect(page.locator('#fitment-table-wrap')).toBeVisible();

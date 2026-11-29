@@ -2,14 +2,15 @@
 @import 'tailwindcss';
 @import '@porsche-design-system/components-js/tailwindcss';
 @import '../../components/layout/header.css';
+@import '../../design-system/ouranos-foundation.css';
 
 :root {
   color-scheme: light;
 }
 body.wheels-page {
   color-scheme: light;
-  background: var(--pds-theme-light-background-base, #fff);
-  color: #171717;
+  background: var(--pds-theme-light-background-base, var(--ouranos-surface, #fff));
+  color: var(--ouranos-text, #171717);
 }
 .wheels-shell {
   display: grid;
@@ -22,7 +23,7 @@ body.wheels-page {
   align-items: end;
   min-height: clamp(560px, 78vh, 860px);
   overflow: hidden;
-  background: #e8e8e5;
+  background: var(--ouranos-surface-subtle, #e8e8e5);
 }
 .wheels-hero__image {
   position: absolute;
@@ -78,8 +79,8 @@ body.wheels-page {
   align-items: end;
   gap: 24px;
   padding: 20px 0;
-  border-top: 1px solid #d8d8d6;
-  border-bottom: 1px solid #d8d8d6;
+  border-top: 1px solid var(--ouranos-border, #d8d8d6);
+  border-bottom: 1px solid var(--ouranos-border, #d8d8d6);
 }
 .wheels-filters {
   display: flex;
@@ -95,7 +96,7 @@ body.wheels-page {
 .wheels-filters label > span,
 .wheels-sort > span {
   font-size: 11px;
-  color: #666;
+  color: var(--ouranos-text-muted, #666);
   letter-spacing: 0.08em;
   text-transform: uppercase;
 }
@@ -114,7 +115,7 @@ body.wheels-page {
   min-width: 0;
   display: grid;
   grid-template-rows: auto 1fr;
-  background: #fff;
+  background: var(--ouranos-surface, #fff);
 }
 .wheel-card__image {
   position: relative;
@@ -122,7 +123,7 @@ body.wheels-page {
   place-items: center;
   aspect-ratio: 1/1;
   overflow: hidden;
-  background: #fff;
+  background: var(--ouranos-surface, #fff);
 }
 .wheel-card__image img {
   width: 84%;
@@ -140,11 +141,11 @@ body.wheels-page {
   align-content: stretch;
   gap: 15px;
   padding: 20px;
-  background: #fff;
+  background: var(--ouranos-surface, #fff);
 }
 .wheel-card__eyebrow {
   margin: 0;
-  color: #777;
+  color: var(--ouranos-text-muted, #777);
   font-size: 10px;
   letter-spacing: 0.14em;
   text-transform: uppercase;
@@ -158,7 +159,7 @@ body.wheels-page {
 }
 .wheel-card__design {
   margin: 5px 0 0;
-  color: #666;
+  color: var(--ouranos-text-muted, #666);
   font-size: 12px;
 }
 .wheel-card__specs {
@@ -166,7 +167,7 @@ body.wheels-page {
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 12px;
   padding-top: 14px;
-  border-top: 1px solid #e4e4e2;
+  border-top: 1px solid var(--ouranos-border, #e4e4e2);
 }
 .wheel-card__spec {
   display: grid;
@@ -176,7 +177,7 @@ body.wheels-page {
 .wheel-card__spec span {
   font-size: 9px;
   letter-spacing: 0.1em;
-  color: #777;
+  color: var(--ouranos-text-muted, #777);
   text-transform: uppercase;
 }
 .wheel-card__spec strong {
@@ -188,7 +189,7 @@ body.wheels-page {
   display: grid;
   gap: 6px;
   padding-top: 12px;
-  border-top: 1px solid #e4e4e2;
+  border-top: 1px solid var(--ouranos-border, #e4e4e2);
 }
 .wheel-card__stock-main {
   display: flex;
@@ -197,12 +198,12 @@ body.wheels-page {
   gap: 12px;
 }
 .wheel-card__minimum-order {
-  color: #666;
+  color: var(--ouranos-text-muted, #666);
   font-size: 11px;
 }
 .wheel-card__stock span {
   font-size: 11px;
-  color: #666;
+  color: var(--ouranos-text-muted, #666);
 }
 .wheel-card__stock strong {
   font-size: 13px;
@@ -214,7 +215,7 @@ body.wheels-page {
   align-self: end;
   gap: 8px;
   padding-top: 12px;
-  border-top: 1px solid #e4e4e2;
+  border-top: 1px solid var(--ouranos-border, #e4e4e2);
 }
 .wheel-card__actions p-button {
   display: block;
@@ -268,8 +269,8 @@ body.wheels-page {
 .wheels-stock__grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  border-top: 1px solid #d8d8d6;
-  border-bottom: 1px solid #d8d8d6;
+  border-top: 1px solid var(--ouranos-border, #d8d8d6);
+  border-bottom: 1px solid var(--ouranos-border, #d8d8d6);
 }
 .wheels-stock__grid article {
   padding: 28px 26px 32px 0;
@@ -279,13 +280,13 @@ body.wheels-page {
 }
 .wheels-stock__grid article + article {
   padding-left: 26px;
-  border-left: 1px solid #d8d8d6;
+  border-left: 1px solid var(--ouranos-border, #d8d8d6);
 }
 .wheels-stock__index,
 .wheels-oem__content article > span {
   font-size: 10px;
   letter-spacing: 0.14em;
-  color: #777;
+  color: var(--ouranos-text-muted, #777);
 }
 .wheels-stock__grid h3,
 .wheels-oem__content h3 {
@@ -296,15 +297,15 @@ body.wheels-page {
 .wheels-stock__grid p,
 .wheels-oem__content p {
   margin: 0;
-  color: #666;
+  color: var(--ouranos-text-muted, #666);
   font-size: 13px;
   line-height: 1.7;
 }
 .wheels-oem {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  background: #171717;
-  color: #fff;
+  background: var(--ouranos-text, #171717);
+  color: var(--ouranos-surface, #fff);
 }
 .wheels-oem__visual {
   min-height: 520px;
@@ -319,10 +320,10 @@ body.wheels-page {
 }
 .wheels-oem__visual p-heading {
   max-width: 520px;
-  color: #fff;
+  color: var(--ouranos-surface, #fff);
 }
 .wheels-oem__visual p-text {
-  color: #fff;
+  color: var(--ouranos-surface, #fff);
 }
 .wheels-oem__content {
   padding: clamp(36px, 6vw, 88px);
@@ -338,7 +339,7 @@ body.wheels-page {
   color: #aaa;
 }
 .wheels-oem__content h3 {
-  color: #fff;
+  color: var(--ouranos-surface, #fff);
 }
 .wheels-oem__content p {
   color: #c6c6c6;
@@ -413,7 +414,7 @@ body.wheels-page {
     border-left: 0;
   }
   .wheels-stock__grid article + article {
-    border-top: 1px solid #d8d8d6;
+    border-top: 1px solid var(--ouranos-border, #d8d8d6);
   }
   .wheels-oem {
     grid-template-columns: 1fr;

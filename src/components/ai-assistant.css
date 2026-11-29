@@ -1,3 +1,4 @@
+@import '../design-system/ouranos-foundation.css';
 #ouranos-ai-panel {
   position: fixed;
   z-index: 1100;
@@ -7,9 +8,9 @@
   width: min(480px, 100vw);
   height: 100dvh;
   padding: max(28px, env(safe-area-inset-top)) 28px max(28px, env(safe-area-inset-bottom));
-  color: #171717;
-  background: #fff;
-  border-left: 1px solid #e5e5e5;
+  color: var(--ouranos-text, #171717);
+  background: var(--ouranos-surface, #fff);
+  border-left: 1px solid var(--ouranos-border, #e5e5e5);
   box-shadow: -16px 0 48px rgb(0 0 0 / 18%);
   transform: translateX(105%);
   visibility: hidden;
@@ -32,7 +33,7 @@ body.ouranos-ai-is-open {
   justify-content: space-between;
   gap: 16px;
   padding-bottom: 22px;
-  border-bottom: 1px solid #e8e8e8;
+  border-bottom: 1px solid var(--ouranos-border, #e8e8e8);
 }
 .ouranos-ai-panel__messages {
   display: flex;
@@ -45,7 +46,7 @@ body.ouranos-ai-is-open {
 .ouranos-ai-message {
   max-width: 100%;
   padding: 13px 15px;
-  border-radius: 12px;
+  border-radius: var(--ouranos-radius-control, 12px);
   font-size: 14px;
   line-height: 1.6;
   overflow-wrap: anywhere;
@@ -58,8 +59,8 @@ body.ouranos-ai-is-open {
   align-self: flex-end;
   max-width: 92%;
   white-space: pre-wrap;
-  color: #fff;
-  background: #171717;
+  color: var(--ouranos-surface, #fff);
+  background: var(--ouranos-text, #171717);
 }
 .ouranos-ai-rich-text {
   margin: 0 0 10px;
@@ -70,7 +71,7 @@ body.ouranos-ai-is-open {
 }
 .ouranos-ai-muted {
   margin: 4px 0;
-  color: #666;
+  color: var(--ouranos-text-muted, #666);
   font-size: 12px;
 }
 .ouranos-ai-block-title,
@@ -90,8 +91,8 @@ body.ouranos-ai-is-open {
   min-width: 0;
   padding: 10px;
   border: 1px solid #dedede;
-  border-radius: 10px;
-  background: #fff;
+  border-radius: var(--ouranos-radius-control, 12px);
+  background: var(--ouranos-surface, #fff);
 }
 .ouranos-ai-product__image {
   display: block;
@@ -111,7 +112,7 @@ body.ouranos-ai-is-open {
   font-size: 11px;
 }
 .ouranos-ai-product__specs dt {
-  color: #777;
+  color: var(--ouranos-text-muted, #777);
 }
 .ouranos-ai-product__specs dd {
   margin: 0;
@@ -125,18 +126,18 @@ body.ouranos-ai-is-open {
   margin: 5px 5px 0 0;
   padding: 8px 12px;
   border: 1px solid #bdbdbd;
-  border-radius: 6px;
-  color: #171717;
-  background: #fff;
+  border-radius: var(--ouranos-radius-md, 6px);
+  color: var(--ouranos-text, #171717);
+  background: var(--ouranos-surface, #fff);
   font: inherit;
   font-size: 12px;
   text-decoration: none;
   cursor: pointer;
 }
 .ouranos-ai-action--primary {
-  color: #fff;
-  border-color: #171717;
-  background: #171717;
+  color: var(--ouranos-surface, #fff);
+  border-color: var(--ouranos-text, #171717);
+  background: var(--ouranos-text, #171717);
 }
 .ouranos-ai-action:disabled {
   opacity: 0.45;
@@ -151,12 +152,12 @@ body.ouranos-ai-is-open {
   width: 100%;
   border-collapse: collapse;
   font-size: 11px;
-  background: #fff;
+  background: var(--ouranos-surface, #fff);
 }
 .ouranos-ai-table th,
 .ouranos-ai-table td {
   padding: 8px;
-  border: 1px solid #e2e2e2;
+  border: 1px solid var(--ouranos-border, #e2e2e2);
   text-align: left;
   vertical-align: top;
 }
@@ -167,9 +168,9 @@ body.ouranos-ai-is-open {
 .ouranos-ai-selection {
   margin: 10px 0;
   padding: 12px;
-  border: 1px solid #d9d9d9;
-  border-radius: 10px;
-  background: #fff;
+  border: 1px solid var(--ouranos-border, #d9d9d9);
+  border-radius: var(--ouranos-radius-control, 12px);
+  background: var(--ouranos-surface, #fff);
 }
 .ouranos-ai-selection__choices {
   display: grid;
@@ -186,14 +187,14 @@ body.ouranos-ai-is-open {
 }
 .ouranos-ai-choice input {
   margin-top: 4px;
-  accent-color: #171717;
+  accent-color: var(--ouranos-text, #171717);
 }
 .ouranos-ai-choice__copy {
   display: grid;
   gap: 2px;
 }
 .ouranos-ai-choice__copy small {
-  color: #777;
+  color: var(--ouranos-text-muted, #777);
   font-size: 11px;
 }
 .ouranos-ai-gallery {
@@ -212,7 +213,7 @@ body.ouranos-ai-is-open {
   margin: 8px 0;
   padding: 10px;
   border-left: 3px solid #b58b45;
-  background: #fff;
+  background: var(--ouranos-surface, #fff);
   font-size: 12px;
 }
 .ouranos-ai-panel__form {
@@ -220,39 +221,21 @@ body.ouranos-ai-is-open {
   align-items: end;
   gap: 10px;
   padding: 12px;
-  border: 1px solid #d8d8d8;
-  border-radius: 10px;
+  border: 1px solid var(--ouranos-border, #d8d8d8);
+  border-radius: var(--ouranos-radius-control, 12px);
 }
-.ouranos-ai-panel__form textarea {
+.ouranos-ai-panel__form p-textarea {
   flex: 1;
   min-width: 0;
-  resize: vertical;
-  border: 0;
-  outline: 0;
-  color: #171717;
-  background: transparent;
-  font: inherit;
-  font-size: 14px;
+  width: 100%;
+  --p-textarea-min-height: 5rem;
 }
-.ouranos-ai-panel__form button {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  padding: 10px 13px;
-  border: 0;
-  border-radius: 6px;
-  color: #fff;
-  background: #171717;
-  font-size: 13px;
-  cursor: pointer;
-}
-.ouranos-ai-panel__form button:disabled {
-  opacity: 0.5;
-  cursor: wait;
+.ouranos-ai-panel__form p-button {
+  flex: 0 0 auto;
 }
 .ouranos-ai-panel__disclaimer {
   margin: 12px 0 0;
-  color: #777;
+  color: var(--ouranos-text-muted, #777);
   font-size: 11px;
   line-height: 1.5;
 }

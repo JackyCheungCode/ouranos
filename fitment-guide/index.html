@@ -130,8 +130,7 @@
             <details class="fitment-vin">
               <summary>Identify by VIN (optional)</summary>
               <p-text size="sm" color="contrast-medium">VIN can help identify a vehicle. It does not establish wheel compatibility and may require confirmation against the selected market and modification.</p-text>
-              <label for="vin">17-character Vehicle Identification Number</label>
-              <input id="vin" name="vin" type="text" minlength="17" maxlength="17" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="Enter 17-character VIN">
+              <p-input-text id="vin" name="vin" label="17-character Vehicle Identification Number" min-length="17" max-length="17" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="Enter 17-character VIN"></p-input-text>
               <p-button id="vin-decode" type="button" variant="secondary">Decode VIN</p-button>
               <p-text id="vin-status" size="xs" color="contrast-medium" role="status" aria-live="polite">VIN decoding uses the NHTSA vPIC service for supported US-market vehicles. Confirm the exact modification before reviewing wheel specifications.</p-text>
             </details>

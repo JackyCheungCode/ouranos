@@ -2,10 +2,11 @@
 @import 'tailwindcss';
 @import '@porsche-design-system/components-js/tailwindcss';
 @import '../../components/layout/header.css';
+@import '../../design-system/ouranos-foundation.css';
 .account-page {
   color-scheme: light;
-  background: #f5f5f3;
-  color: #010205;
+  background: var(--ouranos-surface-subtle, #f5f5f3);
+  color: var(--ouranos-text, #010205);
 }
 .account-shell {
   width: min(100% - 40px, 760px);
@@ -19,8 +20,8 @@
   display: grid;
   gap: 20px;
   padding: clamp(28px, 6vw, 64px);
-  background: #fff;
-  border: 1px solid #dededb;
+  background: var(--ouranos-surface, #fff);
+  border: 1px solid var(--ouranos-border, #dededb);
 }
 .account-panel p-heading {
   display: block;
@@ -49,11 +50,11 @@
 .account-divider {
   height: 1px;
   margin: 10px 0;
-  background: #dededb;
+  background: var(--ouranos-border, #dededb);
 }
 .account-pending {
   padding: 20px;
-  border: 1px solid #dededb;
+  border: 1px solid var(--ouranos-border, #dededb);
   background: #fafaf9;
 }
 @media (max-width: 600px) {

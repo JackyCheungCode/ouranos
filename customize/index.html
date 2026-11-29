@@ -7,7 +7,7 @@
     <title>Ouranos | Wheel Configurator</title>
     <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js"}}</script>
   </head>
-  <body>
+  <body class="scheme-dark customizer-page">
     <!-- OURANOS:HEADER -->
     <main class="customizer-shell">
       <section class="customizer-hero" aria-label="Ouranos bespoke forged wheel programme">
@@ -32,9 +32,9 @@
             <canvas id="wheel-canvas" aria-label="Interactive three-dimensional forged wheel preview"></canvas>
             <div class="stage-hint"><span class="hint-dot"></span> DRAG TO ROTATE · PINCH OR USE CONTROLS TO ZOOM</div>
             <div class="zoom-controls" aria-label="3D model zoom controls">
-              <button type="button" id="zoom-in" aria-label="Zoom in">+</button>
-              <button type="button" id="zoom-out" aria-label="Zoom out">−</button>
-              <button type="button" id="zoom-reset" aria-label="Reset zoom">RESET</button>
+              <p-button type="button" id="zoom-in" variant="secondary" compact="true" aria-label="Zoom in">+</p-button>
+              <p-button type="button" id="zoom-out" variant="secondary" compact="true" aria-label="Zoom out">−</p-button>
+              <p-button type="button" id="zoom-reset" variant="secondary" compact="true" aria-label="Reset zoom">Reset</p-button>
             </div>
           </div>
 <div class="preview-caption">
@@ -66,14 +66,14 @@
                 <div class="fitment-heading"><div><span class="micro-label">R2 MODEL LIBRARY</span><strong>Available wheel models</strong></div><span id="model-count" class="fitment-count">LOADING</span></div>
                 <div id="model-list" class="model-list" role="listbox" aria-label="Available wheel models"></div>
                 <div class="model-pagination" id="model-pagination" aria-label="Model pages">
-                  <button type="button" id="model-prev" disabled>PREVIOUS</button>
+                  <p-button type="button" id="model-prev" variant="secondary" compact="true" disabled>Previous</p-button>
                   <span id="model-page-label">PAGE 1 / 1</span>
-                  <button type="button" id="model-next" disabled>NEXT</button>
+                  <p-button type="button" id="model-next" variant="secondary" compact="true" disabled>Next</p-button>
                 </div>
               </div>
             </section>
             <section class="config-step" data-panel="1">
-              <div class="step-skip-row"><button type="button" id="skip-vehicle" class="skip-vehicle-button">SKIP VEHICLE SELECTION <span aria-hidden="true">→</span></button></div>
+              <div class="step-skip-row"><p-button-pure type="button" id="skip-vehicle" class="skip-vehicle-button" icon="arrow-right">Skip vehicle selection</p-button-pure></div>
               <p class="step-kicker">02 — VEHICLE & FACTORY FITMENT</p>
               <p-heading tag="h3" size="md">Find your vehicle.</p-heading>
               <p class="step-description">Select your vehicle to retrieve factory and alternative wheel specifications. Choose a vehicle market to load the manufacturers and fitment data available for that region.</p>

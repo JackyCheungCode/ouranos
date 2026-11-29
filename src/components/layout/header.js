@@ -27,16 +27,15 @@ if (header) {
     });
   }
 
-  function enforceLightTheme() {
-    const root = document.documentElement;
-    root.classList.remove('scheme-dark', 'scheme-light-dark', 'scheme-only-dark');
-    root.classList.add('scheme-light');
-    root.style.colorScheme = 'only light';
-    if (document.body) document.body.style.colorScheme = 'only light';
-    root.dataset.theme = 'light';
+  // The shared header owns only its own white foreground; page and workspace themes remain page-scoped.
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    document.querySelectorAll('video[autoplay]').forEach((video) => {
+      if (video instanceof HTMLVideoElement) {
+        video.pause();
+        video.removeAttribute('autoplay');
+      }
+    });
   }
-
-  enforceLightTheme();
   header.dataset.sharedHeaderReady = 'true';
   header.dataset.themeControllerReady = 'true';
 }

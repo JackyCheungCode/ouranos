@@ -2,20 +2,21 @@
 @import 'tailwindcss';
 @import '@porsche-design-system/components-js/tailwindcss';
 @import '../../components/layout/header.css';
+@import '../../design-system/ouranos-foundation.css';
 
 :root {
   color-scheme: light;
 }
 body.legal-page {
   color-scheme: light;
-  background: var(--pds-theme-light-background-base, #fff);
+  background: var(--pds-theme-light-background-base, var(--ouranos-surface, #fff));
   color: var(--pds-theme-light-primary, #202124);
 }
 .legal-shell {
   padding-bottom: clamp(72px, 9vw, 120px);
 }
 .legal-hero {
-  background: #f1f1ef;
+  background: var(--ouranos-surface-subtle, #f1f1ef);
   padding: clamp(76px, 10vw, 132px) max(24px, calc((100% - 1200px) / 2)) clamp(56px, 7vw, 88px);
 }
 .legal-hero__inner {
@@ -28,7 +29,7 @@ body.legal-page {
   font-size: 11px;
   letter-spacing: 0.16em;
   text-transform: uppercase;
-  color: #696b6b;
+  color: var(--ouranos-text-muted, #696b6b);
 }
 .legal-hero p-text {
   max-width: 680px;
@@ -71,7 +72,7 @@ body.legal-page {
   scroll-margin-top: 28px;
 }
 .legal-section + .legal-section {
-  border-top: 1px solid #dededb;
+  border-top: 1px solid var(--ouranos-border, #dededb);
   padding-top: 30px;
 }
 .legal-section h2 {
@@ -87,7 +88,7 @@ body.legal-page {
 }
 .legal-section p,
 .legal-section li {
-  color: #55595a;
+  color: var(--ouranos-text-muted, #55595a);
   font-size: 14px;
   line-height: 1.8;
 }
@@ -106,15 +107,15 @@ body.legal-page {
   letter-spacing: 0.04em;
 }
 .legal-note {
-  background: #f4f4f2;
+  background: var(--ouranos-surface-subtle, #f4f4f2);
   padding: 22px 24px;
-  border-left: 2px solid #777;
+  border-left: 2px solid var(--ouranos-text-muted, #777);
   display: grid;
   gap: 8px;
 }
 .legal-note p {
   margin: 0;
-  color: #55595a;
+  color: var(--ouranos-text-muted, #55595a);
   font-size: 13px;
   line-height: 1.7;
 }
@@ -153,7 +154,7 @@ p-textarea {
   min-height: 150px;
 }
 .privacy-consent {
-  color: #55595a;
+  color: var(--ouranos-text-muted, #55595a);
   font-size: 13px;
   line-height: 1.6;
 }
@@ -163,10 +164,10 @@ p-textarea {
   color: #45494a;
 }
 .privacy-status[data-state='error'] {
-  color: #a32626;
+  color: var(--ouranos-state-error, #a32626);
 }
 .privacy-status[data-state='success'] {
-  color: #176b42;
+  color: var(--ouranos-state-success, #176b42);
 }
 .privacy-honeypot {
   position: absolute !important;

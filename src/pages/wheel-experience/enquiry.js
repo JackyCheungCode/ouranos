@@ -2,6 +2,7 @@ import '../wheel-catalogue-shared.css';
 const form = document.querySelector('#wheel-enquiry-form');
 const status = document.querySelector('#enquiry-status');
 const params = new URLSearchParams(location.search);
+await Promise.all(['p-select', 'p-input-text', 'p-input-number'].map((tag) => customElements.whenDefined(tag)));
 if (params.has('type')) form.elements.construction.value = params.get('type') === 'cast' ? 'Cast' : 'Forged';
 if (params.has('id')) form.elements.product_id.value = params.get('id');
 if (params.has('model')) form.elements.product_model.value = params.get('model');

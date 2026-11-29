@@ -16,5 +16,4 @@ GitHub Actions runs lint, formatting, unit tests, TypeScript checks, production 
 Playwright smoke tests and a Wrangler dry run for pushes and pull requests.
 
 ## Scope
-The browser smoke tests validate the empty application shell, compiled PDS CSS and font
-preload links. They do not create or test website pages.
+The browser tests validate the Home shell, compiled PDS CSS and font preloads, and audit every public route for shared layout, responsive overflow and runtime errors. Visual review remains part of the release checklist.

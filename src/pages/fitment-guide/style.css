@@ -2,14 +2,15 @@
 @import 'tailwindcss';
 @import '@porsche-design-system/components-js/tailwindcss';
 @import '../../components/layout/header.css';
+@import '../../design-system/ouranos-foundation.css';
 
 :root {
   color-scheme: light;
 }
 .fitment-guide-page {
   color-scheme: light;
-  background: #fff;
-  color: #171717;
+  background: var(--ouranos-surface, #fff);
+  color: var(--ouranos-text, #171717);
 }
 .fitment-shell {
   display: grid;
@@ -27,7 +28,7 @@
   display: grid;
   align-items: center;
   overflow: hidden;
-  background: #e9e9e7;
+  background: var(--ouranos-surface-subtle, #e9e9e7);
 }
 .fitment-hero__visual {
   position: absolute;
@@ -68,7 +69,7 @@
   position: absolute;
   right: max(24px, calc((100% - 1280px) / 2));
   bottom: 28px;
-  color: #555;
+  color: var(--ouranos-text-muted, #555);
   font-size: 10px;
   letter-spacing: 0.16em;
 }
@@ -97,7 +98,7 @@
 .fitment-fundamental .fitment-unit {
   font-size: 11px;
   letter-spacing: 0.12em;
-  color: #777;
+  color: var(--ouranos-text-muted, #777);
 }
 .fitment-fundamental h3,
 .fitment-specs-list h3,
@@ -131,7 +132,7 @@
 }
 .fitment-specs-visual {
   min-height: 390px;
-  background: #f1f1ef;
+  background: var(--ouranos-surface-subtle, #f1f1ef);
   display: grid;
   place-items: center;
   align-content: center;
@@ -168,8 +169,8 @@
 .fitment-callout {
   position: absolute;
   padding: 5px 8px;
-  background: #171717;
-  color: #fff;
+  background: var(--ouranos-text, #171717);
+  color: var(--ouranos-surface, #fff);
   font-size: 10px;
   letter-spacing: 0.1em;
 }
@@ -201,7 +202,7 @@
   border-top: 1px solid #ddd;
 }
 .fitment-brakes {
-  background: #f1f1ef;
+  background: var(--ouranos-surface-subtle, #f1f1ef);
   padding: clamp(64px, 8vw, 112px) 0;
 }
 .fitment-brake-grid {
@@ -219,10 +220,10 @@
   margin-bottom: 24px;
   font-size: 10px;
   letter-spacing: 0.15em;
-  color: #777;
+  color: var(--ouranos-text-muted, #777);
 }
 .fitment-caution {
-  border-left: 2px solid #777;
+  border-left: 2px solid var(--ouranos-text-muted, #777);
   padding: 12px 16px;
   margin: 30px 0 0;
   color: #4e4e4e;
@@ -236,7 +237,7 @@
   gap: 24px;
 }
 .fitment-axles article {
-  background: #f1f1ef;
+  background: var(--ouranos-surface-subtle, #f1f1ef);
   padding: 28px;
 }
 .fitment-axle-visual {
@@ -261,11 +262,11 @@
 }
 .fitment-verification {
   padding: clamp(64px, 8vw, 112px) 0;
-  background: #f5f5f3;
+  background: var(--ouranos-surface-subtle, #f5f5f3);
 }
 .fitment-verification-panel {
-  background: #fff;
-  border: 1px solid #dededb;
+  background: var(--ouranos-surface, #fff);
+  border: 1px solid var(--ouranos-border, #dededb);
   padding: clamp(22px, 4vw, 42px);
 }
 .fitment-verification-panel__head,
@@ -285,11 +286,11 @@
 .fitment-api-status {
   font-size: 10px;
   letter-spacing: 0.12em;
-  color: #666;
+  color: var(--ouranos-text-muted, #666);
   white-space: nowrap;
 }
 .fitment-api-status[data-state='success'] {
-  color: #176b42;
+  color: var(--ouranos-state-success, #176b42);
 }
 .fitment-api-status[data-state='error'] {
   color: #a33b31;
@@ -330,14 +331,14 @@
   min-height: 48px;
   border: 1px solid #aaa;
   padding: 10px 12px;
-  background: #fff;
-  color: #171717;
+  background: var(--ouranos-surface, #fff);
+  color: var(--ouranos-text, #171717);
   max-width: 460px;
 }
 .fitment-empty {
   padding: 22px;
   margin-top: 24px;
-  background: #f4f4f2;
+  background: var(--ouranos-surface-subtle, #f4f4f2);
   color: #656565;
   font-size: 13px;
   line-height: 1.6;
@@ -354,7 +355,7 @@
 .fitment-results-heading #fitment-count {
   font-size: 10px;
   letter-spacing: 0.12em;
-  color: #666;
+  color: var(--ouranos-text-muted, #666);
 }
 .fitment-table-scroll {
   overflow-x: auto;
@@ -369,8 +370,8 @@
   padding: 12px 14px;
   font-size: 10px;
   letter-spacing: 0.12em;
-  color: #666;
-  background: #f2f2f0;
+  color: var(--ouranos-text-muted, #666);
+  background: var(--ouranos-surface-subtle, #f2f2f0);
 }
 .fitment-table-scroll td {
   padding: 16px 14px;
@@ -385,7 +386,7 @@
 .fitment-verification-note {
   margin-top: 26px;
   padding: 18px 20px;
-  background: #f1f1ef;
+  background: var(--ouranos-surface-subtle, #f1f1ef);
 }
 .fitment-verification-note strong {
   display: block;
@@ -414,7 +415,7 @@
 }
 .fitment-checks article > span {
   font-size: 10px;
-  color: #777;
+  color: var(--ouranos-text-muted, #777);
 }
 .fitment-checks h3 {
   font-size: 15px;
@@ -424,10 +425,10 @@
   font-size: 12px;
 }
 .fitment-faq-list {
-  border-top: 1px solid #d8d8d6;
+  border-top: 1px solid var(--ouranos-border, #d8d8d6);
 }
 .fitment-faq-list details {
-  border-bottom: 1px solid #d8d8d6;
+  border-bottom: 1px solid var(--ouranos-border, #d8d8d6);
   padding: 20px 0;
 }
 .fitment-faq-list summary {
@@ -450,7 +451,7 @@
 .fitment-faq-list p {
   max-width: 780px;
   margin: 14px 0 0;
-  color: #666;
+  color: var(--ouranos-text-muted, #666);
   font-size: 14px;
   line-height: 1.7;
 }
@@ -459,7 +460,7 @@
   justify-items: start;
   gap: 16px;
   padding: clamp(34px, 6vw, 76px);
-  background: #f1f1ef;
+  background: var(--ouranos-surface-subtle, #f1f1ef);
 }
 .fitment-final p-text:not([size='xs']) {
   max-width: 560px;
@@ -588,7 +589,7 @@
 }
 .fitment-reference-images figcaption {
   padding-top: 10px;
-  color: #666;
+  color: var(--ouranos-text-muted, #666);
   font-size: 10px;
   letter-spacing: 0.14em;
 }
@@ -607,7 +608,7 @@
 }
 .fitment-hero {
   min-height: clamp(620px, 78vh, 850px);
-  background: #111;
+  background: var(--ouranos-text, #111);
 }
 .fitment-hero__visual {
   background-image:
@@ -621,7 +622,7 @@
   background-position: center 48%;
 }
 .fitment-hero__copy {
-  color: #fff;
+  color: var(--ouranos-surface, #fff);
   max-width: 1280px;
 }
 .fitment-hero__copy p-text {
@@ -654,7 +655,7 @@
 }
 .fitment-specs-visual figcaption {
   padding-top: 12px;
-  color: #777;
+  color: var(--ouranos-text-muted, #777);
   font-size: 10px;
   letter-spacing: 0.14em;
 }
@@ -671,7 +672,7 @@
 }
 .fitment-verification-panel__head {
   padding-bottom: 22px;
-  border-bottom: 1px solid #dededb;
+  border-bottom: 1px solid var(--ouranos-border, #dededb);
 }
 .fitment-vehicle-fields {
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -691,7 +692,7 @@
 }
 .fitment-api-status {
   padding: 8px 10px;
-  background: #f2f2f0;
+  background: var(--ouranos-surface-subtle, #f2f2f0);
 }
 .fitment-vin {
   margin-top: 30px;
@@ -702,11 +703,11 @@
   min-height: 42px;
 }
 .fitment-empty {
-  background: #f7f7f5;
-  border-left: 2px solid #777;
+  background: var(--ouranos-surface-subtle, #f7f7f5);
+  border-left: 2px solid var(--ouranos-text-muted, #777);
 }
 .fitment-verification-note {
-  background: #f5f5f3;
+  background: var(--ouranos-surface-subtle, #f5f5f3);
 }
 .fitment-checks {
   margin-top: 40px;
@@ -715,13 +716,13 @@
   padding: 30px 0;
 }
 .fitment-brakes {
-  background: #f3f3f1;
+  background: var(--ouranos-surface-subtle, #f3f3f1);
 }
 .fitment-axles article {
-  background: #f3f3f1;
+  background: var(--ouranos-surface-subtle, #f3f3f1);
 }
 .fitment-final {
-  background: #f1f1ef;
+  background: var(--ouranos-surface-subtle, #f1f1ef);
 }
 @media (max-width: 600px) {
   .fitment-hero {
@@ -744,7 +745,7 @@
 .fitment-staggered-photo {
   margin: 34px 0 0;
   overflow: hidden;
-  background: #e8e8e5;
+  background: var(--ouranos-surface-subtle, #e8e8e5);
 }
 .fitment-staggered-photo img {
   display: block;
@@ -755,8 +756,8 @@
 }
 .fitment-staggered-photo figcaption {
   padding: 12px 16px;
-  color: #626262;
-  background: #f1f1ef;
+  color: var(--ouranos-text-muted, #626262);
+  background: var(--ouranos-surface-subtle, #f1f1ef);
   font-size: 10px;
   letter-spacing: 0.14em;
 }
@@ -767,7 +768,7 @@
 }
 .fitment-axles article {
   padding: 22px 26px;
-  background: #f1f1ef;
+  background: var(--ouranos-surface-subtle, #f1f1ef);
 }
 .fitment-axle-label {
   margin-bottom: 12px;

@@ -2,7 +2,7 @@
 .ouranos-header {
   z-index: 1000;
   isolation: isolate;
-  color: #fff;
+  color: var(--ouranos-header-foreground, #fff);
 }
 .ouranos-header.ouranos-header::before {
   z-index: 1;
@@ -16,13 +16,21 @@
   z-index: 2;
 }
 .ouranos-header__video {
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 50%;
   pointer-events: none;
 }
 .ouranos-header__brand {
   display: block;
   width: clamp(124px, 12vw, 168px);
   line-height: 0;
-  color: #fff;
+  color: var(--ouranos-header-foreground, #fff);
 }
 .ouranos-header__brand svg {
   display: block;
@@ -31,13 +39,13 @@
   overflow: visible;
 }
 .ouranos-header p-button-pure {
-  color: #fff;
+  color: var(--ouranos-header-foreground, #fff);
 }
 .ouranos-header p-button-pure::part(button) {
-  color: #fff;
+  color: var(--ouranos-header-foreground, #fff);
 }
 .ouranos-header :is(p-button-pure, p-popover):focus-visible {
-  outline: 2px solid #fff;
+  outline: 2px solid var(--ouranos-header-foreground, #fff);
   outline-offset: 3px;
 }
 @media (max-width: 600px) {

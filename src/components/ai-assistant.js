@@ -209,7 +209,7 @@ function initOuranosAI() {
     addMessage(content, 'user');
     history.push({ role: 'user', content, ...(metadata.selection ? { selection: metadata.selection } : {}) });
     const pending = addMessage('Analysing your question…', 'assistant', true);
-    const submit = form.querySelector('button[type="submit"]');
+    const submit = form.querySelector('[type="submit"]');
     submit.disabled = true;
     try {
       const response = await fetch('/api/ai/chat', {
