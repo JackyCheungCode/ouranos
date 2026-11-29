@@ -5,7 +5,7 @@ const $ = (id) => document.getElementById(id);
 const state = { market: 'usdm', makes: [], models: [], years: [], modifications: [] };
 const list = (value) => Array.isArray(value) ? value : Array.isArray(value?.data) ? value.data : Array.isArray(value?.results) ? value.results : [];
 const label = (item) => typeof item === 'string' ? item : item?.name || item?.title || item?.label || item?.slug || item?.code || '';
-const slug = (item) => typeof item === 'string' ? item.toLowerCase().replace(/\\s+/g, '-') : item?.slug || item?.id || item?.code || label(item).toLowerCase().replace(/\\s+/g, '-');
+const slug = (item) => typeof item === 'string' ? item.toLowerCase().replace(/\s+/g, '-') : item?.slug || item?.id || item?.code || label(item).toLowerCase().replace(/\s+/g, '-');
 const safe = (value) => String(value ?? '').replace(/[&<>"']/g, (char) => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' })[char]);
 let vehicles = readGarage();
 
@@ -169,7 +169,7 @@ $('garage-add-button').addEventListener('click', async () => {
       const source = rim?.rim || rim?.wheel || rim || {};
       const technical = record?.technical || record?.specifications || {};
       const size = String(source.size || source.title || source.oem_rim || '');
-      const match = size.match(/([\\d.]+)\\s*J?\\s*[x×]\\s*([\\d.]+)(?:\\s*ET\\s*(-?[\\d.]+))?/i);
+      const match = size.match(/([\d.]+)\s*J?\s*[x×]\s*([\d.]+)(?:\s*ET\s*(-?[\d.]+))?/i);
       return {
         diameter: Number(source.diameter || source.rim_diameter || match?.[2] || 0) || null,
         width: Number(source.width || source.rim_width || match?.[1] || 0) || null,
