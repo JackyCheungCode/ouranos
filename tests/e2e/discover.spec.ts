@@ -154,14 +154,18 @@ test('Discover Wheels filters forged and cast references across multiple dimensi
   await expect(page.locator('#finder-results a').first()).toHaveAttribute('href', /type=cast/);
 });
 
-test('Discover diameter filtering never excludes forged designs when all wheel types are shown', async ({ page }) => {
+test('Discover diameter filtering never excludes forged designs when all wheel types are shown', async ({
+  page,
+}) => {
   await page.goto('/discover/', { waitUntil: 'domcontentloaded' });
   await page.locator('#finder-diameter').evaluate((el: HTMLSelectElement) => {
     el.value = '20';
     el.dispatchEvent(new Event('change', { bubbles: true }));
   });
   await expect(page.locator('#finder-results .discover-finder-card')).toHaveCount(22);
-  await expect(page.locator('#finder-results .discover-finder-card').filter({ hasText: 'FORGED REFERENCE' })).toHaveCount(20);
+  await expect(
+    page.locator('#finder-results .discover-finder-card').filter({ hasText: 'FORGED REFERENCE' }),
+  ).toHaveCount(20);
 });
 
 test('Discover Wheels keyword search and pagination work with multidimensional filters', async ({
