@@ -5,7 +5,7 @@
 @import '../components/layout/header.css';
 .experience-page {
   color-scheme: light;
-  background: #fff;
+  background: var(--ouranos-surface, #fff);
   color: #17191b;
 }
 .experience-shell {
@@ -21,7 +21,7 @@
   gap: clamp(32px, 6vw, 88px);
   min-height: 650px;
   padding: clamp(80px, 10vw, 140px) var(--gutter) 48px;
-  background: #f1f1ef;
+  background: var(--ouranos-surface-subtle, #f1f1ef);
 }
 .experience-hero__copy {
   display: grid;
@@ -38,7 +38,7 @@
   max-width: 560px;
 }
 .product-detail-visual {
-  background: #fff;
+  background: var(--ouranos-surface, #fff);
   aspect-ratio: 1/1;
   display: grid;
   place-items: center;
@@ -86,7 +86,7 @@
 }
 .spec-cell span {
   font-size: 11px;
-  color: #686868;
+  color: var(--ouranos-text-muted, #686868);
   text-transform: uppercase;
   letter-spacing: 0.1em;
 }
@@ -102,7 +102,7 @@
 .detail-columns article,
 .report-grid article {
   padding: 24px;
-  background: #f2f2f0;
+  background: var(--ouranos-surface-subtle, #f2f2f0);
   min-height: 180px;
 }
 .detail-columns h3,
@@ -114,7 +114,7 @@
 .report-grid p {
   font-size: 13px;
   line-height: 1.7;
-  color: #626262;
+  color: var(--ouranos-text-muted, #626262);
   margin: 0;
 }
 .finish-section {
@@ -123,7 +123,7 @@
 .experience-cta,
 .report-access {
   background: #17191b;
-  color: #fff;
+  color: var(--ouranos-surface, #fff);
   padding: clamp(48px, 7vw, 96px) var(--gutter);
   display: flex;
   justify-content: space-between;
@@ -138,7 +138,7 @@
 }
 .experience-cta p-heading,
 .report-access p-heading {
-  color: #fff;
+  color: var(--ouranos-surface, #fff);
   font-size: clamp(2.2rem, 4.5vw, 4.5rem);
   line-height: 1.02;
 }
@@ -148,7 +148,7 @@
 }
 .experience-page-hero {
   padding: clamp(100px, 13vw, 180px) var(--gutter) clamp(64px, 8vw, 104px);
-  background: #f1f1ef;
+  background: var(--ouranos-surface-subtle, #f1f1ef);
   display: grid;
   justify-items: start;
   gap: 22px;
@@ -196,7 +196,7 @@
 .form-status {
   font-size: 13px;
   line-height: 1.6;
-  color: #555;
+  color: var(--ouranos-text-muted, #555);
 }
 .form-status {
   min-height: 24px;
@@ -205,7 +205,7 @@
 .enquiry-aside {
   position: sticky;
   top: 120px;
-  background: #f2f2f0;
+  background: var(--ouranos-surface-subtle, #f2f2f0);
   padding: 32px;
   display: grid;
   gap: 20px;
@@ -220,8 +220,8 @@
 .enquiry-aside > p:last-child {
   font-size: 12px;
   line-height: 1.7;
-  color: #555;
-  border-top: 1px solid #d5d5d2;
+  color: var(--ouranos-text-muted, #555);
+  border-top: 1px solid var(--ouranos-border, #d5d5d2);
   padding-top: 18px;
 }
 .report-grid {
@@ -235,7 +235,7 @@
 .report-grid span {
   font-size: 10px;
   letter-spacing: 0.12em;
-  color: #666;
+  color: var(--ouranos-text-muted, #666);
 }
 .report-access {
   align-items: start;
@@ -248,7 +248,7 @@
 }
 .report-access__levels article {
   padding: 22px;
-  border: 1px solid #555;
+  border: 1px solid var(--ouranos-text-muted, #555);
 }
 .report-access__levels h3 {
   margin: 0 0 12px;
@@ -261,10 +261,10 @@
   line-height: 1.7;
 }
 .faq-list {
-  border-top: 1px solid #d7d7d4;
+  border-top: 1px solid var(--ouranos-border, #d7d7d4);
 }
 .faq-list details {
-  border-bottom: 1px solid #d7d7d4;
+  border-bottom: 1px solid var(--ouranos-border, #d7d7d4);
   padding: 22px 0;
 }
 .faq-list summary {
@@ -289,7 +289,7 @@
 }
 .faq-list details p {
   max-width: 760px;
-  color: #626262;
+  color: var(--ouranos-text-muted, #626262);
   font-size: 14px;
   line-height: 1.8;
   margin: 18px 0 0;
