@@ -3,203 +3,141 @@
   <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Ouranos automotive wheel design, forged and cast manufacturing, and precision fitment">
-    <title>Ouranos | Precision in Every Form</title>
+    <meta name="description" content="Discover OURANOS forged and cast wheels. Explore considered design, bespoke specifications and vehicle-led fitment.">
+    <title>OURANOS | Precision in Every Form</title>
   </head>
   <body>
     <!-- OURANOS:HEADER -->
 
-    <main class="grid-template gap-y-fluid-xl pb-fluid-2xl">
-      <section
-        class="scheme-light z-0 col-full grid grid-cols-subgrid items-end h-[clamp(480px,80vh,1000px)] relative before:absolute before:inset-[50%_0_0_0] before:z-2 before:pointer-events-none before:bg-linear-to-t before:from-canvas before:to-transparent"
-        aria-labelledby="heading-section-1"
-      >
-        <video
-          class="z-1 col-span-full row-span-full min-w-full w-full min-h-full h-full object-cover object-center"
-          loop
-          muted
-          autoplay
-          playsinline
-          aria-hidden="true"
-        >
+    <main class="ouranos-home grid-template gap-y-fluid-2xl pb-fluid-2xl">
+      <section class="home-hero col-full grid grid-cols-subgrid relative" aria-labelledby="home-title">
+        <video class="home-hero__video col-span-full row-span-full" loop muted autoplay playsinline aria-hidden="true" poster="https://cdn.sanity.io/images/c8ihu5xk/production/590d943606b38e22443193de2bfc803dced2ff64-7008x4672.jpg">
           <source src="/videos/mood-porsche-gts.mp4" type="video/mp4">
         </video>
-        <div class="z-2 col-extended row-span-full mb-fluid-lg">
-          <p-heading id="heading-section-1" class="pb-fluid-md" tag="h1" size="3xl">
-            <span class="text-md block">OURANOS</span>
-            Precision in Every Form.
-          </p-heading>
-          <p-button href="/cast-wheel-collection/" variant="secondary">Explore Wheels</p-button>
-        </div>
-        <p-button
-          class="z-3 col-wide place-self-end row-span-full mb-fluid-lg"
-          variant="secondary"
-          compact="true"
-          hide-label="true"
-          icon="pause"
-          id="pause-button"
-        >
-          Pause Video
-        </p-button>
-      </section>
-
-      <section
-        class="scheme-light col-full grid grid-cols-subgrid gap-y-fluid-md bg-canvas p-fluid-xl -mt-fluid-xl -mb-fluid-xl"
-        aria-label="Explore Ouranos"
-      >
-        <div class="col-basic grid grid-cols-subgrid gap-y-fluid-md">
-          <p-link-tile
-            class="scheme-light col-span-full sm:col-span-one-half"
-            href="/fitment"
-            label="Find Wheels for Your Vehicle"
-            gradient="true"
-            description="Discover wheels engineered for your vehicle."
-            compact="true"
-            weight="regular"
-            aspect-ratio="{base: '4/3', xs: '16/9', s: '3/4', m: '1/1'}"
-          >
-            <img
-              src="https://cdn.sanity.io/images/c8ihu5xk/production/590d943606b38e22443193de2bfc803dced2ff64-7008x4672.jpg"
-              alt="Performance alloy wheel fitted to a red sports car"
-            >
-          </p-link-tile>
-          <p-link-tile
-            class="scheme-light col-span-full sm:col-span-one-half"
-            href="/customize"
-            label="Customize Your Wheels"
-            gradient="true"
-            description="Create a wheel design tailored to your vision."
-            compact="true"
-            weight="regular"
-            aspect-ratio="{base: '4/3', xs: '16/9', s: '3/4', m: '1/1'}"
-          >
-            <img
-              src="https://envisiontuning.com/cdn/shop/files/g-kranze-vierharm-1_5ba77d03-000b-4ab4-b366-88eaa7418794_1050x700.jpg?v=1696441046"
-              alt="Luxury sedan with custom multi-spoke alloy wheels"
-            >
-          </p-link-tile>
-        </div>
-      </section>
-
-      <section class="col-full grid grid-cols-subgrid py-fluid-xl" aria-label="Our wheel collections">
-        <p-carousel
-          class="col-span-full"
-          slides-per-page="{ base: 1, xs: 1, m: 1 }"
-          align-header="center"
-          width="extended"
-          heading="Explore Our Collections"
-        >
-          <p-link-tile
-            class="scheme-light"
-            gradient="true"
-            href="/cast-wheel-collection/?collection=performance"
-            label="Performance"
-            description="Engineered for Driving Excellence"
-            aspect-ratio="{base: '1/1', xs: '16/9'}"
-            weight="regular"
-          >
-            <img
-              src="https://cdn.sanity.io/images/c8ihu5xk/production/590d943606b38e22443193de2bfc803dced2ff64-7008x4672.jpg"
-              alt="Lightweight forged wheel on a performance sports car"
-            >
-          </p-link-tile>
-          <p-link-tile
-            class="scheme-light"
-            gradient="true"
-            href="/cast-wheel-collection/?collection=luxury"
-            label="Luxury"
-            description="Refined by Design"
-            aspect-ratio="{base: '1/1', xs: '16/9'}"
-            weight="regular"
-          >
-            <img
-              src="https://s1.cdn.autoevolution.com/images/news/gallery/all-you-need-to-stand-out-in-a-crowd-with-the-mercedes-s-63-e-performance-are-new-shoes_6.jpg"
-              alt="Luxury sedan with polished multi-piece wheels"
-            >
-          </p-link-tile>
-          <p-link-tile
-            class="scheme-light"
-            gradient="true"
-            href="/cast-wheel-collection/?collection=street"
-            label="Street"
-            description="Built for Individuality"
-            aspect-ratio="{base: '1/1', xs: '16/9'}"
-            weight="regular"
-          >
-            <img
-              src="https://work-wheels.co.jp/img_save/main/5f39ca7051870.jpg"
-              alt="Modified blue street coupe with deep dish wheels"
-            >
-          </p-link-tile>
-          <p-link-tile
-            class="scheme-light"
-            gradient="true"
-            href="/cast-wheel-collection/?collection=off-road"
-            label="Off-road"
-            description="Beyond the Ordinary"
-            aspect-ratio="{base: '1/1', xs: '16/9'}"
-            weight="regular"
-          >
-            <img
-              src="https://cdn11.bigcommerce.com/s-xrd6x4umqt/images/stencil/1280x1280/products/100622/561230/br001mx17856810nx4-ee1d41b967f46bd6f5ab1b2efaadeedad75ee9d9-9__17632.1691083708.jpg?c=1"
-              alt="Off-road wheel fitted to a rugged SUV"
-            >
-          </p-link-tile>
-          <p-link-tile
-            class="scheme-light"
-            gradient="true"
-            href="/cast-wheel-collection/?collection=heritage"
-            label="Heritage"
-            description="Timeless Automotive Design"
-            aspect-ratio="{base: '1/1', xs: '16/9'}"
-            weight="regular"
-          >
-            <img
-              src="https://www.motortrend.com/uploads/2023/02/1970-240z-ssr-wheel.jpg?fit=around%7C875%3A492"
-              alt="Classic Datsun sports car with retro mesh alloy wheels"
-            >
-          </p-link-tile>
-        </p-carousel>
-      </section>
-
-      <section class="col-basic grid grid-cols-subgrid gap-y-fluid-xl" aria-label="Ouranos highlights">
-        <div class="col-span-full grid grid-cols-subgrid gap-y-fluid-lg">
-          <img
-            class="col-span-full md:col-start-1 md:col-end-7 md:row-start-1 w-full aspect-4/3 md:aspect-3/4 object-cover rounded-3xl"
-            src="https://www.felgenoutlet.at/felgenbilder/24615_18/seo/r3_wheels_r3f03_flowforged_hyper_black_silver.webp"
-            alt="Detailed view of a precision multi-spoke alloy wheel"
-          >
-          <div
-            class="col-span-full md:col-start-8 md:col-end-13 md:row-start-1 flex flex-col justify-center items-start"
-          >
-            <p-heading tag="h3" size="md">Engineering in Every Detail</p-heading>
-            <p-text class="mt-fluid-sm">
-              Two manufacturing traditions. One uncompromising attention to form, finish and precision. Explore forged and cast wheels, shaped by distinct processes and a shared commitment to considered engineering.
-            </p-text>
-            <p-text class="mt-fluid-sm" size="xs" color="contrast-medium">
-              FORGED WHEELS · CAST WHEELS · PRECISION FINISHING
-            </p-text>
-            <p-link class="mt-fluid-lg"><a href="/cast-wheel-collection/">Discover Our Engineering</a></p-link>
+        <div class="home-hero__shade col-span-full row-span-full" aria-hidden="true"></div>
+        <div class="home-hero__copy col-extended row-span-full">
+          <p-text class="home-eyebrow" color="inherit" size="xs">OURANOS / WHEEL DESIGN & ENGINEERING</p-text>
+          <p-heading id="home-title" tag="h1" size="2xl" color="inherit">Precision in Every Form.</p-heading>
+          <p-text class="home-hero__lead" color="inherit" size="lg">Forged and cast wheels. Defined by design.</p-text>
+          <div class="home-actions">
+            <p-button href="/discover/" variant="primary">Discover Wheels</p-button>
+            <p-button href="/forged-wheels/collection/" variant="secondary">Explore Forged Wheels</p-button>
           </div>
         </div>
-        <div class="col-span-full grid grid-cols-subgrid gap-y-fluid-lg">
-          <img
-            class="col-span-full md:col-start-7 md:col-end-13 md:row-start-1 w-full aspect-4/3 md:aspect-3/4 object-cover rounded-3xl"
-            src="https://euroquipe.s3.us-east-1.amazonaws.com/projects/7/1759977273864-b4122bef-b500-4f47-9dcd-2bd9ae92dd91.webp"
-            alt="Classic sports car with heritage-inspired mesh wheels"
-          >
-          <div
-            class="col-span-full md:col-start-1 md:col-end-6 md:row-start-1 flex flex-col justify-center items-start"
-          >
-            <p-heading tag="h3" size="md">Designed Around Your Drive</p-heading>
-            <p-text class="mt-fluid-sm">
-              Begin with the vehicle. Explore designs across forged and cast collections, refine the details, then find a fitment direction built around your requirements.
-            </p-text>
-            <p-text class="mt-fluid-sm" size="xs" color="contrast-medium">
-              DESIGN · MANUFACTURING · VEHICLE FITMENT
-            </p-text>
-            <p-link class="mt-fluid-lg"><a href="/fitment">Find Your Fit</a></p-link>
-          </div>
+        <p-button class="home-hero__pause" variant="secondary" compact="true" hide-label="true" icon="pause" id="pause-button">Pause Video</p-button>
+        <span class="home-hero__index">DESIGN / ENGINEERING / FITMENT</span>
+      </section>
+
+      <section class="home-discovery col-basic grid grid-cols-subgrid gap-y-fluid-lg" aria-labelledby="discovery-title">
+        <div class="home-section-intro col-span-full">
+          <p-text size="xs" color="contrast-medium">01 / THE COLLECTION</p-text>
+          <p-heading id="discovery-title" tag="h2" size="xl">Find the wheel that moves you.</p-heading>
+          <p-text color="contrast-medium">Search the OURANOS collection by design, product reference or visual inspiration. Begin with what you know — refine from there.</p-text>
+        </div>
+        <a class="home-discovery__visual col-span-full md:col-span-8" href="/discover/" aria-label="Discover OURANOS wheels">
+          <img src="https://www.felgenoutlet.at/felgenbilder/24615_18/seo/r3_wheels_r3f03_flowforged_hyper_black_silver.webp" alt="Close-up of a precision multi-spoke performance wheel" loading="lazy" decoding="async">
+          <span class="home-image-caption">DISCOVER / 01</span>
+        </a>
+        <div class="home-discovery__copy col-span-full md:col-span-4">
+          <p-text size="xs" color="contrast-medium">A MORE DIRECT WAY TO EXPLORE</p-text>
+          <p-heading tag="h3" size="lg">Your search. Your direction.</p-heading>
+          <p-text color="contrast-medium">Use keywords, a reference image or a product page link to find a starting point across forged and cast designs.</p-text>
+          <p-button href="/discover/" variant="primary">Explore the collection</p-button>
+          <p class="home-discovery__note">KEYWORD SEARCH · IMAGE SEARCH · PRODUCT LINK SEARCH</p>
+        </div>
+      </section>
+
+      <section class="home-categories col-full grid grid-cols-subgrid gap-y-fluid-lg" aria-labelledby="categories-title">
+        <div class="home-section-intro col-basic">
+          <p-text size="xs" color="contrast-medium">02 / TWO DISTINCT PROGRAMMES</p-text>
+          <p-heading id="categories-title" tag="h2" size="xl">Two ways to define your wheel.</p-heading>
+          <p-text color="contrast-medium">Different manufacturing routes. A shared commitment to proportion, finish and fit.</p-text>
+        </div>
+        <div class="home-category-grid col-basic grid grid-cols-subgrid gap-fluid-md">
+          <article class="home-category home-category--forged col-span-full md:col-span-6">
+            <a class="home-category__image" href="/forged-wheels/collection/" aria-label="Explore forged wheels">
+              <img src="https://cdn.sanity.io/images/c8ihu5xk/production/590d943606b38e22443193de2bfc803dced2ff64-7008x4672.jpg" alt="Performance wheel fitted to a sports car" loading="lazy" decoding="async">
+              <span>01 / FORGED</span>
+            </a>
+            <div class="home-category__body">
+              <div><p-heading tag="h3" size="lg">Forged Wheels</p-heading><p-text color="contrast-medium">A fixed design language, individually specified around your vehicle and requirements.</p-text></div>
+              <ul><li>Made to order</li><li>Vehicle-specific dimensions</li><li>Finish and detail options</li></ul>
+              <p-button href="/forged-wheels/collection/" variant="primary">Explore Forged Wheels</p-button>
+            </div>
+          </article>
+          <article class="home-category home-category--cast col-span-full md:col-span-6">
+            <a class="home-category__image" href="/cast-wheel-collection/" aria-label="Explore cast wheels">
+              <img src="https://s1.cdn.autoevolution.com/images/news/gallery/all-you-need-to-stand-out-in-a-crowd-with-the-mercedes-s-63-e-performance-are-new-shoes_6.jpg" alt="Luxury performance sedan with multi-spoke cast wheels" loading="lazy" decoding="async">
+              <span>02 / CAST</span>
+            </a>
+            <div class="home-category__body">
+              <div><p-heading tag="h3" size="lg">Cast Wheels</p-heading><p-text color="contrast-medium">A considered range of defined designs and specifications, with availability confirmed by model.</p-text></div>
+              <ul><li>Selected wheel designs</li><li>Published specifications</li><li>Stock and production enquiries</li></ul>
+              <p-button href="/cast-wheel-collection/" variant="primary">Explore Cast Wheels</p-button>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="home-bespoke col-full grid grid-cols-subgrid" aria-labelledby="bespoke-title">
+        <div class="home-bespoke__visual col-span-full md:col-span-7">
+          <img src="https://work-wheels.co.jp/img_save/main/5f39ca7051870.jpg" alt="Detailed multi-spoke forged wheel design" loading="lazy" decoding="async">
+          <span>MADE TO YOUR SPECIFICATION</span>
+        </div>
+        <div class="home-bespoke__copy col-span-full md:col-span-5">
+          <p-text size="xs" color="contrast-medium">03 / THE FORGED PROGRAMME</p-text>
+          <p-heading id="bespoke-title" tag="h2" size="xl">A design is the beginning. The specification makes it yours.</p-heading>
+          <p-text color="contrast-medium">Choose the wheel design first. Then define the dimensions and details around your vehicle — from diameter, width and offset to PCD, centre bore, finish, colour, engraving and centre cap.</p-text>
+          <p-text color="contrast-medium">Each design retains its own structural identity. The configuration is tailored without changing the character of the original design.</p-text>
+          <p-button href="/forged-wheels/collection/" variant="primary">Explore bespoke forged designs</p-button>
+        </div>
+      </section>
+
+      <section class="home-engineering col-basic grid grid-cols-subgrid gap-y-fluid-lg" aria-labelledby="engineering-title">
+        <div class="home-engineering__copy col-span-full md:col-span-5">
+          <p-text size="xs" color="contrast-medium">04 / ENGINEERING & MANUFACTURING</p-text>
+          <p-heading id="engineering-title" tag="h2" size="xl">Form is only complete when the details are right.</p-heading>
+          <p-text color="contrast-medium">Wheel design is considered alongside construction, surface quality and the demands of its intended application. Forged and cast programmes follow distinct manufacturing routes, with specification and availability confirmed for each model.</p-text>
+          <p-button href="/about-us/" variant="secondary">Our approach</p-button>
+        </div>
+        <figure class="home-engineering__visual col-span-full md:col-span-7">
+          <img src="https://www.felgenoutlet.at/felgenbilder/24615_18/seo/r3_wheels_r3f03_flowforged_hyper_black_silver.webp" alt="Close-up showing wheel spokes and surface finish" loading="lazy" decoding="async">
+          <figcaption>CONSTRUCTION / FINISH / APPLICATION</figcaption>
+        </figure>
+      </section>
+
+      <section class="home-fitment col-full grid grid-cols-subgrid" aria-labelledby="fitment-title">
+        <div class="home-fitment__visual col-span-full md:col-span-6">
+          <img src="https://hips.hearstapps.com/mtg-prod/uploads/sites/25/2015/07/Wheel-Fitment-Offset-Sizing-Brake-Caliper-Clearance.jpg?format=webp&q=80&w=1200" alt="Wheel and brake assembly showing the importance of caliper clearance" loading="lazy" decoding="async">
+        </div>
+        <div class="home-fitment__copy col-span-full md:col-span-6">
+          <p-text size="xs" color="contrast-medium">05 / VEHICLE FITMENT</p-text>
+          <p-heading id="fitment-title" tag="h2" size="xl">The right fit is more than a number.</p-heading>
+          <p-text color="contrast-medium">Diameter, width, offset, PCD and centre bore are only part of the picture. Vehicle derivative, brake package, spoke profile, barrel clearance and tyre pairing all matter.</p-text>
+          <p-text color="contrast-medium">Start with your exact vehicle and review the available reference data. Final compatibility must be confirmed against the selected wheel and its engineering information.</p-text>
+          <p-button href="/fitment-guide/" variant="primary">Explore fitment guidance</p-button>
+        </div>
+      </section>
+
+      <section class="home-studio col-basic grid grid-cols-subgrid gap-y-fluid-lg" aria-labelledby="studio-title">
+        <div class="home-studio__copy col-span-full md:col-span-5">
+          <p-text size="xs" color="contrast-medium">06 / WHEEL DESIGN STUDIO</p-text>
+          <p-heading id="studio-title" tag="h2" size="xl">See the design. Shape the details.</p-heading>
+          <p-text color="contrast-medium">Enter the OURANOS Wheel Design Studio to select a forged wheel model, identify your vehicle and refine the specification and finish.</p-text>
+          <p-button href="/customize/" variant="primary">Enter Wheel Design Studio</p-button>
+        </div>
+        <div class="home-studio__visual col-span-full md:col-span-7">
+          <img src="https://envisiontuning.com/cdn/shop/files/g-kranze-vierharm-1_5ba77d03-000b-4ab4-b366-88eaa7418794_1050x700.jpg?v=1696441046" alt="Luxury vehicle fitted with individually styled wheels" loading="lazy" decoding="async">
+          <span>WHEEL DESIGN STUDIO / BETA</span>
+        </div>
+      </section>
+
+      <section class="home-contact col-full grid grid-cols-subgrid" aria-labelledby="contact-title">
+        <div class="home-contact__inner col-extended">
+          <p-text size="xs" color="inherit">07 / BEGIN A CONVERSATION</p-text>
+          <p-heading id="contact-title" tag="h2" size="xl" color="inherit">A considered wheel programme starts with a conversation.</p-heading>
+          <p-text color="inherit">Tell us about your vehicle, the design you have in mind and how you intend to use it. Our team will help define the next step.</p-text>
+          <p-button href="/contact/" variant="secondary">Contact OURANOS</p-button>
         </div>
       </section>
     </main>
