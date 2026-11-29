@@ -114,15 +114,23 @@ function sharedLayoutPartials() {
         '<div class="ouranos-banner-shade" aria-hidden="true"></div>';
 
       let transformed = html;
-      for (const legacyVideoClass of ['home-hero__video', 'forged-collection-hero__video']) {
-        const legacyVideoStart = transformed.indexOf('<video class="' + legacyVideoClass + '"');
-        if (legacyVideoStart >= 0) {
-          const legacyVideoEnd = transformed.indexOf('</video>', legacyVideoStart);
-          if (legacyVideoEnd >= 0) {
-            transformed =
-              transformed.slice(0, legacyVideoStart) +
-              transformed.slice(legacyVideoEnd + '</video>'.length);
-          }
+      for (const match of [...transformed.matchAll(/<video[^>]*>/gi)].reverse()) {
+        const openingTag = match[0];
+        const classStart = openingTag.indexOf('class="');
+        if (classStart < 0) continue;
+        const valueStart = classStart + 'class="'.length;
+        const valueEnd = openingTag.indexOf('"', valueStart);
+        if (valueEnd < 0) continue;
+        const classNames = openingTag.slice(valueStart, valueEnd).replace(/\s+/g, ' ').split(' ');
+        if (!['home-hero__video', 'forged-collection-hero__video'].some((name) => classNames.includes(name))) {
+          continue;
+        }
+        const videoStart = match.index ?? -1;
+        const videoEnd = transformed.indexOf('</video>', videoStart);
+        if (videoStart >= 0 && videoEnd >= 0) {
+          transformed =
+            transformed.slice(0, videoStart) +
+            transformed.slice(videoEnd + '</video>'.length);
         }
       }
       const homeShade = '<div class="home-hero__shade col-span-full row-span-full" aria-hidden="true"></div>';
