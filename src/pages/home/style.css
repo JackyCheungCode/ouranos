@@ -213,6 +213,7 @@
 }
 
 .home-category-grid {
+  grid-column: 1 / -1;
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: clamp(20px, 2vw, 32px);
@@ -271,13 +272,42 @@
   background: var(--pds-theme-light-background-surface, #f3f3f3);
 }
 
-.home-bespoke__visual {
+ .home-bespoke__visual {
+  grid-column: 1;
   position: relative;
   min-width: 0;
   min-height: 520px;
   aspect-ratio: 1.25;
   overflow: hidden;
   background: #e7e7e5;
+}
+
+.home-bespoke__copy {
+  grid-column: 2;
+}
+
+.home-engineering__copy {
+  grid-column: 1;
+}
+
+.home-engineering__visual {
+  grid-column: 2;
+}
+
+.home-fitment__visual {
+  grid-column: 1;
+}
+
+.home-fitment__copy {
+  grid-column: 2;
+}
+
+.home-studio__copy {
+  grid-column: 1;
+}
+
+.home-studio__visual {
+  grid-column: 2;
 }
 
 .home-bespoke__copy,
@@ -456,6 +486,17 @@
   .home-fitment__visual {
     min-height: 0;
     aspect-ratio: 4 / 3;
+  }
+
+  .home-bespoke__visual,
+  .home-bespoke__copy,
+  .home-fitment__visual,
+  .home-fitment__copy,
+  .home-studio__copy,
+  .home-studio__visual,
+  .home-engineering__copy,
+  .home-engineering__visual {
+    grid-column: 1;
   }
 
   .home-bespoke__copy,
