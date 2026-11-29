@@ -276,7 +276,7 @@ export async function adminProductsRequest(request: Request, env: AdminEnv): Pro
       }
       return json({ created: results.filter((item) => item.id).length, failed: results.filter((item) => item.error).length, results }, 200);
     }
-    const mediaFile = path.match(/^\\/api\\/admin\\/media\\/([a-f0-9-]+)\\/file$/i);
+    const mediaFile = path.match(/^\/api\/admin\/media\/([a-f0-9-]+)\/file$/i);
     if (mediaFile && request.method === 'GET') {
       const row = await env.DB.prepare('SELECT object_key FROM product_media WHERE id = ?').bind(mediaFile[1]).first<{ object_key: string }>();
       if (!row) return json({ error: 'MEDIA_NOT_FOUND' }, 404);
@@ -284,7 +284,7 @@ export async function adminProductsRequest(request: Request, env: AdminEnv): Pro
       if (!object) return json({ error: 'MEDIA_OBJECT_NOT_FOUND' }, 404);
       return new Response(object.body, { headers: { 'content-type': object.httpMetadata?.contentType || 'application/octet-stream', 'cache-control': 'private, max-age=300', etag: object.httpEtag, 'x-content-type-options': 'nosniff' } });
     }
-    const mediaDelete = path.match(/^\\/api\\/admin\\/media\\/([a-f0-9-]+)$/i);
+    const mediaDelete = path.match(/^\/api\/admin\/media\/([a-f0-9-]+)$/i);
     if (mediaDelete && request.method === 'DELETE') {
       const row = await env.DB.prepare('SELECT product_id, object_key FROM product_media WHERE id = ?').bind(mediaDelete[1]).first<{ product_id: string; object_key: string }>();
       if (!row) return json({ error: 'MEDIA_NOT_FOUND' }, 404);
@@ -293,9 +293,9 @@ export async function adminProductsRequest(request: Request, env: AdminEnv): Pro
       await audit(env, auth.email, 'media.deleted', row.product_id, { media_id: mediaDelete[1] });
       return json({ ok: true });
     }
-    const productMedia = path.match(/^\\/api\\/admin\\/products\\/([a-f0-9-]+)\\/media$/i);
+    const productMedia = path.match(/^\/api\/admin\/products\/([a-f0-9-]+)\/media$/i);
     if (productMedia && request.method === 'POST') return uploadMedia(request, productMedia[1], env, auth.email);
-    const productId = path.match(/^\\/api\\/admin\\/products\\/([a-f0-9-]+)$/i);
+    const productId = path.match(/^\/api\/admin\/products\/([a-f0-9-]+)$/i);
     if (productId && request.method === 'GET') return productDetail(productId[1], env);
     if (productId && request.method === 'PUT') return updateProduct(productId[1], await request.json() as Record<string, unknown>, env, auth.email);
     if (productId && request.method === 'DELETE') {
@@ -317,7 +317,7 @@ export async function adminProductsRequest(request: Request, env: AdminEnv): Pro
 export async function publicProductsRequest(request: Request, env: AdminEnv): Promise<Response> {
   const url = new URL(request.url);
   if (request.method !== 'GET') return json({ error: 'METHOD_NOT_ALLOWED' }, 405);
-  const mediaMatch = url.pathname.match(/^\\/api\\/products\\/media\\/([a-f0-9-]+)$/i);
+  const mediaMatch = url.pathname.match(/^\/api\/products\/media\/([a-f0-9-]+)$/i);
   if (mediaMatch) {
     const row = await env.DB.prepare("SELECT pm.object_key FROM product_media pm JOIN products p ON p.id = pm.product_id WHERE pm.id = ? AND pm.publication_status = 'published' AND p.publication_status = 'published'")
       .bind(mediaMatch[1]).first<{ object_key: string }>();
@@ -350,7 +350,7 @@ export async function publicProductsRequest(request: Request, env: AdminEnv): Pr
     }));
     return json({ products, pagination: { page, limit, total: Number(count?.total || 0), pages: Math.ceil(Number(count?.total || 0) / limit) } });
   }
-  const detailMatch = url.pathname.match(/^\\/api\\/products\\/([^/]+)$/);
+  const detailMatch = url.pathname.match(/^\/api\/products\/([^/]+)$/);
   if (detailMatch) {
     const identifier = decodeURIComponent(detailMatch[1]);
     const product = await env.DB.prepare("SELECT * FROM products WHERE publication_status = 'published' AND (id = ? OR slug = ?) LIMIT 1")
