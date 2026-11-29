@@ -107,10 +107,10 @@
           <div class="admin-field"><p-input-text name="material" label="Material" placeholder="6061-T6 aluminium"></p-input-text></div>
           <div class="admin-field"><p-input-text name="manufacturing_method" label="Manufacturing method" placeholder="10,000-tonne-class forging"></p-input-text></div>
           <div class="admin-field"><p-input-number name="minimum_order_qty" label="Minimum order quantity *" min="1" step="1" required value="4"></p-input-number></div>
-          <div class="admin-field"><p-select name="stock_status" label="Stock status" value="made_to_order"><p-select-option value="made_to_order">Made to order</p-select-option><p-select-option value="in_stock">In stock</p-select-option><p-select-option value="out_of_stock">Out of stock</p-select-option></p-select></div>
-          <div class="admin-field"><p-input-number name="stock_quantity" label="Stock quantity" min="0" step="1" value="0"></p-input-number></div>
+          <div class="admin-field" data-product-type="cast"><p-select name="stock_status" label="Stock status" value="made_to_order"><p-select-option value="made_to_order">Made to order</p-select-option><p-select-option value="in_stock">In stock</p-select-option><p-select-option value="out_of_stock">Out of stock</p-select-option></p-select></div>
+          <div class="admin-field" data-product-type="cast"><p-input-number name="stock_quantity" label="Stock quantity" min="0" step="1" value="0"></p-input-number></div>
           <div class="admin-field form-span-2"><p-input-text name="finish" label="Finish / surface treatment" placeholder="Satin Black, Brushed Titanium…"></p-input-text></div>
-          <div class="admin-field form-span-2"><p-input-text name="customization" label="Customization options (comma-separated)" placeholder="Diameter, Width, ET, PCD, CB, Colour, Engraving, Centre Cap"></p-input-text></div>
+          <div class="admin-field form-span-2" data-product-type="forged"><p-input-text name="customization" label="Customization options (comma-separated)" placeholder="Diameter, Width, ET, PCD, CB, Colour, Engraving, Centre Cap"></p-input-text></div>
           <div class="admin-field form-span-2"><p-input-text name="summary" label="Short summary" max-length="500" placeholder="Short product summary"></p-input-text></div>
           <div class="admin-field form-span-2"><p-textarea name="description" label="Description" rows="4" max-length="10000" placeholder="Product description"></p-textarea></div>
         </div>
