@@ -97,24 +97,17 @@
   font-size: 0.8rem;
   font-weight: 600;
 }
-.admin-field input,
-.admin-field select,
-.admin-field textarea,
-.spec-entry-table p-input-text,
-.spec-entry-table p-input-number,
-.spec-entry-table p-select {
+.admin-field input[type="file"] {
   box-sizing: border-box;
   width: 100%;
-  min-width: 0;
   min-height: 2.8rem;
   border: 1px solid #bcbcbc;
   border-radius: 2px;
-  padding: 0.65rem 0.75rem;
+  padding: 0.5rem;
   background: #fff;
   color: #171717;
   font: inherit;
-  font-size: 0.875rem;
-  font-weight: 400;
+  font-size: 0.8rem;
 }
 .admin-field p-input-text,
 .admin-field p-input-number,
@@ -124,15 +117,7 @@
   width: 100%;
   min-width: 0;
 }
-.admin-field textarea {
-  resize: vertical;
-}
-.admin-field input:focus,
-.admin-field select:focus,
-.admin-field textarea:focus,
-.spec-entry-table p-input-text:focus,
-.spec-entry-table p-input-number:focus,
-.spec-entry-table p-select:focus {
+.admin-field input[type="file"]:focus {
   outline: 2px solid #171717;
   outline-offset: 1px;
 }
@@ -273,7 +258,7 @@
   padding: 0.45rem;
   font-size: 0.75rem;
 }
-.spec-entry-table td:first-child input {
+.spec-entry-table td:first-child p-input-text {
   min-width: 7rem;
 }
 .icon-action,
