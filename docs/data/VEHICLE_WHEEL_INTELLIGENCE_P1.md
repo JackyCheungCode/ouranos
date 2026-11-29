@@ -13,6 +13,25 @@ Allowed endpoints:
 
 The sync endpoint accepts exactly one catalogue request per explicit admin action. It does not enumerate every make/model automatically, schedule crawler jobs, or call Search / Classified / Configurator endpoints.
 
+## High-performance vehicle research priority
+
+The first editorial research cohort should be drawn from these OURANOS-relevant performance families. This is a research priority list, not a claim that every trim or market has already been verified. The actual make/model/generation/trim identifiers must be resolved from the provider catalogue and then checked against the selected market.
+
+| Priority | Manufacturer family | Initial model families |
+|---|---|---|
+| P0 | Porsche | 911, 718, Taycan, Panamera, Cayenne |
+| P0 | BMW M | M2, M3, M4, M5, M8, X3 M, X5 M |
+| P0 | Mercedes-AMG | AMG GT, C 63, E 63, A 45, S 63, G 63 |
+| P0 | Audi RS | RS 3, RS 4, RS 5, RS 6, RS 7, RS Q8, e-tron GT |
+| P0 | Ferrari | 296, F8, 812, SF90, Purosangue |
+| P0 | Lamborghini | Huracán, Revuelto, Aventador, Urus |
+| P1 | McLaren | 570S, 600LT, 650S, 720S, 750S, Artura, GT |
+| P1 | Aston Martin | Vantage, DB12, DBS, DBX707 |
+| P1 | Chevrolet Corvette | C8 Stingray, Z06, E-Ray |
+| P1 | Nissan / Toyota / Lotus | GT-R, Z Nismo, GR Supra, GR Yaris, GR Corolla, Emira, Evija |
+
+The list must be expanded or narrowed using real provider catalogue coverage and OURANOS commercial relevance. Never infer a specific generation, production year, brake package or fitment from a model-family name alone.
+
 ## Provider terms and operational guardrails
 
 The provider's published terms state that the catalogue methods above may be saved locally for SEO purposes within the subscription's rate limits and should be periodically refreshed. Search and Classified calls must be initiated by a real human user; automated scripts, crawlers and parsers must not initiate them. The terms also prohibit API-key disclosure, resale, redistribution to third parties and use that recompiles or enhances third-party datasets.
