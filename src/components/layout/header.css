@@ -108,6 +108,8 @@
   padding: clamp(150px, 20vh, 220px) max(24px, calc((100vw - 1320px) / 2)) 72px;
 }
 [data-ouranos-banner].configure-heading {
+  width: 100%;
+  max-width: none;
   min-height: clamp(500px, 70svh, 760px);
   align-content: center;
   padding: clamp(150px, 19vh, 220px) max(24px, calc((100vw - 1320px) / 2)) 72px;
@@ -130,6 +132,9 @@
   align-content: center;
 }
 [data-ouranos-banner].customizer-hero {
+  width: 100vw;
+  margin-left: calc(50% - 50vw);
+  margin-top: calc(-1 * clamp(28px, 5vw, 76px));
   min-height: clamp(560px, 78svh, 820px);
   margin: 0 0 clamp(34px, 5vw, 68px);
   border: 0;
