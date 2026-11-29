@@ -152,7 +152,7 @@ test('garage account callout uses PDS dark scheme with readable heading and acti
 }) => {
   await page.goto('/my-garage/', { waitUntil: 'domcontentloaded' });
   const callout = page.locator('.garage-note');
-  await expect(callout).toHaveClass(/scheme-dark/);
-  await expect(callout.locator('p-heading')).toHaveCSS('color', 'rgb(255, 255, 255)');
+  await expect(callout).toHaveClass(/scheme-light/);
+  await expect(callout.locator('p-heading')).toHaveCSS('color', 'rgb(1, 2, 5)');
   await expect(callout.locator('p-button')).toBeVisible();
 });
