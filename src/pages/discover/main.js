@@ -111,7 +111,7 @@ superSearchSubmit?.addEventListener('click', () => {
   const term = finderKeyword?.value.trim() || '';
   if (!term) return;
   const productUrl = validateProductUrl(term);
-  if (/^https?:\\/\\//i.test(term)) {
+  if (/^https?:\/\//i.test(term)) {
     setSearchMode('url');
     urlInput.value = term;
     if (!productUrl) {
@@ -490,7 +490,7 @@ const vehicleMarkets = [
 ];
 const vehicleList = (value) => Array.isArray(value) ? value : Array.isArray(value?.data) ? value.data : Array.isArray(value?.results) ? value.results : [];
 const vehicleLabel = (item) => typeof item === 'string' ? item : item?.name || item?.title || item?.label || item?.slug || item?.code || '';
-const vehicleSlug = (item) => typeof item === 'string' ? item.toLowerCase().replace(/\\s+/g, '-') : item?.slug || item?.id || item?.code || vehicleLabel(item).toLowerCase().replace(/\\s+/g, '-');
+const vehicleSlug = (item) => typeof item === 'string' ? item.toLowerCase().replace(/\s+/g, '-') : item?.slug || item?.id || item?.code || vehicleLabel(item).toLowerCase().replace(/\s+/g, '-');
 const vehicleFirst = (...values) => values.find((value) => value !== undefined && value !== null && value !== '') ?? '';
 const vehicleNumber = (...values) => {
   for (const value of values) {
@@ -553,7 +553,7 @@ function selectedVehicleValue(element, event) {
 function formatVehicleRim(rim) {
   const source = rim?.rim || rim?.wheel || rim || {};
   const size = vehicleFirst(source.size, source.title, source.oem_rim, '');
-  const match = String(size).match(/([\\d.]+)\\s*J?\\s*[x×]\\s*([\\d.]+)(?:\\s*ET\\s*(-?[\\d.]+))?/i);
+  const match = String(size).match(/([\d.]+)\s*J?\s*[x×]\s*([\d.]+)(?:\s*ET\s*(-?[\d.]+))?/i);
   return {
     width: vehicleNumber(source.width, source.rim_width, match?.[1]),
     diameter: vehicleNumber(source.diameter, source.rim_diameter, match?.[2]),
@@ -756,8 +756,8 @@ vehicleYear.addEventListener('change', (event) => { selectedVehicleValue(vehicle
 vehicleModification.addEventListener('change', (event) => { selectedVehicleValue(vehicleModification, event); loadVehicleSpecifications(); });
 
 function normalisePcd(value) {
-  const match = String(value || '').toLowerCase().replace(/[\\s×]/g, '').match(/^(\\d+)x([\\d.]+)$/);
-  return match ? match[1] + 'x' + Number(match[2]).toFixed(1).replace(/\\.0$/, '') : '';
+  const match = String(value || '').toLowerCase().replace(/[\s×]/g, '').match(/^(\d+)x([\d.]+)$/);
+  return match ? match[1] + 'x' + Number(match[2]).toFixed(1).replace(/\.0$/, '') : '';
 }
 function productSpecPcd(spec) {
   if (spec.pcd_holes && spec.pcd_mm) return normalisePcd(spec.pcd_holes + 'x' + spec.pcd_mm);
