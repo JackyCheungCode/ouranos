@@ -156,7 +156,7 @@ test('Discover vehicle mode retrieves Wheel-Size configurations and searches OUR
       body: JSON.stringify(responses[path] || { data: [] }),
     });
   });
-  await page.route('**/api/products?*', async (route) => {
+  await page.route('**/api/products**', async (route) => {
     await route.fulfill({
       status: 200,
       contentType: 'application/json',
@@ -262,21 +262,22 @@ test('Discover Wheels keyword search and pagination work with multidimensional f
   await page.goto('/discover/', { waitUntil: 'domcontentloaded' });
   const cards = page.locator('#finder-results .discover-finder-card');
   await expect(cards).toHaveCount(40);
-  await expect(page.locator('.product-pagination')).toBeVisible();
+  const wheelPagination = page.getByRole('navigation', { name: 'Wheel search results pagination' });
+  await expect(wheelPagination).toBeVisible();
   await expect(page.locator('#finder-results article:not([hidden])')).toHaveCount(12);
-  await expect(page.locator('.product-pagination__status')).toContainText('Page 1 of 4');
+  await expect(wheelPagination.locator('.product-pagination__status')).toContainText('Page 1 of 4');
   await page
     .locator('.product-pagination p-button')
     .last()
     .evaluate((el: HTMLElement) => el.click());
-  await expect(page.locator('.product-pagination__status')).toContainText('Page 2 of 4');
+  await expect(wheelPagination.locator('.product-pagination__status')).toContainText('Page 2 of 4');
   await page.locator('#finder-keyword').evaluate((el: HTMLInputElement) => {
     el.value = 'RI-D';
     el.dispatchEvent(new Event('input', { bubbles: true }));
   });
   await expect(cards).toHaveCount(1);
   await expect(cards.first()).toContainText('RI-D');
-  await expect(page.locator('.product-pagination')).toBeHidden();
+  await expect(wheelPagination).toBeHidden();
 });
 
 test('Discover Wheels super search is responsive without horizontal overflow', async ({ page }) => {
@@ -309,5 +310,5 @@ test('super search submits keywords through the unified search control and expos
     el.dispatchEvent(new Event('input', { bubbles: true }));
   });
   await page.locator('#super-search-submit').click();
-  await expect(page.locator('.product-pagination__pages p-button')).toHaveCount(4);
+  await expect(page.getByRole('navigation', { name: 'Wheel search results pagination' }).locator('.product-pagination__pages p-button')).toHaveCount(4);
 });
