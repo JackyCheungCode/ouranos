@@ -109,7 +109,7 @@ test('privacy request form submits its PDS form data and displays the receipt re
     ) as HTMLElement & { checked: boolean };
     acknowledgement.checked = true;
   });
-  await page.locator('p-button[type="submit"]').click();
+  await page.locator('form[data-privacy-request-form] p-button[type="submit"]').click();
   await expect(page.locator('[data-form-status]')).toContainText('Your request has been received.');
   await expect(page.locator('[data-form-status]')).toContainText('PR-TEST1234');
 });
