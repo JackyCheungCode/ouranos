@@ -43,7 +43,7 @@ function canonicalParams(raw: unknown): Record<string, string> {
   const input = raw as Record<string, unknown>;
   const output: Record<string, string> = {};
   for (const key of Object.keys(input).sort()) {
-    if (!ALLOWED_PARAMS.has(key)) throw new Error('UNSUPPORTED_CATALOG_PARAM');
+    if (!ALLOWED_PARAMS.has(key)) throw new Error('INVALID_CATALOG_PARAM');
     const value = input[key];
     if (typeof value !== 'string' && typeof value !== 'number') {
       throw new Error('INVALID_CATALOG_PARAM_VALUE');
@@ -62,7 +62,7 @@ function canonicalParams(raw: unknown): Record<string, string> {
 }
 
 function validateRequest(endpoint: string, params: Record<string, string>) {
-  if (!CATALOG_ENDPOINTS.has(endpoint)) throw new Error('UNSUPPORTED_CATALOG_ENDPOINT');
+  if (!CATALOG_ENDPOINTS.has(endpoint)) throw new Error('INVALID_CATALOG_ENDPOINT');
   if (['models', 'years', 'generations', 'modifications'].includes(endpoint) && !params.make) {
     throw new Error('MAKE_REQUIRED');
   }
