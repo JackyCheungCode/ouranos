@@ -41,8 +41,11 @@ test('guest can save multiple vehicles and set an active vehicle without signing
   await expect(page.locator('#garage-make')).toBeEnabled();
 
   await choose(page, '#garage-make', 'porsche');
+  await expect(page.locator('#garage-model')).toBeEnabled();
   await choose(page, '#garage-model', '911');
+  await expect(page.locator('#garage-year')).toBeEnabled();
   await choose(page, '#garage-year', '2025');
+  await expect(page.locator('#garage-modification')).toBeEnabled();
   await choose(page, '#garage-modification', 'carrera-gts');
   await page.locator('#garage-add-button').click();
 
