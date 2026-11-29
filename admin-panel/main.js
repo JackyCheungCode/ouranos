@@ -143,6 +143,11 @@ async function loadMetrics() {
   }));
   for (const [key, value] of results) $('#metric-' + key).textContent = String(value);
 }
+function syncProductTypeFields(type) {
+  $('[data-product-type]').forEach((field) => {
+    field.hidden = field.dataset.productType !== type;
+  });
+}
 function setField(name, value) {
   const field = productForm.elements.namedItem(name);
   if (field) field.value = value == null ? '' : String(value);
@@ -245,6 +250,7 @@ function openCreate() {
   setField('minimum_order_qty', 4);
   setField('stock_status', 'made_to_order');
   setField('stock_quantity', 0);
+  syncProductTypeFields('forged');
   $('#spec-rows').replaceChildren();
   addSpecRow();
   $('#existing-media').replaceChildren();
@@ -262,6 +268,7 @@ async function editProduct(id) {
         try { setField('customization', JSON.parse(value).join(', ')); } catch { setField('customization', ''); }
       } else setField(key, value);
     }
+    syncProductTypeFields(String(data.product.product_type || 'forged'));
     $('#spec-rows').replaceChildren();
     (data.specs.length ? data.specs : [{}]).forEach(addSpecRow);
     renderMedia(data.media);
@@ -335,6 +342,7 @@ productForm.elements.namedItem('product_type').addEventListener('change', (event
   const cast = event.target.value === 'cast';
   setField('minimum_order_qty', cast ? 100 : 4);
   setField('stock_status', cast ? 'out_of_stock' : 'made_to_order');
+  syncProductTypeFields(cast ? 'cast' : 'forged');
 });
 $('#refresh-products').addEventListener('click', loadProducts);
 $('#page-prev').addEventListener('click', () => { state.page = Math.max(1, state.page - 1); loadProducts(); });
