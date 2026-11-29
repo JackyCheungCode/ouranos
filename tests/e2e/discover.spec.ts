@@ -130,6 +130,8 @@ test('Discover Wheels filters forged and cast references across multiple dimensi
     el.dispatchEvent(new Event('change', { bubbles: true }));
   });
   await expect(page.locator('#finder-results .discover-finder-card')).toHaveCount(20);
+  await expect(page.locator('#finder-diameter-filter')).toBeHidden();
+  await expect(page.locator('#finder-forged-note')).toBeVisible();
   await page.locator('#finder-design').evaluate((el: HTMLSelectElement) => {
     el.value = 'Five-Spoke';
     el.dispatchEvent(new Event('change', { bubbles: true }));
@@ -142,12 +144,24 @@ test('Discover Wheels filters forged and cast references across multiple dimensi
     el.value = 'cast';
     el.dispatchEvent(new Event('change', { bubbles: true }));
   });
+  await expect(page.locator('#finder-diameter-filter')).toBeVisible();
+  await expect(page.locator('#finder-forged-note')).toBeHidden();
   await page.locator('#finder-diameter').evaluate((el: HTMLSelectElement) => {
     el.value = '20';
     el.dispatchEvent(new Event('change', { bubbles: true }));
   });
   await expect(page.locator('#finder-results .discover-finder-card')).toHaveCount(2);
   await expect(page.locator('#finder-results a').first()).toHaveAttribute('href', /type=cast/);
+});
+
+test('Discover diameter filtering never excludes forged designs when all wheel types are shown', async ({ page }) => {
+  await page.goto('/discover/', { waitUntil: 'domcontentloaded' });
+  await page.locator('#finder-diameter').evaluate((el: HTMLSelectElement) => {
+    el.value = '20';
+    el.dispatchEvent(new Event('change', { bubbles: true }));
+  });
+  await expect(page.locator('#finder-results .discover-finder-card')).toHaveCount(22);
+  await expect(page.locator('#finder-results .discover-finder-card').filter({ hasText: 'FORGED REFERENCE' })).toHaveCount(20);
 });
 
 test('Discover Wheels keyword search and pagination work with multidimensional filters', async ({
