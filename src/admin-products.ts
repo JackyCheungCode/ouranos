@@ -174,6 +174,7 @@ async function createProduct(env: AdminEnv, body: Record<string, unknown>, email
     .bind(id, product.slug, product.product_name, product.summary, product.description, product.publication_status, product.sort_order, product.product_type, product.model, product.design, product.construction, product.material, product.manufacturing_method, product.minimum_order_qty, product.stock_status, product.stock_quantity, product.finish, product.customization_json).run();
   try {
     await saveSpecs(env, id, specs);
+    if (product.publication_status === 'published') await env.DB.prepare("UPDATE wheel_specs SET record_status = 'active' WHERE product_id = ?").bind(id).run();
     await audit(env, email, 'product.created', id, { product_type: product.product_type, slug: product.slug });
   } catch (error) {
     await env.DB.prepare('DELETE FROM products WHERE id = ?').bind(id).run().catch(() => undefined);
@@ -216,11 +217,15 @@ async function updateProduct(id: string, body: Record<string, unknown>, env: Adm
   await env.DB.prepare('UPDATE products SET slug = ?, product_name = ?, summary = ?, description = ?, publication_status = ?, sort_order = ?, product_type = ?, model = ?, design = ?, construction = ?, material = ?, manufacturing_method = ?, minimum_order_qty = ?, stock_status = ?, stock_quantity = ?, finish = ?, customization_json = ?, updated_at = CURRENT_TIMESTAMP WHERE id = ?')
     .bind(product.slug, product.product_name, product.summary, product.description, product.publication_status, product.sort_order, product.product_type, product.model, product.design, product.construction, product.material, product.manufacturing_method, product.minimum_order_qty, product.stock_status, product.stock_quantity, product.finish, product.customization_json, id).run();
   await saveSpecs(env, id, specs);
+  const mediaStatus = product.publication_status === 'published' ? 'published' : product.publication_status;
+  const specStatus = product.publication_status === 'published' ? 'active' : product.publication_status === 'archived' ? 'archived' : 'draft';
+  await env.DB.prepare('UPDATE product_media SET publication_status = ? WHERE product_id = ?').bind(mediaStatus, id).run();
+  await env.DB.prepare('UPDATE wheel_specs SET record_status = ? WHERE product_id = ?').bind(specStatus, id).run();
   await audit(env, email, 'product.updated', id, { product_type: product.product_type, slug: product.slug });
   return json({ ok: true, id });
 }
 async function uploadMedia(request: Request, productId: string, env: AdminEnv, email: string) {
-  const product = await env.DB.prepare('SELECT id FROM products WHERE id = ?').bind(productId).first();
+  const product = await env.DB.prepare('SELECT id, publication_status FROM products WHERE id = ?').bind(productId).first<{ id: string; publication_status: string }>();
   if (!product) return json({ error: 'PRODUCT_NOT_FOUND' }, 404);
   let form: FormData;
   try { form = await request.formData(); } catch { return json({ error: 'INVALID_MULTIPART' }, 400); }
@@ -237,7 +242,7 @@ async function uploadMedia(request: Request, productId: string, env: AdminEnv, e
   try {
     await env.MODELS_BUCKET.put(key, bytes, { httpMetadata: { contentType: file.type } });
     await env.DB.prepare('INSERT INTO product_media (id, product_id, object_key, alt_text, media_role, sort_order, publication_status) VALUES (?, ?, ?, ?, ?, ?, ?)')
-      .bind(id, productId, key, text(form.get('alt_text'), 300) || file.name.slice(0, 250), role, Math.max(0, Number(form.get('sort_order')) || 0), 'draft').run();
+      .bind(id, productId, key, text(form.get('alt_text'), 300) || file.name.slice(0, 250), role, Math.max(0, Number(form.get('sort_order')) || 0), product.publication_status === 'published' ? 'published' : 'draft').run();
     await audit(env, email, 'media.uploaded', productId, { media_id: id, object_key: key, media_role: role });
     return json({ ok: true, media: { id, object_key: key, media_role: role, alt_text: text(form.get('alt_text'), 300), url: '/api/admin/media/' + id + '/file' } }, 201);
   } catch {
@@ -294,6 +299,8 @@ export async function adminProductsRequest(request: Request, env: AdminEnv): Pro
     if (productId && request.method === 'PUT') return updateProduct(productId[1], await request.json() as Record<string, unknown>, env, auth.email);
     if (productId && request.method === 'DELETE') {
       const result = await env.DB.prepare("UPDATE products SET publication_status = 'archived', updated_at = CURRENT_TIMESTAMP WHERE id = ?").bind(productId[1]).run();
+      await env.DB.prepare("UPDATE product_media SET publication_status = 'archived' WHERE product_id = ?").bind(productId[1]).run();
+      await env.DB.prepare("UPDATE wheel_specs SET record_status = 'archived' WHERE product_id = ?").bind(productId[1]).run();
       await audit(env, auth.email, 'product.archived', productId[1], {});
       return json({ ok: true, changes: result.success });
     }
