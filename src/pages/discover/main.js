@@ -458,6 +458,391 @@ imageSubmit.addEventListener('click', async () => {
   }
 });
 
+
+/* Vehicle search: retrieve factory wheel packages and compare them with published OURANOS variants. */
+const vehicleState = {
+  market: 'usdm', makes: [], models: [], years: [], modifications: [],
+  configurations: [], selectedConfiguration: null, initialised: false,
+};
+const vehicleMarket = document.querySelector('#vehicle-market');
+const vehicleMake = document.querySelector('#vehicle-make');
+const vehicleModel = document.querySelector('#vehicle-model');
+const vehicleYear = document.querySelector('#vehicle-year');
+const vehicleModification = document.querySelector('#vehicle-modification');
+const vehicleStatus = document.querySelector('#vehicle-fitment-status');
+const vehicleEmpty = document.querySelector('#vehicle-fitment-empty');
+const vehicleTableWrap = document.querySelector('#vehicle-spec-table-wrap');
+const vehicleRows = document.querySelector('#vehicle-spec-rows');
+const vehicleSearchButton = document.querySelector('#vehicle-search-products');
+const vehicleResults = document.querySelector('#vehicle-catalog-results');
+const vehicleCatalogGrid = document.querySelector('#vehicle-catalog-grid');
+const vehicleCatalogEmpty = document.querySelector('#vehicle-catalog-empty');
+const vehicleCatalogCount = document.querySelector('#vehicle-catalog-count');
+const vehiclePagination = attachProductPagination(vehicleCatalogGrid, { pageSize: 12, label: 'Vehicle-matched wheels' });
+
+const vehicleMarkets = [
+  ['USA+ (USDM)', 'usdm'], ['Canada (CDM)', 'cdm'], ['Mexico (MXNDM)', 'mxndm'],
+  ['Central & South America (LADM)', 'ladm'], ['Europe (EUDM)', 'eudm'],
+  ['Russia+ (RUS)', 'rus'], ['Japan (JDM)', 'jdm'], ['China (CHDM)', 'chdm'],
+  ['South Korea (SKDM)', 'skdm'], ['Southeast Asia (SAM)', 'sam'],
+  ['Middle East (MEDM)', 'medm'], ['North Africa (NADM)', 'nadm'],
+  ['South Africa (SADM)', 'sadm'], ['Oceania (AUDM)', 'audm'],
+];
+const vehicleList = (value) => Array.isArray(value) ? value : Array.isArray(value?.data) ? value.data : Array.isArray(value?.results) ? value.results : [];
+const vehicleLabel = (item) => typeof item === 'string' ? item : item?.name || item?.title || item?.label || item?.slug || item?.code || '';
+const vehicleSlug = (item) => typeof item === 'string' ? item.toLowerCase().replace(/\\s+/g, '-') : item?.slug || item?.id || item?.code || vehicleLabel(item).toLowerCase().replace(/\\s+/g, '-');
+const vehicleFirst = (...values) => values.find((value) => value !== undefined && value !== null && value !== '') ?? '';
+const vehicleNumber = (...values) => {
+  for (const value of values) {
+    if (value === undefined || value === null || value === '') continue;
+    const parsed = Number(value);
+    if (Number.isFinite(parsed)) return parsed;
+  }
+  return null;
+};
+function setVehicleStatus(message, stateName = '') {
+  vehicleStatus.textContent = message;
+  vehicleStatus.dataset.state = stateName;
+}
+async function vehicleApi(path, params = {}) {
+  const query = new URLSearchParams({ region: vehicleState.market, ...params });
+  const response = await fetch('/api/wheel-size/' + path + '?' + query.toString(), { headers: { accept: 'application/json' } });
+  const data = await response.json().catch(() => ({}));
+  if (!response.ok) {
+    const detail = data?.details ?? data?.message ?? data?.error ?? data;
+    throw new Error((typeof detail === 'string' ? detail : JSON.stringify(detail)) + ' (HTTP ' + response.status + ').');
+  }
+  return data;
+}
+async function setVehicleOptions(element, items, placeholder) {
+  await Promise.all(['p-select', 'p-select-option'].map((tag) => customElements.whenDefined(tag)));
+  const fragment = document.createDocumentFragment();
+  const empty = document.createElement('p-select-option');
+  empty.value = '';
+  empty.textContent = placeholder;
+  fragment.append(empty);
+  items.forEach((item) => {
+    const option = document.createElement('p-select-option');
+    option.value = String(vehicleSlug(item));
+    const logo = typeof item === 'object' ? vehicleFirst(item.logo, item.logo_url, item.image, item.image_url, item.icon) : '';
+    if (logo && /^https:\/\//i.test(String(logo))) {
+      const image = document.createElement('img');
+      image.src = String(logo);
+      image.alt = '';
+      image.loading = 'lazy';
+      image.className = 'discover-vehicle-make-logo';
+      image.referrerPolicy = 'no-referrer';
+      option.append(image);
+    }
+    option.append(document.createTextNode(vehicleLabel(item)));
+    fragment.append(option);
+  });
+  element.replaceChildren(fragment);
+  element.value = '';
+  element.setAttribute('value', '');
+}
+async function resetVehicleSelect(element, placeholder) {
+  await setVehicleOptions(element, [], placeholder);
+  setPdsDisabled(element, true);
+}
+function selectedVehicleValue(element, event) {
+  const value = String(event?.detail?.value ?? event?.target?.value ?? element.value ?? '');
+  element.value = value;
+  return value;
+}
+function formatVehicleRim(rim) {
+  const source = rim?.rim || rim?.wheel || rim || {};
+  const size = vehicleFirst(source.size, source.title, source.oem_rim, '');
+  const match = String(size).match(/([\\d.]+)\\s*J?\\s*[x×]\\s*([\\d.]+)(?:\\s*ET\\s*(-?[\\d.]+))?/i);
+  return {
+    width: vehicleNumber(source.width, source.rim_width, match?.[1]),
+    diameter: vehicleNumber(source.diameter, source.rim_diameter, match?.[2]),
+    offset: vehicleNumber(source.offset, source.rim_offset, source.et, match?.[3]),
+  };
+}
+function vehicleAxle(record, name) {
+  const wheel = record?.[name] || record?.[name + '_wheel'] || record?.[name + 'Wheel'] || {};
+  const rim = formatVehicleRim(wheel);
+  const technical = record?.technical || record?.specifications || {};
+  return {
+    ...rim,
+    pcd: vehicleFirst(wheel.bolt_pattern, wheel.pcd, technical.bolt_pattern, technical.pcd, record?.bolt_pattern, record?.pcd),
+    bore: vehicleNumber(wheel.centre_bore, wheel.center_bore, wheel.cb, technical.centre_bore, technical.center_bore, technical.cb, record?.centre_bore, record?.center_bore, record?.cb),
+  };
+}
+function parseVehicleConfigurations(records) {
+  return records.flatMap((record) => {
+    const wheels = record?.wheels || record?.fitments || record?.rims || [];
+    const packages = Array.isArray(wheels) && wheels.length ? wheels : [record];
+    return packages.map((item) => {
+      const front = vehicleAxle(item, 'front');
+      const rearSource = item?.rear || item?.rear_wheel || item?.rearWheel || record?.rear || record?.rear_wheel;
+      const rear = rearSource ? vehicleAxle(item, 'rear') : { ...front };
+      const technical = record?.technical || item?.technical || {};
+      const pcd = vehicleFirst(technical.bolt_pattern, technical.pcd, record?.bolt_pattern, record?.pcd);
+      const bore = vehicleNumber(technical.centre_bore, technical.center_bore, technical.cb, record?.centre_bore, record?.center_bore, record?.cb);
+      for (const axle of [front, rear]) {
+        if (!axle.pcd) axle.pcd = pcd;
+        if (axle.bore === null) axle.bore = bore;
+      }
+      if (!front.diameter && !front.width && !rear.diameter && !rear.width) return null;
+      return {
+        type: record?.is_oe || /oe|oem|original|factory/i.test(String(vehicleFirst(item?.type, record?.type, ''))) ? 'ORIGINAL' : 'ALTERNATIVE',
+        front, rear,
+      };
+    }).filter(Boolean);
+  });
+}
+const vehicleRimText = (spec) => [spec.width !== null ? spec.width + 'J' : '', spec.diameter !== null ? '×' + spec.diameter : '', spec.offset !== null ? 'ET' + spec.offset : ''].filter(Boolean).join(' ') || '—';
+function renderVehicleConfigurations(records) {
+  vehicleState.configurations = parseVehicleConfigurations(records);
+  vehicleState.selectedConfiguration = null;
+  vehicleRows.replaceChildren();
+  vehicleSearchButton.disabled = true;
+  vehicleSearchButton.setAttribute('disabled', '');
+  vehicleResults.hidden = true;
+  vehicleCatalogGrid.replaceChildren();
+  vehiclePagination.refresh({ resetPage: true });
+  document.querySelector('#vehicle-selected-summary').textContent = 'Select a configuration row to continue.';
+  document.querySelector('#vehicle-spec-count').textContent = vehicleState.configurations.length + ' CONFIGURATIONS';
+  vehicleTableWrap.hidden = !vehicleState.configurations.length;
+  vehicleEmpty.hidden = !!vehicleState.configurations.length;
+  if (!vehicleState.configurations.length) {
+    vehicleEmpty.textContent = 'No factory wheel specifications were returned for this vehicle configuration.';
+    return;
+  }
+  vehicleState.configurations.forEach((configuration, index) => {
+    const row = document.createElement('tr');
+    const values = [
+      configuration.type,
+      vehicleRimText(configuration.front),
+      vehicleRimText(configuration.rear),
+      vehicleFirst(configuration.front.pcd, configuration.rear.pcd, '—'),
+      vehicleFirst(configuration.front.bore, configuration.rear.bore, '—'),
+    ];
+    values.forEach((value) => {
+      const cell = document.createElement('td');
+      cell.textContent = String(value);
+      row.append(cell);
+    });
+    const actionCell = document.createElement('td');
+    const select = document.createElement('button');
+    select.type = 'button';
+    select.className = 'discover-vehicle-select-row';
+    select.textContent = 'Select';
+    select.setAttribute('aria-label', 'Select wheel configuration ' + (index + 1));
+    select.addEventListener('click', () => {
+      vehicleState.selectedConfiguration = configuration;
+      vehicleRows.querySelectorAll('tr').forEach((item) => item.classList.remove('is-selected'));
+      vehicleRows.querySelectorAll('.discover-vehicle-select-row').forEach((button) => {
+        button.textContent = 'Select';
+        button.setAttribute('aria-pressed', 'false');
+      });
+      row.classList.add('is-selected');
+      select.textContent = 'Selected';
+      select.setAttribute('aria-pressed', 'true');
+      const frontText = vehicleRimText(configuration.front);
+      const rearText = vehicleRimText(configuration.rear);
+      document.querySelector('#vehicle-selected-summary').textContent = 'Selected · Front ' + frontText + ' · Rear ' + rearText + ' · PCD ' + vehicleFirst(configuration.front.pcd, configuration.rear.pcd, '—');
+      vehicleSearchButton.disabled = false;
+      vehicleSearchButton.removeAttribute('disabled');
+      vehicleResults.hidden = true;
+    });
+    actionCell.append(select);
+    row.append(actionCell);
+    vehicleRows.append(row);
+  });
+}
+async function loadVehicleMakes() {
+  setVehicleStatus('LOADING MANUFACTURERS');
+  setPdsDisabled(vehicleMake, true);
+  try {
+    vehicleState.makes = vehicleList(await vehicleApi('makes'));
+    await setVehicleOptions(vehicleMake, vehicleState.makes, 'Select manufacturer');
+    setPdsDisabled(vehicleMake, false);
+    setVehicleStatus('SELECT A MANUFACTURER', 'success');
+  } catch (error) {
+    setVehicleStatus('MANUFACTURER LOOKUP UNAVAILABLE', 'error');
+    vehicleEmpty.hidden = false;
+    vehicleEmpty.textContent = 'Vehicle catalogue could not return manufacturers. ' + error.message;
+  }
+}
+async function loadVehicleModels() {
+  const make = vehicleMake.value;
+  await Promise.all([resetVehicleSelect(vehicleModel, 'Select model'), resetVehicleSelect(vehicleYear, 'Select year'), resetVehicleSelect(vehicleModification, 'Select modification')]);
+  vehicleTableWrap.hidden = true;
+  vehicleEmpty.hidden = true;
+  if (!make) return;
+  setVehicleStatus('LOADING MODELS');
+  try {
+    vehicleState.models = vehicleList(await vehicleApi('models', { make }));
+    await setVehicleOptions(vehicleModel, vehicleState.models, 'Select model');
+    setPdsDisabled(vehicleModel, false);
+    setVehicleStatus('SELECT A MODEL', 'success');
+  } catch (error) { setVehicleStatus('MODEL LOOKUP UNAVAILABLE', 'error'); vehicleEmpty.hidden = false; vehicleEmpty.textContent = error.message; }
+}
+async function loadVehicleYears() {
+  const make = vehicleMake.value, model = vehicleModel.value;
+  await Promise.all([resetVehicleSelect(vehicleYear, 'Select year'), resetVehicleSelect(vehicleModification, 'Select modification')]);
+  vehicleTableWrap.hidden = true;
+  if (!make || !model) return;
+  setVehicleStatus('LOADING MODEL YEARS');
+  try {
+    vehicleState.years = vehicleList(await vehicleApi('years', { make, model }));
+    await setVehicleOptions(vehicleYear, vehicleState.years, 'Select model year');
+    setPdsDisabled(vehicleYear, false);
+    setVehicleStatus('SELECT A MODEL YEAR', 'success');
+  } catch (error) { setVehicleStatus('YEAR LOOKUP UNAVAILABLE', 'error'); vehicleEmpty.hidden = false; vehicleEmpty.textContent = error.message; }
+}
+async function loadVehicleModifications() {
+  const make = vehicleMake.value, model = vehicleModel.value, year = vehicleYear.value;
+  await resetVehicleSelect(vehicleModification, 'Select modification');
+  vehicleTableWrap.hidden = true;
+  if (!make || !model || !year) return;
+  setVehicleStatus('LOADING GENERATIONS & MODIFICATIONS');
+  try {
+    vehicleState.modifications = vehicleList(await vehicleApi('modifications', { make, model, year }));
+    await setVehicleOptions(vehicleModification, vehicleState.modifications, 'Select exact modification');
+    setPdsDisabled(vehicleModification, false);
+    setVehicleStatus('SELECT EXACT VEHICLE MODIFICATION', 'success');
+  } catch (error) { setVehicleStatus('MODIFICATION LOOKUP UNAVAILABLE', 'error'); vehicleEmpty.hidden = false; vehicleEmpty.textContent = error.message; }
+}
+async function loadVehicleSpecifications() {
+  const make = vehicleMake.value, model = vehicleModel.value, year = vehicleYear.value, modification = vehicleModification.value;
+  if (!make || !model || !year || !modification) return;
+  setVehicleStatus('RETRIEVING FACTORY WHEEL SPECIFICATIONS');
+  vehicleTableWrap.hidden = true;
+  vehicleEmpty.hidden = false;
+  vehicleEmpty.textContent = 'Retrieving factory wheel specifications…';
+  try {
+    const data = await vehicleApi('search/by_model', { make, model, year, modification });
+    renderVehicleConfigurations(vehicleList(data));
+    const names = [
+      vehicleLabel(vehicleState.years.find((item) => String(vehicleSlug(item)) === year) || year),
+      vehicleLabel(vehicleState.makes.find((item) => String(vehicleSlug(item)) === make) || make),
+      vehicleLabel(vehicleState.models.find((item) => String(vehicleSlug(item)) === model) || model),
+      vehicleLabel(vehicleState.modifications.find((item) => String(vehicleSlug(item)) === modification) || modification),
+    ];
+    document.querySelector('#vehicle-title').textContent = names.filter(Boolean).join(' ');
+    setVehicleStatus(vehicleState.configurations.length ? 'FACTORY DATA RETRIEVED' : 'NO FACTORY DATA FOUND', vehicleState.configurations.length ? 'success' : 'error');
+  } catch (error) {
+    setVehicleStatus('FACTORY DATA UNAVAILABLE', 'error');
+    vehicleEmpty.hidden = false;
+    vehicleEmpty.textContent = error.message + ' No fitment conclusion has been made.';
+  }
+}
+async function initialiseVehicleSearch() {
+  if (vehicleState.initialised) return;
+  vehicleState.initialised = true;
+  await setVehicleOptions(vehicleMarket, vehicleMarkets.map(([name, value]) => ({ name, slug: value })), 'Select market');
+  vehicleMarket.value = vehicleState.market;
+  vehicleMarket.setAttribute('value', vehicleState.market);
+  setPdsDisabled(vehicleMarket, false);
+  await loadVehicleMakes();
+}
+vehicleMarket.addEventListener('change', async (event) => {
+  const market = selectedVehicleValue(vehicleMarket, event).toLowerCase();
+  if (!vehicleMarkets.some((item) => item[1] === market)) return;
+  vehicleState.market = market;
+  vehicleState.makes = [];
+  await resetVehicleSelect(vehicleMake, 'Select manufacturer');
+  await Promise.all([resetVehicleSelect(vehicleModel, 'Select model'), resetVehicleSelect(vehicleYear, 'Select year'), resetVehicleSelect(vehicleModification, 'Select modification')]);
+  vehicleTableWrap.hidden = true;
+  await loadVehicleMakes();
+});
+vehicleMake.addEventListener('change', (event) => { selectedVehicleValue(vehicleMake, event); loadVehicleModels(); });
+vehicleModel.addEventListener('change', (event) => { selectedVehicleValue(vehicleModel, event); loadVehicleYears(); });
+vehicleYear.addEventListener('change', (event) => { selectedVehicleValue(vehicleYear, event); loadVehicleModifications(); });
+vehicleModification.addEventListener('change', (event) => { selectedVehicleValue(vehicleModification, event); loadVehicleSpecifications(); });
+
+function normalisePcd(value) {
+  const match = String(value || '').toLowerCase().replace(/[\\s×]/g, '').match(/^(\\d+)x([\\d.]+)$/);
+  return match ? match[1] + 'x' + Number(match[2]).toFixed(1).replace(/\\.0$/, '') : '';
+}
+function productSpecPcd(spec) {
+  if (spec.pcd_holes && spec.pcd_mm) return normalisePcd(spec.pcd_holes + 'x' + spec.pcd_mm);
+  return normalisePcd(spec.pcd || spec.bolt_pattern || '');
+}
+function numericEqual(a, b, tolerance = 0.1) {
+  return Number.isFinite(Number(a)) && Number.isFinite(Number(b)) && Math.abs(Number(a) - Number(b)) <= tolerance;
+}
+function sameVehicleAxle(front, rear) {
+  return numericEqual(front.width, rear.width) && numericEqual(front.diameter, rear.diameter)
+    && numericEqual(front.offset, rear.offset, 0.5)
+    && normalisePcd(front.pcd) === normalisePcd(rear.pcd);
+}
+function productSpecMatches(spec, requested) {
+  if (!numericEqual(spec.diameter_in, requested.diameter) || !numericEqual(spec.width_in, requested.width)) return false;
+  const requestedPcd = normalisePcd(requested.pcd);
+  if (requestedPcd && productSpecPcd(spec) !== requestedPcd) return false;
+  if (requested.offset !== null && requested.offset !== undefined && spec.offset_mm !== null && spec.offset_mm !== undefined) {
+    if (Math.abs(Number(spec.offset_mm) - Number(requested.offset)) > 5) return false;
+  } else if (requested.offset !== null && requested.offset !== undefined) return false;
+  if (requested.bore !== null && requested.bore !== undefined && spec.center_bore_mm !== null && spec.center_bore_mm !== undefined) {
+    if (Number(spec.center_bore_mm) + 0.1 < Number(requested.bore)) return false;
+  }
+  return true;
+}
+function productMatchesVehicleConfiguration(product, configuration) {
+  const specs = Array.isArray(product.specs) ? product.specs : [];
+  if (!specs.length) return false;
+  const sameAxle = sameVehicleAxle(configuration.front, configuration.rear);
+  const frontMatch = specs.some((spec) => {
+    const position = String(spec.axle_position || 'staggered').toLowerCase();
+    return (sameAxle || position === 'front' || position === 'staggered') && productSpecMatches(spec, configuration.front);
+  });
+  if (!frontMatch) return false;
+  if (sameAxle) return true;
+  return specs.some((spec) => String(spec.axle_position || '').toLowerCase() === 'rear' && productSpecMatches(spec, configuration.rear));
+}
+async function loadPublishedProducts() {
+  const firstResponse = await fetch('/api/products?limit=100&page=1', { headers: { accept: 'application/json' }, cache: 'no-store' });
+  const firstData = await firstResponse.json().catch(() => ({}));
+  if (!firstResponse.ok) throw new Error(firstData.message || firstData.error || 'OURANOS catalogue is unavailable.');
+  const products = [...(Array.isArray(firstData.products) ? firstData.products : [])];
+  const pages = Math.min(20, Number(firstData.pagination?.pages || 1));
+  for (let page = 2; page <= pages; page++) {
+    const response = await fetch('/api/products?limit=100&page=' + page, { headers: { accept: 'application/json' }, cache: 'no-store' });
+    const data = await response.json().catch(() => ({}));
+    if (!response.ok) throw new Error(data.message || data.error || 'Unable to load the complete OURANOS catalogue.');
+    products.push(...(Array.isArray(data.products) ? data.products : []));
+  }
+  return products;
+}
+vehicleSearchButton.addEventListener('click', async () => {
+  const configuration = vehicleState.selectedConfiguration;
+  if (!configuration || vehicleSearchButton.disabled) return;
+  setPdsDisabled(vehicleSearchButton, true);
+  vehicleSearchButton.textContent = 'Searching catalogue…';
+  vehicleResults.hidden = false;
+  vehicleCatalogEmpty.hidden = true;
+  vehicleCatalogGrid.replaceChildren();
+  vehicleCatalogCount.textContent = 'Checking published OURANOS wheel specifications';
+  try {
+    const products = await loadPublishedProducts();
+    const matches = products.filter((product) => productMatchesVehicleConfiguration(product, configuration));
+    vehicleCatalogCount.textContent = matches.length + (matches.length === 1 ? ' matching product' : ' matching products');
+    vehicleCatalogEmpty.hidden = matches.length > 0;
+    if (!matches.length) vehicleCatalogEmpty.textContent = 'No published OURANOS wheel variant currently matches this complete specification in the catalogue. This is a catalogue data result, not a vehicle compatibility approval.';
+    vehicleCatalogGrid.innerHTML = matches.map((product) => {
+      const type = product.product_type || 'forged';
+      const route = '/wheel-product/?type=' + encodeURIComponent(type) + '&id=' + encodeURIComponent(product.id);
+      const image = product.image_url || '/images/wheel-placeholder.svg';
+      const specs = (product.specs || []).map((spec) => [spec.width_in ? spec.width_in + 'J' : '', spec.diameter_in ? '×' + spec.diameter_in : '', spec.offset_mm !== null && spec.offset_mm !== undefined ? 'ET' + spec.offset_mm : '', productSpecPcd(spec)].filter(Boolean).join(' · ')).filter(Boolean);
+      return '<article class="discover-finder-card"><a class="discover-finder-card__visual" href="' + route + '" aria-label="View ' + escapeFinder(product.product_name) + ' details"><img src="' + escapeFinder(image) + '" alt="' + escapeFinder(product.product_name) + ' wheel" loading="lazy" decoding="async"></a><div class="discover-finder-card__body"><span class="discover-finder-card__eyebrow">' + escapeFinder(String(type).toUpperCase()) + ' / OURANOS</span><h3>' + escapeFinder(product.product_name || product.model || 'OURANOS wheel') + '</h3><p class="discover-finder-card__meta">' + escapeFinder(specs.slice(0, 2).join(' | ')) + '</p><div class="discover-finder-card__actions"><p-button href="' + route + '" variant="primary">Discover</p-button></div></div></article>';
+    }).join('');
+    vehicleCatalogGrid.querySelectorAll('img').forEach((img) => img.addEventListener('error', () => { img.src = '/images/wheel-placeholder.svg'; }, { once: true }));
+    vehiclePagination.refresh({ resetPage: true });
+  } catch (error) {
+    vehicleCatalogEmpty.hidden = false;
+    vehicleCatalogEmpty.textContent = error instanceof Error ? error.message : 'OURANOS catalogue search failed.';
+    vehicleCatalogCount.textContent = 'CATALOGUE SEARCH UNAVAILABLE';
+  } finally {
+    vehicleSearchButton.textContent = 'Find matching OURANOS wheels';
+    setPdsDisabled(vehicleSearchButton, false);
+  }
+});
+
 const navDrilldown = document.getElementById('nav-drilldown');
 const navButton = document.getElementById('nav-button');
 if (navDrilldown && navButton) {
