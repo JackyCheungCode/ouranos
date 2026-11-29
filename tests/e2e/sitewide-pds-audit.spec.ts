@@ -68,6 +68,8 @@ test('Admin Panel uses the same PDS foundation without public marketing navigati
 test('Wheel Design Studio keeps a scoped dark PDS workspace and white shared header', async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto('/customize/', { waitUntil: 'domcontentloaded' });
+  await page.locator('#model-list .model-card').first().click();
+  await page.locator('#next-button').click();
   await expect(page.locator('body')).toHaveClass(/scheme-dark/);
   await expect(page.locator('.ouranos-header')).toHaveCount(1);
   await expect(page.locator('.ouranos-header p-button-pure#nav-button')).toHaveCSS('color', 'rgb(255, 255, 255)');
