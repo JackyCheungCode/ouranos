@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en" class="scheme-light bg-canvas">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Save and manage your vehicles for OURANOS wheel discovery and fitment reference.">
+  <title>OURANOS | My Vehicles</title>
+</head>
+<body class="scheme-light garage-page">
+  <!-- OURANOS:HEADER -->
+  <main class="garage-shell">
+    <section class="garage-hero">
+      <p-text size="xs" color="contrast-medium">OURANOS / VEHICLE GARAGE</p-text>
+      <p-heading tag="h1" size="2xl">Your vehicles.<br>Your fitment context.</p-heading>
+      <p-text size="lg" color="contrast-medium">Add more than one vehicle and switch your active vehicle whenever you explore OURANOS wheels. No account is required.</p-text>
+      <div class="garage-hero__status"><span class="garage-status-dot"></span><span id="garage-mode">GUEST GARAGE · SAVED ON THIS DEVICE</span></div>
+    </section>
+    <section class="garage-content">
+      <div class="garage-section-heading"><div><p-text size="xs" color="contrast-medium">01 / YOUR GARAGE</p-text><p-heading tag="h2" size="xl">Saved vehicles</p-heading></div><p-text id="garage-count" color="contrast-medium">0 vehicles</p-text></div>
+      <div id="garage-empty" class="garage-empty"><p-heading tag="h3" size="lg">No vehicles added yet.</p-heading><p-text color="contrast-medium">Select a vehicle below. Your active vehicle becomes the default context for wheel discovery on this device.</p-text></div>
+      <div id="garage-list" class="garage-list" aria-live="polite"></div>
+    </section>
+    <section class="garage-content garage-add">
+      <div class="garage-section-heading"><div><p-text size="xs" color="contrast-medium">02 / ADD A VEHICLE</p-text><p-heading tag="h2" size="xl">Select your exact vehicle.</p-heading></div></div>
+      <div class="garage-fields">
+        <div class="garage-field"><p-select id="garage-market" label="Vehicle market" value="usdm"><p-select-option value="usdm">United States (USDM)</p-select-option><p-select-option value="cdm">Canada (CDM)</p-select-option><p-select-option value="eudm">Europe (EUDM)</p-select-option><p-select-option value="jdm">Japan (JDM)</p-select-option><p-select-option value="chdm">China (CHDM)</p-select-option><p-select-option value="sam">Southeast Asia (SAM)</p-select-option><p-select-option value="audm">Oceania (AUDM)</p-select-option></p-select></div>
+        <div class="garage-field"><p-select id="garage-make" label="Manufacturer" disabled><p-select-option value="">Select manufacturer</p-select-option></p-select></div>
+        <div class="garage-field"><p-select id="garage-model" label="Model" disabled><p-select-option value="">Select model</p-select-option></p-select></div>
+        <div class="garage-field"><p-select id="garage-year" label="Model year" disabled><p-select-option value="">Select year</p-select-option></p-select></div>
+        <div class="garage-field garage-field--wide"><p-select id="garage-modification" label="Generation / modification" disabled><p-select-option value="">Select exact modification</p-select-option></p-select></div>
+      </div>
+      <div class="garage-form-actions"><p-button id="garage-add-button" variant="primary" disabled>Add vehicle to garage</p-button><p-text id="garage-status" size="sm" color="contrast-medium" role="status">Loading vehicle catalogue…</p-text></div>
+      <p-text size="xs" color="contrast-medium">Vehicle specifications are retrieved from Wheel-Size API. Catalogue data is a reference and does not constitute final wheel clearance or installation approval.</p-text>
+    </section>
+    <section class="garage-note"><div><p-text size="xs" color="inherit">03 / OPTIONAL ACCOUNT</p-text><p-heading tag="h2" size="lg">Keep your garage across devices.</p-heading><p-text color="inherit">You can use this garage without signing in. Email sign-in will allow your saved vehicles to follow you between devices once account email delivery is enabled.</p-text></div><p-button href="/account/" variant="secondary">Sign in / Create account</p-button></section>
+  </main>
+  <!-- OURANOS:FOOTER -->
+  <script type="module" src="/src/pages/my-garage/main.js"></script>
+</body>
+</html>
