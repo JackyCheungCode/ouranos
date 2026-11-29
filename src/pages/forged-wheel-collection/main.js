@@ -111,6 +111,7 @@ async function loadPublishedCatalogue() {
         option.textContent = value;
         control.append(option);
       });
+      control.value = '';
     };
     fillOptions(constructionFilter, constructions, 'All constructions');
     fillOptions(designFilter, designs, 'All designs');
