@@ -90,14 +90,12 @@ test('Wheel Design Studio keeps a scoped dark PDS workspace and white shared hea
   await expect(page.locator('p-select').first()).toHaveClass(/hydrated/);
 });
 
-test('hero and header videos respect reduced-motion preferences', async ({ page }) => {
+test('the shared hero video respects reduced-motion preferences without a duplicate header video', async ({
+  page,
+}) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.goto('/', { waitUntil: 'domcontentloaded' });
-  await expect
-    .poll(() =>
-      page.locator('.ouranos-header__video').evaluate((video: HTMLVideoElement) => video.paused),
-    )
-    .toBeTruthy();
+  await expect(page.locator('.ouranos-header__video')).toHaveCount(0);
   await expect
     .poll(() =>
       page.locator('.home-hero__video').evaluate((video: HTMLVideoElement) => video.paused),
