@@ -283,10 +283,12 @@ async function uploadSelectedImages(productId) {
   const role = $('#upload-role').value;
   $('#upload-status').textContent = 'Uploading ' + files.length + ' image(s) to Cloudflare R2…';
   let uploaded = 0;
-  for (const file of files) {
+  for (let index = 0; index < files.length; index++) {
+    const file = files[index];
     const form = new FormData();
     form.append('file', file);
-    form.append('role', role);
+    form.append('role', role === 'hero' && index > 0 ? 'gallery' : role);
+    form.append('sort_order', String(index));
     form.append('alt_text', file.name.replace(/\\.[^.]+$/, '').replace(/[-_]+/g, ' '));
     const result = await api('/api/admin/products/' + productId + '/media', { method: 'POST', body: form });
     if (result.ok) uploaded++;
