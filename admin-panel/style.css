@@ -107,7 +107,7 @@
   width: 100%;
   min-height: 2.8rem;
   border: 1px solid #bcbcbc;
-  border-radius: 2px;
+  border-radius: var(--ouranos-radius-xs, 2px);
   padding: 0.5rem;
   background: var(--ouranos-surface, #fff);
   color: var(--ouranos-text, #171717);
@@ -177,7 +177,7 @@
   align-items: center;
   padding: 0.25rem 0.5rem;
   border: 1px solid #c9c9c9;
-  border-radius: 2px;
+  border-radius: var(--ouranos-radius-xs, 2px);
   color: #404040;
   font-size: 0.7rem;
   text-transform: capitalize;
