@@ -6,8 +6,18 @@ test('Discover Wheels is served as a standalone PDS page', async ({ page }) => {
   await expect(page.locator('#discover-title')).toContainText('Discover Wheels');
   await expect(page.locator('#nav-drilldown')).toHaveCount(1);
   await expect(page.locator('#super-search-submit')).toBeVisible();
-  await expect(page.locator('#super-image-trigger')).toBeVisible();
   await expect(page.locator('#finder-keyword')).toBeVisible();
+  await expect(page.locator('[data-search-mode]')).toHaveCount(4);
+  await expect(page.locator('[data-search-mode="keyword"]')).toHaveAttribute('aria-pressed', 'true');
+  await expect(page.locator('#search-panel-keyword')).toBeVisible();
+  await expect(page.locator('#search-panel-url')).toBeHidden();
+  await page.locator('[data-search-mode="image"]').click();
+  await expect(page.locator('#super-image-trigger')).toBeVisible();
+  await page.locator('[data-search-mode="url"]').click();
+  await expect(page.locator('#product-url')).toBeVisible();
+  await expect(page.locator('#url-submit')).toBeVisible();
+  await page.locator('[data-search-mode="vehicle"]').click();
+  await expect(page.locator('#vehicle-market')).toBeVisible();
   await expect(page.locator('[data-method]')).toHaveCount(0);
 });
 
@@ -15,6 +25,7 @@ test('Discover Wheels image intake validates files and previews accepted images'
   page,
 }) => {
   await page.goto('/discover/', { waitUntil: 'domcontentloaded' });
+  await page.locator('[data-search-mode="image"]').click();
   await page.locator('#wheel-image').setInputFiles({
     name: 'reference.png',
     mimeType: 'image/png',
@@ -117,6 +128,83 @@ test('URL discovery shows extracted product details and waits for explicit confi
   await expect.poll(() => confirmed).toBe(true);
   await expect(page.locator('#discover-api-results')).toContainText('OURANOS Test Wheel');
   await expect(page.locator('#discover-api-results')).toContainText('specification similar');
+});
+
+
+test('Discover vehicle mode retrieves Wheel-Size configurations and searches OURANOS variants', async ({ page }) => {
+  await page.route('**/api/wheel-size/**', async (route) => {
+    const path = new URL(route.request().url()).pathname;
+    const responses: Record<string, unknown> = {
+      '/api/wheel-size/makes': { data: [{ name: 'Porsche', slug: 'porsche' }] },
+      '/api/wheel-size/models': { data: [{ name: '911', slug: '911' }] },
+      '/api/wheel-size/years': { data: [{ name: '2025', slug: '2025' }] },
+      '/api/wheel-size/modifications': { data: [{ name: 'Carrera GTS', slug: 'carrera-gts' }] },
+      '/api/wheel-size/search/by_model': {
+        data: [{
+          type: 'oe',
+          technical: { bolt_pattern: '5x130', centre_bore: 71.6 },
+          wheels: [{
+            front: { rim: { diameter: 20, width: 8.5, offset: 50 } },
+            rear: { rim: { diameter: 21, width: 11.5, offset: 45 } },
+          }],
+        }],
+      },
+    };
+    await route.fulfill({
+      status: 200,
+      contentType: 'application/json',
+      body: JSON.stringify(responses[path] || { data: [] }),
+    });
+  });
+  await page.route('**/api/products?*', async (route) => {
+    await route.fulfill({
+      status: 200,
+      contentType: 'application/json',
+      body: JSON.stringify({
+        products: [{
+          id: 'ouranos-911-forged',
+          product_type: 'forged',
+          product_name: 'OURANOS 911 Forged',
+          model: 'O-911',
+          image_url: '/images/wheel-placeholder.svg',
+          specs: [
+            { diameter_in: 20, width_in: 8.5, pcd_holes: 5, pcd_mm: 130, offset_mm: 50, center_bore_mm: 71.6, axle_position: 'front' },
+            { diameter_in: 21, width_in: 11.5, pcd_holes: 5, pcd_mm: 130, offset_mm: 45, center_bore_mm: 71.6, axle_position: 'rear' },
+          ],
+        }],
+        pagination: { page: 1, limit: 100, total: 1, pages: 1 },
+      }),
+    });
+  });
+  await page.goto('/discover/', { waitUntil: 'domcontentloaded' });
+  await page.locator('[data-search-mode="vehicle"]').click();
+  await expect(page.locator('#vehicle-make')).toBeEnabled();
+  const choose = async (selector: string, value: string) => {
+    await page.locator(selector).evaluate((element, nextValue) => {
+      const select = element as HTMLElement & { value: string; name: string };
+      select.value = nextValue;
+      select.dispatchEvent(new CustomEvent('change', {
+        bubbles: true,
+        composed: true,
+        detail: { name: select.name, value: nextValue },
+      }));
+    }, value);
+  };
+  await choose('#vehicle-make', 'porsche');
+  await expect(page.locator('#vehicle-model')).toBeEnabled();
+  await choose('#vehicle-model', '911');
+  await expect(page.locator('#vehicle-year')).toBeEnabled();
+  await choose('#vehicle-year', '2025');
+  await expect(page.locator('#vehicle-modification')).toBeEnabled();
+  await choose('#vehicle-modification', 'carrera-gts');
+  await expect(page.locator('#vehicle-spec-table-wrap')).toBeVisible();
+  await expect(page.locator('#vehicle-spec-rows')).toContainText('8.5J ×20');
+  await expect(page.locator('#vehicle-spec-rows')).toContainText('11.5J ×21');
+  await page.locator('.discover-vehicle-select-row').click();
+  await expect(page.locator('#vehicle-search-products')).toBeEnabled();
+  await page.locator('#vehicle-search-products').click();
+  await expect(page.locator('#vehicle-catalog-grid')).toContainText('OURANOS 911 Forged');
+  await expect(page.locator('#vehicle-catalog-count')).toContainText('1 matching product');
 });
 
 test('Discover Wheels filters forged and cast references across multiple dimensions', async ({
