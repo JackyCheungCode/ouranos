@@ -62,9 +62,9 @@
             <p-button id="refresh-products" type="button" variant="tertiary" icon="refresh" compact="true">Refresh</p-button>
           </div>
           <div class="admin-filters">
-            <label class="admin-field admin-search"><span>Search products</span><input id="search-products" type="search" placeholder="Product name, model or slug"></label>
-            <label class="admin-field"><span>Product line</span><select id="filter-type"><option value="">All product lines</option><option value="forged">Forged</option><option value="cast">Cast</option></select></label>
-            <label class="admin-field"><span>Publication status</span><select id="filter-status"><option value="">All statuses</option><option value="draft">Draft</option><option value="published">Published</option><option value="archived">Archived</option></select></label>
+            <div class="admin-field admin-search"><p-input-text id="search-products" type="search" label="Search products" placeholder="Product name, model or slug"></p-input-text></div>
+            <div class="admin-field"><p-select id="filter-type" label="Product line" value=""><p-select-option value="">All product lines</p-select-option><p-select-option value="forged">Forged</p-select-option><p-select-option value="cast">Cast</p-select-option></p-select></div>
+            <div class="admin-field"><p-select id="filter-status" label="Publication status" value=""><p-select-option value="">All statuses</p-select-option><p-select-option value="draft">Draft</p-select-option><p-select-option value="published">Published</p-select-option><p-select-option value="archived">Archived</p-select-option></p-select></div>
           </div>
           <div class="admin-table-wrap">
             <p-table caption="OURANOS products" class="admin-table">
@@ -97,28 +97,28 @@
       <form id="product-form" class="admin-form">
         <input type="hidden" name="id">
         <div class="form-grid">
-          <label class="admin-field"><span>Product line *</span><select name="product_type" required><option value="forged">Forged</option><option value="cast">Cast</option></select></label>
-          <label class="admin-field"><span>Publication status</span><select name="publication_status"><option value="draft">Draft</option><option value="published">Published</option><option value="archived">Archived</option></select></label>
-          <label class="admin-field"><span>Product name *</span><input name="product_name" required maxlength="160" placeholder="OURANOS Forged"></label>
-          <label class="admin-field"><span>Model *</span><input name="model" required maxlength="100" placeholder="Model name"></label>
-          <label class="admin-field"><span>Slug</span><input name="slug" maxlength="120" placeholder="Generated from product name and model"></label>
-          <label class="admin-field"><span>Design</span><input name="design" maxlength="100" placeholder="Five-Spoke, Mesh…"></label>
-          <label class="admin-field"><span>Construction</span><select name="construction"><option value="">Select construction</option><option>One-Piece</option><option>Two-Piece</option><option>Three-Piece</option></select></label>
-          <label class="admin-field"><span>Material</span><input name="material" placeholder="6061-T6 aluminium"></label>
-          <label class="admin-field"><span>Manufacturing method</span><input name="manufacturing_method" placeholder="10,000-tonne-class forging"></label>
-          <label class="admin-field"><span>Minimum order quantity *</span><input name="minimum_order_qty" type="number" min="1" step="1" required value="4"></label>
-          <label class="admin-field"><span>Stock status</span><select name="stock_status"><option value="made_to_order">Made to order</option><option value="in_stock">In stock</option><option value="out_of_stock">Out of stock</option></select></label>
-          <label class="admin-field"><span>Stock quantity</span><input name="stock_quantity" type="number" min="0" step="1" value="0"></label>
-          <label class="admin-field form-span-2"><span>Finish / surface treatment</span><input name="finish" placeholder="Satin Black, Brushed Titanium…"></label>
-          <label class="admin-field form-span-2"><span>Customization options (comma-separated)</span><input name="customization" placeholder="Diameter, Width, ET, PCD, CB, Colour, Engraving, Centre Cap"></label>
-          <label class="admin-field form-span-2"><span>Short summary</span><input name="summary" maxlength="500" placeholder="Short product summary"></label>
-          <label class="admin-field form-span-2"><span>Description</span><textarea name="description" rows="4" maxlength="10000" placeholder="Product description"></textarea></label>
+          <div class="admin-field"><p-select name="product_type" label="Product line *" value="forged" required><p-select-option value="forged">Forged</p-select-option><p-select-option value="cast">Cast</p-select-option></p-select></div>
+          <div class="admin-field"><p-select name="publication_status" label="Publication status" value="draft"><p-select-option value="draft">Draft</p-select-option><p-select-option value="published">Published</p-select-option><p-select-option value="archived">Archived</p-select-option></p-select></div>
+          <div class="admin-field"><p-input-text name="product_name" label="Product name *" required max-length="160" placeholder="OURANOS Forged"></p-input-text></div>
+          <div class="admin-field"><p-input-text name="model" label="Model *" required max-length="100" placeholder="Model name"></p-input-text></div>
+          <div class="admin-field"><p-input-text name="slug" label="Slug" max-length="120" placeholder="Generated from product name and model"></p-input-text></div>
+          <div class="admin-field"><p-input-text name="design" label="Design" max-length="100" placeholder="Five-Spoke, Mesh…"></p-input-text></div>
+          <div class="admin-field"><p-select name="construction" label="Construction" value=""><p-select-option value="">Select construction</p-select-option><p-select-option value="One-Piece">One-Piece</p-select-option><p-select-option value="Two-Piece">Two-Piece</p-select-option><p-select-option value="Three-Piece">Three-Piece</p-select-option></p-select></div>
+          <div class="admin-field"><p-input-text name="material" label="Material" placeholder="6061-T6 aluminium"></p-input-text></div>
+          <div class="admin-field"><p-input-text name="manufacturing_method" label="Manufacturing method" placeholder="10,000-tonne-class forging"></p-input-text></div>
+          <div class="admin-field"><p-input-number name="minimum_order_qty" label="Minimum order quantity *" min="1" step="1" required value="4"></p-input-number></div>
+          <div class="admin-field"><p-select name="stock_status" label="Stock status" value="made_to_order"><p-select-option value="made_to_order">Made to order</p-select-option><p-select-option value="in_stock">In stock</p-select-option><p-select-option value="out_of_stock">Out of stock</p-select-option></p-select></div>
+          <div class="admin-field"><p-input-number name="stock_quantity" label="Stock quantity" min="0" step="1" value="0"></p-input-number></div>
+          <div class="admin-field form-span-2"><p-input-text name="finish" label="Finish / surface treatment" placeholder="Satin Black, Brushed Titanium…"></p-input-text></div>
+          <div class="admin-field form-span-2"><p-input-text name="customization" label="Customization options (comma-separated)" placeholder="Diameter, Width, ET, PCD, CB, Colour, Engraving, Centre Cap"></p-input-text></div>
+          <div class="admin-field form-span-2"><p-input-text name="summary" label="Short summary" max-length="500" placeholder="Short product summary"></p-input-text></div>
+          <div class="admin-field form-span-2"><p-textarea name="description" label="Description" rows="4" max-length="10000" placeholder="Product description"></p-textarea></div>
         </div>
         <div class="subsection-heading"><div><p-heading tag="h3" size="md">Wheel specifications</p-heading><p-text size="xs" color="contrast-medium">Each SKU represents a distinct size / fitment specification.</p-text></div><p-button id="add-spec" type="button" variant="secondary" compact="true" icon="add">Add specification</p-button></div>
         <div class="admin-table-wrap"><table class="spec-entry-table"><thead><tr><th>SKU *</th><th>Dia.</th><th>Width</th><th>PCD holes</th><th>PCD mm</th><th>ET</th><th>CB mm</th><th>Load kg</th><th>Axle</th><th>Finish code</th><th></th></tr></thead><tbody id="spec-rows"></tbody></table></div>
         <div class="subsection-heading"><div><p-heading tag="h3" size="md">Product images</p-heading><p-text size="xs" color="contrast-medium">JPG, PNG or WebP · Maximum 12 MB per image · Uploaded directly to R2.</p-text></div></div>
         <div class="upload-panel">
-          <label class="admin-field"><span>Media role</span><select id="upload-role"><option value="hero">Hero image</option><option value="gallery">Gallery</option><option value="detail">Detail</option><option value="technical">Technical</option></select></label>
+          <div class="admin-field"><p-select id="upload-role" label="Media role" value="hero"><p-select-option value="hero">Hero image</p-select-option><p-select-option value="gallery">Gallery</p-select-option><p-select-option value="detail">Detail</p-select-option><p-select-option value="technical">Technical</p-select-option></p-select></div>
           <label class="admin-field upload-picker"><span>Select images</span><input id="product-images" type="file" accept="image/jpeg,image/png,image/webp" multiple></label>
           <div id="existing-media" class="media-grid"></div>
           <p-text size="xs" color="contrast-medium" id="upload-status">Save the product first, then images will be uploaded to its R2 folder.</p-text>
