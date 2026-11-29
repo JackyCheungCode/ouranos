@@ -100,8 +100,9 @@
 .admin-field input,
 .admin-field select,
 .admin-field textarea,
-.spec-entry-table input,
-.spec-entry-table select {
+.spec-entry-table p-input-text,
+.spec-entry-table p-input-number,
+.spec-entry-table p-select {
   box-sizing: border-box;
   width: 100%;
   min-width: 0;
@@ -115,14 +116,23 @@
   font-size: 0.875rem;
   font-weight: 400;
 }
+.admin-field p-input-text,
+.admin-field p-input-number,
+.admin-field p-select,
+.admin-field p-textarea {
+  display: block;
+  width: 100%;
+  min-width: 0;
+}
 .admin-field textarea {
   resize: vertical;
 }
 .admin-field input:focus,
 .admin-field select:focus,
 .admin-field textarea:focus,
-.spec-entry-table input:focus,
-.spec-entry-table select:focus {
+.spec-entry-table p-input-text:focus,
+.spec-entry-table p-input-number:focus,
+.spec-entry-table p-select:focus {
   outline: 2px solid #171717;
   outline-offset: 1px;
 }
@@ -255,8 +265,9 @@
   padding: 0.45rem;
   border-bottom: 1px solid #e5e5e5;
 }
-.spec-entry-table input,
-.spec-entry-table select {
+.spec-entry-table p-input-text,
+.spec-entry-table p-input-number,
+.spec-entry-table p-select {
   min-width: 4.5rem;
   min-height: 2.35rem;
   padding: 0.45rem;
