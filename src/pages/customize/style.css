@@ -1386,6 +1386,15 @@ body {
   width: 100%;
   margin: 0 0 8px;
 }
+.step-skip-row p-button {
+  display: inline-flex;
+  visibility: visible;
+  flex: 0 0 auto;
+  min-width: 0;
+}
+.step-skip-row p-button::part(button) {
+  min-height: 40px;
+}
 @media (max-width: 640px) {
   .zoom-controls {
     right: 12px;
