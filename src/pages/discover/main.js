@@ -86,17 +86,39 @@ const urlProgress = progressUI('url');
 
 const superSearchSubmit = document.querySelector('#super-search-submit');
 const superImageTrigger = document.querySelector('#super-image-trigger');
+const searchModeButtons = [...document.querySelectorAll('[data-search-mode]')];
+const searchModePanels = [...document.querySelectorAll('[data-search-panel]')];
+let activeSearchMode = 'keyword';
+
+function setSearchMode(mode) {
+  if (!['keyword', 'url', 'image', 'vehicle'].includes(mode)) return;
+  activeSearchMode = mode;
+  searchModeButtons.forEach((button) => {
+    const active = button.dataset.searchMode === mode;
+    button.classList.toggle('is-active', active);
+    button.setAttribute('aria-pressed', String(active));
+  });
+  searchModePanels.forEach((panel) => {
+    panel.hidden = panel.dataset.searchPanel !== mode;
+  });
+  if (mode === 'vehicle') initialiseVehicleSearch();
+  const focusTarget = { keyword: finderKeyword, url: urlInput, image: superImageTrigger, vehicle: null }[mode];
+  focusTarget?.focus?.();
+}
+searchModeButtons.forEach((button) => button.addEventListener('click', () => setSearchMode(button.dataset.searchMode)));
+
 superSearchSubmit?.addEventListener('click', () => {
   const term = finderKeyword?.value.trim() || '';
   if (!term) return;
   const productUrl = validateProductUrl(term);
-  if (/^https?:\/\//i.test(term) && !productUrl) {
-    urlStatus.textContent = 'Enter a public product page URL using HTTP or HTTPS.';
-    urlStatus.dataset.state = 'error';
-    return;
-  }
-  if (productUrl) {
-    document.querySelector('#discover-api-results')?.replaceChildren();
+  if (/^https?:\\/\\//i.test(term)) {
+    setSearchMode('url');
+    urlInput.value = term;
+    if (!productUrl) {
+      urlStatus.textContent = 'Enter a public product page URL using HTTP or HTTPS.';
+      urlStatus.dataset.state = 'error';
+      return;
+    }
     urlInput.value = productUrl.toString();
     urlSubmit.click();
     return;
