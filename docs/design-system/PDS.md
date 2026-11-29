@@ -8,6 +8,10 @@
 - Official PDS Tailwind theme imported after Tailwind CSS.
 - Tokens re-exported from `src/design-system/tokens/index.ts`.
 
+## OURANOS Foundation
+- Semantic aliases and shared composition rules are documented in `docs/design-system/OURANOS_FOUNDATION.md`.
+- Shared styles are imported by public pages and the standalone Admin Panel.
+
 ## Rules
 1. Prefer native PDS components for buttons, inputs, selects, dialogs, navigation primitives and feedback.
 2. Do not recreate an existing PDS component with custom HTML/CSS.
