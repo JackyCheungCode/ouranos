@@ -344,9 +344,14 @@ export async function publicProductsRequest(request: Request, env: AdminEnv): Pr
     const count = await env.DB.prepare('SELECT COUNT(*) AS total FROM products p ' + clause).bind(...params).first<{ total: number }>();
     const rows = await env.DB.prepare(`SELECT p.*, (SELECT pm.id FROM product_media pm WHERE pm.product_id = p.id AND pm.media_role = 'hero' AND pm.publication_status = 'published' ORDER BY pm.sort_order LIMIT 1) AS hero_media_id FROM products p ${clause} ORDER BY p.sort_order ASC, p.updated_at DESC LIMIT ? OFFSET ?`)
       .bind(...params, limit, (page - 1) * limit).all<Record<string, unknown>>();
-    const products = (rows.results || []).map((product) => ({
-      ...product,
-      image_url: product.hero_media_id ? '/api/products/media/' + product.hero_media_id : '/images/wheel-placeholder.svg',
+    const products = await Promise.all((rows.results || []).map(async (product) => {
+      const specs = await env.DB.prepare("SELECT id, sku, diameter_in, width_in, pcd_holes, pcd_mm, offset_mm, center_bore_mm, load_rating_kg, construction, structure, finish_code, axle_position FROM wheel_specs WHERE product_id = ? AND record_status = 'active' ORDER BY axle_position, diameter_in, width_in")
+        .bind(product.id).all<Record<string, unknown>>();
+      return {
+        ...product,
+        specs: specs.results || [],
+        image_url: product.hero_media_id ? '/api/products/media/' + product.hero_media_id : '/images/wheel-placeholder.svg',
+      };
     }));
     return json({ products, pagination: { page, limit, total: Number(count?.total || 0), pages: Math.ceil(Number(count?.total || 0) / limit) } });
   }
@@ -362,10 +367,12 @@ export async function publicProductsRequest(request: Request, env: AdminEnv): Pr
       env.DB.prepare("SELECT id, alt_text, media_role, sort_order FROM product_media WHERE product_id = ? AND publication_status = 'published' ORDER BY CASE media_role WHEN 'hero' THEN 0 WHEN 'gallery' THEN 1 WHEN 'detail' THEN 2 ELSE 3 END, sort_order")
         .bind(product.id).all<Record<string, unknown>>(),
     ]);
+    const mediaItems = (media.results || []).map((item) => ({ ...item, url: '/api/products/media/' + item.id }));
+    const hero = mediaItems.find((item) => item.media_role === 'hero') || mediaItems[0];
     return json({
-      product: { ...product, image_url: '/images/wheel-placeholder.svg' },
+      product: { ...product, image_url: hero?.url || '/images/wheel-placeholder.svg' },
       specs: specs.results || [],
-      media: (media.results || []).map((item) => ({ ...item, url: '/api/products/media/' + item.id })),
+      media: mediaItems,
     });
   }
   return json({ error: 'NOT_FOUND' }, 404);
