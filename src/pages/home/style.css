@@ -78,7 +78,7 @@
 }
 
 .home-hero__copy :is(p-heading, p-text) {
-  color: var(--pds-theme-dark-primary, #fff) !important;
+  color: #fff !important;
 }
 
 .home-hero__copy p-heading {
@@ -176,7 +176,7 @@
   position: absolute;
   left: 24px;
   bottom: 24px;
-  color: var(--pds-theme-dark-primary, #fff);
+  color: #fff;
   font-size: 10px;
   letter-spacing: 0.18em;
   text-shadow: 0 1px 10px rgb(0 0 0 / 50%);
@@ -393,7 +393,7 @@
   grid-column: 1 / -1 !important;
   grid-template-columns: minmax(24px, 1fr) minmax(0, 900px) minmax(24px, 1fr);
   padding-block: clamp(72px, 9vw, 128px);
-  color: var(--pds-theme-dark-primary, #fff);
+  color: #fff;
   color-scheme: dark;
   background: #17191b;
 }
@@ -405,11 +405,11 @@
   align-items: flex-start;
   gap: 20px;
   width: 100%;
-  color: var(--pds-theme-dark-primary, #fff);
+  color: #fff;
 }
 
 .home-contact__inner :is(p-heading, p-text) {
-  color: var(--pds-theme-dark-primary, #fff) !important;
+  color: #fff !important;
 }
 
 .home-contact__inner p-heading {
