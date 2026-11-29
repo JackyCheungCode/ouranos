@@ -9,13 +9,13 @@
 }
 body.forged-collection-page {
   color-scheme: light;
-  background: var(--color-canvas, #fff);
-  color: var(--color-contrast-high, #111);
+  background: var(--color-canvas, var(--ouranos-surface, #fff));
+  color: var(--color-contrast-high, var(--ouranos-text, #111));
 }
 .forged-collection-main {
   --collection-gutter: max(24px, calc((100vw - 1440px) / 2));
   overflow: clip;
-  background: var(--color-canvas, #fff);
+  background: var(--color-canvas, var(--ouranos-surface, #fff));
 }
 .forged-collection-main p-heading,
 .forged-collection-main p-display,
@@ -33,7 +33,7 @@ body.forged-collection-page {
   justify-content: flex-end;
   min-height: min(760px, 92svh);
   padding: clamp(9rem, 17vh, 13rem) var(--collection-gutter) 38px;
-  color: #fff;
+  color: var(--ouranos-surface, #fff);
   background: transparent;
 }
 .forged-collection-hero__video {
@@ -71,7 +71,7 @@ body.forged-collection-page {
 }
 .forged-collection-hero__inner p-display {
   max-width: 900px;
-  color: #fff;
+  color: var(--ouranos-surface, #fff);
   font-size: clamp(3.5rem, 8vw, 7.8rem);
   line-height: 0.94;
   letter-spacing: -0.065em;
@@ -96,7 +96,7 @@ body.forged-collection-page {
   padding: clamp(76px, 9vw, 132px) var(--collection-gutter);
 }
 .forged-customisation-section {
-  background: var(--color-canvas, #fff);
+  background: var(--color-canvas, var(--ouranos-surface, #fff));
 }
 .forged-collection-section-heading {
   display: grid;
@@ -112,14 +112,14 @@ body.forged-collection-page {
   max-width: 850px;
 }
 .forged-collection-section-heading p-heading {
-  color: var(--color-contrast-high, #111);
+  color: var(--color-contrast-high, var(--ouranos-text, #111));
   font-size: clamp(2.3rem, 4.8vw, 4.7rem);
   line-height: 1.02;
   letter-spacing: -0.05em;
 }
 .forged-collection-section-heading > div > p-text {
   max-width: 60ch;
-  color: var(--color-contrast-medium, #626262);
+  color: var(--color-contrast-medium, var(--ouranos-text-muted, #626262));
 }
 .forged-customisation-grid {
   display: grid;
@@ -145,28 +145,28 @@ body.forged-collection-page {
 }
 .forged-customisation-item p-icon {
   flex: 0 0 auto;
-  color: var(--color-contrast-high, #111);
+  color: var(--color-contrast-high, var(--ouranos-text, #111));
 }
 .forged-customisation-item h3 {
   margin: 0 0 7px;
-  color: var(--color-contrast-high, #111);
+  color: var(--color-contrast-high, var(--ouranos-text, #111));
   font-size: 15px;
   font-weight: 600;
 }
 .forged-customisation-item p {
   margin: 0;
-  color: var(--color-contrast-medium, #626262);
+  color: var(--color-contrast-medium, var(--ouranos-text-muted, #626262));
   font-size: 13px;
 }
 .forged-customisation-note {
   width: min(100%, 1440px);
   margin: 18px auto 0;
-  color: var(--color-contrast-medium, #626262);
+  color: var(--color-contrast-medium, var(--ouranos-text-muted, #626262));
 }
 
 .forged-collection-catalogue {
   padding: clamp(76px, 9vw, 132px) var(--collection-gutter);
-  background: #f1f1f0;
+  background: var(--ouranos-surface-subtle, #f1f1f0);
   scroll-margin-top: 28px;
 }
 .forged-collection-section-heading--catalogue {
@@ -201,7 +201,7 @@ body.forged-collection-page {
 }
 .forged-collection-toolbar__meta > span {
   padding-bottom: 12px;
-  color: var(--color-contrast-medium, #626262);
+  color: var(--color-contrast-medium, var(--ouranos-text-muted, #626262));
   font-size: 12px;
   white-space: nowrap;
 }
@@ -221,7 +221,7 @@ body.forged-collection-page {
   display: grid;
   grid-template-rows: auto 1fr;
   min-width: 0;
-  background: #fff;
+  background: var(--ouranos-surface, #fff);
   border: 1px solid #e4e4e1;
 }
 .forged-product-card__visual {
@@ -264,13 +264,13 @@ body.forged-collection-page {
 }
 .forged-product-card__eyebrow {
   margin: 0;
-  color: #777;
+  color: var(--ouranos-text-muted, #777);
   font-size: 9px;
   letter-spacing: 0.14em;
 }
 .forged-product-card__identity h3 {
   margin: 0;
-  color: #171717;
+  color: var(--ouranos-text, #171717);
   font-size: clamp(23px, 2vw, 30px);
   line-height: 1.05;
   font-weight: 500;
@@ -278,7 +278,7 @@ body.forged-collection-page {
 }
 .forged-product-card__identity p {
   margin: 7px 0 0;
-  color: #626262;
+  color: var(--ouranos-text-muted, #626262);
   font-size: 12px;
 }
 .forged-product-card__construction {
@@ -290,7 +290,7 @@ body.forged-collection-page {
   border-bottom: 1px solid #e5e5e2;
 }
 .forged-product-card__construction span {
-  color: #777;
+  color: var(--ouranos-text-muted, #777);
   font-size: 9px;
   letter-spacing: 0.12em;
 }
@@ -301,7 +301,7 @@ body.forged-collection-page {
 }
 .forged-product-card__description {
   margin: 0;
-  color: #666;
+  color: var(--ouranos-text-muted, #666);
   font-size: 12px;
   line-height: 1.55;
 }
@@ -328,7 +328,7 @@ body.forged-collection-page {
   margin: 28px auto 0;
   padding: 64px 20px;
   text-align: center;
-  background: #fff;
+  background: var(--ouranos-surface, #fff);
 }
 .forged-products-empty[hidden] {
   display: none;
@@ -339,12 +339,12 @@ body.forged-collection-page {
 .forged-reference-note {
   width: min(100%, 1440px);
   margin: 26px auto 0;
-  color: #666;
+  color: var(--ouranos-text-muted, #666);
   line-height: 1.5;
 }
 
 .forged-collection-process {
-  background: var(--color-canvas, #fff);
+  background: var(--color-canvas, var(--ouranos-surface, #fff));
 }
 .forged-process-steps {
   display: grid;
@@ -372,19 +372,19 @@ body.forged-collection-page {
   border-right: 0;
 }
 .forged-process-steps li > span {
-  color: var(--color-contrast-medium, #626262);
+  color: var(--color-contrast-medium, var(--ouranos-text-muted, #626262));
   font-size: 12px;
   letter-spacing: 0.12em;
 }
 .forged-process-steps h3 {
   margin: 0 0 8px;
-  color: var(--color-contrast-high, #111);
+  color: var(--color-contrast-high, var(--ouranos-text, #111));
   font-size: 16px;
   font-weight: 600;
 }
 .forged-process-steps p {
   margin: 0;
-  color: var(--color-contrast-medium, #626262);
+  color: var(--color-contrast-medium, var(--ouranos-text-muted, #626262));
   font-size: 12px;
   line-height: 1.55;
 }
