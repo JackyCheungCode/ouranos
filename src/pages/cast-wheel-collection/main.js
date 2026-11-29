@@ -1,6 +1,7 @@
 import { castProducts } from './demo-products.js';
 import { attachProductPagination } from '../../components/product-pagination.js';
 import './style.css';
+import { getActiveVehicle, productMatchesVehicle, subscribeToVehicleChanges } from '../../features/vehicle-fitment/vehicle-context.js';
 
 const grid=document.querySelector('#wheels-grid');
 const count=document.querySelector('#product-count');
@@ -24,7 +25,15 @@ function render(){
   const model=modelFilter.value || 'all';
   const diameter=diameterFilter.value || 'all';
   const sort=sortSelect.value || 'featured';
-  let items=castProducts.filter(p=>(model==='all'||p.model===model)&&(diameter==='all'||p.diameter===diameter));
+  const activeVehicle = getActiveVehicle();
+  let items=castProducts.filter(p=>(model==='all'||p.model===model)&&(diameter==='all'||p.diameter===diameter)&&productMatchesVehicle(p, activeVehicle));
+  const vehicleStatus = document.querySelector('#cast-vehicle-status');
+  if (vehicleStatus) {
+    vehicleStatus.hidden = !activeVehicle;
+    vehicleStatus.textContent = activeVehicle
+      ? 'Vehicle filter: ' + [activeVehicle.yearName, activeVehicle.makeName, activeVehicle.modelName].filter(Boolean).join(' ') + ' · matching available factory diameter / PCD references'
+      : '';
+  }
   if(sort==='az')items.sort((a,b)=>(a.model+' '+a.part).localeCompare(b.model+' '+b.part));
   if(sort==='stock')items.sort((a,b)=>b.stock-a.stock);
   grid.innerHTML=items.map(card).join('');
