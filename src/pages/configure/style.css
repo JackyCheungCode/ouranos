@@ -58,38 +58,14 @@
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 18px;
 }
-.configure-fields label,
+.configure-fields > :is(p-input-number, p-input-text, p-input-email, p-select),
 .configure-wide {
-  display: grid;
-  gap: 8px;
-  font-size: 13px;
-  color: #555;
-}
-.configure-fields input,
-.configure-fields select,
-.configure-wide textarea {
+  display: block;
   width: 100%;
-  min-height: 46px;
-  border: 1px solid #a8a8a5;
-  border-radius: 0;
-  background: #fff;
-  padding: 10px 12px;
-  color: #171717;
-  font: inherit;
+  min-width: 0;
 }
 .configure-wide {
   margin-top: 18px;
-}
-.configure-wide textarea {
-  resize: vertical;
-}
-.configure-submit {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 24px;
-  padding-top: 22px;
-  border-top: 1px solid #d8d8d6;
 }
 #configure-status {
   padding: 16px;
@@ -115,22 +91,3 @@
   }
 }
 
-.configure-submit-button {
-  min-height: 48px;
-  padding: 0 28px;
-  border: 1px solid #171717;
-  background: #171717;
-  color: #fff;
-  font: inherit;
-  font-size: 13px;
-  font-weight: 600;
-  cursor: pointer;
-}
-.configure-submit-button:hover {
-  background: #333;
-  border-color: #333;
-}
-.configure-submit-button:disabled {
-  opacity: 0.55;
-  cursor: wait;
-}
