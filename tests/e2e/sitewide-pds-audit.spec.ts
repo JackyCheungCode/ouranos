@@ -63,3 +63,20 @@ test('Admin Panel uses the same PDS foundation without public marketing navigati
     expect(widthCheck, 'Admin Panel should not overflow at ' + width + 'px').toBeTruthy();
   }
 });
+
+
+test('Wheel Design Studio keeps a scoped dark PDS workspace and white shared header', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto('/customize/', { waitUntil: 'domcontentloaded' });
+  await expect(page.locator('body')).toHaveClass(/scheme-dark/);
+  await expect(page.locator('.ouranos-header')).toHaveCount(1);
+  await expect(page.locator('.ouranos-header p-button-pure#nav-button')).toHaveCSS('color', 'rgb(255, 255, 255)');
+  await expect(page.locator('p-select').first()).toBeVisible();
+});
+
+test('hero and header videos respect reduced-motion preferences', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto('/', { waitUntil: 'domcontentloaded' });
+  await expect.poll(() => page.locator('.ouranos-header__video').evaluate((video: HTMLVideoElement) => video.paused)).toBeTruthy();
+  await expect.poll(() => page.locator('.home-hero__video').evaluate((video: HTMLVideoElement) => video.paused)).toBeTruthy();
+});
