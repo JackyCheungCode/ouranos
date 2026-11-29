@@ -2,6 +2,7 @@ import './style.css';
 import { attachProductPagination } from '../../components/product-pagination.js';
 import { forgedReferenceProducts } from '../forged-wheel-collection/products.js';
 import { castProducts } from '../cast-wheel-collection/demo-products.js';
+import { getActiveVehicle, productMatchesVehicle, subscribeToVehicleChanges } from '../../features/vehicle-fitment/vehicle-context.js';
 
 const finderGrid = document.querySelector('#finder-results');
 const finderKeyword = document.querySelector('#finder-keyword');
@@ -17,8 +18,8 @@ if (finderGrid) {
   const finderPagination = attachProductPagination(finderGrid, { pageSize: 12, label: 'Wheel search results' });
   const escapeFinder = (value) => String(value ?? '').replace(/[&<>"']/g, (char) => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' })[char]);
   const finderItems = [
-    ...forgedReferenceProducts.map((p) => ({ id:p.id, model:p.model, type:'forged', construction:p.construction, design:p.design, diameter:'', image:p.image, description:p.description })),
-    ...castProducts.map((p) => ({ id:p.id, model:p.part, type:'cast', construction:'One-Piece', design:p.family, diameter:String(p.diameter), image:p.image, description:p.finish }))
+    ...forgedReferenceProducts.map((p) => ({ id:p.id, model:p.model, type:'forged', construction:p.construction, design:p.design, diameter:'', image:p.image, description:p.description, preview:[] })),
+    ...castProducts.map((p) => ({ id:p.id, model:p.part, type:'cast', construction:'One-Piece', design:p.family, diameter:String(p.diameter), image:p.image, description:p.finish, preview:p.preview }))
   ];
   function renderFinder() {
     const type = finderType.value || 'all';
@@ -28,11 +29,20 @@ if (finderGrid) {
     if (finderDiameterFilter) finderDiameterFilter.hidden = type === 'forged';
     if (finderForgedNote) finderForgedNote.hidden = type !== 'forged';
     const keyword = (finderKeyword?.value || '').trim().toLocaleLowerCase();
+    const activeVehicle = getActiveVehicle();
+    const vehicleStatus = document.querySelector('#finder-vehicle-status');
+    if (vehicleStatus) {
+      vehicleStatus.hidden = !activeVehicle;
+      vehicleStatus.textContent = activeVehicle
+        ? 'Vehicle context: ' + [activeVehicle.yearName, activeVehicle.makeName, activeVehicle.modelName].filter(Boolean).join(' ') + '. Cast references are narrowed using available factory diameter / PCD data. Forged designs remain available for bespoke vehicle-specific specification.'
+        : '';
+    }
     const items = finderItems.filter((p) =>
       (type === 'all' || p.type === type) &&
       (construction === 'all' || p.construction === construction) &&
       (design === 'all' || p.design === design) &&
       (diameter === 'all' || p.type === 'forged' || p.diameter === diameter) &&
+      (!activeVehicle || p.type !== 'cast' || productMatchesVehicle(p, activeVehicle)) &&
       (!keyword || [p.model, p.description, p.design, p.construction, p.type, p.id].join(' ').toLocaleLowerCase().includes(keyword))
     );
     finderGrid.innerHTML = items.map((p) => {
@@ -57,6 +67,7 @@ if (finderGrid) {
     renderFinder();
   });
   renderFinder();
+  subscribeToVehicleChanges(() => renderFinder());
 }
 
 
