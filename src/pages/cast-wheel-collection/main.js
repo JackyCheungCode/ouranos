@@ -1,6 +1,5 @@
 import { castProducts } from './demo-products.js';
 let catalogueProducts = castProducts;
-let liveCatalogue = false;
 import { attachProductPagination } from '../../components/product-pagination.js';
 import './style.css';
 import { getActiveVehicle, productMatchesVehicle, subscribeToVehicleChanges } from '../../features/vehicle-fitment/vehicle-context.js';
@@ -20,7 +19,8 @@ function card(product){
     +'<div class="wheel-card__image"><img src="'+escapeHtml(product.image)+'" alt="BBS '+escapeHtml(product.model)+' cast wheel" width="900" height="900" loading="lazy" decoding="async"></div>'
     +'<div class="wheel-card__body"><div><p class="wheel-card__eyebrow">'+escapeHtml(product.family)+'</p><h3 class="wheel-card__title">'+escapeHtml(product.model)+' <span>'+escapeHtml(product.part)+'</span></h3><p class="wheel-card__design">'+escapeHtml(product.finish)+'</p></div>'
     +'<div class="wheel-card__specs">'+specs+'</div>'
-    +'<div class="wheel-card__stock"><span>'+(product.stock_status==='out_of_stock'?'Stock status':'Available stock')+'</span><strong>'+(product.stock_status==='out_of_stock'?'Out of stock':escapeHtml(product.stock)+' pcs')+'</strong></div>'
+    +'<div class="wheel-card__stock"><span>Availability</span><strong>'+(product.stock_status==='in_stock'?'In stock · '+escapeHtml(product.stock)+' pcs':product.stock_status==='made_to_order'?'Made to order':'Out of stock')+'</strong></div>'
+    +'<div class="wheel-card__stock"><span>Minimum order</span><strong>'+escapeHtml(product.minimum_order_qty||100)+' pcs</strong></div>'
     +'<div class="wheel-card__actions"><p-button href="/wheel-product/?type=cast&id='+encodeURIComponent(product.id)+'" variant="primary">DISCOVER</p-button><p-button href="/wheel-enquiry/?type=cast&id='+encodeURIComponent(product.id)+'&model='+encodeURIComponent(product.part)+'&stock='+encodeURIComponent(product.stock)+'" variant="secondary">ENQUIRE</p-button></div></div></article>';
 }
 function render(){
@@ -28,7 +28,7 @@ function render(){
   const diameter=diameterFilter.value || 'all';
   const sort=sortSelect.value || 'featured';
   const activeVehicle = getActiveVehicle();
-  let items=catalogueProducts.filter(p=>(model==='all'||p.model===model)&&(diameter==='all'||p.diameter===diameter)&&productMatchesVehicle(p, activeVehicle));
+  let items=catalogueProducts.filter(p=>(model==='all'||p.model===model)&&(diameter==='all'||p.diameter===diameter||(p.specs||[]).some(spec=>String(spec.diameter_in)===diameter))&&productMatchesVehicle(p, activeVehicle));
   const vehicleStatus = document.querySelector('#cast-vehicle-status');
   if (vehicleStatus) {
     vehicleStatus.hidden = !activeVehicle;
@@ -74,7 +74,6 @@ async function loadPublishedCatalogue(){
         stock:Number(product.stock_quantity||0),
       };
     });
-    liveCatalogue=true;
     const models=[...new Set(catalogueProducts.map(product=>product.model).filter(Boolean))];
     const diameters=[...new Set(catalogueProducts.flatMap(product=>(product.specs||[]).map(spec=>spec.diameter_in).filter(Boolean).map(String)))].sort((a,b)=>Number(a)-Number(b));
     const fillOptions=(control,values,label)=>{
