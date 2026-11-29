@@ -378,3 +378,31 @@ test('Configurator preloads wheel dimensions and source wheel from the catalogue
   await page.locator('#next-button').click();
   await expect(page.locator('#review-summary')).toContainText('VS-5RS');
 });
+
+test('Model library pagination advances and returns across pages of five GLB assets', async ({ page }) => {
+  await page.route('**/api/models**', async (route) => {
+    const models = Array.from({ length: 6 }, (_, index) => ({
+      key: 'models/wheel-' + (index + 1) + '.glb',
+      name: 'Wheel Model ' + (index + 1),
+      size: 1024 * (index + 1),
+      uploaded: new Date(Date.UTC(2026, 0, index + 1)).toISOString(),
+      url: '/api/models/file?key=models%2Fwheel-' + (index + 1) + '.glb',
+    }));
+    await route.fulfill({
+      status: 200,
+      contentType: 'application/json',
+      body: JSON.stringify({ models }),
+    });
+  });
+  await page.goto('/customize/', { waitUntil: 'domcontentloaded' });
+  await expect(page.locator('#model-page-label')).toHaveText('PAGE 1 / 2');
+  await expect(page.locator('#model-list .model-card')).toHaveCount(5);
+  await expect(page.locator('#model-list')).toContainText('Wheel Model 6');
+  await page.locator('#model-next').click();
+  await expect(page.locator('#model-page-label')).toHaveText('PAGE 2 / 2');
+  await expect(page.locator('#model-list .model-card')).toHaveCount(1);
+  await expect(page.locator('#model-list')).toContainText('Wheel Model 1');
+  await page.locator('#model-prev').click();
+  await expect(page.locator('#model-page-label')).toHaveText('PAGE 1 / 2');
+  await expect(page.locator('#model-list .model-card')).toHaveCount(5);
+});

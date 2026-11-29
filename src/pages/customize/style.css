@@ -1933,3 +1933,57 @@ p-stepper-horizontal {
   color: #a34d43;
   font-size: 12px;
 }
+
+ 
+/* Light-mode correction and accessible model-library controls. */
+body.customizer-page { background:var(--studio-bg); color:var(--studio-text); color-scheme:light; }
+.customizer-page .preview-panel,
+.customizer-page .configuration-panel { background:#fff; color:#202326; border-color:#deded9; box-shadow:0 12px 36px rgba(24,28,26,.07); }
+.customizer-page .preview-topline { color:#555d60; }
+.customizer-page .preview-topline span:last-child { color:#796d55; }
+.customizer-page .wheel-stage {
+  background:radial-gradient(ellipse at 50% 48%,#fff 0%,#f0f1ed 44%,#e5e7e3 78%,#dfe1dc 100%);
+  border-color:#d9dcd8;
+}
+.customizer-page .stage-hint { color:#62696b; }
+.customizer-page .preview-caption { border-color:#d9dcd8; }
+.customizer-page .preview-caption strong { color:#252a2c; }
+.customizer-page .config-heading p-heading,
+.customizer-page .config-step > p-heading { color:#202326; }
+.customizer-page .step-counter { color:#796d55; }
+.customizer-page .model-library-heading strong { color:#272c2e; }
+.customizer-page .library-intro,
+.customizer-page .model-library-meta { color:#73797b; }
+.customizer-page .model-card { color:#202326; border-color:#d6d7d2; background:#f7f7f4; }
+.customizer-page .model-card:hover { border-color:#a99a7e; background:#f0f0eb; }
+.customizer-page .model-card[aria-selected="true"] { border-color:#9b8968; background:#eeeee8; box-shadow:inset 0 0 0 1px rgba(155,137,104,.16); }
+.customizer-page .model-card-index,
+.customizer-page .model-card-state { color:#796d55; }
+.customizer-page .model-card-copy strong { color:#252a2c; }
+.customizer-page .model-card-copy small,
+.customizer-page #model-page-label { color:#73797b; }
+.customizer-page .model-library-empty { border-color:#cfd3cf; color:#62696b; }
+.customizer-page .model-pagination {
+  display:flex; align-items:center; justify-content:space-between; gap:12px;
+  min-height:52px; border-top:1px solid #d9dcd8; padding-top:14px;
+}
+.customizer-page #model-prev,
+.customizer-page #model-next { pointer-events:auto; position:relative; z-index:1; }
+.customizer-page #model-prev[disabled],
+.customizer-page #model-next[disabled] { opacity:.42; }
+.customizer-page .zoom-controls {
+  background:rgba(255,255,255,.9); border-color:rgba(65,70,70,.2);
+  box-shadow:0 4px 16px rgba(20,24,22,.08);
+}
+.customizer-page .zoom-controls p-button-pure#zoom-reset {
+  display:grid; place-items:center; width:42px; height:42px; min-width:42px;
+  border:1px solid #c7cbc8; border-radius:2px; background:#f5f6f3; color:#202326;
+}
+.customizer-page .zoom-controls p-button-pure#zoom-reset:hover { background:#e9ebe7; }
+.customizer-page .zoom-controls p-button-pure#zoom-reset:focus-visible {
+  outline:2px solid #88785b; outline-offset:2px;
+}
+@media (max-width:640px) {
+  .customizer-page .model-pagination { gap:8px; }
+  .customizer-page #model-page-label { font-size:10px; }
+}
