@@ -38,15 +38,17 @@ test('Home page is served at the root with shared Ouranos layout', async ({ page
   expect(pageErrors).toEqual([]);
 });
 
-test('Home presents Discover, Forged and Cast as the primary product journeys', async ({ page }) => {
+test('Home presents Discover, Forged and Cast as the primary product journeys', async ({
+  page,
+}) => {
   await page.goto('/', { waitUntil: 'domcontentloaded' });
 
   await expect(page.locator('.home-hero p-button[href="/discover/"]')).toContainText(
     'Discover Wheels',
   );
-  await expect(page.locator('.home-hero p-button[href="/forged-wheels/collection/"]')).toContainText(
-    'Explore Forged Wheels',
-  );
+  await expect(
+    page.locator('.home-hero p-button[href="/forged-wheels/collection/"]'),
+  ).toContainText('Explore Forged Wheels');
   await expect(page.locator('.home-category--forged p-button')).toHaveAttribute(
     'href',
     '/forged-wheels/collection/',

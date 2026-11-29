@@ -33,7 +33,9 @@ test('homepage presents the OURANOS brand and primary product journeys', async (
     '/customize/',
     '/contact/',
   ]) {
-    await expect(page.locator(`main a[href="${href}"], main p-button[href="${href}"]`).first()).toBeAttached();
+    await expect(
+      page.locator(`main a[href="${href}"], main p-button[href="${href}"]`).first(),
+    ).toBeAttached();
   }
 
   await expect(page.locator('main a[href="/fitment"]')).toHaveCount(0);
