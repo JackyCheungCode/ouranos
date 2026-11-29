@@ -268,7 +268,7 @@
   display: grid;
   grid-column: 1 / -1 !important;
   grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
-  width: min(100%, 1440px);
+  width: min(100%, 1320px);
   margin-inline: auto;
   align-items: stretch;
   background: var(--pds-theme-light-background-surface, #f3f3f3);
@@ -359,7 +359,7 @@
   display: grid;
   grid-column: 1 / -1 !important;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  width: min(100%, 1440px);
+  width: min(100%, 1320px);
   margin-inline: auto;
   align-items: stretch;
   background: var(--pds-theme-light-background-surface, #f3f3f3);
