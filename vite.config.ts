@@ -86,9 +86,9 @@ function sharedLayoutPartials() {
       // Keep one continuous media layer instead of playing the same asset
       // once inside the header and again inside the hero.
       const pageOwnsHeroVideo =
-        /<video\\b[^>]*class="[^"]*(?:home-hero__video|forged-collection-hero__video)/i.test(html);
+        /<video\b[^>]*class="[^"]*(?:home-hero__video|forged-collection-hero__video)/i.test(html);
       const headerMarkup = pageOwnsHeroVideo
-        ? header.replace(/<video class="ouranos-header__video"[\\s\\S]*?<\\/video>\\s*/i, '')
+        ? header.replace(/<video class="ouranos-header__video"[\s\\S]*?<\/video>\s*/i, '')
         : header;
 
       let transformed = html;
@@ -96,8 +96,8 @@ function sharedLayoutPartials() {
         transformed = transformed.replace('<!-- OURANOS:HEADER -->', headerMarkup);
       } else if (!transformed.includes('class="ouranos-header"')) {
         transformed = transformed.replace(
-          /<body\\b[^>]*>/i,
-          (openingTag) => `${openingTag}\\n${headerMarkup}`,
+          /<body\b[^>]*>/i,
+          (openingTag) => `${openingTag}\n${headerMarkup}`,
         );
       }
 
