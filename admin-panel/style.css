@@ -2,6 +2,10 @@
 @import "tailwindcss";
 @import "@porsche-design-system/components-js/tailwindcss";
 
+[hidden] {
+  display: none !important;
+}
+
 :not(:defined) {
   visibility: hidden;
 }
