@@ -88,11 +88,9 @@ const superSearchSubmit = document.querySelector('#super-search-submit');
 const superImageTrigger = document.querySelector('#super-image-trigger');
 const searchModeButtons = [...document.querySelectorAll('[data-search-mode]')];
 const searchModePanels = [...document.querySelectorAll('[data-search-panel]')];
-let activeSearchMode = 'keyword';
 
 function setSearchMode(mode) {
   if (!['keyword', 'url', 'image', 'vehicle'].includes(mode)) return;
-  activeSearchMode = mode;
   searchModeButtons.forEach((button) => {
     const active = button.dataset.searchMode === mode;
     button.classList.toggle('is-active', active);
@@ -764,6 +762,7 @@ function productSpecPcd(spec) {
   return normalisePcd(spec.pcd || spec.bolt_pattern || '');
 }
 function numericEqual(a, b, tolerance = 0.1) {
+  if (a === null || a === undefined || a === '' || b === null || b === undefined || b === '') return false;
   return Number.isFinite(Number(a)) && Number.isFinite(Number(b)) && Math.abs(Number(a) - Number(b)) <= tolerance;
 }
 function sameVehicleAxle(front, rear) {
@@ -774,7 +773,7 @@ function sameVehicleAxle(front, rear) {
 function productSpecMatches(spec, requested) {
   if (!numericEqual(spec.diameter_in, requested.diameter) || !numericEqual(spec.width_in, requested.width)) return false;
   const requestedPcd = normalisePcd(requested.pcd);
-  if (requestedPcd && productSpecPcd(spec) !== requestedPcd) return false;
+  if (!requestedPcd || productSpecPcd(spec) !== requestedPcd) return false;
   if (requested.offset !== null && requested.offset !== undefined && spec.offset_mm !== null && spec.offset_mm !== undefined) {
     if (Math.abs(Number(spec.offset_mm) - Number(requested.offset)) > 5) return false;
   } else if (requested.offset !== null && requested.offset !== undefined) return false;
@@ -789,7 +788,7 @@ function productMatchesVehicleConfiguration(product, configuration) {
   const sameAxle = sameVehicleAxle(configuration.front, configuration.rear);
   const frontMatch = specs.some((spec) => {
     const position = String(spec.axle_position || 'staggered').toLowerCase();
-    return (sameAxle || position === 'front' || position === 'staggered') && productSpecMatches(spec, configuration.front);
+    return (sameAxle ? ['front', 'staggered', ''].includes(position) : position === 'front') && productSpecMatches(spec, configuration.front);
   });
   if (!frontMatch) return false;
   if (sameAxle) return true;
