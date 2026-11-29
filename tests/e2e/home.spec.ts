@@ -6,7 +6,7 @@ test('homepage presents the OURANOS brand and primary product journeys', async (
 
   await page.goto('/', { waitUntil: 'domcontentloaded' });
 
-  await expect(page).toHaveTitle('Ouranos | Home');
+  await expect(page).toHaveTitle('Ouranos | Precision in Every Form');
   await expect(page.locator('main.ouranos-home')).toHaveCount(1);
   await expect(page.locator('#home-title')).toContainText('Precision in Every Form.');
   await expect(page.locator('.home-hero video source')).toHaveAttribute(
