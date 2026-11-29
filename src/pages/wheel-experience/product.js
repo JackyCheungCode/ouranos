@@ -105,6 +105,7 @@ async function renderPublishedProduct() {
     return false;
   }
 }
-const loaded = await renderPublishedProduct();
-if (!loaded) renderReferenceProduct();
-document.documentElement.dataset.wheelProductReady = 'true';
+renderPublishedProduct().then((loaded) => {
+  if (!loaded) renderReferenceProduct();
+  document.documentElement.dataset.wheelProductReady = 'true';
+});
