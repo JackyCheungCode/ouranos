@@ -6,8 +6,14 @@
   --ouranos-content-max: 82.5rem;
   --ouranos-content-gutter: clamp(1rem, 3vw, 2rem);
   --ouranos-section-space: clamp(4rem, 8vw, 7.5rem);
+  --ouranos-radius-xs: 0.125rem;
+  --ouranos-radius-sm: 0.25rem;
+  --ouranos-radius-md: 0.375rem;
+  --ouranos-radius-lg: 0.5rem;
   --ouranos-radius-control: 0.75rem;
+  --ouranos-radius-notice: 1rem;
   --ouranos-radius-container: 1.5rem;
+  --ouranos-radius-xl: 2rem;
   --ouranos-radius-compact: 0.5rem;
   --ouranos-surface: var(--pds-theme-light-background-base, #fff);
   --ouranos-surface-subtle: var(--pds-theme-light-background-surface, #f5f5f3);
