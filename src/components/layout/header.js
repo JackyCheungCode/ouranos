@@ -28,10 +28,13 @@ if (header) {
   }
 
   // The shared header owns only its own white foreground; page and workspace themes remain page-scoped.
-  const headerVideo = header.querySelector('.ouranos-header__video');
-  if (headerVideo instanceof HTMLVideoElement && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    headerVideo.pause();
-    headerVideo.removeAttribute('autoplay');
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    document.querySelectorAll('video[autoplay]').forEach((video) => {
+      if (video instanceof HTMLVideoElement) {
+        video.pause();
+        video.removeAttribute('autoplay');
+      }
+    });
   }
   header.dataset.sharedHeaderReady = 'true';
   header.dataset.themeControllerReady = 'true';
