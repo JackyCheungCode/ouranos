@@ -45,4 +45,5 @@ function render(){
 }
 [modelFilter,diameterFilter,sortSelect].forEach(control=>control.addEventListener('change',render));
 render();
+subscribeToVehicleChanges(() => render());
 document.documentElement.dataset.castCatalogueReady='true';
