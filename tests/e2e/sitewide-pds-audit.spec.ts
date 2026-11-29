@@ -76,9 +76,7 @@ test('Admin Panel uses the same PDS foundation without public marketing navigati
   }
 });
 
-test('Wheel Design Studio uses the light PDS theme and white shared header', async ({
-  page,
-}) => {
+test('Wheel Design Studio uses the light PDS theme and white shared header', async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto('/customize/', { waitUntil: 'domcontentloaded' });
   await expect(page.locator('body')).toHaveClass(/scheme-light/);

@@ -379,7 +379,9 @@ test('Configurator preloads wheel dimensions and source wheel from the catalogue
   await expect(page.locator('#review-summary')).toContainText('VS-5RS');
 });
 
-test('Model library pagination advances and returns across pages of five GLB assets', async ({ page }) => {
+test('Model library pagination advances and returns across pages of five GLB assets', async ({
+  page,
+}) => {
   await page.route('**/api/models**', async (route) => {
     const models = Array.from({ length: 6 }, (_, index) => ({
       key: 'models/wheel-' + (index + 1) + '.glb',
