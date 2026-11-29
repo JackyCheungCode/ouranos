@@ -15,6 +15,8 @@ CREATE TABLE IF NOT EXISTS vehicle_catalog_cache (
   UNIQUE(endpoint, params_json)
 );
 
+ALTER TABLE vehicle_data_sync_runs ADD COLUMN requested_by_email TEXT;
+
 CREATE INDEX IF NOT EXISTS idx_vehicle_catalog_cache_expiry
   ON vehicle_catalog_cache(endpoint, expires_at);
 
