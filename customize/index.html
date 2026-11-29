@@ -63,7 +63,9 @@
               <p-heading tag="h3" size="md">Choose your wheel model.</p-heading>
               <p class="step-description">Select a model from the Ouranos R2 library. Select a model to load its actual GLB geometry in the 3D preview.</p>
               <div class="model-selection" aria-label="Wheel model library">
-                <div class="fitment-heading"><div><span class="micro-label">R2 MODEL LIBRARY</span><strong>Available wheel models</strong></div><span id="model-count" class="fitment-count">LOADING</span></div>
+                <div class="fitment-heading model-library-heading"><div><span class="micro-label">OURANOS MODEL ARCHIVE</span><strong>Explore the wheel collection</strong><p class="library-intro">Select a model to inspect its geometry in the live studio.</p></div><span id="model-count" class="fitment-count">LOADING</span></div>
+                <div class="model-library-toolbar"><div class="model-search-wrap"><p-input-text id="model-search" name="model-search" label="Search model library" placeholder="Search by model name or file"></p-input-text></div><div class="model-sort-wrap"><p-select id="model-sort" name="model-sort" label="Sort by" value="newest"><p-select-option value="newest">Recently added</p-select-option><p-select-option value="name">Name A–Z</p-select-option><p-select-option value="size">File size</p-select-option></p-select></div></div>
+                <div class="model-library-meta"><span id="model-results-label">Loading model library</span><span>5 MODELS PER PAGE</span></div>
                 <div id="model-list" class="model-list" role="listbox" aria-label="Available wheel models"></div>
                 <div class="model-pagination" id="model-pagination" aria-label="Model pages">
                   <p-button type="button" id="model-prev" variant="secondary" compact="true" disabled>Previous</p-button>
