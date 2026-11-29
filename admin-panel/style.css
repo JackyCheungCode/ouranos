@@ -21,7 +21,7 @@
   text-decoration: none;
 }
 .admin-brand span {
-  color: #777;
+  color: var(--ouranos-text-muted, #777);
   font-size: 0.65rem;
   font-weight: 600;
   letter-spacing: 0.16em;
@@ -78,7 +78,7 @@
   gap: 0.6rem;
   min-height: 7.25rem;
   padding: 1.25rem;
-  background: #fff;
+  background: var(--ouranos-surface, #fff);
 }
 .metric-card p-heading {
   line-height: 1;
@@ -109,8 +109,8 @@
   border: 1px solid #bcbcbc;
   border-radius: 2px;
   padding: 0.5rem;
-  background: #fff;
-  color: #171717;
+  background: var(--ouranos-surface, #fff);
+  color: var(--ouranos-text, #171717);
   font: inherit;
   font-size: 0.8rem;
 }
@@ -123,13 +123,13 @@
   min-width: 0;
 }
 .admin-field input[type="file"]:focus {
-  outline: 2px solid #171717;
+  outline: 2px solid var(--ouranos-text, #171717);
   outline-offset: 1px;
 }
 .admin-table-wrap {
   width: 100%;
   overflow-x: auto;
-  border-block: 1px solid #d8d8d8;
+  border-block: 1px solid var(--ouranos-border, #d8d8d8);
 }
 .admin-table {
   min-width: 66rem;
@@ -154,7 +154,7 @@
   font-weight: 600;
 }
 .product-identity small {
-  color: #777;
+  color: var(--ouranos-text-muted, #777);
   font-size: 0.72rem;
 }
 .product-identity img,
@@ -187,7 +187,7 @@
   color: #315c3b;
 }
 .status-archived {
-  color: #777;
+  color: var(--ouranos-text-muted, #777);
   background: #f2f2f2;
 }
 .status-draft {
@@ -245,7 +245,7 @@
 .import-preview-table th {
   padding: 0.65rem 0.5rem;
   border-bottom: 1px solid #bcbcbc;
-  color: #555;
+  color: var(--ouranos-text-muted, #555);
   font-weight: 600;
   text-align: left;
   white-space: nowrap;
@@ -253,7 +253,7 @@
 .spec-entry-table td,
 .import-preview-table td {
   padding: 0.45rem;
-  border-bottom: 1px solid #e5e5e5;
+  border-bottom: 1px solid var(--ouranos-border, #e5e5e5);
 }
 .spec-entry-table p-input-text,
 .spec-entry-table p-input-number,
@@ -270,7 +270,7 @@
 .media-remove {
   border: 0;
   background: transparent;
-  color: #555;
+  color: var(--ouranos-text-muted, #555);
   cursor: pointer;
   font: inherit;
 }
@@ -304,7 +304,7 @@
   min-width: 0;
   padding: 0.55rem;
   border: 1px solid #dedede;
-  background: #fff;
+  background: var(--ouranos-surface, #fff);
 }
 .media-card img {
   width: 100%;
@@ -322,7 +322,7 @@
 }
 .media-card small {
   overflow: hidden;
-  color: #777;
+  color: var(--ouranos-text-muted, #777);
   font-size: 0.65rem;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -359,7 +359,7 @@
 }
 .import-preview-table {
   min-width: 32rem;
-  background: #fff;
+  background: var(--ouranos-surface, #fff);
 }
 .admin-account {
   display: grid;
