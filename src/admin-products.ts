@@ -312,3 +312,61 @@ export async function adminProductsRequest(request: Request, env: AdminEnv): Pro
     return json({ error: message }, status);
   }
 }
+
+
+export async function publicProductsRequest(request: Request, env: AdminEnv): Promise<Response> {
+  const url = new URL(request.url);
+  if (request.method !== 'GET') return json({ error: 'METHOD_NOT_ALLOWED' }, 405);
+  const mediaMatch = url.pathname.match(/^\\/api\\/products\\/media\\/([a-f0-9-]+)$/i);
+  if (mediaMatch) {
+    const row = await env.DB.prepare("SELECT pm.object_key FROM product_media pm JOIN products p ON p.id = pm.product_id WHERE pm.id = ? AND pm.publication_status = 'published' AND p.publication_status = 'published'")
+      .bind(mediaMatch[1]).first<{ object_key: string }>();
+    if (!row) return json({ error: 'MEDIA_NOT_FOUND' }, 404);
+    const object = await env.MODELS_BUCKET.get(row.object_key);
+    if (!object) return json({ error: 'MEDIA_OBJECT_NOT_FOUND' }, 404);
+    return new Response(object.body, {
+      headers: {
+        'content-type': object.httpMetadata?.contentType || 'application/octet-stream',
+        'cache-control': 'public, max-age=86400, s-maxage=604800',
+        etag: object.httpEtag,
+        'x-content-type-options': 'nosniff',
+      },
+    });
+  }
+  if (url.pathname === '/api/products') {
+    const type = text(url.searchParams.get('type'), 10).toLowerCase();
+    const page = Math.max(1, Math.floor(Number(url.searchParams.get('page')) || 1));
+    const limit = Math.min(100, Math.max(1, Math.floor(Number(url.searchParams.get('limit')) || 48)));
+    const where = ["p.publication_status = 'published'"];
+    const params: unknown[] = [];
+    if (['forged', 'cast'].includes(type)) { where.push('p.product_type = ?'); params.push(type); }
+    const clause = 'WHERE ' + where.join(' AND ');
+    const count = await env.DB.prepare('SELECT COUNT(*) AS total FROM products p ' + clause).bind(...params).first<{ total: number }>();
+    const rows = await env.DB.prepare(`SELECT p.*, (SELECT pm.id FROM product_media pm WHERE pm.product_id = p.id AND pm.media_role = 'hero' AND pm.publication_status = 'published' ORDER BY pm.sort_order LIMIT 1) AS hero_media_id FROM products p ${clause} ORDER BY p.sort_order ASC, p.updated_at DESC LIMIT ? OFFSET ?`)
+      .bind(...params, limit, (page - 1) * limit).all<Record<string, unknown>>();
+    const products = (rows.results || []).map((product) => ({
+      ...product,
+      image_url: product.hero_media_id ? '/api/products/media/' + product.hero_media_id : '/images/wheel-placeholder.svg',
+    }));
+    return json({ products, pagination: { page, limit, total: Number(count?.total || 0), pages: Math.ceil(Number(count?.total || 0) / limit) } });
+  }
+  const detailMatch = url.pathname.match(/^\\/api\\/products\\/([^/]+)$/);
+  if (detailMatch) {
+    const identifier = decodeURIComponent(detailMatch[1]);
+    const product = await env.DB.prepare("SELECT * FROM products WHERE publication_status = 'published' AND (id = ? OR slug = ?) LIMIT 1")
+      .bind(identifier, identifier).first<Record<string, unknown>>();
+    if (!product) return json({ error: 'PRODUCT_NOT_FOUND' }, 404);
+    const [specs, media] = await Promise.all([
+      env.DB.prepare("SELECT * FROM wheel_specs WHERE product_id = ? AND record_status = 'active' ORDER BY axle_position, diameter_in, width_in")
+        .bind(product.id).all<Record<string, unknown>>(),
+      env.DB.prepare("SELECT id, alt_text, media_role, sort_order FROM product_media WHERE product_id = ? AND publication_status = 'published' ORDER BY CASE media_role WHEN 'hero' THEN 0 WHEN 'gallery' THEN 1 WHEN 'detail' THEN 2 ELSE 3 END, sort_order")
+        .bind(product.id).all<Record<string, unknown>>(),
+    ]);
+    return json({
+      product: { ...product, image_url: '/images/wheel-placeholder.svg' },
+      specs: specs.results || [],
+      media: (media.results || []).map((item) => ({ ...item, url: '/api/products/media/' + item.id })),
+    });
+  }
+  return json({ error: 'NOT_FOUND' }, 404);
+}
