@@ -1,4 +1,5 @@
 import puppeteer from '@cloudflare/puppeteer';
+import { adminProductsRequest, verifyAdminAccess } from './admin-products';
 
 interface ModelsBucketObject {
   key: string;
@@ -82,6 +83,9 @@ export interface Env {
   AI: AiBinding;
   WHEEL_INDEX: VectorizeBinding;
   DISCOVERY_ADMIN_TOKEN?: string;
+  ACCESS_TEAM_DOMAIN?: string;
+  ACCESS_AUD?: string;
+  ADMIN_ALLOWED_EMAILS?: string;
   BROWSER: Parameters<typeof puppeteer.launch>[0];
 }
 
@@ -1368,6 +1372,11 @@ const handler = {
   },
   async fetch(request: Request, env: Env) {
     const url = new URL(request.url);
+    if (url.pathname.startsWith('/api/admin/')) return adminProductsRequest(request, env);
+    if (url.pathname === '/admin-panel' || url.pathname === '/admin-panel/' || url.pathname.startsWith('/admin-panel/')) {
+      const access = await verifyAdminAccess(request, env);
+      if (!access.ok) return json({ error: access.error }, access.status);
+    }
     if (url.pathname === '/api/wheel-inquiries') return createWheelInquiry(request, env);
     if (url.pathname === '/api/privacy-requests') return createPrivacyRequest(request, env);
     if (url.pathname === '/api/ai/chat') return aiAssistantRequest(request, env);
