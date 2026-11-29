@@ -73,7 +73,7 @@ test('Wheel Design Studio keeps a scoped dark PDS workspace and white shared hea
   await expect(page.locator('body')).toHaveClass(/scheme-dark/);
   await expect(page.locator('.ouranos-header')).toHaveCount(1);
   await expect(page.locator('.ouranos-header p-button-pure#nav-button')).toHaveCSS('color', 'rgb(255, 255, 255)');
-  await expect(page.locator('p-select').first()).toBeVisible();
+  await expect(page.locator('p-select').first()).toHaveClass(/hydrated/);
 });
 
 test('hero and header videos respect reduced-motion preferences', async ({ page }) => {
