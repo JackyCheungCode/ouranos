@@ -16,7 +16,7 @@ function escapeHtml(value){return String(value??'').replace(/[&<>"']/g,char=>({'
 function card(product){
   const specs=product.preview.map(([label,value])=>'<div class="wheel-card__spec"><span>'+escapeHtml(label)+'</span><strong>'+escapeHtml(value)+'</strong></div>').join('');
   return '<article class="wheels-product-card" data-product="'+escapeHtml(product.id)+'">'
-    +'<div class="wheel-card__image"><img src="'+escapeHtml(product.image)+'" alt="BBS '+escapeHtml(product.model)+' cast wheel" width="900" height="900" loading="lazy" decoding="async"></div>'
+    +'<div class="wheel-card__image"><img src="'+escapeHtml(product.image)+'" alt="'+escapeHtml(product.brand||'BBS')+' '+escapeHtml(product.model)+' cast wheel" width="900" height="900" loading="lazy" decoding="async"></div>'
     +'<div class="wheel-card__body"><div><p class="wheel-card__eyebrow">'+escapeHtml(product.family)+'</p><h3 class="wheel-card__title">'+escapeHtml(product.model)+' <span>'+escapeHtml(product.part)+'</span></h3><p class="wheel-card__design">'+escapeHtml(product.finish)+'</p></div>'
     +'<div class="wheel-card__specs">'+specs+'</div>'
     +'<div class="wheel-card__stock"><span>Availability</span><strong>'+(product.stock_status==='in_stock'?'In stock · '+escapeHtml(product.stock)+' pcs':product.stock_status==='made_to_order'?'Made to order':'Out of stock')+'</strong></div>'
