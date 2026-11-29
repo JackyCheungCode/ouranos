@@ -4,8 +4,8 @@
 @import '../../components/layout/header.css';
 @import '../../design-system/ouranos-foundation.css';
 .wheel-configure-page {
-  background: #fff;
-  color: #171717;
+  background: var(--ouranos-surface, #fff);
+  color: var(--ouranos-text, #171717);
 }
 .wheel-configure {
   width: min(100% - 40px, 1240px);
@@ -29,12 +29,12 @@
   grid-template-columns: minmax(220px, 360px) 1fr;
   gap: 32px;
   align-items: center;
-  background: #f1f1f0;
+  background: var(--ouranos-surface-subtle, #f1f1f0);
   padding: 24px;
 }
 .configure-product__image {
   aspect-ratio: 1;
-  background: #fff;
+  background: var(--ouranos-surface, #fff);
   display: grid;
   place-items: center;
 }
@@ -51,7 +51,7 @@
   display: grid;
   gap: 22px;
   padding: 28px 0;
-  border-top: 1px solid #d8d8d6;
+  border-top: 1px solid var(--ouranos-border, #d8d8d6);
 }
 .configure-fields {
   display: grid;
@@ -69,7 +69,7 @@
 }
 #configure-status {
   padding: 16px;
-  background: #f1f1f0;
+  background: var(--ouranos-surface-subtle, #f1f1f0);
   font-size: 14px;
 }
 @media (max-width: 680px) {
