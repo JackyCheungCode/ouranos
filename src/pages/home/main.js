@@ -3,6 +3,13 @@ import './style.css';
 const FALLBACK_WHEEL_IMAGE =
   'https://cdn.sanity.io/images/c8ihu5xk/production/590d943606b38e22443193de2bfc803dced2ff64-7008x4672.jpg';
 
+// Load the first editorial image and the two programme cards immediately; defer lower sections.
+document
+  .querySelectorAll('.home-discovery__visual img, .home-category__image img')
+  .forEach((image) => {
+    image.loading = 'eager';
+  });
+
 // Keep editorial photography resilient when third-party image hosts block hotlinking.
 document.querySelectorAll('.ouranos-home img').forEach((image) => {
   const applyFallback = () => {
