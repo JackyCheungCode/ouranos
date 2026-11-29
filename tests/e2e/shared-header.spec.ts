@@ -47,7 +47,8 @@ test('every public page uses the shared Home overlay header and OURANOS script l
   }
 });
 
-test('all public banners use one shared Home video behind the page content', async ({ page }) => {\n  test.setTimeout(120_000);
+test('all public banners use one shared Home video behind the page content', async ({ page }) => {
+  test.setTimeout(120_000);
   const videoRoutes = [
     '/',
     '/discover/',
