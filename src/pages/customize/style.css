@@ -20,7 +20,7 @@ body {
   color: var(--studio-text);
 }
 .customizer-shell {
-  max-width: 1600px;
+  max-width: 1440px;
   margin: 0 auto;
   padding: clamp(28px, 5vw, 76px) clamp(18px, 4vw, 64px) 100px;
 }
@@ -585,7 +585,7 @@ body {
 /* OURANOS configurator layout and hero refinement */
 .customizer-shell {
   width: 100%;
-  max-width: 1600px;
+  max-width: 1440px;
   margin-inline: auto;
 }
 .customizer-hero {
@@ -835,7 +835,7 @@ body {
 .studio-grid,
 .summary-section,
 .submission-message {
-  width: min(1600px, calc(100% - clamp(28px, 6vw, 112px)));
+  width: min(1440px, calc(100% - clamp(28px, 6vw, 112px)));
   margin-left: auto;
   margin-right: auto;
 }
