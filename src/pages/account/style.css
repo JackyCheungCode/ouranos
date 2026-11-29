@@ -1,0 +1,14 @@
+@import '@porsche-design-system/components-js';
+@import 'tailwindcss';
+@import '@porsche-design-system/components-js/tailwindcss';
+@import '../../components/layout/header.css';
+.account-page { color-scheme: light; background: #f5f5f3; color: #010205; }
+.account-shell { width: min(100% - 40px, 760px); min-height: 62vh; margin: 0 auto; display: grid; align-items: center; padding: 80px 0; }
+.account-panel { display: grid; gap: 20px; padding: clamp(28px, 6vw, 64px); background: #fff; border: 1px solid #dededb; }
+.account-panel p-heading { display: block; }
+.account-status { display: flex; align-items: start; gap: 14px; padding: 20px; background: #f3f5f2; }
+.account-status__dot { flex: 0 0 8px; width: 8px; height: 8px; margin-top: 7px; border-radius: 50%; background: #36845d; }
+.account-status p,.account-pending p { margin: 6px 0 0; color: #5b5b5b; line-height: 1.55; }
+.account-divider { height: 1px; margin: 10px 0; background: #dededb; }
+.account-pending { padding: 20px; border: 1px solid #dededb; background: #fafaf9; }
+@media (max-width: 600px) { .account-shell { width: min(100% - 32px, 760px); padding: 48px 0; } }
