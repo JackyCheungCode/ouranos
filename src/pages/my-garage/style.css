@@ -154,7 +154,7 @@
 .garage-note p-heading {
   display: block;
 }
- .garage-note p-text {
+.garage-note p-text {
   color: #555;
 }
 @media (max-width: 700px) {
