@@ -73,7 +73,9 @@ export async function verifyAdminAccess(request: Request, env: AdminEnv): Promis
     const key = (await getAccessKeys(domain)).find((candidate) => candidate.kid === header.kid);
     if (!key || header.alg !== 'RS256') return { ok: false, status: 401, error: 'INVALID_ACCESS_SIGNING_KEY' };
     const cryptoKey = await crypto.subtle.importKey('jwk', key, { name: 'RSASSA-PKCS1-v1_5', hash: 'SHA-256' }, false, ['verify']);
-    const valid = await crypto.subtle.verify('RSASSA-PKCS1-v1_5', cryptoKey, decodeBase64Url(parts[2]), new TextEncoder().encode(parts[0] + '.' + parts[1]));
+    const signature = decodeBase64Url(parts[2]).buffer as ArrayBuffer;
+    const signedData = new TextEncoder().encode(parts[0] + '.' + parts[1]).buffer as ArrayBuffer;
+    const valid = await crypto.subtle.verify('RSASSA-PKCS1-v1_5', cryptoKey, signature, signedData);
     const aud = Array.isArray(claims.aud) ? claims.aud : [claims.aud];
     const now = Math.floor(Date.now() / 1000);
     const email = (claims.email || '').trim().toLowerCase();
@@ -367,7 +369,12 @@ export async function publicProductsRequest(request: Request, env: AdminEnv): Pr
       env.DB.prepare("SELECT id, alt_text, media_role, sort_order FROM product_media WHERE product_id = ? AND publication_status = 'published' ORDER BY CASE media_role WHEN 'hero' THEN 0 WHEN 'gallery' THEN 1 WHEN 'detail' THEN 2 ELSE 3 END, sort_order")
         .bind(product.id).all<Record<string, unknown>>(),
     ]);
-    const mediaItems = (media.results || []).map((item) => ({ ...item, url: '/api/products/media/' + item.id }));
+    const mediaItems = (media.results || []).map((item: Record<string, unknown>) => ({
+      ...item,
+      id: String(item.id),
+      media_role: String(item.media_role || ''),
+      url: '/api/products/media/' + String(item.id),
+    }));
     const hero = mediaItems.find((item) => item.media_role === 'hero') || mediaItems[0];
     return json({
       product: { ...product, image_url: hero?.url || '/images/wheel-placeholder.svg' },
