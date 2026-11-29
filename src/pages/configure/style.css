@@ -8,9 +8,9 @@
   color: var(--ouranos-text, #171717);
 }
 .wheel-configure {
-  width: min(100% - 40px, 1240px);
+  width: min(calc(100% - clamp(32px, 6vw, 96px)), 1320px);
   margin: 0 auto;
-  padding: 120px 0 96px;
+  padding: clamp(112px, 11vw, 152px) 0 clamp(72px, 8vw, 96px);
   display: grid;
   gap: 32px;
 }
@@ -26,7 +26,7 @@
 }
 .configure-product {
   display: grid;
-  grid-template-columns: minmax(220px, 360px) 1fr;
+  grid-template-columns: minmax(240px, 0.72fr) minmax(0, 1.28fr);
   gap: 32px;
   align-items: center;
   background: var(--ouranos-surface-subtle, #f1f1f0);

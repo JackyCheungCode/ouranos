@@ -4,23 +4,12 @@
 @import '../../components/layout/header.css';
 @import '../../design-system/ouranos-foundation.css';
 
-:root {
-  --studio-bg: #101112;
-  --studio-panel: #181a1c;
-  --studio-line: #343638;
-  --studio-muted: #92969a;
-  --studio-text: #f2f1ed;
-  --studio-metal: #c7c3b9;
-}
+/* Light theme is defined once in the visual-system block below. */
 :not(:defined) {
   visibility: hidden;
 }
-body {
-  background: var(--studio-bg);
-  color: var(--studio-text);
-}
 .customizer-shell {
-  max-width: 1600px;
+  max-width: 1440px;
   margin: 0 auto;
   padding: clamp(28px, 5vw, 76px) clamp(18px, 4vw, 64px) 100px;
 }
@@ -585,7 +574,7 @@ body {
 /* OURANOS configurator layout and hero refinement */
 .customizer-shell {
   width: 100%;
-  max-width: 1600px;
+  max-width: 1440px;
   margin-inline: auto;
 }
 .customizer-hero {
@@ -835,7 +824,7 @@ body {
 .studio-grid,
 .summary-section,
 .submission-message {
-  width: min(1600px, calc(100% - clamp(28px, 6vw, 112px)));
+  width: min(1440px, calc(100% - clamp(28px, 6vw, 112px)));
   margin-left: auto;
   margin-right: auto;
 }
@@ -2057,5 +2046,45 @@ body.customizer-page {
   }
   .customizer-page #model-page-label {
     font-size: 10px;
+  }
+}
+
+
+/* Authoritative studio layout: one balanced desktop split and one mobile stack. */
+.customizer-page .customizer-shell {
+  max-width: none;
+}
+.customizer-page .studio-grid {
+  width: min(1320px, calc(100% - clamp(28px, 6vw, 112px)));
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  gap: clamp(20px, 2.4vw, 36px);
+  align-items: stretch;
+}
+.customizer-page .preview-panel,
+.customizer-page .configuration-panel {
+  min-width: 0;
+  border-radius: var(--ouranos-radius-sm, 4px);
+}
+.customizer-page .wheel-stage,
+.customizer-page #wheel-canvas {
+  min-width: 0;
+}
+@media (max-width: 900px) {
+  .customizer-page .studio-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .customizer-page .wheel-stage,
+  .customizer-page #wheel-canvas {
+    min-height: clamp(360px, 70vw, 520px);
+  }
+}
+@media (max-width: 640px) {
+  .customizer-page .studio-grid {
+    width: calc(100% - 28px);
+    gap: 16px;
+  }
+  .customizer-page .preview-panel,
+  .customizer-page .configuration-panel {
+    padding: 18px 16px;
   }
 }

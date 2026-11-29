@@ -636,3 +636,97 @@ body {
     grid-template-columns: minmax(0, 1fr);
   }
 }
+
+
+/* Discover: give the universal search the visual priority, then quiet the filters. */
+.discover-super-search {
+  padding-top: clamp(36px, 5vw, 68px);
+}
+.discover-super-search__heading {
+  margin-bottom: clamp(18px, 2.4vw, 28px);
+}
+.discover-super-search__bar {
+  gap: 14px;
+  min-height: 84px;
+  padding: 16px 18px;
+  border-color: #aeb2ae;
+  box-shadow: 0 8px 28px rgb(22 27 24 / 5%);
+}
+.discover-super-search__input p-input-text {
+  --pds-internal-input-height: 52px;
+}
+.discover-super-search__feedback {
+  margin-top: 16px;
+}
+.discover-finder {
+  padding-top: clamp(40px, 6vw, 76px);
+}
+.discover-finder-heading {
+  margin-bottom: 22px;
+}
+.discover-filter-panel {
+  gap: 18px;
+  padding: clamp(18px, 2vw, 26px);
+  background: #f6f6f3;
+  border-color: #e0e1dc;
+}
+.discover-finder-grid {
+  align-items: stretch;
+  gap: clamp(12px, 1.5vw, 20px);
+}
+.discover-finder-card {
+  height: 100%;
+  grid-template-rows: auto 1fr;
+  border-color: #e2e3df;
+  transition: border-color 180ms ease, box-shadow 180ms ease;
+}
+.discover-finder-card:hover {
+  border-color: #b8bbb5;
+  box-shadow: 0 10px 26px rgb(22 27 24 / 6%);
+}
+.discover-finder-card__visual {
+  aspect-ratio: 1 / 1;
+  padding: 5%;
+}
+.discover-finder-card__visual img {
+  object-fit: contain;
+  object-position: center;
+}
+.discover-finder-card__body {
+  grid-template-rows: auto auto 1fr auto;
+  gap: 12px;
+  padding: clamp(14px, 1.5vw, 20px);
+}
+.discover-finder-card h3 {
+  font-size: clamp(18px, 1.55vw, 22px);
+  line-height: 1.18;
+  letter-spacing: -0.02em;
+}
+.discover-finder-card__actions {
+  align-self: end;
+  margin-top: 10px;
+}
+@media (max-width: 680px) {
+  .discover-super-search {
+    padding-top: 32px;
+  }
+  .discover-super-search__bar {
+    gap: 10px;
+    padding: 12px;
+  }
+  .discover-filter-panel {
+    gap: 14px 12px;
+    padding: 16px;
+  }
+  .discover-finder-card__visual {
+    padding: 3%;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .discover-finder-card {
+    transition: none;
+  }
+  .discover-finder-card__visual img {
+    transition: none;
+  }
+}
