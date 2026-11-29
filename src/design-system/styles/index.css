@@ -1,6 +1,7 @@
 @import '@porsche-design-system/components-react';
 @import 'tailwindcss';
 @import '@porsche-design-system/components-react/tailwindcss';
+@import '../ouranos-foundation.css';
 
 /* Prevent unregistered PDS Web Components from flashing before hydration. */
 :not(:defined) {
