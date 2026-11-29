@@ -14,7 +14,7 @@ test('homepage presents the OURANOS brand and primary product journeys', async (
     '/videos/mood-porsche-gts.mp4',
   );
   await expect(page.locator('.ouranos-header__video')).toHaveCount(0);
-  await expect(page.locator('.home-hero__video')).toHaveCount(1);
+  await expect(page.locator('.ouranos-banner-video')).toHaveCount(1);
   const sharedHeroLayer = await page.evaluate(() => ({
     headerTop: document.querySelector('.ouranos-header')!.getBoundingClientRect().top,
     videoTop: document.querySelector('.home-hero__video')!.getBoundingClientRect().top,
