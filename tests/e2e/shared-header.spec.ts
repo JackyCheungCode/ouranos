@@ -77,7 +77,9 @@ test('all public banners use one shared Home video behind the page content', asy
     await expect(banner, route + ' must have a full banner media layer').toHaveCount(1);
     await expect(video, route + ' must use the shared Home video').toHaveCount(1);
     await expect(video.locator('source')).toHaveAttribute('src', '/videos/mood-porsche-gts.mp4');
-    await expect(page.locator('.ouranos-header .ouranos-banner-video, .ouranos-header__video')).toHaveCount(0);
+    await expect(
+      page.locator('.ouranos-header .ouranos-banner-video, .ouranos-header__video'),
+    ).toHaveCount(0);
   }
 });
 

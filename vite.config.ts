@@ -122,18 +122,22 @@ function sharedLayoutPartials() {
         const valueEnd = openingTag.indexOf('"', valueStart);
         if (valueEnd < 0) continue;
         const classNames = openingTag.slice(valueStart, valueEnd).replace(/\s+/g, ' ').split(' ');
-        if (!['home-hero__video', 'forged-collection-hero__video'].some((name) => classNames.includes(name))) {
+        if (
+          !['home-hero__video', 'forged-collection-hero__video'].some((name) =>
+            classNames.includes(name),
+          )
+        ) {
           continue;
         }
         const videoStart = match.index ?? -1;
         const videoEnd = transformed.indexOf('</video>', videoStart);
         if (videoStart >= 0 && videoEnd >= 0) {
           transformed =
-            transformed.slice(0, videoStart) +
-            transformed.slice(videoEnd + '</video>'.length);
+            transformed.slice(0, videoStart) + transformed.slice(videoEnd + '</video>'.length);
         }
       }
-      const homeShade = '<div class="home-hero__shade col-span-full row-span-full" aria-hidden="true"></div>';
+      const homeShade =
+        '<div class="home-hero__shade col-span-full row-span-full" aria-hidden="true"></div>';
       transformed = transformed.replace(homeShade, '');
 
       let bannerTagIndex = -1;
