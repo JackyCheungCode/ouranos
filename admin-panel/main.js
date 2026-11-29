@@ -161,20 +161,21 @@ function addSpecRow(spec = {}) {
   ];
   for (const [name, type, value, label] of fields) {
     const td = document.createElement('td');
-    const input = document.createElement('input');
-    input.type = type;
+    const input = document.createElement(type === 'text' ? 'p-input-text' : 'p-input-number');
     input.dataset.spec = name;
-    input.placeholder = label;
-    input.value = value;
-    if (type === 'number') input.step = 'any';
+    input.setAttribute('label', label);
+    input.setAttribute('placeholder', label);
+    if (value !== '') input.value = String(value);
+    if (type === 'number') input.setAttribute('step', 'any');
     td.append(input);
     row.append(td);
   }
   const axleCell = document.createElement('td');
-  const axle = document.createElement('select');
+  const axle = document.createElement('p-select');
   axle.dataset.spec = 'axle_position';
+  axle.setAttribute('label', 'Axle');
   for (const value of ['staggered', 'front', 'rear', 'square']) {
-    const option = document.createElement('option');
+    const option = document.createElement('p-select-option');
     option.value = value;
     option.textContent = value;
     axle.append(option);
@@ -183,18 +184,19 @@ function addSpecRow(spec = {}) {
   axleCell.append(axle);
   row.append(axleCell);
   const finishCell = document.createElement('td');
-  const finish = document.createElement('input');
+  const finish = document.createElement('p-input-text');
   finish.dataset.spec = 'finish_code';
-  finish.placeholder = 'Finish';
+  finish.setAttribute('label', 'Finish');
+  finish.setAttribute('placeholder', 'Finish');
   finish.value = spec.finish_code || '';
   finishCell.append(finish);
   row.append(finishCell);
   const removeCell = document.createElement('td');
-  const remove = document.createElement('button');
+  const remove = document.createElement('p-button-pure');
   remove.type = 'button';
-  remove.className = 'icon-action';
-  remove.textContent = '×';
-  remove.setAttribute('aria-label', 'Remove specification');
+  remove.setAttribute('icon', 'delete');
+  remove.setAttribute('hide-label', 'true');
+  remove.textContent = 'Remove specification';
   remove.addEventListener('click', () => row.remove());
   removeCell.append(remove);
   row.append(removeCell);
