@@ -2,6 +2,7 @@
 @import 'tailwindcss';
 @import '@porsche-design-system/components-js/tailwindcss';
 @import '../../components/layout/header.css';
+@import '../../design-system/ouranos-foundation.css';
 .wheel-configure-page {
   background: #fff;
   color: #171717;
