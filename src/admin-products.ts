@@ -254,12 +254,22 @@ async function uploadMedia(request: Request, productId: string, env: AdminEnv, e
     return json({ error: 'MEDIA_STORAGE_FAILED' }, 503);
   }
 }
-export async function adminProductsRequest(request: Request, env: AdminEnv): Promise<Response> {
+export async function adminProductsRequest(
+  request: Request,
+  env: AdminEnv,
+  reindex?: () => Promise<{ indexed: number; skipped: number }>,
+): Promise<Response> {
   const auth = await verifyAdminAccess(request, env);
   if (!auth.ok) return json({ error: auth.error }, auth.status);
   const url = new URL(request.url);
   const path = url.pathname;
   try {
+    if (path === '/api/admin/discovery/reindex' && request.method === 'POST') {
+      if (!reindex) return json({ error: 'DISCOVERY_INDEX_UNAVAILABLE' }, 503);
+      const result = await reindex();
+      await audit(env, auth.email, 'discovery.indexed', 'published-products', result);
+      return json(result);
+    }
     if (path === '/api/admin/products' && request.method === 'GET') return listProducts(request, env);
     if (path === '/api/admin/products' && request.method === 'POST') {
       const body = await request.json() as Record<string, unknown>;
