@@ -221,7 +221,8 @@
   min-width: 0;
 }
 
-.home-category {
+ .home-category {
+  grid-column: span 1;
   display: grid;
   grid-template-rows: auto 1fr;
   min-width: 0;
