@@ -21,57 +21,127 @@
           <div class="grid gap-static-sm">
             <p-text size="xs" color="contrast-medium">01 / SUPER SEARCH</p-text>
             <p-heading id="super-search-title" tag="h2" size="xl">Find your wheel.</p-heading>
-            <p-text color="contrast-medium">Search by keyword, paste a product link, or upload a reference image. Refine every catalogue result below.</p-text>
+            <p-text color="contrast-medium">Choose how you want to search. Search OURANOS designs by keyword, product page, image or your vehicle’s factory wheel specifications.</p-text>
           </div>
           <p-text id="finder-count" size="sm" color="contrast-medium" aria-live="polite">40 reference designs</p-text>
         </div>
 
-        <div class="discover-super-search__bar">
-          <label class="discover-super-search__input">
-            <span class="sr-only">Search OURANOS wheels</span>
-            <p-input-text id="finder-keyword" type="search" placeholder="Search by model, design, size — or paste a product link" aria-label="Search by keyword or product link"></p-input-text>
-          </label>
-          <p-button id="super-search-submit" type="button" variant="primary">Search</p-button>
-          <p-button id="super-image-trigger" type="button" variant="secondary" icon="camera" aria-label="Search by image">Image</p-button>
-          <input id="wheel-image" type="file" accept="image/jpeg,image/png,image/webp" hidden>
-        </div>
+        <nav class="discover-search-modes" aria-label="Search type">
+          <button class="discover-search-mode is-active" type="button" data-search-mode="keyword" aria-pressed="true">
+            <p-icon name="search" size="small"></p-icon><span>Keyword</span>
+          </button>
+          <button class="discover-search-mode" type="button" data-search-mode="url" aria-pressed="false">
+            <p-icon name="link" size="small"></p-icon><span>Product link</span>
+          </button>
+          <button class="discover-search-mode" type="button" data-search-mode="image" aria-pressed="false">
+            <p-icon name="camera" size="small"></p-icon><span>Image</span>
+          </button>
+          <button class="discover-search-mode" type="button" data-search-mode="vehicle" aria-pressed="false">
+            <p-icon name="car" size="small"></p-icon><span>By vehicle</span>
+          </button>
+        </nav>
 
-        <div class="discover-super-search__feedback">
-          <div id="image-preview" class="discover-preview" hidden>
-            <img id="preview-image" alt="Selected wheel reference preview">
-            <div class="discover-preview-meta">
-              <strong id="preview-name"></strong>
-              <span id="preview-size"></span>
-              <p-button-pure id="remove-image" type="button" icon="close">Remove image</p-button-pure>
+        <div class="discover-search-workspace">
+          <section id="search-panel-keyword" class="discover-search-panel" data-search-panel="keyword" aria-label="Keyword search">
+            <div class="discover-search-input-row">
+              <label class="discover-super-search__input">
+                <span class="sr-only">Search OURANOS wheels by keyword</span>
+                <p-input-text id="finder-keyword" type="search" placeholder="Search by model, design, diameter or specification" aria-label="Search by keyword"></p-input-text>
+              </label>
+              <p-button id="super-search-submit" type="button" variant="primary">Search</p-button>
             </div>
-          </div>
-          <div class="discover-actions">
-            <div class="discover-progress" id="image-progress" hidden><div class="discover-progress-meta"><span id="image-progress-step">Waiting to upload</span><span id="image-progress-value">0%</span></div><progress id="image-progress-bar" max="100" value="0" aria-label="Image discovery progress"></progress></div>
-            <p-text id="image-status" class="discover-status" color="contrast-medium" aria-live="polite">Search by keyword, paste a product URL, or select Image to upload a reference.</p-text>
-            <p-button id="image-submit" type="button" disabled>Search by image</p-button>
-          </div>
-          <div class="discover-progress" id="url-progress" hidden><div class="discover-progress-meta"><span id="url-progress-step">Waiting to analyse</span><span id="url-progress-value">0%</span></div><progress id="url-progress-bar" max="100" value="0" aria-label="Product link analysis progress"></progress></div>
-          <p-text id="url-status" class="discover-status" color="contrast-medium" aria-live="polite">Product links are analysed first; catalogue matching starts after you confirm the extracted details.</p-text>
-          <section id="url-product-preview" class="discover-product-preview" hidden aria-live="polite">
-            <img id="url-product-image" alt="Extracted reference product image" hidden>
-            <div class="discover-product-details">
-              <p-text size="xs" color="contrast-medium">EXTRACTED PRODUCT INFORMATION</p-text>
-              <h3 id="url-product-title"></h3>
-              <dl id="url-product-fields" class="discover-product-fields"></dl>
-              <p-text id="url-product-source" size="xs" color="contrast-medium"></p-text>
-              <p-text size="sm" color="contrast-medium">Review the extracted details. OURANOS catalogue search starts after confirmation.</p-text>
-              <p-button id="url-confirm-search" type="button">Search OURANOS catalogue</p-button>
+            <p-text size="xs" color="contrast-medium">Search model names, design language, construction and available specifications.</p-text>
+          </section>
+
+          <section id="search-panel-url" class="discover-search-panel" data-search-panel="url" aria-label="Product link search" hidden>
+            <div class="discover-search-input-row">
+              <label class="discover-super-search__input">
+                <span class="sr-only">Product page URL</span>
+                <p-input-text id="product-url" type="url" placeholder="Paste a public product page URL" aria-label="Product page URL"></p-input-text>
+              </label>
+              <p-button id="url-submit" type="button" variant="primary">Analyse link</p-button>
+            </div>
+            <div class="discover-progress" id="url-progress" hidden><div class="discover-progress-meta"><span id="url-progress-step">Waiting to analyse</span><span id="url-progress-value">0%</span></div><progress id="url-progress-bar" max="100" value="0" aria-label="Product link analysis progress"></progress></div>
+            <p-text id="url-status" class="discover-status" color="contrast-medium" aria-live="polite">Product details are extracted first. Catalogue matching starts only after you confirm the extracted information.</p-text>
+            <section id="url-product-preview" class="discover-product-preview" hidden aria-live="polite">
+              <img id="url-product-image" alt="Extracted reference product image" hidden>
+              <div class="discover-product-details">
+                <p-text size="xs" color="contrast-medium">EXTRACTED PRODUCT INFORMATION</p-text>
+                <h3 id="url-product-title"></h3>
+                <dl id="url-product-fields" class="discover-product-fields"></dl>
+                <p-text id="url-product-source" size="xs" color="contrast-medium"></p-text>
+                <p-text size="sm" color="contrast-medium">Review the extracted details. OURANOS catalogue search starts after confirmation.</p-text>
+                <p-button id="url-confirm-search" type="button">Search OURANOS catalogue</p-button>
+              </div>
+            </section>
+          </section>
+
+          <section id="search-panel-image" class="discover-search-panel" data-search-panel="image" aria-label="Image search" hidden>
+            <input id="wheel-image" type="file" accept="image/jpeg,image/png,image/webp" hidden>
+            <div class="discover-image-intake">
+              <div class="discover-image-intake__copy">
+                <p-heading tag="h3" size="md">Search with a wheel image.</p-heading>
+                <p-text size="sm" color="contrast-medium">Upload a JPG, PNG or WEBP reference image, up to 10 MB.</p-text>
+              </div>
+              <p-button id="super-image-trigger" type="button" variant="secondary" icon="camera">Choose image</p-button>
+            </div>
+            <div id="image-preview" class="discover-preview" hidden>
+              <img id="preview-image" alt="Selected wheel reference preview">
+              <div class="discover-preview-meta">
+                <strong id="preview-name"></strong>
+                <span id="preview-size"></span>
+                <p-button-pure id="remove-image" type="button" icon="close">Remove image</p-button-pure>
+              </div>
+            </div>
+            <div class="discover-actions">
+              <div class="discover-progress" id="image-progress" hidden><div class="discover-progress-meta"><span id="image-progress-step">Waiting to upload</span><span id="image-progress-value">0%</span></div><progress id="image-progress-bar" max="100" value="0" aria-label="Image discovery progress"></progress></div>
+              <p-text id="image-status" class="discover-status" color="contrast-medium" aria-live="polite">Your reference image remains in this browser until you choose to submit it.</p-text>
+              <p-button id="image-submit" type="button" disabled>Find matching wheels</p-button>
             </div>
           </section>
-          <input id="product-url" type="url" hidden>
-          <p-button id="url-submit" type="button" hidden>Analyse link</p-button>
+
+          <section id="search-panel-vehicle" class="discover-search-panel" data-search-panel="vehicle" aria-label="Vehicle search" hidden>
+            <div class="discover-vehicle-heading">
+              <div>
+                <p-heading tag="h3" size="md">Find wheels for your vehicle.</p-heading>
+                <p-text size="sm" color="contrast-medium">Select the exact vehicle configuration to retrieve factory front and rear wheel specifications from Wheel-Size.</p-text>
+              </div>
+              <span class="discover-vehicle-source">VEHICLE DATA</span>
+            </div>
+            <div class="discover-vehicle-selects">
+              <label><span>Market</span><p-select id="vehicle-market" value="usdm" aria-label="Vehicle market"></p-select></label>
+              <label><span>Manufacturer</span><p-select id="vehicle-make" value="" disabled aria-label="Vehicle manufacturer"></p-select></label>
+              <label><span>Model</span><p-select id="vehicle-model" value="" disabled aria-label="Vehicle model"></p-select></label>
+              <label><span>Year</span><p-select id="vehicle-year" value="" disabled aria-label="Vehicle year"></p-select></label>
+              <label><span>Modification</span><p-select id="vehicle-modification" value="" disabled aria-label="Vehicle modification"></p-select></label>
+            </div>
+            <p-text id="vehicle-fitment-status" class="discover-status" color="contrast-medium" aria-live="polite">Select a manufacturer to begin vehicle lookup.</p-text>
+            <div id="vehicle-fitment-empty" class="discover-vehicle-empty" hidden></div>
+            <section id="vehicle-spec-table-wrap" class="discover-vehicle-specs" hidden aria-labelledby="vehicle-spec-heading">
+              <div class="discover-vehicle-specs__heading">
+                <div><p-heading id="vehicle-spec-heading" tag="h3" size="md">Factory wheel configurations</p-heading><p-text id="vehicle-title" size="sm" color="contrast-medium"></p-text></div>
+                <p-text id="vehicle-spec-count" size="xs" color="contrast-medium"></p-text>
+              </div>
+              <div class="discover-vehicle-table-scroll">
+                <table class="discover-vehicle-table">
+                  <thead><tr><th scope="col">Type</th><th scope="col">Front</th><th scope="col">Rear</th><th scope="col">PCD</th><th scope="col">Centre bore</th><th scope="col">Select</th></tr></thead>
+                  <tbody id="vehicle-spec-rows"></tbody>
+                </table>
+              </div>
+              <div class="discover-vehicle-selection">
+                <p-text id="vehicle-selected-summary" size="sm" color="contrast-medium">Select a configuration row to continue.</p-text>
+                <p-button id="vehicle-search-products" type="button" variant="primary" disabled>Find matching OURANOS wheels</p-button>
+              </div>
+            </section>
+            <section id="vehicle-catalog-results" class="discover-vehicle-results" aria-live="polite"></section>
+          </section>
         </div>
 
         <div class="discover-filter-panel" aria-label="Refine wheel search">
           <label><span>Wheel type</span><p-select id="finder-type" compact="true" value="all" aria-label="Filter by wheel type"><p-select-option value="all">All wheel types</p-select-option><p-select-option value="forged">Forged</p-select-option><p-select-option value="cast">Cast</p-select-option></p-select></label>
           <label><span>Construction</span><p-select id="finder-construction" compact="true" value="all" aria-label="Filter by construction"><p-select-option value="all">All constructions</p-select-option><p-select-option value="One-Piece">One-Piece</p-select-option><p-select-option value="Two-Piece">Two-Piece</p-select-option></p-select></label>
           <label><span>Design language</span><p-select id="finder-design" compact="true" value="all" aria-label="Filter by design language"><p-select-option value="all">All designs</p-select-option><p-select-option value="Five-Spoke">Five-Spoke</p-select-option><p-select-option value="Seven-Spoke">Seven-Spoke</p-select-option><p-select-option value="Cross-Spoke">Cross-Spoke</p-select-option><p-select-option value="Mesh">Mesh</p-select-option><p-select-option value="Multi-Spoke">Multi-Spoke</p-select-option><p-select-option value="Split-Spoke">Split-Spoke</p-select-option><p-select-option value="Performance Design">Performance Design</p-select-option><p-select-option value="Utility Design">Utility Design</p-select-option><p-select-option value="Motorsport Design">Motorsport Design</p-select></label>
-          <label id="finder-diameter-filter"><span>Diameter</span><p-select id="finder-diameter" compact="true" value="all" aria-label="Filter cast wheels by diameter"><p-select-option value="all">All diameters</p-select-option><p-select-option value="16">16 inch</p-select-option><p-select-option value="17">17 inch</p-select-option><p-select-option value="20">20 inch</p-select></p-select></label>
+          <label id="finder-diameter-filter"><span>Diameter</span><p-select id="finder-diameter" compact="true" value="all" aria-label="Filter cast wheels by diameter"><p-select-option value="all">All diameters</p-select-option><p-select-option value="16">16 inch</p-select-option><p-select-option value="17">17 inch</p-select-option><p-select-option value="20">20 inch</p-select-option></p-select></label>
           <p-button id="finder-reset" type="button" variant="secondary">Reset filters</p-button>
         </div>
         <div id="finder-forged-note" hidden><p-text color="contrast-medium" size="sm">Forged wheels are made to order and support vehicle-specific customisation, including diameter, width, ET, PCD, centre bore, finishes, colours and engraving. Select a design first; final specifications are confirmed for your vehicle.</p-text></div>
