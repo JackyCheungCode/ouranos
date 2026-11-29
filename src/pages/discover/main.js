@@ -10,6 +10,8 @@ if (finderGrid) {
   const finderConstruction = document.querySelector('#finder-construction');
   const finderDesign = document.querySelector('#finder-design');
   const finderDiameter = document.querySelector('#finder-diameter');
+  const finderDiameterFilter = document.querySelector('#finder-diameter-filter');
+  const finderForgedNote = document.querySelector('#finder-forged-note');
   const finderCount = document.querySelector('#finder-count');
   const finderEmpty = document.querySelector('#finder-empty');
   const finderPagination = attachProductPagination(finderGrid, { pageSize: 12, label: 'Wheel search results' });
@@ -23,12 +25,14 @@ if (finderGrid) {
     const construction = finderConstruction.value || 'all';
     const design = finderDesign.value || 'all';
     const diameter = finderDiameter.value || 'all';
+    if (finderDiameterFilter) finderDiameterFilter.hidden = type === 'forged';
+    if (finderForgedNote) finderForgedNote.hidden = type !== 'forged';
     const keyword = (finderKeyword?.value || '').trim().toLocaleLowerCase();
     const items = finderItems.filter((p) =>
       (type === 'all' || p.type === type) &&
       (construction === 'all' || p.construction === construction) &&
       (design === 'all' || p.design === design) &&
-      (diameter === 'all' || p.diameter === diameter) &&
+      (diameter === 'all' || p.type === 'forged' || p.diameter === diameter) &&
       (!keyword || [p.model, p.description, p.design, p.construction, p.type, p.id].join(' ').toLocaleLowerCase().includes(keyword))
     );
     finderGrid.innerHTML = items.map((p) => {
