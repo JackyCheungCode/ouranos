@@ -2,7 +2,7 @@
 
 ## Baseline
 - Package: `@porsche-design-system/components-react`.
-- Version pinned to `4.10.1` in `package.json`.
+- Version pinned to `4.11.0` in `package.json`.
 - React integration uses `PorscheDesignSystemProvider` in `src/app/providers.tsx`.
 - Required global styles imported once from `src/design-system/styles/index.css`.
 - Official PDS Tailwind theme imported after Tailwind CSS.
