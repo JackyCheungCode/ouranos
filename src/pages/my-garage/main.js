@@ -161,15 +161,30 @@ $('garage-add-button').addEventListener('click', async () => {
   try {
     const data = await api('search/by_model', { make: vehicle.make, model: vehicle.model, year: vehicle.year, modification: vehicle.modification });
     const records = list(data);
-    vehicle.specifications = [...new Set(records.flatMap((record) => {
+    const wheelsFor = (record) => {
       const wheels = record.wheels || record.fitments || record.rims || [record];
-      return wheels.map((wheel) => {
-        const front = wheel.front || wheel.front_wheel || wheel;
-        const rear = wheel.rear || wheel.rear_wheel || null;
-        const format = (rim) => [rim?.size || (rim?.width && rim?.diameter ? rim.width + 'J × ' + rim.diameter : ''), rim?.offset ? 'ET' + rim.offset : '', rim?.bolt_pattern || rim?.pcd || ''].filter(Boolean).join(' / ');
-        return [format(front), rear ? 'Rear ' + format(rear) : ''].filter(Boolean).join(' · ');
-      });
-    }).filter(Boolean)].slice(0, 8);
+      return Array.isArray(wheels) ? wheels : [record];
+    };
+    const parseAxle = (rim, record) => {
+      const size = String(rim?.size || rim?.title || '');
+      const match = size.match(/([\\d.]+)\\s*J?\\s*[x×]\\s*([\\d.]+)(?:\\s*ET\\s*(-?[\\d.]+))?/i);
+      return {
+        diameter: Number(rim?.diameter || rim?.rim_diameter || match?.[2] || 0) || null,
+        width: Number(rim?.width || rim?.rim_width || match?.[1] || 0) || null,
+        offset: Number(rim?.offset || rim?.rim_offset || rim?.et || match?.[3] || 0) || null,
+        pcd: String(rim?.bolt_pattern || rim?.pcd || record?.bolt_pattern || record?.pcd || ''),
+        cb: Number(rim?.centre_bore || rim?.center_bore || rim?.cb || record?.centre_bore || record?.center_bore || record?.cb || 0) || null
+      };
+    };
+    vehicle.factorySpecs = records.flatMap((record) => wheelsFor(record).flatMap((wheel) => {
+      const front = wheel.front || wheel.front_wheel || wheel;
+      const rear = wheel.rear || wheel.rear_wheel;
+      return [parseAxle(front, record), ...(rear ? [parseAxle(rear, record)] : [])];
+    })).filter((spec) => spec.diameter || spec.pcd);
+    vehicle.specifications = [...new Set(vehicle.factorySpecs.map((spec) => [
+      spec.width ? spec.width + 'J' : '', spec.diameter ? '× ' + spec.diameter : '',
+      spec.offset !== null ? 'ET' + spec.offset : '', spec.pcd, spec.cb ? 'CB ' + spec.cb : ''
+    ].filter(Boolean).join(' / ')))].slice(0, 8);
     const existing = vehicles.vehicles.findIndex((item) => item.market === vehicle.market && item.make === vehicle.make && item.model === vehicle.model && item.year === vehicle.year && item.modification === vehicle.modification);
     if (existing >= 0) {
       vehicle.id = vehicles.vehicles[existing].id;
