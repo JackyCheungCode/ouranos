@@ -133,7 +133,11 @@
                 <p-button id="vehicle-search-products" type="button" variant="primary" disabled>Find matching OURANOS wheels</p-button>
               </div>
             </section>
-            <section id="vehicle-catalog-results" class="discover-vehicle-results" aria-live="polite"></section>
+            <section id="vehicle-catalog-results" class="discover-vehicle-results" aria-live="polite" hidden>
+              <div class="discover-vehicle-results__heading"><p-heading tag="h3" size="md">OURANOS catalogue matches</p-heading><p-text id="vehicle-catalog-count" size="sm" color="contrast-medium"></p-text></div>
+              <div id="vehicle-catalog-grid" class="discover-finder-grid"></div>
+              <div id="vehicle-catalog-empty" class="discover-vehicle-empty" hidden></div>
+            </section>
           </section>
         </div>
 
