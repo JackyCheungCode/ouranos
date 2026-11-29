@@ -1,0 +1,185 @@
+/* OURANOS shared presentation layer
+ * Porsche Design System v4 remains the source of truth for primitives and tokens.
+ * These semantic aliases express OURANOS-specific layout and brand requirements.
+ */
+:root {
+  --ouranos-content-max: 82.5rem;
+  --ouranos-content-gutter: clamp(1rem, 3vw, 2rem);
+  --ouranos-section-space: clamp(4rem, 8vw, 7.5rem);
+  --ouranos-surface: var(--pds-theme-light-background-base, #fff);
+  --ouranos-surface-subtle: var(--pds-theme-light-background-surface, #f5f5f3);
+  --ouranos-text: var(--pds-theme-light-primary, #010205);
+  --ouranos-text-muted: var(--pds-theme-light-primary-medium, #6b6b6b);
+  --ouranos-border: var(--pds-theme-light-border-subtle, #d8d8d8);
+  --ouranos-header-foreground: #fff;
+  --ouranos-focus-ring: var(--pds-theme-light-primary, #010205);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  min-width: 320px;
+  scroll-behavior: smooth;
+  text-size-adjust: 100%;
+}
+
+body {
+  min-width: 320px;
+  margin: 0;
+  color: var(--ouranos-text);
+  background: var(--ouranos-surface);
+}
+
+main,
+section,
+article,
+aside,
+nav,
+header,
+footer {
+  min-width: 0;
+}
+
+img,
+video,
+canvas,
+svg {
+  max-width: 100%;
+}
+
+img {
+  height: auto;
+}
+
+a,
+button,
+input,
+select,
+textarea,
+[tabindex] {
+  -webkit-tap-highlight-color: transparent;
+}
+
+:where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
+  outline: 2px solid var(--ouranos-focus-ring);
+  outline-offset: 3px;
+}
+
+:where(main) :where(input:not([type='checkbox']):not([type='radio']):not([type='file']), select, textarea) {
+  max-width: 100%;
+  font: inherit;
+}
+
+:where(main) :where(input:not([type='checkbox']):not([type='radio']):not([type='file']), select, textarea):disabled {
+  cursor: not-allowed;
+  opacity: 0.58;
+}
+
+:where(main) :where(input, select, textarea)[aria-invalid='true'],
+:where(main) [data-state='error'] {
+  border-color: var(--pds-theme-light-state-error, #c40000);
+}
+
+:where(main) [data-state='success'] {
+  color: var(--pds-theme-light-state-success, #176b45);
+}
+
+:where(main) [data-state='pending'] {
+  color: var(--ouranos-text-muted);
+}
+
+:where(main) :where(p-button, p-button-pure, p-select, p-input-text, p-input-number, p-textarea) {
+  max-width: 100%;
+}
+
+:where(main) :where(p-select, p-input-text, p-input-number, p-textarea) {
+  min-width: 0;
+}
+
+.ouranos-container {
+  width: min(calc(100% - 2 * var(--ouranos-content-gutter)), var(--ouranos-content-max));
+  margin-inline: auto;
+}
+
+.ouranos-section {
+  padding-block: var(--ouranos-section-space);
+}
+
+.ouranos-header {
+  position: absolute;
+  inset: 0 0 auto;
+  min-height: 80px;
+  color: var(--ouranos-header-foreground);
+}
+
+.ouranos-header__video {
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 50%;
+  pointer-events: none;
+}
+
+.ouranos-header > div {
+  position: relative;
+  z-index: 2;
+}
+
+.ouranos-header__brand,
+.ouranos-header__brand :is(svg, text),
+.ouranos-header p-button-pure,
+.ouranos-header p-button-pure::part(button) {
+  color: var(--ouranos-header-foreground);
+  fill: var(--ouranos-header-foreground);
+}
+
+.ouranos-header :where(p-button-pure, p-popover, a):focus-visible {
+  outline-color: var(--ouranos-header-foreground);
+}
+
+:where(.home-hero, .forged-collection-hero, .wheels-hero, .fitment-hero, .contact-hero, .about-hero) {
+  scroll-margin-top: 0;
+}
+
+:where(.home-hero, .forged-collection-hero, .wheels-hero, .fitment-hero, .contact-hero, .about-hero) :where(img, video) {
+  display: block;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+@media (max-width: 767px) {
+  .ouranos-header {
+    min-height: 72px;
+  }
+
+  :where(.home-hero, .forged-collection-hero, .wheels-hero, .fitment-hero, .contact-hero, .about-hero) {
+    scroll-margin-top: 72px;
+  }
+}
+
+@media (forced-colors: active) {
+  :where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
+    outline: 2px solid Highlight;
+  }
+}
