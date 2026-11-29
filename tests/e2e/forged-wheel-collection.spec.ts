@@ -10,14 +10,14 @@ test('forged wheel collection renders 20 BBS visual references with one shared c
   await expect(page.locator('#ouranos-ai-open')).toBeVisible();
   await expect(page.locator('#ouranos-language-trigger')).toHaveCount(0);
   await expect(page.locator('.ouranos-header__video')).toHaveCount(0);
-  await expect(page.locator('.forged-collection-hero__video')).toHaveCount(1);
-  await expect(page.locator('.forged-collection-hero__video source')).toHaveAttribute(
+  await expect(page.locator('.ouranos-banner-video')).toHaveCount(1);
+  await expect(page.locator('.ouranos-banner-video source')).toHaveAttribute(
     'src',
     '/videos/mood-porsche-gts.mp4',
   );
   const sharedHeroLayer = await page.evaluate(() => ({
     headerTop: document.querySelector('.ouranos-header')!.getBoundingClientRect().top,
-    videoTop: document.querySelector('.forged-collection-hero__video')!.getBoundingClientRect().top,
+    videoTop: document.querySelector('.ouranos-banner-video')!.getBoundingClientRect().top,
     headerZ: Number(getComputedStyle(document.querySelector('.ouranos-header')!).zIndex),
   }));
   expect(sharedHeroLayer.videoTop).toBe(sharedHeroLayer.headerTop);

@@ -9,15 +9,15 @@ test('homepage presents the OURANOS brand and primary product journeys', async (
   await expect(page).toHaveTitle('Ouranos | Precision in Every Form');
   await expect(page.locator('main.ouranos-home')).toHaveCount(1);
   await expect(page.locator('#home-title')).toContainText('Precision in Every Form.');
-  await expect(page.locator('.home-hero video source')).toHaveAttribute(
+  await expect(page.locator('.ouranos-banner-video source')).toHaveAttribute(
     'src',
     '/videos/mood-porsche-gts.mp4',
   );
   await expect(page.locator('.ouranos-header__video')).toHaveCount(0);
-  await expect(page.locator('.home-hero__video')).toHaveCount(1);
+  await expect(page.locator('.ouranos-banner-video')).toHaveCount(1);
   const sharedHeroLayer = await page.evaluate(() => ({
     headerTop: document.querySelector('.ouranos-header')!.getBoundingClientRect().top,
-    videoTop: document.querySelector('.home-hero__video')!.getBoundingClientRect().top,
+    videoTop: document.querySelector('.ouranos-banner-video')!.getBoundingClientRect().top,
     headerZ: Number(getComputedStyle(document.querySelector('.ouranos-header')!).zIndex),
     heroZ: Number(getComputedStyle(document.querySelector('.home-hero')!).zIndex) || 0,
   }));

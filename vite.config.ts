@@ -81,17 +81,85 @@ function sharedLayoutPartials() {
         sidebar,
       );
       const header = readPartial('header.html').replace('<!-- OURANOS:TOPBAR -->', pattern);
-      // When a page already has a full-bleed hero video, that video begins at
-      // the document top (the shared header is absolutely overlaid on it).
-      // Keep one continuous media layer instead of playing the same asset
-      // once inside the header and again inside the hero.
-      const pageOwnsHeroVideo =
-        /<video\b[^>]*class="[^"]*(?:home-hero__video|forged-collection-hero__video)/i.test(html);
-      const headerMarkup = pageOwnsHeroVideo
-        ? header.replace(/<video class="ouranos-header__video"[\s\S]*?<\/video>\s*/i, '')
-        : header;
+      // The shared header is transparent. A single Home video is mounted in
+      // each page's actual banner so it fills the complete hero, not the 80px header.
+      let headerMarkup = header;
+      const headerVideoStart = headerMarkup.indexOf('<video class="ouranos-header__video"');
+      if (headerVideoStart >= 0) {
+        const headerVideoEnd = headerMarkup.indexOf('</video>', headerVideoStart);
+        if (headerVideoEnd >= 0) {
+          headerMarkup =
+            headerMarkup.slice(0, headerVideoStart) +
+            headerMarkup.slice(headerVideoEnd + '</video>'.length);
+        }
+      }
+
+      const bannerClasses = [
+        'home-hero',
+        'about-hero',
+        'wheels-hero',
+        'contact-hero',
+        'customizer-hero',
+        'fitment-hero',
+        'forged-collection-hero',
+        'discover-hero',
+        'configure-heading',
+        'experience-page-hero',
+        'experience-hero',
+        'legal-hero',
+        'garage-hero',
+      ];
+      const bannerMarkup =
+        '<video class="ouranos-banner-video" autoplay muted loop playsinline preload="metadata" aria-hidden="true" tabindex="-1" poster="https://cdn.sanity.io/images/c8ihu5xk/production/590d943606b38e22443193de2bfc803dced2ff64-7008x4672.jpg"><source src="/videos/mood-porsche-gts.mp4" type="video/mp4"></video>' +
+        '<div class="ouranos-banner-shade" aria-hidden="true"></div>';
 
       let transformed = html;
+      for (const match of [...transformed.matchAll(/<video[^>]*>/gi)].reverse()) {
+        const openingTag = match[0];
+        const classStart = openingTag.indexOf('class="');
+        if (classStart < 0) continue;
+        const valueStart = classStart + 'class="'.length;
+        const valueEnd = openingTag.indexOf('"', valueStart);
+        if (valueEnd < 0) continue;
+        const classNames = openingTag.slice(valueStart, valueEnd).replace(/\s+/g, ' ').split(' ');
+        if (!['home-hero__video', 'forged-collection-hero__video'].some((name) => classNames.includes(name))) {
+          continue;
+        }
+        const videoStart = match.index ?? -1;
+        const videoEnd = transformed.indexOf('</video>', videoStart);
+        if (videoStart >= 0 && videoEnd >= 0) {
+          transformed =
+            transformed.slice(0, videoStart) +
+            transformed.slice(videoEnd + '</video>'.length);
+        }
+      }
+      const homeShade = '<div class="home-hero__shade col-span-full row-span-full" aria-hidden="true"></div>';
+      transformed = transformed.replace(homeShade, '');
+
+      let bannerTagIndex = -1;
+      let bannerOpeningTag = '';
+      for (const match of transformed.matchAll(/<[a-z][^>]*>/gi)) {
+        const openingTag = match[0];
+        const classStart = openingTag.indexOf('class="');
+        if (classStart < 0) continue;
+        const valueStart = classStart + 'class="'.length;
+        const valueEnd = openingTag.indexOf('"', valueStart);
+        if (valueEnd < 0) continue;
+        const classNames = openingTag.slice(valueStart, valueEnd).replace(/\s+/g, ' ').split(' ');
+        if (bannerClasses.some((className) => classNames.includes(className))) {
+          bannerTagIndex = match.index ?? -1;
+          bannerOpeningTag = openingTag;
+          break;
+        }
+      }
+      if (bannerTagIndex >= 0) {
+        const markedOpeningTag = bannerOpeningTag.slice(0, -1) + ' data-ouranos-banner="true">';
+        transformed =
+          transformed.slice(0, bannerTagIndex) +
+          markedOpeningTag +
+          bannerMarkup +
+          transformed.slice(bannerTagIndex + bannerOpeningTag.length);
+      }
       if (transformed.includes('<!-- OURANOS:HEADER -->')) {
         transformed = transformed.replace('<!-- OURANOS:HEADER -->', headerMarkup);
       } else if (!transformed.includes('class="ouranos-header"')) {

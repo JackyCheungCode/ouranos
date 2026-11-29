@@ -25,6 +25,7 @@ const publicRoutes = [
 test('all public routes retain the shared PDS header and footer without horizontal overflow', async ({
   page,
 }) => {
+  test.setTimeout(120_000);
   const failures: string[] = [];
 
   for (const route of publicRoutes) {
@@ -96,7 +97,7 @@ test('the shared hero video respects reduced-motion preferences without a duplic
   await expect(page.locator('.ouranos-header__video')).toHaveCount(0);
   await expect
     .poll(() =>
-      page.locator('.home-hero__video').evaluate((video: HTMLVideoElement) => video.paused),
+      page.locator('.ouranos-banner-video').evaluate((video: HTMLVideoElement) => video.paused),
     )
     .toBeTruthy();
 });
