@@ -22,10 +22,10 @@
     "deploy": "wrangler deploy"
   },
   "dependencies": {
-    "@porsche-design-system/components-react": "4.10.1",
+    "@porsche-design-system/components-react": "4.11.0",
     "react": "19.3.1",
     "react-dom": "19.3.1",
-    "@porsche-design-system/components-js": "4.10.1",
+    "@porsche-design-system/components-js": "4.11.0",
     "@cloudflare/puppeteer": "^2.0.0",
     "three": "^0.180.0",
     "exceljs": "^4.4.0"
