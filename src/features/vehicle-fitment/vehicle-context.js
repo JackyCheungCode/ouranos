@@ -31,11 +31,11 @@ export function productMatchesVehicle(product, vehicle) {
   const productDiameter = Number(product.diameter || '');
   const preview = Array.isArray(product.preview) ? product.preview : [];
   const pcdEntry = preview.find(([key]) => /bolt pattern|pcd/i.test(String(key)));
-  const productPcd = String(pcdEntry?.[1] || product.pcd || '').replace(/\\s/g, '').toLowerCase();
+  const productPcd = String(pcdEntry?.[1] || product.pcd || '').replace(/\s/g, '').toLowerCase();
   const productPcdNormalized = productPcd.replace(/[x×]/g, 'x');
   return factory.some((spec) => {
     const diameterMatches = !productDiameter || !spec.diameter || productDiameter === Number(spec.diameter);
-    const specPcd = String(spec.pcd || '').replace(/\\s/g, '').toLowerCase().replace(/[x×]/g, 'x');
+    const specPcd = String(spec.pcd || '').replace(/\s/g, '').toLowerCase().replace(/[x×]/g, 'x');
     const pcdMatches = !productPcdNormalized || !specPcd || productPcdNormalized === specPcd;
     return diameterMatches && pcdMatches;
   });
