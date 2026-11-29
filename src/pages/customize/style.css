@@ -865,22 +865,10 @@ body {
   border: 1px solid rgba(220, 220, 220, 0.2);
   backdrop-filter: blur(10px);
 }
-.zoom-controls button {
+.zoom-controls p-button {
   min-width: 34px;
-  height: 34px;
-  padding: 0 9px;
-  border: 1px solid #565b5e;
-  background: #242729;
-  color: #f2f1ed;
-  font: 600 15px/1 inherit;
-  cursor: pointer;
 }
-.zoom-controls button:last-child {
-  font-size: 9px;
-  letter-spacing: 0.12em;
-}
-.zoom-controls button:focus-visible,
-.fitment-select-button:focus-visible {
+.zoom-controls p-button:focus-visible {
   outline: 2px solid #c5b18e;
   outline-offset: 2px;
 }
@@ -1398,40 +1386,13 @@ body {
   width: 100%;
   margin: 0 0 8px;
 }
-.skip-vehicle-button {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  padding: 5px 0;
-  border: 0;
-  border-bottom: 1px solid #8e8067;
-  background: transparent;
-  color: #c7b99e;
-  text-align: right;
-  font-size: 10px;
-  font-weight: 600;
-  letter-spacing: 0.07em;
-  white-space: nowrap;
-  cursor: pointer;
-}
-.skip-vehicle-button:hover {
-  color: #f2f1ed;
-  border-color: #f2f1ed;
-}
-.skip-vehicle-button:focus-visible,
-.manufacturer-trigger:focus-visible,
-.manufacturer-option:focus-visible {
-  outline: 2px solid #c5b18e;
-  outline-offset: 2px;
-}
 @media (max-width: 640px) {
   .zoom-controls {
     right: 12px;
     bottom: 12px;
     gap: 8px;
   }
-  .zoom-controls button,
-  .zoom-controls button:last-child {
+  .zoom-controls p-button {
     width: 42px;
     min-width: 42px;
     height: 42px;
