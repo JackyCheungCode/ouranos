@@ -13,11 +13,63 @@ test('legal pages load with the shared OURANOS shell and legal footer links', as
     await expect(page.locator('main')).toBeVisible();
     await expect(page.locator('main p-heading').first()).toContainText(heading);
     await expect(page.locator('.ouranos-header')).toHaveCount(1);
-    await expect(page.locator('footer')).toContainText('Legal Services');
-    await expect(page.locator('footer a[href="/privacy-policy/"]')).toHaveCount(2);
+    await expect(page.locator('footer')).toContainText('Products & Services');
+    await expect(page.locator('footer a[href="/privacy-policy/"]')).toHaveCount(1);
     await expect(page.locator('footer a[href="/cookie-policy/"]')).toHaveCount(1);
-    await expect(page.locator('footer a[href="/terms-of-use/"]')).toHaveCount(2);
+    await expect(page.locator('footer a[href="/terms-of-use/"]')).toHaveCount(1);
     await expect(page.locator('footer a[href="/privacy-request/"]')).toHaveCount(1);
+  }
+});
+
+test('footer navigation contains only real OURANOS destinations', async ({ page }) => {
+  await page.goto('/', { waitUntil: 'domcontentloaded' });
+
+  const footer = page.locator('footer');
+  const expectedLinks = [
+    ['/about-us/', 'About Ouranos'],
+    ['/discover/', 'Discover Wheels'],
+    ['/forged-wheels/collection/', 'Forged Wheels'],
+    ['/cast-wheel-collection/', 'Cast Wheels'],
+    ['/customize/', 'Wheel Design Studio'],
+    ['/fitment-guide/', 'Wheel Fitment Guide'],
+    ['/technical-support/', 'Technical Support'],
+    ['/contact/', 'Contact Us'],
+    ['/terms-of-use/', 'Terms of Use'],
+    ['/privacy-policy/', 'Privacy Policy'],
+    ['/cookie-policy/', 'Cookie Policy'],
+    ['/privacy-request/', 'Data Privacy Request'],
+  ] as const;
+
+  for (const [href, label] of expectedLinks) {
+    await expect(footer.locator(`a[href="${href}"]`)).toContainText(label);
+  }
+
+  await expect(footer.locator('a[href="#"]')).toHaveCount(0);
+  await expect(footer).not.toContainText('Timepieces');
+  await expect(footer).not.toContainText('Jobs and Careers');
+  await expect(footer).not.toContainText('Open Source Software Notice');
+});
+
+test('footer navigation destinations resolve to their corresponding pages', async ({ page }) => {
+  const paths = [
+    '/about-us/',
+    '/discover/',
+    '/forged-wheels/collection/',
+    '/cast-wheel-collection/',
+    '/customize/',
+    '/fitment-guide/',
+    '/technical-support/',
+    '/contact/',
+    '/terms-of-use/',
+    '/privacy-policy/',
+    '/cookie-policy/',
+    '/privacy-request/',
+  ];
+
+  for (const path of paths) {
+    const response = await page.goto(path, { waitUntil: 'domcontentloaded' });
+    expect(response?.status(), `Expected ${path} to resolve`).toBeLessThan(400);
+    await expect(page.locator('main')).toBeVisible();
   }
 });
 
