@@ -26,6 +26,17 @@
   --ouranos-focus-ring: var(--pds-theme-light-primary, #010205);
 }
 
+.scheme-dark {
+  --ouranos-surface: var(--pds-theme-dark-background-base, #17191b);
+  --ouranos-surface-subtle: var(--pds-theme-dark-background-surface, #242729);
+  --ouranos-text: var(--pds-theme-dark-primary, #fff);
+  --ouranos-text-muted: var(--pds-theme-dark-primary-medium, #a9abad);
+  --ouranos-border: var(--pds-theme-dark-border-subtle, #565b5e);
+  --ouranos-focus-ring: var(--pds-theme-dark-primary, #fff);
+  --ouranos-state-success: var(--pds-theme-dark-state-success, #65b88b);
+  --ouranos-state-error: var(--pds-theme-dark-state-error, #ff7777);
+}
+
 *,
 *::before,
 *::after {
