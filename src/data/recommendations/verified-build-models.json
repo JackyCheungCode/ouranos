@@ -1192,15 +1192,16 @@
     },
     {
       "id": "toyota-gr-supra-ferrada-f8-fr12",
-      "vehicle": "Toyota GR Supra",
+      "vehicle": "2024 Toyota GR Supra Premium",
       "sourceBrand": "Ferrada",
       "wheelModel": "F8-FR12",
-      "sourceUrl": "https://www.customwheeloffset.com/wheel-offset-gallery?make=Toyota&model=GR+Supra",
-      "evidenceType": "real-owner-installation-gallery",
-      "fitment": "GR Supra owner build gallery",
-      "notes": "Specific named wheel model shown on a real owner-submitted installation for this exact vehicle; duplicate model/build variants must be deduplicated.",
-      "evidenceStatus": "gallery-indexed; individual-build-deep-link-and-image-pending",
-      "productionCountable": false
+      "sourceUrl": "https://www.customwheeloffset.com/wheel-offset-gallery/3256773/2024-toyota-gr-supra-ferrada-f8-fr12-unknown-air-suspension-toyo-tires-proxes-sport-a-s-plus",
+      "evidenceType": "owner-submitted-individual-build-detail-with-real-vehicle-photos-and-fitment",
+      "fitment": "Front 20x10 +28, 255/35R20; rear 20x11 +33, 295/30R20; Toyo Proxes Sport A/S Plus; air suspension (brand unspecified); no rubbing; trimming/spacer status not stated",
+      "notes": "Custom Offsets Build #3256773 identifies a 2024 Toyota GR Supra Premium and Ferrada F8-FR12 Machined Silver, with multiple actual photos and exact staggered fitment. Air suspension brand is listed as unknown; no rubbing is reported, while trimming and spacer status are not stated.",
+      "evidenceStatus": "individual-build-detail-and-image-verified",
+      "productionCountable": true,
+      "imageUrl": "https://images.customwheeloffset.com/thumb/3256773-1-2024-gr-supra-toyota-premium-unknown-air-suspension-ferrada-f8-fr12-machined-silver.jpg"
     },
     {
       "id": "toyota-gr-supra-velgen-vf5",
@@ -1216,15 +1217,16 @@
     },
     {
       "id": "toyota-gr-supra-rohana-rfx13",
-      "vehicle": "Toyota GR Supra",
+      "vehicle": "2020 Toyota GR Supra Launch Edition",
       "sourceBrand": "Rohana",
       "wheelModel": "RFX13",
-      "sourceUrl": "https://www.customwheeloffset.com/wheel-offset-gallery?make=Toyota&model=GR+Supra",
-      "evidenceType": "real-owner-installation-gallery",
-      "fitment": "GR Supra owner build gallery",
-      "notes": "Specific named wheel model shown on a real owner-submitted installation for this exact vehicle; duplicate model/build variants must be deduplicated.",
-      "evidenceStatus": "gallery-indexed; individual-build-deep-link-and-image-pending",
-      "productionCountable": false
+      "sourceUrl": "https://www.customwheeloffset.com/wheel-offset-gallery/3025207/2020-toyota-gr-supra-rohana-rfx13-bc-racing-coilovers-falken-azenis-fk510",
+      "evidenceType": "owner-submitted-individual-build-detail-with-real-vehicle-photos-and-fitment",
+      "fitment": "Front 20x10 +25, 265/30R20; rear 20x11 +35, 285/30R20; Falken Azenis FK510; BC Racing coilovers; no rubbing; no modifications; no spacers",
+      "notes": "Custom Offsets Build #3025207 identifies a 2020 Toyota GR Supra Launch Edition and Rohana RFX13 Black, with multiple actual photos and full staggered fitment. Owner reports BC Racing coilovers, no rubbing, no modifications and no spacers.",
+      "evidenceStatus": "individual-build-detail-and-image-verified",
+      "productionCountable": true,
+      "imageUrl": "https://images.customwheeloffset.com/thumb/3025207-1-2020-gr-supra-toyota-launch-edition-bc-racing-coilovers-rohana-rfx13-black.jpg"
     },
     {
       "id": "tesla-model-3-vs-forged-vs10",
@@ -4141,6 +4143,71 @@
       "notes": "ADV.1's official gallery documents a Porsche Cayenne Vantage GTR2 fitted with ADV10 Track Spec and provides a multi-image vehicle gallery. Year and fitment dimensions are not published; the record is retained as a documented installation without inferred specifications.",
       "evidenceStatus": "individual-build-detail-and-image-verified",
       "productionCountable": true
+    },
+    {
+      "id": "toyota-gr-supra-workwheels-zr10",
+      "vehicle": "2022 Toyota GR Supra Premium",
+      "sourceBrand": "Work Wheels",
+      "wheelModel": "ZR10",
+      "sourceUrl": "https://www.fitmentindustries.com/wheel-offset-gallery/3307134/2022-toyota-gr-supra-work-zr10-mss-automotive-lowering-springs-michelin-pilot-sport-4-s",
+      "imageUrl": "https://images.fitmentindustries.com/thumb/3307134-1-2022-gr-supra-toyota-premium-mss-automotive-lowering-springs-work-zr10-glim-black.jpg",
+      "evidenceType": "owner-submitted-individual-build-detail-with-real-vehicle-photos-and-fitment",
+      "fitment": "Front 19x9.5 +23, 265/35R19; rear 19x10.5 +32, 295/30R19; Michelin Pilot Sport 4 S; MSS Automotive lowering springs; no rubbing; no modifications; no spacers",
+      "notes": "Fitment Industries Build #3307134 identifies a 2022 Toyota GR Supra Premium and Work ZR10 Glim Black, with real vehicle photos and full staggered fitment. Owner reports MSS lowering springs, no rubbing, no modifications and no spacers.",
+      "evidenceStatus": "individual-build-detail-and-image-verified",
+      "productionCountable": true
+    },
+    {
+      "id": "toyota-gr-supra-titan7-ts5",
+      "vehicle": "2020 Toyota GR Supra Premium",
+      "sourceBrand": "Titan7",
+      "wheelModel": "TS-5",
+      "sourceUrl": "https://www.fitmentindustries.com/wheel-offset-gallery/1966159/2020-toyota-gr-supra-titan7-ts-5-universal-air-suspension-air-suspension-continental-extreme-contact-sport",
+      "imageUrl": "https://images.fitmentindustries.com/thumb/1966159-1-2020-gr-supra-toyota-premium-universal-air-air-suspension-titan7-ts-5-bronze.jpg",
+      "evidenceType": "owner-submitted-individual-build-detail-with-real-vehicle-photos-and-fitment",
+      "fitment": "Front 19x9.5 +34, 275/35R19; rear 19x11 +40, 305/30R19; Continental ExtremeContact Sport; Universal Air Suspension; rubbing/trimming/spacer outcome not stated in current page excerpt",
+      "notes": "Fitment Industries Build #1966159 identifies a 2020 Toyota GR Supra Premium and Titan7 TS-5 Bronze, with real owner/photographer images and exact staggered wheel/tire data. Universal Air Suspension is documented; rubbing, trimming and spacer outcome are not inferred.",
+      "evidenceStatus": "individual-build-detail-and-image-verified",
+      "productionCountable": true
+    },
+    {
+      "id": "toyota-gr-supra-rohana-rfx17",
+      "vehicle": "2023 Toyota GR Supra Premium",
+      "sourceBrand": "Rohana",
+      "wheelModel": "RFX17",
+      "sourceUrl": "https://www.customwheeloffset.com/wheel-offset-gallery/2931012/2023-toyota-gr-supra-rohana-rfx17-stock-suspension-michelin-pilot-sport-4-s",
+      "imageUrl": "https://images.customwheeloffset.com/thumb/2931012-1-2023-gr-supra-toyota-premium-stock-stock-rohana-rfx17-bronze.jpg",
+      "evidenceType": "owner-submitted-individual-build-detail-with-real-vehicle-photos-and-fitment",
+      "fitment": "Front 19x8.5 +33, 255/35R19; rear 19x9.5 +35, 275/35R19; Michelin Pilot Sport 4 S; stock suspension; no rubbing; no modifications; no spacers",
+      "notes": "Custom Offsets Build #2931012 identifies a 2023 Toyota GR Supra Premium and Rohana RFX17 Bronze, with multiple real owner photos and complete staggered fitment. Owner reports stock suspension, no rubbing, no modifications and no spacers.",
+      "evidenceStatus": "individual-build-detail-and-image-verified",
+      "productionCountable": true
+    },
+    {
+      "id": "toyota-gr-supra-raysgramlights-57cr",
+      "vehicle": "2020 Toyota GR Supra Premium",
+      "sourceBrand": "Rays Gram Lights",
+      "wheelModel": "57CR",
+      "sourceUrl": "https://www.fitmentindustries.com/wheel-offset-gallery/2493389/2020-toyota-gr-supra-gram-lights-57cr-hr-suspension-lowering-springs-michelin-pilot-sport-cup-2",
+      "imageUrl": "https://images.fitmentindustries.com/thumb/2493389-1-2020-gr-supra-toyota-premium-hr-lowering-springs-rays-engineering-57cr-gunmetal.jpg",
+      "evidenceType": "owner-submitted-individual-build-detail-with-real-vehicle-photos-and-fitment",
+      "fitment": "Front 19x9.5 +25, 265/35R19; rear 19x10.5 +35, 305/35R19; Michelin Pilot Sport Cup 2; H&R lowering springs; no rubbing; no modifications; no spacers",
+      "notes": "Fitment Industries Build #2493389 identifies a 2020 Toyota GR Supra Premium and Rays Gram Lights 57CR Gunmetal, with multiple actual photos and full staggered fitment. Owner reports H&R lowering springs, no rubbing, no modifications and no spacers.",
+      "evidenceStatus": "individual-build-detail-and-image-verified",
+      "productionCountable": true
+    },
+    {
+      "id": "toyota-gr-supra-workwheels-meisterm13p",
+      "vehicle": "2020 Toyota GR Supra Premium",
+      "sourceBrand": "Work Wheels",
+      "wheelModel": "Meister M1 3P",
+      "sourceUrl": "https://www.fitmentindustries.com/wheel-offset-gallery/2086959/2020-toyota-gr-supra-work-meister-m1-3p-hks-lowering-springs-toyo-tires-proxes-r888r",
+      "imageUrl": "https://images.fitmentindustries.com/thumb/2086959-1-2020-gr-supra-toyota-premium-hks-lowering-springs-work-meister-m1-3p-black.jpg",
+      "evidenceType": "owner-submitted-individual-build-detail-with-real-vehicle-photos-and-fitment",
+      "fitment": "Front 19x9.5 -7, 265/30R19; rear 19x12.5 -20, 325/30R19; Toyo Proxes R888R; HKS lowering springs; no rubbing; no fender trimming; no spacers; Streethunter widebody kit installed",
+      "notes": "Fitment Industries Build #2086959 identifies a 2020 Toyota GR Supra Premium and Work Meister M1 3P Black, with multiple real build photos and extreme staggered fitment. The vehicle has a Streethunter widebody kit and HKS springs; the source reports no rubbing, no trimming and no spacers. This is a modified widebody configuration, not a stock-body fitment.",
+      "evidenceStatus": "individual-build-detail-and-image-verified",
+      "productionCountable": true
     }
   ],
   "status": "research-index-only",
@@ -4552,6 +4619,16 @@
       "distinctNamedModelsCaptured": 5,
       "evidenceType": "dedicated-wheel-specialist-and-manufacturer-vehicle-installation-galleries-with-real-photos",
       "note": "Added five unique models: HRE FlowForm FF11 (2021 Cayenne Coupe Turbo, 22x10 +45 / 22x11.5 +50, Michelin PS4S, stock/no rub/no mods); Vossen HF-5 (2023 Cayenne, 22x9.5 front / 22x11 rear); Vossen VFS-1 (dedicated Cayenne installation page/photo, 20x10.5, year/offset/tyres not stated); ADV.1 ADV10 DC SL (official Cayenne photo gallery, technical fitment not published); and ADV.1 ADV10 Track Spec (official Cayenne Vantage GTR2 photo gallery, technical fitment not published). Missing technical fields remain unknown."
+    },
+    {
+      "source": "Fitment Industries / Custom Offsets — seven Toyota GR Supra direct owner builds",
+      "url": "https://www.customwheeloffset.com/wheel-offset-gallery?make=Toyota&model=GR+Supra",
+      "reviewedAt": "2026-11-30",
+      "listedBuildCount": 43,
+      "individualBuildDetailsCaptured": 7,
+      "distinctNamedModelsCaptured": 7,
+      "evidenceType": "individual-owner-build-pages-with-real-photographs-and-fitment",
+      "note": "Added seven distinct GR Supra models: Work ZR10 (#3307134), Titan7 TS-5 (#1966159), Rohana RFX13 (#3025207), Rohana RFX17 (#2931012), Ferrada F8-FR12 (#3256773), Rays Gram Lights 57CR (#2493389), and Work Meister M1 3P (#2086959). All have direct owner build pages, actual photos and exact wheel/tire data. The M1 3P record explicitly retains the Streethunter widebody kit caveat; Titan7 rubbing/spacer details and Ferrada trimming/spacer details are left unknown where not published."
     }
   ],
   "publicationRule": "No record may be counted toward the production 30-model threshold until its exact individual build detail URL and corresponding real installation image are captured and checked. Do not render third-party brand or model names publicly.",
