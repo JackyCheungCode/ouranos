@@ -42,7 +42,7 @@ test('homepage presents the OURANOS brand, hero search and three discovery journ
     '/customize/',
     '/contact/',
   ]) {
-    await expect(page.locator(`main a[href="${href}"]`).first()).toBeAttached();
+    await expect(page.locator(`main a[href="${href}"], main p-button[href="${href}"]`).first()).toBeAttached();
   }
 
   await expect(page.locator('main a[href="/fitment"]')).toHaveCount(0);
