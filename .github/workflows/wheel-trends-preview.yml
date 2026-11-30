@@ -67,6 +67,16 @@ jobs:
             await page.locator('[data-filter="all"]').click();
             const restoredCount = await page.locator('.wheel-trends-card').count();
             if (restoredCount !== 30) throw new Error('All styles filter did not restore 30 references.');
+            const customisationLinks = page.locator('.wheel-trends-card__customise');
+            if (await customisationLinks.count() !== 30) throw new Error('Expected 30 OURANOS customisation links.');
+            const firstLink = await customisationLinks.first().getAttribute('href');
+            const target = new URL(firstLink, 'https://ouranos-wheel-trends-preview.xg-y.workers.dev');
+            if (target.pathname !== '/customize/' || target.searchParams.get('vehicleMake') !== 'BMW' || target.searchParams.get('vehicleModel') !== 'M Series' || !target.searchParams.get('referenceStyle')) throw new Error('Customisation link is missing its BMW M Series design context.');
+            await customisationLinks.first().click();
+            await page.locator('.customizer-reference-context').waitFor();
+            const context = await page.locator('.customizer-reference-context').innerText();
+            if (!context.includes('BMW M Series') || !context.includes('visual reference only')) throw new Error('Configurator did not display the incoming design context.');
+            await page.goto('https://ouranos-wheel-trends-preview.xg-y.workers.dev/wheel-trends/', { waitUntil: 'networkidle', timeout: 90000 });
             const brokenImages = await page.locator('.wheel-trends-card__image.is-unavailable').count();
             if (brokenImages > 0) throw new Error('Unavailable real-wheel images: ' + brokenImages);
             console.log('Verified 30 unique wheel references, image loading and PDS filter interaction.');
