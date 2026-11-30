@@ -321,7 +321,7 @@ function renderHomeProcess(key){
  processTitle.textContent=data.title;processImage.src=data.image;processImage.alt=data.alt;processCaption.textContent=data.caption;processCredit.textContent=data.credit;processCredit.href=data.href;processParameters.replaceChildren();
  data.rows.forEach(([label,value],index)=>{const row=document.createElement('div');row.className='home-process__parameter';const eyebrow=document.createElement('p-text');eyebrow.setAttribute('size','xs');eyebrow.setAttribute('color','contrast-medium');eyebrow.textContent=label;const strong=document.createElement('strong');strong.textContent=value;row.append(eyebrow,strong);processParameters.append(row);if(index<data.rows.length-1){const divider=document.createElement('p-divider');divider.setAttribute('color','contrast-low');processParameters.append(divider);}});
 }
-processSwitch?.addEventListener('change',event=>renderHomeProcess(event.target.value));
+processSwitch?.addEventListener('change',event=>renderHomeProcess(event.detail?.value||processSwitch.value));
 processSwitch?.addEventListener('update',event=>renderHomeProcess(event.detail?.value||processSwitch.value));
 renderHomeProcess('forging');
 const dossierFlyout=document.querySelector('#home-dossier-flyout');
