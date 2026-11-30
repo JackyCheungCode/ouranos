@@ -295,7 +295,7 @@ imageInput?.addEventListener('change', () => {
 
 
 const pauseButton = document.getElementById('pause-button');
-const video = document.getElementById('hero-video');
+const video = document.querySelector('.home-hero__video');
 
 if (pauseButton && video instanceof HTMLVideoElement) {
   const syncPauseButton = () => {
