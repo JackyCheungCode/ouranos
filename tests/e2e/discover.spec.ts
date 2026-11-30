@@ -207,7 +207,6 @@ test('Discover vehicle mode retrieves Wheel-Size configurations and searches OUR
   await page.locator('#vehicle-search-products').click();
   await expect(page.locator('#vehicle-catalog-results')).toBeVisible();
   await expect.poll(() => productsRequestIntercepted).toBe(true);
-  console.log('Vehicle catalogue diagnostic:', await page.locator('#vehicle-catalog-count').textContent(), await page.locator('#vehicle-catalog-empty').textContent());
   await expect(page.locator('#vehicle-catalog-count')).toHaveText('1 matching product');
   await expect(page.locator('#vehicle-catalog-grid')).toContainText('OURANOS 911 Forged');
 });
