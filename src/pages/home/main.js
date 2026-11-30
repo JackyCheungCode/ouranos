@@ -305,3 +305,50 @@ if (pauseButton && video instanceof HTMLVideoElement) {
     pauseButton.icon = isPaused ? 'pause' : 'play';
   });
 }
+
+const processSwitch=document.querySelector('#home-process-switch');
+const processImage=document.querySelector('#home-process-image');
+const processCaption=document.querySelector('#home-process-caption');
+const processCredit=document.querySelector('#home-process-credit');
+const processTitle=document.querySelector('#home-process-title');
+const processParameters=document.querySelector('#home-process-parameters');
+const processData={
+ forging:{title:'Forging Line',image:'https://a0.pickpik.com/images/740/122/close-up-of-cnc-milling-machine-cutting-metal-with-coolant-spray.jpg',alt:'CNC milling cutter machining a metal workpiece with metal chips',caption:'FORGING LINE / PRECISION MACHINING DETAIL',credit:'Image source · Pickpik · Commercial use free',href:'https://www.pickpik.com/en/free-stock-photo-y4bwd',rows:[['RAW MATERIAL','Aerospace-Grade 6061-T6 Billet'],['FORGING PRESS','10,000-Ton Closed-Die Multi-Directional'],['MACHINING TOLERANCE','±0.02 mm (5-Axis CNC)'],['HEAT TREATMENT','Continuous T6 Solution & Aging']]},
+ casting:{title:'Casting & Flow Forming',image:'https://commons.wikimedia.org/wiki/Special:FilePath/Continuous_casting_die.jpg?width=1600',alt:'Close-up view of a hot metal casting mould and die',caption:'CASTING & FLOW FORMING / MOULD DETAIL',credit:'Image source · Swoolverton · CC BY-SA 3.0',href:'https://commons.wikimedia.org/wiki/File:Continuous_casting_die.jpg',rows:[['CASTING METHOD','Low-Pressure Die Casting (LPDC)'],['RIM FORMING','3-Roller Hot Flow Forming (-18% Weight)'],['MOLD DEVELOPMENT','In-House Moldflow & CNC Tooling (35 Days)'],['X-RAY INSPECTION','100% Inline Porosity & Structural Scan']]}
+};
+function renderHomeProcess(key){
+ const data=processData[key]||processData.forging;
+ processTitle.textContent=data.title;processImage.src=data.image;processImage.alt=data.alt;processCaption.textContent=data.caption;processCredit.textContent=data.credit;processCredit.href=data.href;processParameters.replaceChildren();
+ data.rows.forEach(([label,value],index)=>{const row=document.createElement('div');row.className='home-process__parameter';const eyebrow=document.createElement('p-text');eyebrow.setAttribute('size','xs');eyebrow.setAttribute('color','contrast-medium');eyebrow.textContent=label;const strong=document.createElement('strong');strong.textContent=value;row.append(eyebrow,strong);processParameters.append(row);if(index<data.rows.length-1){const divider=document.createElement('p-divider');divider.setAttribute('color','contrast-low');processParameters.append(divider);}});
+}
+processSwitch?.addEventListener('change',event=>renderHomeProcess(event.target.value));
+processSwitch?.addEventListener('update',event=>renderHomeProcess(event.detail?.value||processSwitch.value));
+renderHomeProcess('forging');
+const dossierFlyout=document.querySelector('#home-dossier-flyout');
+const dossierOpen=document.querySelector('#home-open-dossier');
+const dossierClose=document.querySelector('#home-dossier-close');
+const dossierForm=document.querySelector('#home-dossier-form');
+const dossierStatus=document.querySelector('#home-dossier-status');
+const dossierSubmit=document.querySelector('#home-dossier-submit');
+const dossierDownload=document.querySelector('#home-dossier-download');
+dossierOpen?.addEventListener('click',async()=>{await customElements.whenDefined('p-flyout');dossierFlyout.open=true;});
+dossierClose?.addEventListener('click',()=>{dossierFlyout.open=false;});
+dossierFlyout?.addEventListener('dismiss',()=>{dossierFlyout.open=false;});
+dossierForm?.addEventListener('submit',async event=>{
+ event.preventDefault();
+ const email=document.querySelector('#home-dossier-email')?.value?.trim()||'';
+ const company=document.querySelector('#home-dossier-company')?.value?.trim()||'';
+ const partner=document.querySelector('#home-dossier-partner')?.value||'';
+ const requestType=document.querySelector('#home-dossier-request')?.value||'dossier';
+ const honeypot=dossierForm.elements.website?.value||'';
+ if(!email||!partner||honeypot){dossierStatus.textContent='Enter a company email and select a cooperation type.';return;}
+ dossierSubmit.setAttribute('loading','true');dossierStatus.textContent='Submitting your request…';dossierDownload.hidden=true;
+ try{
+  const response=await fetch('/api/manufacturing-requests',{method:'POST',headers:{'content-type':'application/json',accept:'application/json'},body:JSON.stringify({company_email:email,company_name:company,partner_type:partner,request_type:requestType,website:honeypot})});
+  const result=await response.json().catch(()=>({}));
+  if(!response.ok)throw new Error(result.message||result.error||'The request could not be submitted.');
+  if(requestType==='dossier'){dossierStatus.textContent='Request received. Reference: '+result.reference+'. Download the whitepaper below.';dossierDownload.hidden=false;}
+  else dossierStatus.textContent='Audit request received. Reference: '+result.reference+'. Our team will contact you to arrange a suitable time.';
+ }catch(error){dossierStatus.textContent=error instanceof Error?error.message:'The request could not be submitted.';}
+ finally{dossierSubmit.removeAttribute('loading');}
+});
