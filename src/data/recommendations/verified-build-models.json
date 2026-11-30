@@ -1815,6 +1815,18 @@
       "notes": "Specific wheel model and exact vehicle shown in an owner-submitted real build with fitment details.",
       "evidenceStatus": "gallery-indexed; individual-build-deep-link-and-image-pending",
       "productionCountable": false
+    },
+    {
+      "id": "chevrolet-corvette-mrr-fs06-build-3459915",
+      "vehicle": "2024 Chevrolet Corvette Z06",
+      "sourceBrand": "MRR",
+      "wheelModel": "FS06",
+      "sourceUrl": "https://www.customwheeloffset.com/wheel-offset-gallery/3459915/2024-chevrolet-corvette-mrr-fs06-stock-stock-michelin-pilot-sport-s-5",
+      "imageUrl": "https://images.customwheeloffset.com/thumb/3459915-1-2024-corvette-chevrolet-z06-stock-stock-mrr-fs06-matte-bronze.jpg",
+      "evidenceType": "individual-owner-build-detail-with-photo-and-full-fitment-specification",
+      "notes": "Owner-submitted 2024 Chevrolet Corvette Z06 build with MRR FS06 Matte Bronze. Front 20x9 +45, rear 21x12 +50; Michelin Pilot Sport S 5, front 245/30 and rear 325/25; stock suspension; no rubbing and no modifications reported. Source page explicitly states owner-submitted information and cautions that fitment should be cross-checked against multiple vehicles.",
+      "evidenceStatus": "individual-build-detail-and-image-verified",
+      "productionCountable": true
     }
   ],
   "status": "research-index-only",
@@ -1872,5 +1884,5 @@
     }
   ],
   "publicationRule": "No record may be counted toward the production 30-model threshold until its exact individual build detail URL and corresponding real installation image are captured and checked. Do not render third-party brand or model names publicly.",
-  "researchNote": "Latest audit: 2024 Ford Mustang gallery 2,160 builds / 24 distinct models across the 25 visible listing rows (below 30); 2024 Tesla Model 3 gallery 149 builds / 8 distinct models in indexed visible examples (below 30). All 154 pre-existing candidate records remain non-countable until individual build URLs/images and fitment evidence are attached."
+  "researchNote": "Latest audit: 2024 Ford Mustang gallery 2,160 builds / 24 distinct models across the 25 visible listing rows; 2024 Tesla Model 3 gallery 149 builds / 8 distinct models in indexed visible examples. Chevrolet Corvette now has one production-countable model (MRR FS06) with an individual owner-build detail URL, photo and full fitment specification. All other pre-existing candidate records remain non-countable pending individual build evidence."
 }
