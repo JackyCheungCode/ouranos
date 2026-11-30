@@ -8,7 +8,7 @@ document.querySelectorAll('.home-explore-card__visual img').forEach((image) => {
   image.loading = 'eager';
 });
 
-document.querySelectorAll('.ouranos-home img').forEach((image) => {
+document.querySelectorAll('.ouranos-home img:not(#home-process-image)').forEach((image) => {
   const applyFallback = () => {
     if (image.dataset.fallbackApplied === 'true') return;
     image.dataset.fallbackApplied = 'true';
