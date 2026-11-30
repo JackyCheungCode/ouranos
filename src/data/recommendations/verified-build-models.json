@@ -819,16 +819,6 @@
       "notes": "Specific named wheel model shown on a real owner-submitted installation for this exact vehicle; duplicate model/build variants must be deduplicated."
     },
     {
-      "id": "mercedes-amg-e63-s-bc-forged-eh172",
-      "vehicle": "Mercedes-AMG E63 S",
-      "sourceBrand": "BC Forged",
-      "wheelModel": "EH172",
-      "sourceUrl": "https://www.threepiece.us/gallery/make/mercedes-benz/e63-amg-s",
-      "evidenceType": "real-owner-installation-gallery",
-      "fitment": "E63 AMG S owner build gallery",
-      "notes": "Specific named wheel model shown on a real owner-submitted installation for this exact vehicle; duplicate model/build variants must be deduplicated."
-    },
-    {
       "id": "mercedes-amg-e63-bbs-lm",
       "vehicle": "Mercedes-AMG E63",
       "sourceBrand": "BBS",
@@ -923,16 +913,6 @@
       "vehicle": "Toyota GR Supra",
       "sourceBrand": "Work Emotion",
       "wheelModel": "ZR10",
-      "sourceUrl": "https://www.customwheeloffset.com/wheel-offset-gallery?make=Toyota&model=GR+Supra",
-      "evidenceType": "real-owner-installation-gallery",
-      "fitment": "GR Supra owner build gallery",
-      "notes": "Specific named wheel model shown on a real owner-submitted installation for this exact vehicle; duplicate model/build variants must be deduplicated."
-    },
-    {
-      "id": "toyota-gr-supra-bbs-lm",
-      "vehicle": "Toyota GR Supra",
-      "sourceBrand": "BBS",
-      "wheelModel": "LM",
       "sourceUrl": "https://www.customwheeloffset.com/wheel-offset-gallery?make=Toyota&model=GR+Supra",
       "evidenceType": "real-owner-installation-gallery",
       "fitment": "GR Supra owner build gallery",
