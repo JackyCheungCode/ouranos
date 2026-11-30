@@ -123,7 +123,7 @@ exploreAccordions.forEach((accordion) => {
 });
 
 const pauseButton = document.getElementById('pause-button');
-const video = document.querySelector('.home-hero__video');
+const video = document.querySelector('.ouranos-banner-video');
 
 if (pauseButton && video instanceof HTMLVideoElement) {
   pauseButton.addEventListener('click', () => {
