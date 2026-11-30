@@ -1828,39 +1828,45 @@
     },
     {
       "id": "porsche-macan-vossen-mx-3",
-      "vehicle": "Porsche Macan",
+      "vehicle": "2016 Porsche Macan Turbo",
       "sourceBrand": "Vossen",
       "wheelModel": "MX-3",
-      "sourceUrl": "https://www.customwheeloffset.com/wheel-offset-gallery?make=Porsche&model=Macan",
-      "evidenceType": "real-owner-installation-gallery",
+      "sourceUrl": "https://www.customwheeloffset.com/wheel-offset-gallery/2758894/2016-porsche-macan-vossen-mx-3-bc-racing-coilovers-continental-contisportcontact-5-ssr",
+      "evidenceType": "individual-owner-or-manufacturer-customer-build-with-real-vehicle-photo-and-fitment",
       "wheelSpecification": "20x10.5 +15",
-      "notes": "Specific wheel model and exact vehicle shown in an owner-submitted real build with fitment details.",
-      "evidenceStatus": "gallery-indexed; individual-build-deep-link-and-image-pending",
-      "productionCountable": false
+      "notes": "Custom Offsets Build #2758894 identifies a 2016 Porsche Macan Turbo and Vossen MX-3 Bronze, with multiple real photos and full fitment. Owner reports BC Racing coilovers, 5mm front / 10mm rear spacers, no rubbing and no modifications.",
+      "evidenceStatus": "individual-build-detail-and-image-verified",
+      "productionCountable": true,
+      "imageUrl": "https://images.customwheeloffset.com/thumb/2758894-1-2016-macan-porsche-turbo-bc-racing-coilovers-vossen-mx-3-bronze.jpg",
+      "fitment": "20x10.5 +15 square; Continental ContiSportContact 5 - SSR 275/40R20; BC Racing BR coilovers; 5mm front / 10mm rear spacers; no rubbing; no modifications"
     },
     {
       "id": "porsche-macan-black-rhino-arches",
-      "vehicle": "Porsche Macan",
+      "vehicle": "2016 Porsche Macan Turbo",
       "sourceBrand": "Black Rhino",
       "wheelModel": "Arches",
-      "sourceUrl": "https://www.customwheeloffset.com/wheel-offset-gallery?make=Porsche&model=Macan",
-      "evidenceType": "real-owner-installation-gallery",
+      "sourceUrl": "https://www.fitmentindustries.com/wheel-offset-gallery/2758910/2016-porsche-macan-black-rhino-arches-bc-racing-coilovers-atturo-trail-blade-mt",
+      "evidenceType": "individual-owner-or-manufacturer-customer-build-with-real-vehicle-photo-and-fitment",
       "wheelSpecification": "19x9 +15",
-      "notes": "Specific wheel model and exact vehicle shown in an owner-submitted real build with fitment details.",
-      "evidenceStatus": "gallery-indexed; individual-build-deep-link-and-image-pending",
-      "productionCountable": false
+      "notes": "Fitment Industries Build #2758910 identifies a 2016 Porsche Macan Turbo and Black Rhino Arches Bronze Black, with multiple real photos and complete fitment. Owner reports BC Racing coilovers, 10mm front / 12mm rear spacers, no rubbing and no modifications.",
+      "evidenceStatus": "individual-build-detail-and-image-verified",
+      "productionCountable": true,
+      "imageUrl": "https://images.fitmentindustries.com/thumb/2758910-1-2016-macan-porsche-turbo-bc-racing-coilovers-black-rhino-arches-bronze-black.jpg",
+      "fitment": "19x9 +15 square; Atturo Trail Blade MT 255/55R19; BC Racing coilovers; 10mm front / 12mm rear spacers; no rubbing; no modifications"
     },
     {
       "id": "porsche-macan-hre-flowform-ff10",
-      "vehicle": "Porsche Macan",
+      "vehicle": "2022 Porsche Macan GTS",
       "sourceBrand": "HRE FlowForm",
       "wheelModel": "FF10",
-      "sourceUrl": "https://www.customwheeloffset.com/wheel-offset-gallery?make=Porsche&model=Macan",
-      "evidenceType": "real-owner-installation-gallery",
+      "sourceUrl": "https://www.fitmentindustries.com/wheel-offset-gallery/2500458/2022-porsche-macan-hre-flowform-ff10-stock-pirelli-scorpion-zero-a-s-plus",
+      "evidenceType": "individual-owner-or-manufacturer-customer-build-with-real-vehicle-photo-and-fitment",
       "wheelSpecification": "20x9 +25 / 20x10.5 +35",
-      "notes": "Specific wheel model and exact vehicle shown in an owner-submitted real build with fitment details.",
-      "evidenceStatus": "gallery-indexed; individual-build-deep-link-and-image-pending",
-      "productionCountable": false
+      "notes": "Fitment Industries Build #2500458 identifies a 2022 Porsche Macan GTS and HRE FlowForm FF10 Tarmac, with multiple real photos and complete fitment. Owner reports Airmatic lowering links and rear camber, 10mm front / 20mm rear spacers, no rubbing and no trimming.",
+      "evidenceStatus": "individual-build-detail-and-image-verified",
+      "productionCountable": true,
+      "imageUrl": "https://images.fitmentindustries.com/thumb/2500458-1-2022-macan-porsche-gts-pasm-air-suspension-hre-flowform-ff10-tarmac.jpg",
+      "fitment": "22x10.5 +35 square; Pirelli Scorpion Zero A/S Plus 295/30R22; Porsche air suspension with Airmatic lowering links (approx. 3-inch drop); 10mm front / 20mm rear spacers; no rubbing; no modifications"
     },
     {
       "id": "porsche-macan-mv-forged-mvf5",
@@ -3953,6 +3959,19 @@
       "notes": "Element Wheels' dedicated 2024-2025 Porsche Cayenne Coupe page identifies Variant Zeno Satin Black Full Forged, with real photos and full staggered dimensions/tyres. No rubbing is stated; offsets and modification status are unknown.",
       "evidenceStatus": "individual-build-detail-and-image-verified",
       "productionCountable": true
+    },
+    {
+      "id": "porsche-cayenne-macan-lfi-csf1v3-2024porschemacan4electric",
+      "vehicle": "2024 Porsche Macan 4 Electric",
+      "sourceBrand": "LFI",
+      "wheelModel": "CSF1 V3",
+      "sourceUrl": "https://lf-ind.com/pages/porsche-macan-ev-fitment-guide",
+      "imageUrl": "https://cdn.shopify.com/s/files/1/0372/7015/9495/files/inv2024-50-9962-macan-4-csf1-v3-31119075.jpg?format=webp&v=1778619938",
+      "evidenceType": "individual-owner-or-manufacturer-customer-build-with-real-vehicle-photo-and-fitment",
+      "fitment": "Front 22x9 ET35; rear 22x11 ET47; 5x130 PCD; 66.45mm centre bore; M14x1.5 R14 ball-seat hardware; 255/40R22 front / 295/35R22 rear; wheel load target 1,050kg per wheel",
+      "notes": "LFI's dedicated Porsche Macan EV fitment guide documents Case 9962: a 2024 Porsche Macan 4 Electric running LFI CSF1 V3 Satin Gunmetal, with a real customer photo and exact 22x9 ET35 / 22x11 ET47 stagger, 5x130 PCD, 66.45mm measured centre bore and 1,050kg load target. The source stresses that Macan EV hub/bolt details must not be copied from petrol Macan records.",
+      "evidenceStatus": "individual-build-detail-and-image-verified",
+      "productionCountable": true
     }
   ],
   "status": "research-index-only",
@@ -4334,6 +4353,16 @@
       "distinctNamedModelsCaptured": 12,
       "evidenceType": "individual-build-pages-with-real-vehicle-photographs-and-fitment-specifications",
       "note": "Added 13 documented Cayenne/Macan build records representing 12 unique wheel models (Vossen HF-4T is documented on both Macan and Cayenne but counted once): Ferrada CM2, XO Athens, Ferrada F8-FR8, Velgen VMB5, Vossen HF-4T, Blaque Diamond BD-11, Savini Black Di Forza BM14, Variant Argon, Variant Radon, Rotiform STL, Method Race MR703, Ace Alloy AFF02 and Variant Zeno. Custom Offsets records retain spacer/rub status (XO Athens uses 15mm front/rear spacers; Velgen VMB5 has slight full-lock rub). Element records preserve unknown offset/modification fields and lift/level requirements; no missing data is inferred."
+    },
+    {
+      "source": "Fitment Industries, Custom Offsets and LFI — Porsche Macan direct build records",
+      "url": "https://www.fitmentindustries.com/wheel-offset-gallery?make=Porsche&model=Macan",
+      "reviewedAt": "2026-11-30",
+      "listedBuildCount": 4,
+      "individualBuildDetailsCaptured": 4,
+      "distinctNamedModelsCaptured": 4,
+      "evidenceType": "individual-owner-build-pages-and-manufacturer-customer-case-study-with-real-photos",
+      "note": "Added three direct owner builds: HRE FlowForm FF10 (2022 Macan GTS, 22x10.5 +35, 295/30R22, 10mm front / 20mm rear spacers, Airmatic lowering links, no rubbing/no trim); Black Rhino Arches (2016 Macan Turbo, 19x9 +15, Atturo 255/55R19, BC Racing coilovers, 10mm front / 12mm rear spacers, no rubbing/no mods); Vossen MX-3 (2016 Macan Turbo, 20x10.5 +15, ContiSportContact 5 275/40R20, BC Racing coilovers, 5mm front / 10mm rear spacers, no rubbing/no mods). Also added LFI CSF1 V3 from Case 9962 for 2024 Macan 4 Electric with exact 22x9 ET35 / 22x11 ET47, 5x130 PCD and EV load target. EV hub/bore details are kept separate from petrol Macan fitment."
     }
   ],
   "publicationRule": "No record may be counted toward the production 30-model threshold until its exact individual build detail URL and corresponding real installation image are captured and checked. Do not render third-party brand or model names publicly.",
