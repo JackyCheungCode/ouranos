@@ -2191,15 +2191,16 @@
     },
     {
       "id": "bmw-m3-variant-sena-custom-offsets",
-      "vehicle": "2021 BMW M3 Base",
+      "vehicle": "2021-2025 BMW M3",
       "sourceBrand": "Variant",
       "wheelModel": "Sena",
-      "sourceUrl": "https://www.customwheeloffset.com/wheel-offset-gallery?make=BMW&model=M3&year=2024",
-      "evidenceType": "owner-submitted-fitment-gallery-listing",
-      "fitment": "20x10 +12 / 20x11 +14",
-      "notes": "Custom Offsets owner-submitted BMW M3 gallery listing identifies this wheel model and fitment specification. This is listing-level evidence only; individual build detail URL and image still required before production counting.",
-      "evidenceStatus": "gallery-indexed; individual-build-deep-link-and-image-pending",
-      "productionCountable": false
+      "sourceUrl": "https://www.elementwheels.com/wheel-gallery/bmw/m3/2021-2025/19x10-20x11-staggered-variant-sena-gloss-bronze-full-forged-on-2021-2025-bmw-m3",
+      "evidenceType": "verified-fitment-individual-build-detail-with-photo",
+      "fitment": "Front 19x10 +12, 275/35R19; rear 20x11 +14, 305/30R20; Michelin Pilot Sport 4S; stock height; no rubbing; no modifications",
+      "notes": "Element Wheels individual build detail identifies Variant Sena Gloss Bronze (Full Forged) on a 2021-2025 BMW M3, labels it Verified Fitment, and provides four build photographs plus exact staggered wheel and tyre specifications. Counts once as the Variant Sena wheel model.",
+      "evidenceStatus": "individual-build-detail-and-image-verified",
+      "productionCountable": true,
+      "imageUrl": "https://media-lightning.elementwheels.com/media/gallery/2021-2025-bmw-m3-variant-sena-gloss-bronze-full-forged-481614ae.jpg"
     },
     {
       "id": "bmw-m3-variant-maxim-element",
@@ -2601,8 +2602,18 @@
       "distinctNamedModelsCaptured": 13,
       "evidenceType": "verified-fitment-individual-build-details-with-photographs",
       "note": "Directly opened individual verified-build pages for Variant Sena, Variant Rian, Variant Maxim, Variant Krypton, Ace Alloy AFF09, Rohana RFX7, Ferrada FR4, Savini Black Di Forza BM-14, Stance SF01, Stance SC6, TSW Portier, Ace Alloy Mesh-7, and Fifteen52 Holeshot RSR. Exact vehicle generations, fitment dimensions, tyre sizes where shown, and original image asset paths captured. Variant Sena already existed as a candidate and was upgraded; Variant Maxim and Krypton candidates upgraded. 12 additional named model records are now production-countable. Some records represent older M3 generations and should be shown with explicit year/chassis labels, not treated as G80-only fitment."
+    },
+    {
+      "source": "Element Wheels — Variant Sena 2021-2025 BMW M3 individual verified build",
+      "url": "https://www.elementwheels.com/wheel-gallery/bmw/m3/2021-2025/19x10-20x11-staggered-variant-sena-gloss-bronze-full-forged-on-2021-2025-bmw-m3",
+      "reviewedAt": "2026-11-30",
+      "listedBuildCount": 1,
+      "individualBuildDetailsCaptured": 1,
+      "distinctNamedModelsCaptured": 1,
+      "evidenceType": "verified-fitment-individual-build-detail-with-photographs",
+      "note": "Upgraded the existing Variant Sena candidate to production-countable after locating its direct Element Wheels detail page. Page identifies the exact model and 2021-2025 BMW M3, labels Verified Fitment, shows four build photographs, and specifies 19x10 +12 front / 20x11 +14 rear, 275/35R19 / 305/30R20 Michelin Pilot Sport 4S, stock height, no rubbing, no modifications."
     }
   ],
   "publicationRule": "No record may be counted toward the production 30-model threshold until its exact individual build detail URL and corresponding real installation image are captured and checked. Do not render third-party brand or model names publicly.",
-  "researchNote": "Updated audit: 26 production-countable distinct wheel models across all vehicles. BMW M3 now has 15 countable distinct models with individual verified-build pages and photographs (prior 3 plus 12 newly documented; candidate records for Variant Sena/Maxim/Krypton upgraded). Mustang 10; Corvette 1. No recommendation page yet reaches 30. Older BMW M3 generations (E46/E9x/F80/G80) must remain year/chassis-specific in presentation."
+  "researchNote": "Counts are unique wheel models backed by individual real-vehicle build pages and photographs. Gallery-index-only candidates remain non-countable. Fitment is generation-specific; never infer compatibility across M3 chassis."
 }
