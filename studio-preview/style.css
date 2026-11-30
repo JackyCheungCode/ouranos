@@ -146,3 +146,19 @@
 #model-load-error { position:absolute; z-index:8; left:16px; right:16px; bottom:16px; }
 .studio-actionbar p-button { display:inline-flex; }
 @media(max-width:760px) { .studio-viewer #wheel-canvas { min-height:300px; } }
+
+/* PDS-native configuration controls: no custom visual skin on action buttons or stepper. */
+.studio-steps,.studio-steps p-stepper-horizontal-item{font-family:var(--pds-typography-font-family,inherit)}
+.studio-actionbar p-button{display:inline-flex}
+.studio-actionbar .action-back,.studio-actionbar .action-next{height:auto;min-width:0;padding:0;border:0;background:transparent;color:inherit;box-shadow:none;font:inherit}
+.studio-actionbar .action-back::part(button),.studio-actionbar .action-next::part(button){min-height:48px}
+.model-option{display:block;width:100%;text-align:left;padding:0}
+.model-option-content{display:flex;align-items:center;gap:16px;width:100%;min-height:104px}
+.model-option-thumb{display:block;width:112px;height:88px;object-fit:contain;background:#f1f2f1;border-radius:2px}
+.model-option-copy{display:grid;gap:7px;flex:1;min-width:0}
+.model-option-copy strong{font-size:14px;font-weight:600;letter-spacing:0}
+.model-option-copy small{font-size:10px;color:#747a7d;letter-spacing:.08em}
+.model-option p-icon{margin-left:auto}
+.dimension-grid p-select,.dimension-grid p-input-text{width:100%}
+.summary-list>div>strong{font-variant-numeric:tabular-nums}
+@media(max-width:760px){.model-option-content{min-height:88px}.model-option-thumb{width:88px;height:72px}}
