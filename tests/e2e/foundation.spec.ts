@@ -6,9 +6,9 @@ test('Home page is served at the root with shared Ouranos layout', async ({ page
 
   await page.goto('/', { waitUntil: 'domcontentloaded' });
   await expect(page).toHaveTitle('Ouranos | Precision in Every Form');
-  await expect(page.locator('p-heading#home-title')).toContainText('Precision in Every Form.');
+  await expect(page.locator('p-heading#home-title')).toContainText('Made for your vehicle. Defined by you.');
   await expect(page.locator('.home-hero__lead')).toContainText(
-    'Explore OURANOS wheels by construction, vehicle and design.',
+    'A considered wheel programme shaped around vehicle-specific engineering, individual design and exacting detail.',
   );
   await expect(page.locator('header a[aria-label="Ouranos Home"] svg title').first()).toHaveText(
     'Ouranos',
@@ -56,10 +56,10 @@ test('Home presents the hero search and three expandable discovery categories', 
   await expect(page.locator('main a[href="/discover/?type=forged"]')).toBeAttached();
   await expect(page.locator('main a[href="/discover/?type=cast"]')).toBeAttached();
   await expect(page.locator('main a[href="/discover/?mode=vehicle"]').first()).toBeAttached();
-  await expect(page.locator('main.ouranos-home > section')).toHaveCount(4);
+  await expect(page.locator('main.ouranos-home > section')).toHaveCount(6);
 });
 
-test('Home header retains the white OURANOS script brand over the light page theme', async ({
+test('Home header retains the white OURANOS script brand over the PDS video theme', async ({
   page,
 }) => {
   await page.goto('/', { waitUntil: 'domcontentloaded' });
@@ -79,7 +79,7 @@ test('Home header retains the white OURANOS script brand over the light page the
     await expect(headerButtons.nth(index)).toHaveCSS('color', 'rgb(255, 255, 255)');
   }
   await expect(header.locator('#ouranos-language-trigger')).toHaveCount(0);
-  await expect(page.locator('main.ouranos-home')).toHaveCSS('color-scheme', 'light');
+  await expect(page.locator('main.ouranos-home')).toHaveCSS('color-scheme', 'dark');
 });
 
 test('PDS font preload links are emitted into the Home document head', async ({ page }) => {
