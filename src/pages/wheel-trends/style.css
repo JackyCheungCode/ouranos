@@ -1,0 +1,43 @@
+@import '@porsche-design-system/components-js';
+@import 'tailwindcss';
+@import '@porsche-design-system/components-js/tailwindcss';
+@import '../../components/layout/header.css';
+@import '../../design-system/ouranos-foundation.css';
+
+:root { color-scheme: light; }
+.wheel-trends-page { color-scheme: light; background: var(--ouranos-surface, #fff); color: var(--ouranos-text, #171717); }
+.wheel-trends { display:grid; gap:clamp(64px,8vw,112px); padding-bottom:clamp(64px,8vw,112px); }
+.wheel-trends-width { width:min(100% - 48px, 1360px); margin-inline:auto; }
+.wheel-trends-hero { min-height:clamp(560px,76vh,780px); position:relative; isolation:isolate; display:grid; align-items:center; overflow:hidden; background:#252729; }
+.wheel-trends-hero__visual { position:absolute; z-index:-1; inset:0; background:linear-gradient(90deg,rgba(0,0,0,.76) 0%,rgba(0,0,0,.48) 46%,rgba(0,0,0,.06) 100%),url('https://cdn.sanity.io/images/c8ihu5xk/production/927e29d25bd837f0129bbd13a1bf6e6d85406773-2133x1600.jpg?fit=min&fm=webp&q=80&w=2880') center 52%/cover no-repeat; }
+.wheel-trends-hero__copy { width:min(100% - 48px,1360px); margin-inline:auto; padding:130px 0 100px; display:grid; justify-items:start; gap:20px; color:#fff; }
+.wheel-trends-hero__copy p-heading { max-width:760px; letter-spacing:-.045em; }
+.wheel-trends-hero__copy p-text[size='lg'] { max-width:590px; }
+.wheel-trends-hero__link { display:inline-flex; gap:22px; align-items:center; margin-top:12px; padding-bottom:9px; color:#fff; border-bottom:1px solid rgba(255,255,255,.7); text-decoration:none; font-size:14px; }
+.wheel-trends-hero__index { position:absolute; right:max(24px,calc((100% - 1360px)/2)); bottom:28px; color:#fff; font-size:10px; letter-spacing:.16em; }
+.wheel-trends-intro { display:grid; grid-template-columns:1fr 1fr; gap:48px; align-items:end; }
+.wheel-trends-intro > div { display:grid; gap:14px; }
+.wheel-trends-intro > p-text { max-width:600px; line-height:1.7; }
+.wheel-trends-filters { display:flex; flex-wrap:wrap; gap:8px 24px; border-bottom:1px solid #d9d9d6; margin-bottom:28px; }
+.wheel-trends-filters button { position:relative; border:0; background:transparent; color:#666; padding:14px 0; font:inherit; font-size:13px; cursor:pointer; }
+.wheel-trends-filters button.is-active { color:#171717; font-weight:600; }
+.wheel-trends-filters button.is-active::after { content:''; position:absolute; left:0; right:0; bottom:-1px; height:2px; background:#171717; }
+.wheel-trends-filters span { margin-left:5px; color:#888; font-size:10px; }
+.wheel-trends-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:34px 22px; }
+.wheel-trends-card { min-width:0; display:grid; gap:13px; }
+.wheel-trends-card__image { display:block; aspect-ratio:1.28/1; overflow:hidden; background:#f0f0ee; }
+.wheel-trends-card__image img { width:100%; height:100%; object-fit:cover; display:block; transition:transform .5s ease; }
+.wheel-trends-card:hover .wheel-trends-card__image img { transform:scale(1.035); }
+.wheel-trends-card__meta { display:flex; justify-content:space-between; gap:12px; color:#777; font-size:10px; letter-spacing:.12em; text-transform:uppercase; }
+.wheel-trends-card h3 { margin:0; font-size:18px; line-height:1.25; font-weight:600; letter-spacing:-.02em; }
+.wheel-trends-card p { margin:0; color:#666; font-size:13px; line-height:1.65; }
+.wheel-trends-card__source { color:#666; font-size:11px; text-decoration:underline; text-underline-offset:3px; width:max-content; }
+.wheel-trends-disclaimer { margin:34px 0 0; padding-top:18px; border-top:1px solid #dededb; color:#777; font-size:11px; line-height:1.7; max-width:940px; }
+.wheel-trends-next { background:#222527; color:#fff; padding:clamp(56px,7vw,96px) 0; }
+.wheel-trends-next__inner { display:flex; align-items:end; justify-content:space-between; gap:48px; }
+.wheel-trends-next__inner > div:first-child { display:grid; gap:14px; max-width:660px; }
+.wheel-trends-next__actions { display:flex; flex-wrap:wrap; gap:12px; }
+.wheel-trends-next p-heading,.wheel-trends-next p-text { color:inherit; }
+@media(max-width:900px) { .wheel-trends-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } .wheel-trends-next__inner { align-items:start; flex-direction:column; } }
+@media(max-width:600px) { .wheel-trends-width,.wheel-trends-hero__copy { width:calc(100% - 36px); } .wheel-trends-hero { min-height:620px; } .wheel-trends-hero__visual { background-position:58% center; } .wheel-trends-intro { grid-template-columns:1fr; gap:16px; } .wheel-trends-grid { grid-template-columns:1fr; gap:28px; } .wheel-trends-filters { gap:4px 18px; } .wheel-trends-card__image { aspect-ratio:1.35/1; } .wheel-trends-next__actions { flex-direction:column; align-items:stretch; width:100%; } }
+@media(prefers-reduced-motion:reduce) { .wheel-trends-card__image img { transition:none; } }
