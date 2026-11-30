@@ -99,11 +99,14 @@ test('image search reports a missing server job ID instead of polling an invalid
     await route.fulfill({ status: 202, contentType: 'application/json', body: JSON.stringify({ accepted: true }) });
   });
   await page.goto('/', { waitUntil: 'domcontentloaded' });
+  await page.locator('[data-home-search-mode="image"]').click();
+  await expect(page.locator('#home-image-panel')).toBeVisible();
   await page.locator('#home-image-file').setInputFiles({
     name: 'wheel-reference.png',
     mimeType: 'image/png',
     buffer: Buffer.from('test-image'),
   });
+  await expect(page.locator('#home-image-submit')).toBeEnabled();
   await page.locator('#home-image-submit').click();
   await expect(page.locator('#home-image-status')).toContainText('server did not return a job ID');
 });
