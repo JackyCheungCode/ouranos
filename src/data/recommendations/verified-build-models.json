@@ -1439,16 +1439,17 @@
     },
     {
       "id": "bmw-m3-apex-arc-8",
-      "vehicle": "BMW M3",
+      "vehicle": "2010 BMW M3 Base",
       "sourceBrand": "APEX",
       "wheelModel": "ARC-8",
-      "sourceUrl": "https://www.threepiece.us/gallery/make/bmw",
-      "evidenceType": "real-owner-installation-gallery",
-      "fitment": "2022 M3",
+      "sourceUrl": "https://www.customwheeloffset.com/wheel-offset-gallery/2216288/2010-bmw-m3-apex-arc-8-d2-racing-coilovers-michelin-pilot-sport-cup-2",
+      "evidenceType": "owner-submitted-individual-build-detail-with-photo",
+      "fitment": "Front 19x9.5 +22; rear 19x10.5 +22; Michelin Pilot Sport Cup 2 255/35R19 front / 295/35R19 rear; D2 Racing coilovers",
       "wheelSpecification": "19x9.5 / 19x10",
-      "notes": "Named wheel model and exact BMW M vehicle/fitment shown in source gallery; same model repeated in multiple builds counted once.",
-      "evidenceStatus": "gallery-indexed; individual-build-deep-link-and-image-pending",
-      "productionCountable": false
+      "notes": "Custom Offsets Build #2216288 identifies the 2010 BMW M3 Base and APEX ARC-8 with eight real build photos and full wheel/tire/suspension data. This upgrades the existing ThreePiece gallery candidate to an independently linked owner build. No no-rub claim is made here.",
+      "evidenceStatus": "individual-build-detail-and-image-verified",
+      "productionCountable": true,
+      "imageUrl": "https://images.customwheeloffset.com/web-compressed/2216288-1-2010-m3-bmw-base-d2-racing-coilovers-apex-arc-8-hyperblack.jpg"
     },
     {
       "id": "bmw-m5-bmw-m-101-cross-spoke",
@@ -2009,14 +2010,16 @@
     },
     {
       "id": "bmw-m3-work-emotion-t7r",
-      "vehicle": "2018 BMW M3",
+      "vehicle": "2010 BMW M3 4dr Sedan",
       "sourceBrand": "Work Wheels",
       "wheelModel": "Emotion T7R",
-      "sourceUrl": "https://visualizer.threepiece.us/cars/bmw/m3",
-      "evidenceType": "owner-build-gallery-index-entry",
-      "notes": "ThreePiece M3 visualizer build index lists a 2018 BMW M3 with Work Emotion T7R.",
-      "evidenceStatus": "gallery-indexed; individual-build-deep-link-and-image-pending",
-      "productionCountable": false
+      "sourceUrl": "https://www.customwheeloffset.com/wheel-offset-gallery/1229100/2010-bmw-m3-work-emotion-t7r-hsd-coilovers-michelin-pilot-sport-cup-2",
+      "evidenceType": "owner-submitted-individual-build-detail-with-photo",
+      "notes": "Custom Offsets Build #1229100 identifies the 2010 BMW M3 4dr Sedan and Work Emotion T7R, with eight build photos and full fitment data. This upgrades the existing ThreePiece candidate. The source page's owner build details should be treated as an owner-submitted setup, not a universal fitment guarantee.",
+      "evidenceStatus": "individual-build-detail-and-image-verified",
+      "productionCountable": true,
+      "imageUrl": "https://images.customwheeloffset.com/web-compressed/1229100-1-2010-m3-bmw-4dr-sedan-40l-8cyl-6m-hsd-coilovers-work-emotion-t7r-bronze.jpg",
+      "fitment": "Front 18x9.5 +13, 265/35R18; rear 18x10.5 +13, 285/30R18; Michelin Pilot Sport Cup 2; HSD coilovers"
     },
     {
       "id": "bmw-m3-esr-cs18",
@@ -2527,6 +2530,58 @@
       "notes": "Custom Offsets Build #1721630 identifies 2010 BMW M3 4dr Sedan and Vorsteiner V-FF103, includes a vehicle photograph and exact staggered wheel/tire setup. Owner reports no rubbing, no trimming and no spacers. Distinct from the same model's appearance in other BMW chassis; count once within BMW M3 recommendations.",
       "evidenceStatus": "individual-build-detail-and-image-verified",
       "productionCountable": true
+    },
+    {
+      "id": "bmw-m3-work-meister-l1-3p-custom-offsets-2013230",
+      "vehicle": "2010 BMW M3 Base",
+      "sourceBrand": "Work Wheels",
+      "wheelModel": "Meister L1 3P",
+      "sourceUrl": "https://www.customwheeloffset.com/wheel-offset-gallery/2013230/2010-bmw-m3-work-meister-l1-3p-ohlins-coilovers-federal-595-rs-r",
+      "imageUrl": "https://images.customwheeloffset.com/thumb/2013230-1-2010-m3-bmw-ohlins-coilovers-work-meister-l1-3p-silver.jpg",
+      "evidenceType": "owner-submitted-individual-build-detail-with-photo",
+      "fitment": "Front 19x9.5 +10; rear 19x10.5 +15; Federal 595 RS-R 265/35R19 front / 285/35R19 rear; Öhlins coilovers; no rubbing; no modifications; no spacers",
+      "notes": "Custom Offsets Build #2013230 identifies the 2010 BMW M3 Base and Work Meister L1 3P, with five real build photos, exact wheel offsets, tire sizes and Öhlins suspension. Owner reports no rubbing, no trimming and no spacers.",
+      "evidenceStatus": "individual-build-detail-and-image-verified",
+      "productionCountable": true
+    },
+    {
+      "id": "bmw-m3-bbs-fi-custom-offsets-1337570",
+      "vehicle": "2010 BMW M3 2dr Convertible",
+      "sourceBrand": "BBS",
+      "wheelModel": "FI",
+      "sourceUrl": "https://www.customwheeloffset.com/wheel-offset-gallery/1337570/2010-bmw-m3-bbs-fi-kw-suspension-coilovers-michelin-pilot-sport-a-s-3-plus",
+      "imageUrl": "https://images.customwheeloffset.com/web-compressed/1337570-1-2010-m3-bmw-2dr-convertible-40l-8cyl-6m-kw-coilovers-bbs-fi-black.jpg",
+      "evidenceType": "owner-submitted-individual-build-detail-with-photo",
+      "fitment": "Front 19x8.75 +18; rear 19x10.25 +22; Michelin Pilot Sport A/S 3 Plus 255/35R19 front / 285/30R19 rear; KW coilovers; metal trimming reported; no spacers",
+      "notes": "Custom Offsets Build #1337570 identifies the 2010 BMW M3 Convertible and BBS FI, with actual vehicle photos and detailed wheel/tire/suspension specifications. The owner reports metal trimming; this is retained as a material fitment caveat and must not be presented as a no-modification setup.",
+      "evidenceStatus": "individual-build-detail-and-image-verified",
+      "productionCountable": true
+    },
+    {
+      "id": "bmw-m3-apex-ec-7-custom-offsets-1578346",
+      "vehicle": "2010 BMW M3 Base",
+      "sourceBrand": "APEX",
+      "wheelModel": "EC-7",
+      "sourceUrl": "https://www.customwheeloffset.com/wheel-offset-gallery/1578346/2010-bmw-m3-apex-ec-7-bilstein-coilovers-bfgoodrich-g-force-comp-2-a-s",
+      "imageUrl": "https://images.customwheeloffset.com/web-compressed/1578346-1-2010-m3-bmw-base-bilstein-coilovers-apex-ec-7-gunmetal.jpg",
+      "evidenceType": "owner-submitted-individual-build-detail-with-photo",
+      "fitment": "18x10 +25; BFGoodrich G-Force Comp-2 A/S 275/35R18; Bilstein coilovers; no rubbing; no modifications; no spacers",
+      "notes": "Custom Offsets Build #1578346 identifies the 2010 BMW M3 Base and APEX EC-7, with six build photos, exact wheel and tire sizing, Bilstein suspension, and owner-reported no rubbing/no trimming.",
+      "evidenceStatus": "individual-build-detail-and-image-verified",
+      "productionCountable": true
+    },
+    {
+      "id": "bmw-m3-esr-cs2-custom-offsets-1871420",
+      "vehicle": "2010 BMW M3 4dr Sedan",
+      "sourceBrand": "ESR",
+      "wheelModel": "CS2",
+      "sourceUrl": "https://www.customwheeloffset.com/wheel-offset-gallery/1871420/2010-bmw-m3-esr-cs2-hr-suspension-lowering-springs-michelin-pilot-sport-4-s",
+      "imageUrl": "https://images.customwheeloffset.com/web-compressed/1871420-1-2010-m3-bmw-4dr-sedan-40l-8cyl-6m-hr-lowering-springs-esr-cs2-black.jpg",
+      "evidenceType": "owner-submitted-individual-build-detail-with-photo",
+      "fitment": "Front 19x9.5 +35, 245/35R19; rear 19x10.5 +22, 265/35R19; Michelin Pilot Sport 4 S; H&R lowering springs; no rubbing; no trimming; no spacers",
+      "notes": "Custom Offsets Build #1871420 identifies the 2010 BMW M3 4dr Sedan and ESR CS2, with four build photos and detailed staggered specifications. Owner reports no rubbing, no modifications and no spacers.",
+      "evidenceStatus": "individual-build-detail-and-image-verified",
+      "productionCountable": true
     }
   ],
   "status": "research-index-only",
@@ -2648,6 +2703,16 @@
       "distinctNamedModelsCaptured": 2,
       "evidenceType": "owner-submitted-individual-build-details-with-photographs",
       "note": "Added two distinct BMW M3 wheel models after opening their individual owner build pages: ESR SR01 (Build #2971434) and Vorsteiner V-FF103 (Build #1721630). Both pages identify the exact 2010 BMW M3, wheel model, real vehicle photo, wheel dimensions/offsets and tyre/suspension details. ESR tyre front/rear sizes are unusual in the published record and are explicitly preserved as source-reported data rather than normalized."
+    },
+    {
+      "source": "Custom Offsets — 2010 BMW M3 individual build details, follow-up audit",
+      "url": "https://www.customwheeloffset.com/wheel-offset-gallery?make=BMW&model=M3&year=2010",
+      "reviewedAt": "2026-11-30",
+      "listedBuildCount": 289,
+      "individualBuildDetailsCaptured": 6,
+      "distinctNamedModelsCaptured": 6,
+      "evidenceType": "owner-submitted-individual-build-details-with-photographs",
+      "note": "Added four new countable models (Work Meister L1 3P, BBS FI, APEX EC-7, ESR CS2) and upgraded two existing gallery candidates (APEX ARC-8, Work Emotion T7R) using direct Custom Offsets owner build pages. Each has an independent build URL, actual vehicle photos, exact model identity and wheel/tire/suspension data. BBS FI record explicitly retains owner-reported metal trimming; other records do not infer a universal no-rub fitment."
     }
   ],
   "publicationRule": "No record may be counted toward the production 30-model threshold until its exact individual build detail URL and corresponding real installation image are captured and checked. Do not render third-party brand or model names publicly.",
