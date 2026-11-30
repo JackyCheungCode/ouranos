@@ -2872,6 +2872,58 @@
       "notes": "BMWBLOG's dedicated feature identifies a BMW X5 M Competition fitted with HRE P103SC forged monoblock wheels, reports a 21-inch setup and credits the photographs to HRE Wheels. The page provides a real installed-vehicle photo. Exact wheel widths, offsets and tyre sizes are not published; no fitment specification is inferred.",
       "evidenceStatus": "editorial-build-and-photo-verified-specs-incomplete",
       "productionCountable": true
+    },
+    {
+      "id": "bmw-x5-m-vossen-hf7-wheelsperformance",
+      "vehicle": "BMW X5 M",
+      "sourceBrand": "Vossen",
+      "wheelModel": "HF-7",
+      "sourceUrl": "https://www.wheelsperformance.com/bmw-x5m-vossen-hf-7-gloss-black-wheels.html",
+      "imageUrl": "https://s.turbifycdn.com/aah/wheelsperformancecom/bmw-x5m-vossen-hf-7-gloss-black-wheels-48.gif",
+      "evidenceType": "wheel-dealer-customer-installation-page-with-photo",
+      "fitment": "Vossen HF-7 Gloss Black; sizes available in 20–23 inches; exact installed width, offset and tyre size not stated on this page",
+      "notes": "WheelsPerformance's dedicated BMW X5M HF-7 page identifies the exact vehicle and Vossen HF-7 model and shows the installed vehicle. Wheel size range is listed, but the specific installed width, offset and tyre sizes are not disclosed; no exact fitment is inferred.",
+      "evidenceStatus": "individual-installation-page-and-photo-verified-specs-incomplete",
+      "productionCountable": true
+    },
+    {
+      "id": "bmw-x5-m-vossen-hf3-wheelsperformance",
+      "vehicle": "BMW X5 M",
+      "sourceBrand": "Vossen",
+      "wheelModel": "HF-3",
+      "sourceUrl": "https://www.wheelsperformance.com/bmw-x5m-vossen-hf-3-anthracite-wheels.html",
+      "imageUrl": "https://s.turbifycdn.com/aah/wheelsperformancecom/bmw-x5m-vossen-hf-3-anthracite-wheels-42.gif",
+      "evidenceType": "wheel-dealer-customer-installation-page-with-photo",
+      "fitment": "Vossen HF-3 Anthracite; 22-inch application shown; exact installed width, offset and tyre size not stated on this page",
+      "notes": "WheelsPerformance's dedicated BMW X5M HF-3 page identifies the exact vehicle and Vossen HF-3 model and shows the installed vehicle. The image/search metadata identifies a 22-inch application; exact width, offset and tyre sizes are not published on this page.",
+      "evidenceStatus": "individual-installation-page-and-photo-verified-specs-incomplete",
+      "productionCountable": true
+    },
+    {
+      "id": "bmw-x5-m-vossen-hf1-wheelsperformance",
+      "vehicle": "BMW X5 M",
+      "sourceBrand": "Vossen",
+      "wheelModel": "HF-1",
+      "sourceUrl": "https://www.wheelsperformance.com/bmw-x5m-vossen-hf1-tinted-gloss-black-wheels.html",
+      "imageUrl": "https://s.turbifycdn.com/aah/wheelsperformancecom/bmw-x5m-vossen-hf1-tinted-gloss-black-wheels-31.gif",
+      "evidenceType": "wheel-dealer-customer-installation-page-with-photo",
+      "fitment": "Vossen HF-1 Tinted Gloss Black; 22-inch application shown in a separate dealer installation feature; exact offset and tyre size not published on this page",
+      "notes": "WheelsPerformance's dedicated BMW X5M HF-1 page identifies the exact vehicle and Vossen HF-1 model and shows the installed vehicle. A separate Butler Tires customer feature documents a 22-inch HF-1 installation on a blue X5M with 22x10.5 front / 22x12 rear, but those dimensions are not merged into this dealer's separate image record.",
+      "evidenceStatus": "individual-installation-page-and-photo-verified-specs-incomplete",
+      "productionCountable": true
+    },
+    {
+      "id": "bmw-x5-m-vossen-evo4-vibe-gallery",
+      "vehicle": "BMW X5 M",
+      "sourceBrand": "Vossen",
+      "wheelModel": "EVO-4",
+      "sourceUrl": "https://www.vibemotorsports.com/pages/vossen-vehicle-gallery/bmw-x5m-evo-series-evo-4",
+      "imageUrl": "https://www.vibemotorsports.com/cdn/shop/files/bmw-x5m-vossen-evo-4-1.jpg?v=1792551014&width=900",
+      "evidenceType": "authorized-dealer-individual-vehicle-gallery-with-multiple-photos",
+      "fitment": "Front 23x11; rear 23x11; Vossen Forged EVO Series monoblock; Gloss Black Solid; offsets and tyre sizes not published",
+      "notes": "Vibe Motorsports' dedicated BMW X5M EVO-4 gallery identifies the vehicle, Vossen EVO-4 wheel model, monoblock construction, front/rear 23x11 dimensions and Gloss Black Solid finish. The page includes ten actual installation photographs. Offsets and tyre sizes are not published.",
+      "evidenceStatus": "individual-build-page-and-multiple-photos-verified-specs-incomplete",
+      "productionCountable": true
     }
   ],
   "status": "research-index-only",
@@ -3093,6 +3145,16 @@
       "distinctNamedModelsCaptured": 1,
       "evidenceType": "automotive-editorial-build-feature-with-attributed-real-vehicle-photo",
       "note": "Added HRE P103SC as a documented BMW X5 M Competition installation. BMWBLOG explicitly identifies the vehicle and wheel model, states 21-inch diameter and forged monoblock construction, and credits its real-vehicle photographs to HRE Wheels. Wheel width, offset and tyre sizes are not disclosed and remain unknown."
+    },
+    {
+      "source": "WheelsPerformance and Vibe Motorsports — BMW X5M Vossen wheel installations",
+      "url": "https://www.wheelsperformance.com/bmwx5m.html",
+      "reviewedAt": "2026-11-30",
+      "listedBuildCount": 4,
+      "individualBuildDetailsCaptured": 4,
+      "distinctNamedModelsCaptured": 4,
+      "evidenceType": "dedicated-installation-pages-and-authorized-dealer-vehicle-gallery-photographs",
+      "note": "Added four distinct documented BMW X5M models: Vossen HF-7, HF-3, HF-1 from WheelsPerformance dedicated customer installation pages, and Vossen EVO-4 from Vibe Motorsports' ten-photo BMW X5M vehicle gallery. The EVO-4 page confirms monoblock construction, 23x11 front/rear and Gloss Black Solid. The three WheelsPerformance pages show real X5M installations but do not disclose full installed fitment; exact offsets/tyres are intentionally left unknown."
     }
   ],
   "publicationRule": "No record may be counted toward the production 30-model threshold until its exact individual build detail URL and corresponding real installation image are captured and checked. Do not render third-party brand or model names publicly.",
