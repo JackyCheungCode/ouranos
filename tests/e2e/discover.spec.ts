@@ -157,7 +157,7 @@ test('Discover vehicle mode retrieves Wheel-Size configurations and searches OUR
     });
   });
   let productsRequestIntercepted = false;
-  await page.route(/\\/api\\/products(?:\\?.*)?$/, async (route) => {
+  await page.route((url) => new URL(url).pathname === '/api/products', async (route) => {
     productsRequestIntercepted = true;
     await route.fulfill({
       status: 200,
