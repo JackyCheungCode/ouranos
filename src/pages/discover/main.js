@@ -72,7 +72,6 @@ if (finderGrid) {
       const type = controls['finder-type']?.value || 'all';
       const diameterField = content.querySelector('#finder-diameter-filter--draft');
       if (diameterField) diameterField.hidden = type === 'forged';
-      if (finderForgedNote) finderForgedNote.hidden = type !== 'forged';
     },
     onClose: () => {
       if (finderForgedNote) finderForgedNote.hidden = (finderType.value || 'all') !== 'forged';

@@ -1,6 +1,5 @@
 import './filter-drawer.css';
 
-const DEFAULTS = {};
 export function attachFilterDrawer({
   content,
   controls,
