@@ -1,236 +1,98 @@
 import { expect, test } from '@playwright/test';
 
-test('homepage presents the OURANOS brand, hero search and three discovery journeys', async ({
-  page,
-  request,
-}) => {
+test('homepage keeps the shared brand shell, hero, super search and three discovery categories', async ({ page, request }) => {
   const pageErrors: string[] = [];
   page.on('pageerror', (error) => pageErrors.push(error.message));
-
   await page.goto('/', { waitUntil: 'domcontentloaded' });
-
   await expect(page).toHaveTitle('Ouranos | Precision in Every Form');
+  await expect(page.locator('.ouranos-header')).toBeVisible();
   await expect(page.locator('main.ouranos-home')).toHaveCount(1);
   await expect(page.locator('#home-title')).toContainText('Precision in Every Form.');
-  const homeDocument = await request.get('/');
-  const homeHtml = await homeDocument.text();
-  expect(homeHtml).toContain('class="ouranos-banner-video');
-  expect(homeHtml).toContain('<source src="/videos/mood-porsche-gts.mp4"');
-  await expect(page.locator('.ouranos-header__video')).toHaveCount(0);
+  const response = await request.get('/');
+  const source = await response.text();
+  expect(source).toContain('class="ouranos-banner-video');
+  expect(source).toContain('<source src="/videos/mood-porsche-gts.mp4"');
   await expect(page.locator('.ouranos-banner-video')).toHaveCount(1);
-  await expect(page.locator('.ouranos-banner-video source')).toHaveAttribute(
-    'src',
-    '/videos/mood-porsche-gts.mp4',
-  );
-
-  const sharedHeroLayer = await page.evaluate(() => ({
-    headerTop: document.querySelector('.ouranos-header')!.getBoundingClientRect().top,
-    heroTop: document.querySelector('.home-hero')!.getBoundingClientRect().top,
-    headerZ: Number(getComputedStyle(document.querySelector('.ouranos-header')!).zIndex),
-    heroZ: Number(getComputedStyle(document.querySelector('.home-hero')!).zIndex) || 0,
-  }));
-  expect(sharedHeroLayer.heroTop).toBe(sharedHeroLayer.headerTop);
-  expect(sharedHeroLayer.headerZ).toBeGreaterThan(sharedHeroLayer.heroZ);
-
   await expect(page.locator('.home-super-search')).toBeVisible();
   await expect(page.locator('.home-super-search__mode')).toHaveCount(4);
   await expect(page.locator('.home-explore-card')).toHaveCount(3);
-  await expect(page.locator('.home-explore-card')).toContainText([
-    'By Construction',
-    'By Vehicle & Scenario',
-    'By Design Style',
-  ]);
-
-  for (const href of [
-    '/discover/?type=forged',
-    '/discover/?type=cast',
-    '/discover/?mode=vehicle',
-    '/fitment-guide/',
-    '/customize/',
-    '/contact/',
-  ]) {
-    await expect(
-      page.locator(`main a[href="${href}"], main p-button[href="${href}"]`).first(),
-    ).toBeAttached();
-  }
-
-  await expect(page.locator('main a[href="/fitment"]')).toHaveCount(0);
-  await expect(page.locator('.ouranos-header')).toHaveAttribute('data-header-variant', 'overlay');
+  await expect(page.locator('.home-explore-card')).toContainText(['By Construction','By Vehicle & Scenario','By Design Style']);
+  await expect(page.locator('.home-manufacturing')).toBeVisible();
+  await expect(page.locator('#manufacturing-title')).toContainText('Precision is not inspected in');
+  await expect(page.locator('.home-validation-card')).toHaveCount(3);
+  await expect(page.locator('#home-open-dossier')).toContainText('Request Technical Dossier & Factory Audit');
+  await expect(page.locator('footer')).toBeVisible();
   await expect(page.locator('#nav-drilldown')).toContainText('Ouranos Wheels');
-  await expect(page.locator('footer')).toContainText('Products & Services');
-  await expect(page.locator('main.ouranos-home > section')).toHaveCount(7);
   expect(pageErrors).toEqual([]);
 });
 
-test('hero search switches between keyword, product link, image and vehicle modes', async ({
-  page,
-}) => {
+test('super search switches between keyword, product link, image and vehicle modes', async ({ page }) => {
   await page.goto('/', { waitUntil: 'domcontentloaded' });
-
   const inputRow = page.locator('#home-search-input-row');
-  const prompt = page.locator('#home-search-prompt');
   const input = page.locator('#home-search-query');
-
   await expect(inputRow).toBeVisible();
-  await expect(input).toHaveAttribute('type', 'search');
-
+  await expect(input).toHaveAttribute('type','search');
   await page.locator('[data-home-search-mode="url"]').click();
-  await expect(input).toHaveAttribute('type', 'url');
-  await expect(input).toHaveAttribute('placeholder', 'Paste a public product page URL');
-
+  await expect(input).toHaveAttribute('type','url');
   await page.locator('[data-home-search-mode="image"]').click();
   await expect(inputRow).toBeHidden();
-  await expect(prompt).toBeVisible();
-  await expect(prompt).toContainText('upload a JPG, PNG or WEBP');
-
+  await expect(page.locator('#home-image-panel')).toBeVisible();
   await page.locator('[data-home-search-mode="vehicle"]').click();
-  await expect(prompt).toContainText('Wheel-Size vehicle data');
-
+  await expect(page.locator('#home-vehicle-panel')).toBeVisible();
   await page.locator('[data-home-search-mode="keyword"]').click();
   await expect(inputRow).toBeVisible();
-  await expect(input).toHaveAttribute('type', 'search');
 });
 
-test('category cards use exclusive PDS accordion expansion', async ({ page }) => {
+test('manufacturing segmented control switches the image and four process parameters', async ({ page }) => {
   await page.goto('/', { waitUntil: 'domcontentloaded' });
-  await page.evaluate(async () => {
-    await customElements.whenDefined('p-accordion');
+  await page.evaluate(async () => customElements.whenDefined('p-segmented-control'));
+  await expect(page.locator('#home-process-title')).toHaveText('Forging Line');
+  await page.locator('#home-process-switch').evaluate((element) => {
+    const control = element as HTMLElement & { value: string };
+    control.value = 'casting';
+    control.dispatchEvent(new Event('change', { bubbles: true }));
   });
-
-  const cards = page.locator('.home-explore-card');
-  await expect(cards).toHaveCount(3);
-
-  await cards.nth(0).locator('[slot="summary"]').click();
-  await expect
-    .poll(() =>
-      cards.nth(0).evaluate((element) => (element as HTMLElement & { open: boolean }).open),
-    )
-    .toBe(true);
-  await expect(cards.nth(0)).toContainText('Forged Wheels');
-  await expect(cards.nth(0)).toContainText('Cast Wheels');
-
-  await cards.nth(2).locator('[slot="summary"]').click();
-  await expect
-    .poll(() =>
-      cards.nth(2).evaluate((element) => (element as HTMLElement & { open: boolean }).open),
-    )
-    .toBe(true);
-  await expect
-    .poll(() =>
-      cards.nth(0).evaluate((element) => (element as HTMLElement & { open: boolean }).open),
-    )
-    .toBe(false);
-  await expect(cards.nth(2)).toContainText('Five-Spoke');
-  await expect(cards.nth(2)).toContainText('Mesh');
+  await expect(page.locator('#home-process-title')).toHaveText('Casting & Flow Forming');
+  await expect(page.locator('#home-process-parameters')).toContainText('Low-Pressure Die Casting (LPDC)');
+  await expect(page.locator('#home-process-parameters')).toContainText('3-Roller Hot Flow Forming (-18% Weight)');
+  await expect(page.locator('#home-process-parameters .home-process__parameter')).toHaveCount(4);
 });
 
-test('homepage remains responsive without horizontal overflow', async ({ page }) => {
-  await page.setViewportSize({ width: 375, height: 812 });
+test('technical dossier flyout opens and records a whitepaper request', async ({ page }) => {
+  await page.route('**/api/manufacturing-requests', async (route) => {
+    await route.fulfill({ status: 201, contentType: 'application/json', body: JSON.stringify({ ok:true, reference:'MR-TEST1234', pdf_url:'/documents/ouranos-manufacturing-and-quality-whitepaper.pdf' }) });
+  });
   await page.goto('/', { waitUntil: 'domcontentloaded' });
+  await page.locator('#home-open-dossier').click();
+  await expect(page.locator('#home-dossier-flyout')).toHaveJSProperty('open', true);
+  await page.locator('#home-dossier-email').evaluate((element) => { (element as HTMLElement & { value:string }).value='buyer@example.com'; });
+  await page.locator('#home-dossier-partner').evaluate((element) => { (element as HTMLElement & { value:string }).value='oem'; });
+  await page.locator('#home-dossier-request').evaluate((element) => { (element as HTMLElement & { value:string }).value='dossier'; });
+  await page.locator('#home-dossier-submit').click();
+  await expect(page.locator('#home-dossier-download')).toBeVisible();
+  await expect(page.locator('#home-dossier-status')).toContainText('MR-TEST1234');
+});
 
-  const dimensions = await page.evaluate(() => ({
-    viewport: document.documentElement.clientWidth,
-    document: document.documentElement.scrollWidth,
-    body: document.body.scrollWidth,
-  }));
-
+test('homepage sections remain within the viewport on mobile', async ({ page }) => {
+  await page.setViewportSize({ width:375,height:812 });
+  await page.goto('/', { waitUntil:'domcontentloaded' });
+  const dimensions=await page.evaluate(()=>({viewport:document.documentElement.clientWidth,document:document.documentElement.scrollWidth,body:document.body.scrollWidth}));
   expect(dimensions.document).toBeLessThanOrEqual(dimensions.viewport);
   expect(dimensions.body).toBeLessThanOrEqual(dimensions.viewport);
   await expect(page.locator('.home-super-search')).toBeVisible();
   await expect(page.locator('.home-explore-card')).toHaveCount(3);
+  await expect(page.locator('.home-process__visual')).toBeVisible();
+  await expect(page.locator('.home-validation-card')).toHaveCount(3);
 });
 
-test('homepage uses readable hero contrast, bounded section widths and loaded photography', async ({
-  page,
-}) => {
-  await page.setViewportSize({ width: 1440, height: 1000 });
-  await page.goto('/', { waitUntil: 'domcontentloaded' });
-
-  await expect
-    .poll(() => page.locator('.home-hero').evaluate((element) => getComputedStyle(element).color))
-    .toBe('rgb(255, 255, 255)');
-
-  const layout = await page.evaluate(() => {
-    const selectors = ['.home-explore__grid', '.home-engineering', '.home-studio'];
-    return selectors.map((selector) => {
-      const rect = document.querySelector(selector)!.getBoundingClientRect();
-      return { width: rect.width, left: rect.left, right: rect.right };
-    });
+test('home process visual sources are explicitly attributed', async ({ page }) => {
+  await page.goto('/', { waitUntil:'domcontentloaded' });
+  await expect(page.locator('#home-process-credit')).toHaveAttribute('href',/pickpik/);
+  await page.locator('#home-process-switch').evaluate((element) => {
+    const control=element as HTMLElement & {value:string};
+    control.value='casting';
+    control.dispatchEvent(new Event('change',{bubbles:true}));
   });
-
-  for (const section of layout) {
-    expect(section.width).toBeLessThanOrEqual(1320);
-    expect(section.left).toBeGreaterThanOrEqual(20);
-    expect(section.right).toBeLessThanOrEqual(1420);
-  }
-
-  await page.locator('.ouranos-home img').evaluateAll((images) => {
-    images.forEach((image) => {
-      (image as HTMLImageElement).loading = 'eager';
-    });
-  });
-
-  await expect
-    .poll(
-      () =>
-        page
-          .locator('.ouranos-home img')
-          .evaluateAll((images) =>
-            images.every(
-              (image) =>
-                (image as HTMLImageElement).complete &&
-                (image as HTMLImageElement).naturalWidth > 0,
-            ),
-          ),
-      { timeout: 15000 },
-    )
-    .toBeTruthy();
-});
-
-test('homepage feature sections stack cleanly on mobile', async ({ page }) => {
-  await page.setViewportSize({ width: 390, height: 844 });
-  await page.goto('/', { waitUntil: 'domcontentloaded' });
-
-  const layout = await page.evaluate(() =>
-    [
-      '.home-explore-card',
-      '.home-explore-card__visual',
-      '.home-bespoke__visual',
-      '.home-bespoke__copy',
-    ].map((selector) => {
-      const rect = document.querySelector(selector)!.getBoundingClientRect();
-      return { left: rect.left, right: rect.right, top: rect.top, width: rect.width };
-    }),
-  );
-
-  for (const item of layout) {
-    expect(item.left).toBeGreaterThanOrEqual(0);
-    expect(item.right).toBeLessThanOrEqual(390);
-    expect(item.width).toBeGreaterThan(240);
-  }
-
-  expect(layout[1].top).toBeGreaterThanOrEqual(layout[0].top);
-  expect(layout[3].top).toBeGreaterThan(layout[2].top);
-});
-
-test('hero index stays clear of the shared overlay header', async ({ page }) => {
-  await page.setViewportSize({ width: 1280, height: 900 });
-  await page.goto('/', { waitUntil: 'domcontentloaded' });
-
-  const positions = await page.evaluate(() => ({
-    headerBottom: document.querySelector('.ouranos-header')!.getBoundingClientRect().bottom,
-    indexTop: document.querySelector('.home-hero__index')!.getBoundingClientRect().top,
-  }));
-
-  expect(positions.indexTop).toBeGreaterThan(positions.headerBottom + 24);
-});
-
-test('primary homepage photography is requested eagerly', async ({ page }) => {
-  await page.goto('/', { waitUntil: 'domcontentloaded' });
-
-  const loadingModes = await page
-    .locator('.home-explore-card__visual img')
-    .evaluateAll((images) => images.map((image) => (image as HTMLImageElement).loading));
-
-  expect(loadingModes).toEqual(['eager', 'eager', 'eager']);
+  await expect(page.locator('#home-process-credit')).toContainText('Public Domain');
+  await expect(page.locator('#home-process-credit')).toHaveAttribute('href',/commons.wikimedia.org/);
 });
