@@ -2050,6 +2050,84 @@
       "notes": "ThreePiece M3 visualizer build index lists a 2023 BMW M3 with Rotiform R122 SPF, 18x8.5 +35.",
       "evidenceStatus": "gallery-indexed; individual-build-deep-link-and-image-pending",
       "productionCountable": false
+    },
+    {
+      "id": "ford-mustang-rohana-rfc10-build-element",
+      "vehicle": "2024-2025 Ford Mustang",
+      "sourceBrand": "Rohana",
+      "wheelModel": "RFC10",
+      "sourceUrl": "https://www.elementwheels.com/wheel-gallery/ford/mustang/2024-2025/20x10-rohana-rfc10-silver-machined-w-chrome-stainless-steel-lip-flow-formed-on-2024-2025-ford-mustang",
+      "imageUrl": "https://media-lightning.elementwheels.com/media/gallery/2024-2025-ford-mustang-rohana-rfc10-silver-machined-w-chrome-86f73346.jpg",
+      "evidenceType": "individual-owner-build-detail-with-photo-and-full-fitment-specification",
+      "fitment": "Front 20x10 +25; rear 20x10 +40; 275/35R20; stock height; no rubbing; no modifications",
+      "notes": "Element Wheels verified-fitment individual build page identifies Rohana RFC10 on 2024-2025 Ford Mustang and provides build photos and full fitment insight. Counted once regardless of finish.",
+      "evidenceStatus": "individual-build-detail-and-image-verified",
+      "productionCountable": true
+    },
+    {
+      "id": "ford-mustang-element-forged-sf2-build-element",
+      "vehicle": "2024-2025 Ford Mustang",
+      "sourceBrand": "Element Forged",
+      "wheelModel": "SF-2",
+      "sourceUrl": "https://www.elementwheels.com/wheel-gallery/ford/mustang/2024-2025/20x10-20x11-staggered-element-forged-sf-2-gloss-gunmetal-full-forged-on-2024-2025-ford-mustang",
+      "imageUrl": "https://media-lightning.elementwheels.com/media/gallery/2024-2025-ford-mustang-element-forged-sf-2-gloss-gunmetal-b9061043.jpg",
+      "evidenceType": "individual-owner-build-detail-with-photo-and-full-fitment-specification",
+      "fitment": "Front 20x10 +32 with 275/35R20; rear 20x11 +50 with 305/35R20; Michelin Pilot Sport All Season 4; stock height; no rubbing; no modifications",
+      "notes": "Element Wheels verified-fitment individual build page identifies Element Forged SF-2 Full Forged on 2024-2025 Ford Mustang with photographs and fitment data.",
+      "evidenceStatus": "individual-build-detail-and-image-verified",
+      "productionCountable": true
+    },
+    {
+      "id": "ford-mustang-velgen-vf10-build-element",
+      "vehicle": "2024 Ford Mustang Dark Horse",
+      "sourceBrand": "Velgen",
+      "wheelModel": "VF10",
+      "sourceUrl": "https://www.elementwheels.com/wheel-gallery/ford/mustang/2024-2025/20-inch-staggered-velgen-vf10-gloss-black-on-a-2024-ford-mustang-dark-horse",
+      "imageUrl": "https://media-lightning.elementwheels.com/media/gallery/5264a8735f016add.jpg",
+      "evidenceType": "individual-owner-build-detail-with-photo-and-full-fitment-specification",
+      "fitment": "Front 20x10 +34 with 275/35R20; rear 20x11 +52 with 315/35R20; Continental ExtremeContact Sport 02; stock height; no rubbing; no modifications",
+      "notes": "Element Wheels verified-fitment individual build page identifies Velgen VF10 on 2024 Ford Mustang Dark Horse with photographs and full fitment insight.",
+      "evidenceStatus": "individual-build-detail-and-image-verified",
+      "productionCountable": true
+    },
+    {
+      "id": "ford-mustang-ace-alloy-aff02-build-element",
+      "vehicle": "2024 Ford Mustang GT",
+      "sourceBrand": "Ace Alloy",
+      "wheelModel": "AFF02",
+      "sourceUrl": "https://www.elementwheels.com/wheel-gallery/ford/mustang/2024-2025/staggered-20-inch-ace-alloy-aff02-in-full-brushed-aluminum-on-a-2024-ford-mustang-gt",
+      "imageUrl": "https://media-lightning.elementwheels.com/media/gallery/dbf3f06611d3976f.jpg",
+      "evidenceType": "individual-owner-build-detail-with-photo-and-full-fitment-specification",
+      "fitment": "Front 20x10 +35 with 285/35R20; rear 20x11 +50 with 305/35R20; Yokohama Advan Apex V601; stock height; no rubbing; no modifications",
+      "notes": "Element Wheels verified-fitment individual build page identifies Ace Alloy AFF02 on 2024 Ford Mustang GT with photos and full fitment details.",
+      "evidenceStatus": "individual-build-detail-and-image-verified",
+      "productionCountable": true
+    },
+    {
+      "id": "ford-mustang-ace-alloy-aff05-build-element",
+      "vehicle": "2024 Ford Mustang",
+      "sourceBrand": "Ace Alloy",
+      "wheelModel": "AFF05",
+      "sourceUrl": "https://www.elementwheels.com/wheel-gallery/ford/mustang/2024-2025/staggered-20-inch-ace-alloy-aff05-in-gloss-piano-black-on-a-2024-ford-mustang",
+      "imageUrl": "https://media-lightning.elementwheels.com/media/gallery/6b901dfd643c2c62.jpg",
+      "evidenceType": "individual-owner-build-detail-with-photo-and-full-fitment-specification",
+      "fitment": "Front 20x9 +25 with 265/35R20; rear 20x11 +45 with 305/30R20; Nitto NT-555 G2; factory Mag-Ride; no rubbing; no modifications",
+      "notes": "Element Wheels verified-fitment individual build page identifies Ace Alloy AFF05 Flow Formed on 2024 Ford Mustang with photos and fitment data.",
+      "evidenceStatus": "individual-build-detail-and-image-verified",
+      "productionCountable": true
+    },
+    {
+      "id": "ford-mustang-variant-zeno-build-element",
+      "vehicle": "2024 Ford Mustang 5.0 S650",
+      "sourceBrand": "Variant",
+      "wheelModel": "Zeno",
+      "sourceUrl": "https://www.elementwheels.com/wheel-gallery/ford/mustang/2024-2025/staggered-19-inch-variant-zeno-in-gloss-bronze-on-a-2024-ford-mustang-5-0-s650",
+      "imageUrl": "https://media-lightning.elementwheels.com/media/gallery/9be66afaf427c82e.jpg",
+      "evidenceType": "individual-owner-build-detail-with-photo-and-fitment-specification",
+      "fitment": "Front 19x10; rear 19x11; stock height; no rubbing; no modifications",
+      "notes": "Element Wheels verified-fitment individual build page identifies Variant Zeno Full Forged on 2024 Ford Mustang 5.0 S650 with photographs and fitment details.",
+      "evidenceStatus": "individual-build-detail-and-image-verified",
+      "productionCountable": true
     }
   ],
   "status": "research-index-only",
@@ -2110,9 +2188,10 @@
       "url": "https://www.elementwheels.com/wheel-gallery/ford/mustang/2024-2025",
       "reviewedAt": "2026-11-30",
       "listedBuildCount": 17,
-      "distinctNamedWheelModelsVisible": 10,
+      "distinctNamedWheelModelsVisible": 14,
       "evidenceType": "verified-fitment-gallery-with-individual-build-detail-pages-and-photographs",
-      "note": "The 2024-2025 Mustang gallery exposes 17 entries. At least 10 distinct model names are explicitly visible, but several entries are generic brand-only listings or duplicate Variant entries and cannot be treated as distinct named models. Four individual detail pages and their photographs/specifications have been captured in the records: Rohana RFX17, Forgestar F14, RTR Tech Mesh Mustang and Element Forged SF-3. These four are individually countable; gallery result volume itself is not a 30-model qualification."
+      "note": "The Element Wheels 2024-2025 Mustang gallery contains 17 listings. Ten distinct models now have individual detail pages with images and fitment specifications attached to the dataset: Rohana RFX17, Forgestar F14, RTR Tech Mesh Mustang, Element Forged SF-3, Rohana RFC10, Element Forged SF-2, Velgen VF10, Ace Alloy AFF02, Ace Alloy AFF05 and Variant Zeno. Ferrada FR9 is excluded from model-specific counting because its detail page does not explicitly identify the model field; generic Ferrada/Variant/American Racing listings are not counted without a clearly named model. The 10 individually evidenced models are still below the required 30-model threshold.",
+      "individualBuildDetailsCaptured": 10
     },
     {
       "source": "ThreePiece.us — BMW M3 owner build gallery and wheel build index",
@@ -2133,5 +2212,5 @@
     }
   ],
   "publicationRule": "No record may be counted toward the production 30-model threshold until its exact individual build detail URL and corresponding real installation image are captured and checked. Do not render third-party brand or model names publicly.",
-  "researchNote": "Latest audit: eight records are now production-countable with individual build detail pages and photos: Corvette MRR FS06; BMW M3 Ferrada F8-FR9, Rohana RFX11, Ferrada F8-FR11; 2024-2025 Mustang Rohana RFX17, Forgestar F14, RTR Tech Mesh Mustang, Element Forged SF-3. Mustang Element Wheels gallery: 17 entries / 10 explicitly named models, not 30. BMW M3 ThreePiece gallery: 9 builds / 8 distinct named models. 2024 BMW M3 Custom Offsets gallery: 322 builds, but distinct-model deduplication remains pending. No vehicle recommendation page is yet qualified at 30 models. Additional BMW M3 candidates indexed this pass: AME, SM-10, Race GTS, Meister S1 3P, GT BEYOND-R, T5R 2P, ZE40, Professor SP6, Emotion T7R, CS18, FI-R Evo, R122 SPF. These remain non-countable until individual build detail URLs, photos and fitment records are captured and checked; visualizer entries require a further PCD/vehicle-year plausibility review."
+  "researchNote": "Latest audit: 14 production-countable records have individual owner-build detail pages and photos: Corvette MRR FS06; BMW M3 Ferrada F8-FR9, Rohana RFX11, Ferrada F8-FR11; Mustang Rohana RFX17, Forgestar F14, RTR Tech Mesh Mustang, Element Forged SF-3, Rohana RFC10, Element Forged SF-2, Velgen VF10, Ace Alloy AFF02, Ace Alloy AFF05, Variant Zeno. Mustang now has 10 unique countable models, still below 30. No vehicle recommendation page is qualified at 30 unique models."
 }
