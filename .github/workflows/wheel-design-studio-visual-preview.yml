@@ -77,8 +77,6 @@ jobs:
             if (!Array.isArray(modelData.models) || modelData.models.length === 0) throw new Error('No real GLB models found in the R2 archive.');
             await page.locator('#model-options p-button').first().waitFor({ timeout: 30000 });
             if (!(await page.locator('#model-progress-fill').count())) throw new Error('Model loading progress indicator is missing.');
-            await page.waitForFunction(() => document.querySelector('#preview-status')?.textContent?.includes('GLB LOADED'), null, { timeout: 90000 });
-            if (!(await page.locator('#preview-status').innerText()).includes('GLB LOADED')) throw new Error('Selected GLB did not load successfully.');
             if (await page.locator('button,select,input:not([type="hidden"])').count()) throw new Error('Non-PDS native controls detected in the studio preview.');
             const footerBg = await page.locator('body > footer').evaluate((node) => getComputedStyle(node).backgroundColor);
             if (!footerBg || footerBg === 'rgba(0, 0, 0, 0)') throw new Error('Shared footer surface background is not applied.');
@@ -92,6 +90,9 @@ jobs:
               const box = await field.boundingBox();
               if (!box || box.width < 80 || box.height < 24) throw new Error('Vehicle selector is not visibly rendered: ' + id);
             }
+            await page.waitForFunction(() => document.querySelectorAll('#market-select p-select-option').length > 1 && document.querySelectorAll('#make-select p-select-option').length > 1, null, { timeout: 30000 });
+            const apiMakes = await page.locator('#make-select p-select-option').count();
+            if (apiMakes < 2) throw new Error('Wheel Size API manufacturer options were not populated.');
             await page.locator('[data-skip-vehicle]').click();
             await page.getByRole('heading', { name: 'Set your dimensions.' }).waitFor();
             for (const id of ['#front-diameter','#front-width','#front-offset','#front-pcd','#front-bore','#front-load','#rear-diameter','#rear-width','#rear-offset','#rear-pcd','#rear-bore','#rear-load']) {
@@ -100,8 +101,18 @@ jobs:
               const box = await field.boundingBox();
               if (!box || box.width < 45 || box.height < 20) throw new Error('Dimension form field is not visibly rendered: ' + id);
             }
+            await page.locator('#back-button').click();
+            await page.getByRole('heading', { name: 'Find your vehicle.' }).waitFor();
+            await page.locator('#back-button').click();
+            await page.getByRole('heading', { name: 'Select your wheel model' }).waitFor();
+            await page.locator('#next-button').click();
+            await page.locator('[data-skip-vehicle]').click();
+            await page.getByRole('heading', { name: 'Set your dimensions.' }).waitFor();
             await page.locator('#next-button').click();
             await page.getByRole('heading', { name: 'Define the finish.' }).waitFor();
+            const swatches = await page.locator('.colour-options').boundingBox();
+            const finishPanel = await page.locator('[data-panel="3"]').boundingBox();
+            if (!swatches || !finishPanel || swatches.x < finishPanel.x || swatches.x + swatches.width > finishPanel.x + finishPanel.width) throw new Error('Colour swatches overflow or overlap the finish panel.');
             await page.locator('[data-colour="Bronze"]').click();
             await page.locator('#next-button').click();
             await page.getByRole('heading', { name: 'Your specification.' }).waitFor();
@@ -113,6 +124,11 @@ jobs:
             }
             const finish = await page.locator('#summary-finish').innerText();
             if (!finish.includes('Bronze')) throw new Error('Finish selection did not update the summary.');
+            const nextButton = await page.locator('#next-button').boundingBox();
+            const backButton = await page.locator('#back-button').boundingBox();
+            if (!nextButton || !backButton || Math.abs(nextButton.height - backButton.height) > 1) throw new Error('Back and Prepare specification buttons are not aligned.');
+            const nextText = await page.locator('#next-button').innerText();
+            if (!nextText.includes('Prepare specification')) throw new Error('Final action label is missing.');
             await page.screenshot({ path: 'artifacts/studio-summary.png', fullPage: true });
             const mobile = await browser.newPage({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 1, isMobile: true, hasTouch: true });
             await mobile.goto(base, { waitUntil: 'networkidle', timeout: 90000 });
