@@ -119,7 +119,7 @@ async function setHomeSelectOptions(select, items, placeholder) {
   fragment.append(empty);
   items.forEach((item) => {
     const label = typeof item === 'string' ? item : item?.name || item?.title || item?.label || item?.slug || item?.code || '';
-    const value = typeof item === 'string' ? item.toLowerCase().replace(/\\s+/g, '-') : item?.slug || item?.id || item?.code || String(label).toLowerCase().replace(/\\s+/g, '-');
+    const value = typeof item === 'string' ? item.toLowerCase().replace(/\s+/g, '-') : item?.slug || item?.id || item?.code || String(label).toLowerCase().replace(/\s+/g, '-');
     const option = document.createElement('p-select-option');
     option.value = String(value);
     option.textContent = String(label);
