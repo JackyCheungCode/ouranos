@@ -206,7 +206,7 @@ const vehicleApi = async (route, params={}) => {
   return Array.isArray(data)?data:Array.isArray(data.data)?data.data:Array.isArray(data.results)?data.results:[];
 };
 const optionName = item => typeof item==='string'?item:item?.name||item?.title||item?.label||item?.slug||item?.code||'';
-const optionValue = item => typeof item==='string'?item:item?.slug||item?.id||item?.code||optionName(item).toLowerCase().replace(/\\s+/g,'-');
+const optionValue = item => typeof item==='string'?item:item?.slug||item?.id||item?.code||optionName(item).toLowerCase().replace(/\s+/g,'-');
 async function setPdsOptions(id,items,placeholder) {
   const el=byId(id); if(!el)return;
   await customElements.whenDefined('p-select'); await customElements.whenDefined('p-select-option');
@@ -253,7 +253,7 @@ async function onYearChange(){
 }
 function fitmentSide(record,axle){
  const s=record?.[axle]||record?.[axle+'_wheel']||record?.[axle+'Wheel']||{},r=s.rim||s.wheel||s,t=record.technical||record.specifications||{};
- const size=String(r.size||r.title||s.oem_rim||'').match(/([\\d.]+)\\s*J?\\s*[x×]\\s*([\\d.]+)(?:\\s*ET\\s*(-?[\\d.]+))?/i)||[];
+ const size=String(r.size||r.title||s.oem_rim||'').match(/([\d.]+)\s*J?\s*[x×]\s*([\d.]+)(?:\s*ET\s*(-?[\d.]+))?/i)||[];
  return {width:r.width||r.rim_width||s.rim_width||size[1]||'',diameter:r.diameter||r.rim_diameter||s.rim_diameter||size[2]||'',offset:r.offset||r.rim_offset||r.et||s.rim_offset||size[3]||'',pcd:r.bolt_pattern||r.pcd||s.bolt_pattern||t.bolt_pattern||t.pcd||'',bore:r.centre_bore||r.center_bore||r.cb||s.centre_bore||t.centre_bore||'',load:r.load||r.load_capacity||s.load_kg||record.load_kg||''};
 }
 function renderFitments(records){
