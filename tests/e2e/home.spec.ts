@@ -159,3 +159,12 @@ test('specialist contact bar appears after the hero and steps aside at contact a
   await page.locator('footer').scrollIntoViewIfNeeded();
   await expect(bar).not.toHaveAttribute('data-shown');
 });
+
+
+test('engineering figures count up when the OURANOS chapter enters view', async ({ page }) => {
+  await page.goto('/', { waitUntil: 'domcontentloaded' });
+  const figures = page.locator('#home-kpis [data-countup]');
+  await expect(figures).toHaveText(['0', '0']);
+  await page.locator('#home-kpis').scrollIntoViewIfNeeded();
+  await expect(figures).toHaveText(['6061', '10000']);
+});
