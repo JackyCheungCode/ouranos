@@ -2859,6 +2859,19 @@
       "notes": "Incurve's dedicated manufacturer page identifies IF2-1020 on a BMW X5M and publishes 21x10.5 / 22x11.5 dimensions and finish/construction details. The page's vehicle image could not be resolved to a directly usable image asset during this audit, so it remains a non-countable candidate pending image confirmation.",
       "evidenceStatus": "manufacturer-model-and-vehicle-indexed-image-pending",
       "productionCountable": false
+    },
+    {
+      "id": "bmw-x5-m-hre-p103sc-bmwblog-2022",
+      "vehicle": "BMW X5 M Competition",
+      "sourceBrand": "HRE Wheels",
+      "wheelModel": "P103SC",
+      "sourceUrl": "https://www.bmwblog.com/2022/09/07/bmw-x5m-competition-hre-wheels/",
+      "imageUrl": "https://cdn.bmwblog.com/wp-content/uploads/2022/09/bmw-x5m-competition-hre-wheels-06.jpg",
+      "evidenceType": "automotive-editorial-feature-with-manufacturer-attributed-installation-photographs",
+      "fitment": "21-inch HRE P103SC forged monoblock wheels; exact width, offset and tyre sizes not published",
+      "notes": "BMWBLOG's dedicated feature identifies a BMW X5 M Competition fitted with HRE P103SC forged monoblock wheels, reports a 21-inch setup and credits the photographs to HRE Wheels. The page provides a real installed-vehicle photo. Exact wheel widths, offsets and tyre sizes are not published; no fitment specification is inferred.",
+      "evidenceStatus": "editorial-build-and-photo-verified-specs-incomplete",
+      "productionCountable": true
     }
   ],
   "status": "research-index-only",
@@ -3070,6 +3083,16 @@
       "distinctNamedModelsCaptured": 2,
       "evidenceType": "manufacturer-published-individual-build-photographs",
       "note": "Added two countable manufacturer-published F85 X5M builds: IFX1-XV10 (22x10.5 / 22x11.5) and IF2-Y50 (21x10.5 / 21x12). Both official Incurve Wheels Flickr posts explicitly identify the exact wheel model and F85 X5M and provide actual vehicle images. Offsets and tyre sizes are not published and remain unknown. Also recorded two non-countable candidates, IFX1-TS50 / AT1-TS50 and IF2-1020, because their indexed official build pages identify the car and model but a directly usable vehicle image could not be confirmed in this audit."
+    },
+    {
+      "source": "BMWBLOG / HRE Wheels — BMW X5 M Competition with HRE P103SC",
+      "url": "https://www.bmwblog.com/2022/09/07/bmw-x5m-competition-hre-wheels/",
+      "reviewedAt": "2026-11-30",
+      "listedBuildCount": 1,
+      "individualBuildDetailsCaptured": 1,
+      "distinctNamedModelsCaptured": 1,
+      "evidenceType": "automotive-editorial-build-feature-with-attributed-real-vehicle-photo",
+      "note": "Added HRE P103SC as a documented BMW X5 M Competition installation. BMWBLOG explicitly identifies the vehicle and wheel model, states 21-inch diameter and forged monoblock construction, and credits its real-vehicle photographs to HRE Wheels. Wheel width, offset and tyre sizes are not disclosed and remain unknown."
     }
   ],
   "publicationRule": "No record may be counted toward the production 30-model threshold until its exact individual build detail URL and corresponding real installation image are captured and checked. Do not render third-party brand or model names publicly.",
