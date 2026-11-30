@@ -72,11 +72,17 @@ function render(filter = 'all') {
     const note = document.createElement('p');
     note.textContent = item.note;
     const source = document.createElement('a');
-    source.className = 'wheel-trends-card__source';
-    source.href = item.source;
-    source.target = '_blank';
-    source.rel = 'noopener noreferrer';
-    source.textContent = 'View reference source';
+    source.className = 'wheel-trends-card__source wheel-trends-card__customise';
+    const customisation = new URLSearchParams({
+      vehicleMake: 'BMW',
+      vehicleModel: 'M Series',
+      referenceStyle: item.title,
+      referenceCategory: item.style,
+      referenceImage: item.image,
+      referenceSource: item.source
+    });
+    source.href = '/customize/?' + customisation.toString();
+    source.textContent = 'Start OURANOS Customisation';
     card.append(imageLink, meta, title, note, source);
     grid.append(card);
   });
