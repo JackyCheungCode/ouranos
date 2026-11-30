@@ -2768,6 +2768,45 @@
       "notes": "Custom Offsets Build #1735963 explicitly identifies a 2021 BMW X6 M and ANGLE A1-S405. The individual page includes multiple actual vehicle photos, wheel model, front/rear wheel dimensions and offsets, Pirelli P Zero tyre sizes, Eibach lowering springs, and owner-reported no rubbing/no modifications/no spacers. Custom Offsets notes its gallery data is owner-submitted and recommends independent fitment verification.",
       "evidenceStatus": "individual-build-detail-and-image-verified-owner-reported",
       "productionCountable": true
+    },
+    {
+      "id": "bmw-x5-m-lfi-mf110-case-3354",
+      "vehicle": "2018 BMW F85 X5 M",
+      "sourceBrand": "LFI Wheels",
+      "wheelModel": "MF110",
+      "sourceUrl": "https://lf-ind.com/pages/bmw-x5-m-f95-f85-e70-wheel-fitment-guide",
+      "imageUrl": "https://cdn.shopify.com/s/files/1/0372/7015/9495/files/inv2025-14-3354-f85-x5m-mf110-52261828.jpg?format=webp&v=1778619141",
+      "evidenceType": "manufacturer-customer-case-study-with-real-vehicle-photo",
+      "fitment": "Front 20x10.5 ET15; rear 20x12 ET20; wheel load target weights approx. 10.5 kg front / 11.5 kg rear; tyre sizes not specified in this case record",
+      "notes": "LFI Wheels' dedicated BMW X5 M fitment guide documents Case 3354: a 2018 BMW F85 X5 M running the exact LFI MF110 model, satin custom colour, 20x10.5 ET15 front / 20x12 ET20 rear, with multiple real vehicle photos. The page explicitly states these are customer case-study specifications and that each car needs its own brake, tyre and ride-height check. Tyre sizes are not stated for this case, so left unknown.",
+      "evidenceStatus": "manufacturer-case-study-and-image-verified",
+      "productionCountable": true
+    },
+    {
+      "id": "bmw-x5-m-velos-d7-ind-build",
+      "vehicle": "BMW F85 X5 M",
+      "sourceBrand": "Velos Designwerks",
+      "wheelModel": "D7 Directional Forged",
+      "sourceUrl": "https://velosdesignwerks.com/bmw-f85-x5ms-on-velos-solo-v-velos-d7-directional-forged-wheels/",
+      "imageUrl": "https://velosdesignwerks.com/wp-content/uploads/2016/04/26321937182_549e55411b_k-1024x683.jpg",
+      "evidenceType": "manufacturer-featured-real-customer-build-with-photo",
+      "fitment": "22x10.5 front / 22x12 rear; offsets and tyre sizes not published; one-piece forged configuration; brushed with double dark tinted clear",
+      "notes": "Velos Designwerks identifies a pair of F85 BMW X5M builds by IND: the blue X5M is fitted with Velos D7 Directional Forged one-piece wheels. The manufacturer publishes an actual photograph showing both vehicles and states the BMW-specific engineering fitment as 22x10.5 / 22x12. Offset and tyre details are not published; no universal fitment claim is made.",
+      "evidenceStatus": "manufacturer-featured-build-and-image-verified-specs-incomplete",
+      "productionCountable": true
+    },
+    {
+      "id": "bmw-x5-m-velos-solo-v-ind-build",
+      "vehicle": "BMW F85 X5 M",
+      "sourceBrand": "Velos Designwerks",
+      "wheelModel": "Solo V Forged",
+      "sourceUrl": "https://velosdesignwerks.com/bmw-f85-x5ms-on-velos-solo-v-velos-d7-directional-forged-wheels/",
+      "imageUrl": "https://velosdesignwerks.com/wp-content/uploads/2016/04/26321937182_549e55411b_k-1024x683.jpg",
+      "evidenceType": "manufacturer-featured-real-customer-build-with-photo",
+      "fitment": "22x10.5 front / 22x12 rear; offsets and tyre sizes not published; one-piece forged configuration; brushed with double dark tinted clear",
+      "notes": "Velos Designwerks identifies a pair of F85 BMW X5M builds by IND: the black X5M is fitted with Velos Solo V one-piece forged wheels. The manufacturer publishes an actual photograph showing both vehicles and states the BMW-specific engineered fitment as 22x10.5 / 22x12. Offset and tyre details are not published; no universal fitment claim is made.",
+      "evidenceStatus": "manufacturer-featured-build-and-image-verified-specs-incomplete",
+      "productionCountable": true
     }
   ],
   "status": "research-index-only",
@@ -2959,6 +2998,16 @@
       "distinctNamedModelsCaptured": 1,
       "evidenceType": "owner-submitted-individual-build-detail-with-multiple-photographs",
       "note": "Added ANGLE A1-S405 from Custom Offsets Build #1735963. Direct page explicitly identifies 2021 BMW X6 M and the exact wheel model; includes multiple vehicle photos, staggered wheel dimensions/offsets, Pirelli P Zero tyre sizes, Eibach lowering springs, and owner-reported no rubbing/no modifications/no spacers. Retain owner-submitted caveat: gallery fitment is not independently guaranteed by Custom Offsets."
+    },
+    {
+      "source": "LFI Wheels and Velos Designwerks — BMW F85 X5 M documented customer builds",
+      "url": "https://lf-ind.com/pages/bmw-x5-m-f95-f85-e70-wheel-fitment-guide",
+      "reviewedAt": "2026-11-30",
+      "listedBuildCount": 3,
+      "individualBuildDetailsCaptured": 3,
+      "distinctNamedModelsCaptured": 3,
+      "evidenceType": "manufacturer-customer-case-studies-and-featured-build-photographs",
+      "note": "Added three distinct documented BMW F85 X5 M wheel models. LFI MF110 Case 3354 provides exact 20x10.5 ET15 / 20x12 ET20 specs, real customer images and a dedicated platform fitment guide. Velos Designwerks documents two separate F85 X5M customer vehicles by IND: blue car with D7 Directional Forged and black car with Solo V Forged, both one-piece forged and BMW-engineered for 22x10.5 / 22x12; the source's composite photo shows both vehicles. Offsets and tyre sizes are not published for the Velos builds and remain unknown."
     }
   ],
   "publicationRule": "No record may be counted toward the production 30-model threshold until its exact individual build detail URL and corresponding real installation image are captured and checked. Do not render third-party brand or model names publicly.",
