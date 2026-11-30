@@ -1267,6 +1267,246 @@
       "fitment": "2025 X5 M Competition",
       "wheelSpecification": "22x10 +10 / 22x12 +20",
       "notes": "Named wheel model and exact BMW M vehicle/fitment shown in source gallery; same model repeated in multiple builds counted once."
+    },
+    {
+      "id": "audi-rs7-ferrada-f8-fr8",
+      "vehicle": "Audi RS7",
+      "sourceBrand": "Ferrada",
+      "wheelModel": "F8-FR8",
+      "sourceUrl": "https://www.customwheeloffset.com/wheel-offset-gallery?make=Audi&model=RS7&newresults=mm",
+      "evidenceType": "real-owner-installation-gallery",
+      "wheelSpecification": "21x10.5 +28",
+      "notes": "Specific wheel model and exact vehicle shown in an owner-submitted real build with fitment details."
+    },
+    {
+      "id": "audi-rs7-rotiform-btl",
+      "vehicle": "Audi RS7",
+      "sourceBrand": "Rotiform",
+      "wheelModel": "BTL",
+      "sourceUrl": "https://www.customwheeloffset.com/wheel-offset-gallery?make=Audi&model=RS7&newresults=mm",
+      "evidenceType": "real-owner-installation-gallery",
+      "wheelSpecification": "21x9 +27",
+      "notes": "Specific wheel model and exact vehicle shown in an owner-submitted real build with fitment details."
+    },
+    {
+      "id": "audi-rs7-hre-flowform-ff11",
+      "vehicle": "Audi RS7",
+      "sourceBrand": "HRE FlowForm",
+      "wheelModel": "FF11",
+      "sourceUrl": "https://www.customwheeloffset.com/wheel-offset-gallery?make=Audi&model=RS7&newresults=mm",
+      "evidenceType": "real-owner-installation-gallery",
+      "wheelSpecification": "20x10.5 +35",
+      "notes": "Specific wheel model and exact vehicle shown in an owner-submitted real build with fitment details."
+    },
+    {
+      "id": "audi-rs7-aodhan-aff7",
+      "vehicle": "Audi RS7",
+      "sourceBrand": "Aodhan",
+      "wheelModel": "AFF7",
+      "sourceUrl": "https://www.customwheeloffset.com/wheel-offset-gallery?make=Audi&model=RS7&newresults=mm",
+      "evidenceType": "real-owner-installation-gallery",
+      "wheelSpecification": "20x9 +30",
+      "notes": "Specific wheel model and exact vehicle shown in an owner-submitted real build with fitment details."
+    },
+    {
+      "id": "audi-rs7-vorsteiner-vfn-315",
+      "vehicle": "Audi RS7",
+      "sourceBrand": "Vorsteiner",
+      "wheelModel": "VFN-315",
+      "sourceUrl": "https://www.customwheeloffset.com/wheel-offset-gallery?make=Audi&model=RS7&newresults=mm",
+      "evidenceType": "real-owner-installation-gallery",
+      "wheelSpecification": "21x10.5 +30",
+      "notes": "Specific wheel model and exact vehicle shown in an owner-submitted real build with fitment details."
+    },
+    {
+      "id": "audi-rs7-rohana-rfx5",
+      "vehicle": "Audi RS7",
+      "sourceBrand": "Rohana",
+      "wheelModel": "RFX5",
+      "sourceUrl": "https://www.customwheeloffset.com/wheel-offset-gallery?make=Audi&model=RS7&newresults=mm",
+      "evidenceType": "real-owner-installation-gallery",
+      "wheelSpecification": "22x10.5 +40",
+      "notes": "Specific wheel model and exact vehicle shown in an owner-submitted real build with fitment details."
+    },
+    {
+      "id": "audi-rs7-vossen-hf1",
+      "vehicle": "Audi RS7",
+      "sourceBrand": "Vossen",
+      "wheelModel": "HF1",
+      "sourceUrl": "https://www.customwheeloffset.com/wheel-offset-gallery?make=Audi&model=RS7&newresults=mm",
+      "evidenceType": "real-owner-installation-gallery",
+      "wheelSpecification": "21x8.5 +40",
+      "notes": "Specific wheel model and exact vehicle shown in an owner-submitted real build with fitment details."
+    },
+    {
+      "id": "audi-rs7-rohana-rfx2",
+      "vehicle": "Audi RS7",
+      "sourceBrand": "Rohana",
+      "wheelModel": "RFX2",
+      "sourceUrl": "https://www.customwheeloffset.com/wheel-offset-gallery?make=Audi&model=RS7&newresults=mm",
+      "evidenceType": "real-owner-installation-gallery",
+      "wheelSpecification": "20x10 +25",
+      "notes": "Specific wheel model and exact vehicle shown in an owner-submitted real build with fitment details."
+    },
+    {
+      "id": "audi-rs7-rohana-rf2",
+      "vehicle": "Audi RS7",
+      "sourceBrand": "Rohana",
+      "wheelModel": "RF2",
+      "sourceUrl": "https://www.customwheeloffset.com/wheel-offset-gallery?make=Audi&model=RS7&newresults=mm",
+      "evidenceType": "real-owner-installation-gallery",
+      "wheelSpecification": "20x10 +25",
+      "notes": "Specific wheel model and exact vehicle shown in an owner-submitted real build with fitment details."
+    },
+    {
+      "id": "audi-rs7-niche-surge",
+      "vehicle": "Audi RS7",
+      "sourceBrand": "Niche",
+      "wheelModel": "Surge",
+      "sourceUrl": "https://www.customwheeloffset.com/wheel-offset-gallery?make=Audi&model=RS7&newresults=mm",
+      "evidenceType": "real-owner-installation-gallery",
+      "wheelSpecification": "19x10 +25",
+      "notes": "Specific wheel model and exact vehicle shown in an owner-submitted real build with fitment details."
+    },
+    {
+      "id": "audi-rs7-velgen-vmb5",
+      "vehicle": "Audi RS7",
+      "sourceBrand": "Velgen",
+      "wheelModel": "VMB5",
+      "sourceUrl": "https://www.customwheeloffset.com/wheel-offset-gallery?make=Audi&model=RS7&newresults=mm",
+      "evidenceType": "real-owner-installation-gallery",
+      "wheelSpecification": "20x10.5 +25",
+      "notes": "Specific wheel model and exact vehicle shown in an owner-submitted real build with fitment details."
+    },
+    {
+      "id": "audi-rs7-rsr-r702",
+      "vehicle": "Audi RS7",
+      "sourceBrand": "RSR",
+      "wheelModel": "R702",
+      "sourceUrl": "https://www.customwheeloffset.com/wheel-offset-gallery?make=Audi&model=RS7&newresults=mm",
+      "evidenceType": "real-owner-installation-gallery",
+      "wheelSpecification": "20x10 +25",
+      "notes": "Specific wheel model and exact vehicle shown in an owner-submitted real build with fitment details."
+    },
+    {
+      "id": "porsche-cayenne-mv-forged-mvf5",
+      "vehicle": "Porsche Cayenne",
+      "sourceBrand": "MV Forged",
+      "wheelModel": "MVF5",
+      "sourceUrl": "https://www.customwheeloffset.com/wheel-offset-gallery?make=Porsche&model=Cayenne",
+      "evidenceType": "real-owner-installation-gallery",
+      "wheelSpecification": "21x9.5 +39 / 21x11 +44",
+      "notes": "Specific wheel model and exact vehicle shown in an owner-submitted real build with fitment details."
+    },
+    {
+      "id": "porsche-cayenne-ferrada-cm2",
+      "vehicle": "Porsche Cayenne",
+      "sourceBrand": "Ferrada",
+      "wheelModel": "CM2",
+      "sourceUrl": "https://www.customwheeloffset.com/wheel-offset-gallery?make=Porsche&model=Cayenne",
+      "evidenceType": "real-owner-installation-gallery",
+      "wheelSpecification": "22x10.5 +45",
+      "notes": "Specific wheel model and exact vehicle shown in an owner-submitted real build with fitment details."
+    },
+    {
+      "id": "porsche-cayenne-victor-equipment-berg",
+      "vehicle": "Porsche Cayenne",
+      "sourceBrand": "Victor Equipment",
+      "wheelModel": "Berg",
+      "sourceUrl": "https://www.customwheeloffset.com/wheel-offset-gallery?make=Porsche&model=Cayenne",
+      "evidenceType": "real-owner-installation-gallery",
+      "wheelSpecification": "18x8 +20",
+      "notes": "Specific wheel model and exact vehicle shown in an owner-submitted real build with fitment details."
+    },
+    {
+      "id": "porsche-cayenne-rohana-rfx10",
+      "vehicle": "Porsche Cayenne",
+      "sourceBrand": "Rohana",
+      "wheelModel": "RFX10",
+      "sourceUrl": "https://www.customwheeloffset.com/wheel-offset-gallery?make=Porsche&model=Cayenne",
+      "evidenceType": "real-owner-installation-gallery",
+      "wheelSpecification": "20x9 +45",
+      "notes": "Specific wheel model and exact vehicle shown in an owner-submitted real build with fitment details."
+    },
+    {
+      "id": "porsche-cayenne-ferrada-f8-fr8",
+      "vehicle": "Porsche Cayenne",
+      "sourceBrand": "Ferrada",
+      "wheelModel": "F8-FR8",
+      "sourceUrl": "https://www.customwheeloffset.com/wheel-offset-gallery?make=Porsche&model=Cayenne",
+      "evidenceType": "real-owner-installation-gallery",
+      "wheelSpecification": "21x10.5 +45",
+      "notes": "Specific wheel model and exact vehicle shown in an owner-submitted real build with fitment details."
+    },
+    {
+      "id": "porsche-cayenne-xo-athens",
+      "vehicle": "Porsche Cayenne",
+      "sourceBrand": "XO",
+      "wheelModel": "Athens",
+      "sourceUrl": "https://www.customwheeloffset.com/wheel-offset-gallery?make=Porsche&model=Cayenne",
+      "evidenceType": "real-owner-installation-gallery",
+      "wheelSpecification": "22x10.5 +32",
+      "notes": "Specific wheel model and exact vehicle shown in an owner-submitted real build with fitment details."
+    },
+    {
+      "id": "porsche-cayenne-velgen-vmb5",
+      "vehicle": "Porsche Cayenne",
+      "sourceBrand": "Velgen",
+      "wheelModel": "VMB5",
+      "sourceUrl": "https://www.customwheeloffset.com/wheel-offset-gallery?make=Porsche&model=Cayenne",
+      "evidenceType": "real-owner-installation-gallery",
+      "wheelSpecification": "22x10.5 +45",
+      "notes": "Specific wheel model and exact vehicle shown in an owner-submitted real build with fitment details."
+    },
+    {
+      "id": "porsche-macan-variant-radon",
+      "vehicle": "Porsche Macan",
+      "sourceBrand": "Variant",
+      "wheelModel": "Radon",
+      "sourceUrl": "https://www.customwheeloffset.com/wheel-offset-gallery?make=Porsche&model=Macan",
+      "evidenceType": "real-owner-installation-gallery",
+      "wheelSpecification": "20x9 +24 / 20x10 +17",
+      "notes": "Specific wheel model and exact vehicle shown in an owner-submitted real build with fitment details."
+    },
+    {
+      "id": "porsche-macan-vossen-mx-3",
+      "vehicle": "Porsche Macan",
+      "sourceBrand": "Vossen",
+      "wheelModel": "MX-3",
+      "sourceUrl": "https://www.customwheeloffset.com/wheel-offset-gallery?make=Porsche&model=Macan",
+      "evidenceType": "real-owner-installation-gallery",
+      "wheelSpecification": "20x10.5 +15",
+      "notes": "Specific wheel model and exact vehicle shown in an owner-submitted real build with fitment details."
+    },
+    {
+      "id": "porsche-macan-black-rhino-arches",
+      "vehicle": "Porsche Macan",
+      "sourceBrand": "Black Rhino",
+      "wheelModel": "Arches",
+      "sourceUrl": "https://www.customwheeloffset.com/wheel-offset-gallery?make=Porsche&model=Macan",
+      "evidenceType": "real-owner-installation-gallery",
+      "wheelSpecification": "19x9 +15",
+      "notes": "Specific wheel model and exact vehicle shown in an owner-submitted real build with fitment details."
+    },
+    {
+      "id": "porsche-macan-hre-flowform-ff10",
+      "vehicle": "Porsche Macan",
+      "sourceBrand": "HRE FlowForm",
+      "wheelModel": "FF10",
+      "sourceUrl": "https://www.customwheeloffset.com/wheel-offset-gallery?make=Porsche&model=Macan",
+      "evidenceType": "real-owner-installation-gallery",
+      "wheelSpecification": "20x9 +25 / 20x10.5 +35",
+      "notes": "Specific wheel model and exact vehicle shown in an owner-submitted real build with fitment details."
+    },
+    {
+      "id": "porsche-macan-mv-forged-mvf5",
+      "vehicle": "Porsche Macan",
+      "sourceBrand": "MV Forged",
+      "wheelModel": "MVF5",
+      "sourceUrl": "https://www.customwheeloffset.com/wheel-offset-gallery?make=Porsche&model=Macan",
+      "evidenceType": "real-owner-installation-gallery",
+      "wheelSpecification": "22x9 +24 / 22x11 +45",
+      "notes": "Specific wheel model and exact vehicle shown in an owner-submitted real build with fitment details."
     }
   ],
   "status": "partial-research-seed",
