@@ -21,7 +21,7 @@ function updateSummary() {
   setText('summary-vehicle', vehicleLabel);
   setText('summary-finish', selectedColour + ' · ' + (val('surface-select') || 'Painted') + ' · ' + (val('centre-cap') || 'OURANOS standard'));
   setText('summary-engraving', val('engraving')?.trim() || 'Not specified');
-  const axle = (prefix) => [val(prefix+'-diameter'),val(prefix+'-width'),val(prefix+'-offset') ? 'ET'+val(prefix+'-offset') : ''].filter(Boolean).join(' × ').replace(/ × ET/,' · ET');
+  const axle = (prefix) => [val(prefix+'-width') ? val(prefix+'-width')+'J' : '',val(prefix+'-diameter') ? '×'+val(prefix+'-diameter') : '',val(prefix+'-offset') ? 'ET'+val(prefix+'-offset') : '',val(prefix+'-pcd') ? 'PCD '+val(prefix+'-pcd') : '',val(prefix+'-bore') ? 'CB '+val(prefix+'-bore') : '',val(prefix+'-load') ? val(prefix+'-load')+' kg' : ''].filter(Boolean).join(' · ');
   setText('summary-front', axle('front') || 'Not specified');
   setText('summary-rear', axle('rear') || (byId('same-spec')?.checked ? axle('front') : 'Not specified'));
   setText('action-model', selectedModel?.name || 'Select a wheel model');
@@ -165,7 +165,7 @@ async function renderModels(){
    const camera=new THREE.PerspectiveCamera(35,4/3,.1,100);const max=Math.max(size.x,size.y,size.z)||1;camera.position.set(max*1.4,max*1.1,max*1.7);camera.lookAt(0,0,0);
    const canvas=document.createElement('canvas');canvas.width=240;canvas.height=180;
    const renderer=new THREE.WebGLRenderer({canvas,alpha:true,antialias:true,preserveDrawingBuffer:true});renderer.setSize(240,180,false);renderer.setPixelRatio(1);renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.render(scene,camera);
-   const src=canvas.toDataURL('image/webp',.8);renderer.dispose();scene.clear();model.thumbnail=src;return src;
+   const src=canvas.toDataURL('image/webp',.8);renderer.dispose();renderer.forceContextLoss?.();scene.clear();model.thumbnail=src;return src;
   }catch(e){console.warn('GLB thumbnail unavailable',model.name,e);return '';}
  }
  const visible=rows.slice(modelPage*5,modelPage*5+5);
@@ -190,8 +190,8 @@ async function loadModelLibrary() {
     const data = await response.json();
     modelLibrary = Array.isArray(data.models) ? data.models : []; modelPage=0;
     if (!modelLibrary.length) { list.textContent = 'No GLB models found in ouranos-media/models/.'; return; }
-    renderModels();
     selectedModel = modelLibrary[0];
+    renderModels();
     updateSummary(); loadWheel(selectedModel);
   } catch (error) {
     list.textContent = 'Model library unavailable: ' + error.message;
@@ -306,7 +306,7 @@ byId('same-spec')?.addEventListener('change',event=>{
 });
 document.querySelectorAll('.colour-swatch').forEach(swatch=>swatch.addEventListener('click',()=>{
  document.querySelectorAll('.colour-swatch').forEach(item=>item.setAttribute('aria-pressed','false'));
- swatch.setAttribute('aria-pressed','true');selectedColour=swatch.dataset.colour;
+ swatch.setAttribute('aria-pressed','true');selectedColour=swatch.dataset.colour;persistConfiguration();
  const tones={'Satin black':0x55585a,'Titanium grey':0x92999b,Silver:0xc8cbcc,Bronze:0x9a7958,Champagne:0xc7b79e};
  wheelScene?.setMaterial(tones[selectedColour]||0xc6c8c9,.38);setText('selected-colour',selectedColour);updateSummary();
 }));
@@ -324,6 +324,12 @@ byId('next-button')?.addEventListener('click',()=>{
  if(currentStep===1 && val('make-select') && val('vehicle-model') && val('vehicle-year') && !selectedFitment) searchVehicleFitment();
  if(currentStep===0&&!selectedModel){setText('action-detail','Select a wheel model before continuing.');return;}
  if(currentStep<4)showStep(currentStep+1);else {
+ const customerName=val('customer-name').trim(),customerEmail=val('customer-email').trim();
+ if(!customerName||! /^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(customerEmail)){
+  setText('action-detail','Enter a valid name and email address before preparing the specification.');
+  byId(!customerName?'customer-name':'customer-email')?.scrollIntoView({behavior:'smooth',block:'center'});
+  return;
+ }
  const payload={wheel_model:selectedModel?.name||'',model_asset:selectedModel?.key||'',vehicle:vehicleLabel,fitment_type:selectedFitment?.type||null,front:Object.fromEntries(['diameter','width','offset','pcd','bore','load'].map(k=>[k,val('front-'+k)||null])),rear:Object.fromEntries(['diameter','width','offset','pcd','bore','load'].map(k=>[k,val('rear-'+k)||null])),finish:{colour:selectedColour,surface:val('surface-select'),centre_cap:val('centre-cap'),engraving:val('engraving'),special_request:val('finish-notes')},vehicle_modifications:val('vehicle-mods'),bespoke_requirements:val('special-requests'),customer:{name:val('customer-name'),email:val('customer-email')},fitment_status:'Pending engineering review'};
  const box=byId('submission-message');if(box){box.hidden=false;box.replaceChildren();const msg=document.createElement('p');msg.textContent='Configuration prepared. It has not been transmitted. Copy or download this file for engineering review.';const copy=document.createElement('p-button');copy.textContent='Copy configuration';copy.setAttribute('variant','primary');copy.addEventListener('click',()=>navigator.clipboard.writeText(JSON.stringify(payload,null,2)).then(()=>copy.textContent='Copied'));const download=document.createElement('p-button');download.textContent='Download JSON';download.setAttribute('variant','secondary');download.addEventListener('click',()=>{const url=URL.createObjectURL(new Blob([JSON.stringify(payload,null,2)],{type:'application/json'}));const a=document.createElement('a');a.href=url;a.download='ouranos-wheel-configuration.json';a.click();URL.revokeObjectURL(url);});box.append(msg,copy,download);}
  setText('action-detail','Configuration prepared · Pending engineering review.');
