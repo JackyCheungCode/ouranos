@@ -274,7 +274,7 @@ function templatePartials() {
         'optgroup',
         'pagination',
         'pin-code',
-        'popover',
+        'popover',\n        'progress-bar',
         'radio-group',
         'scroller',
         'segmented-control',
