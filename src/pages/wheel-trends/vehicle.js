@@ -116,8 +116,8 @@ if (grid) {
     grid.append(card);
   }
 
-  const disclaimer = document.createElement('p');
-  disclaimer.className = 'wheel-trends-disclaimer';
-  disclaimer.textContent = 'These records document real-world installations, not universal fitment approval. Vehicle generation, brake package, load rating, wheel offsets, tyre dimensions, suspension and clearance must be checked for the exact vehicle. Any specification not published by the source is shown as unknown rather than inferred.';
-  grid.after(disclaimer);
+  const disclaimer = document.querySelector('.wheel-trends-disclaimer');
+  if (disclaimer) {
+    disclaimer.textContent = 'These records document real-world installations, not universal fitment approval. Vehicle generation, brake package, load rating, wheel offsets, tyre dimensions, suspension and clearance must be checked for the exact vehicle. Any specification not published by the source is shown as unknown rather than inferred.';
+  }
 }
