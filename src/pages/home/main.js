@@ -131,7 +131,7 @@ async function homeVehicleApi(path, params = {}) {
   const response = await fetch('/api/wheel-size/' + path + '?' + query, { headers: { accept: 'application/json' } });
   const data = await response.json().catch(() => ({}));
   if (!response.ok) throw new Error(data.message || data.error || 'Vehicle data is unavailable.');
-  return Array.isArray(data) ? data : data.data || data.results || [];
+  const list = Array.isArray(data) ? data : Array.isArray(data.data) ? data.data : Array.isArray(data.results) ? data.results : Array.isArray(data.items) ? data.items : [];\n  return list;
 }
 function homeVehicleStatus(message) {
   const status = document.querySelector('#home-vehicle-status');
@@ -209,9 +209,9 @@ homeModification?.addEventListener('change', async () => {
     } else {
       const heading = document.createElement('strong'); heading.textContent = 'Factory wheel configurations';
       const table = document.createElement('table');
-      table.innerHTML = '<thead><tr><th>Type</th><th>Front</th><th>Rear</th><th>PCD</th><th>Centre bore</th></tr></thead>';
+      table.innerHTML = '<thead><tr><th>Type</th><th>Front</th><th>Rear</th><th>PCD</th><th>Centre bore</th><th>Selection</th></tr></thead>';
       const body = document.createElement('tbody');
-      rows.forEach((item) => { const tr = document.createElement('tr'); [item.type,item.front,item.rear,item.pcd,item.bore].forEach((value) => { const td=document.createElement('td'); td.textContent=String(value); tr.append(td); }); body.append(tr); });
+      rows.forEach((item, index) => { const tr = document.createElement('tr'); [item.type,item.front,item.rear,item.pcd,item.bore].forEach((value) => { const td=document.createElement('td'); td.textContent=String(value); tr.append(td); }); const action=document.createElement('td'); const select=document.createElement('button'); select.type='button'; select.className='home-vehicle-config-select'; select.textContent='Select'; select.setAttribute('aria-pressed','false'); select.addEventListener('click',()=>{ body.querySelectorAll('tr').forEach((row)=>row.classList.remove('is-selected')); body.querySelectorAll('button').forEach((button)=>{button.textContent='Select';button.setAttribute('aria-pressed','false');}); tr.classList.add('is-selected'); select.textContent='Selected'; select.setAttribute('aria-pressed','true'); homeVehicleStatus('Selected factory configuration ' + (index + 1) + '. Front ' + item.front + ' · Rear ' + item.rear + ' · PCD ' + item.pcd + ' · Centre bore ' + item.bore + '.'); }); action.append(select); tr.append(action); body.append(tr); });
       table.append(body); homeConfigurations.append(heading, table);
     }
     homeConfigurations.hidden = false;
