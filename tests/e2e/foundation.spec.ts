@@ -56,7 +56,7 @@ test('Home presents the hero search and three expandable discovery categories', 
   await expect(page.locator('main a[href="/discover/?type=forged"]')).toBeAttached();
   await expect(page.locator('main a[href="/discover/?type=cast"]')).toBeAttached();
   await expect(page.locator('main a[href="/discover/?mode=vehicle"]').first()).toBeAttached();
-  await expect(page.locator('main.ouranos-home > section')).toHaveCount(7);
+  await expect(page.locator('main.ouranos-home > section')).toHaveCount(4);
 });
 
 test('Home header retains the white OURANOS script brand over the light page theme', async ({
