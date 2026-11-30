@@ -849,3 +849,13 @@
     transition: none;
   }
 }
+
+
+.home-super-search__eyebrow {
+  display: block;
+  padding: 16px clamp(16px, 2vw, 24px) 4px;
+  color: var(--pds-theme-light-contrast-medium, #626262);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+}
