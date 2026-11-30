@@ -538,25 +538,29 @@
     },
     {
       "id": "ford-mustang-esr-cs12",
-      "vehicle": "Ford Mustang",
+      "vehicle": "2024 Ford Mustang EcoBoost",
       "sourceBrand": "ESR",
       "wheelModel": "CS12",
-      "sourceUrl": "https://www.customwheeloffset.com/wheel-offset-gallery?make=Ford&model=Mustang&year=2024",
-      "evidenceType": "real-owner-installation-gallery",
-      "notes": "2024 Ford Mustang EcoBoost owner installation, 19x9.5 +22.",
-      "evidenceStatus": "gallery-indexed; individual-build-deep-link-and-image-pending",
-      "productionCountable": false
+      "sourceUrl": "https://www.customwheeloffset.com/wheel-offset-gallery/3324394/2024-ford-mustang-esr-cs12-eibach-lowering-springs-nitto-nt555-g2",
+      "evidenceType": "owner-submitted-individual-build-detail-with-six-photos-and-fitment",
+      "notes": "Custom Offsets Build #3324394 identifies a 2024 Ford Mustang EcoBoost and ESR CS12 Hypersilver, with six actual build photos and full wheel/tire/suspension details. Owner reports no rubbing, no modifications and no spacers. This is one unique wheel model despite repeated gallery appearances.",
+      "evidenceStatus": "individual-build-detail-and-image-verified",
+      "productionCountable": true,
+      "imageUrl": "https://images.customwheeloffset.com/web-compressed/3324394-1-2024-mustang-ford-ecoboost-eibach-lowering-springs-esr-cs12-hypersilver.jpg",
+      "fitment": "Front/rear 19x9.5 +22; Nitto NT555 G2 275/35R19; Eibach Sportline lowering springs; no rubbing; no modifications; no spacers"
     },
     {
       "id": "ford-mustang-carroll-shelby-cs11",
-      "vehicle": "Ford Mustang",
+      "vehicle": "2024 Ford Mustang GT Premium",
       "sourceBrand": "Carroll Shelby",
       "wheelModel": "CS11",
-      "sourceUrl": "https://www.customwheeloffset.com/wheel-offset-gallery?make=Ford&model=Mustang&year=2024",
-      "evidenceType": "real-owner-installation-gallery",
-      "notes": "2024 Ford Mustang GT Premium owner installation.",
-      "evidenceStatus": "gallery-indexed; individual-build-deep-link-and-image-pending",
-      "productionCountable": false
+      "sourceUrl": "https://www.customwheeloffset.com/wheel-offset-gallery/3128633/2024-ford-mustang-carroll-shelby-cs11-stock-suspension-lexani-lx-twenty",
+      "evidenceType": "owner-submitted-individual-build-detail-with-photo-and-full-fitment",
+      "notes": "Custom Offsets Build #3128633 identifies a 2024 Ford Mustang GT Premium and Carroll Shelby CS11 Gunmetal, with real vehicle photography, staggered wheel sizes/offsets, Lexani tyres and stock suspension. Owner reports no rubbing, no modifications and no spacers.",
+      "evidenceStatus": "individual-build-detail-and-image-verified",
+      "productionCountable": true,
+      "imageUrl": "https://images.customwheeloffset.com/thumb/3128633-1-2024-mustang-ford-gt-premium-stock-stock-carroll-shelby-cs11-gunmetal.jpg",
+      "fitment": "Front 20x9.5 +40, 255/35R20; rear 20x11 +50, 285/35R20; Lexani LX-Twenty; stock suspension; no rubbing; no modifications; no spacers"
     },
     {
       "id": "ford-mustang-ferrada-fr3",
@@ -3290,6 +3294,16 @@
       "distinctNamedModelsCaptured": 1,
       "evidenceType": "owner-submitted-individual-build-detail-with-photo-and-fitment",
       "note": "Moved the existing MRR FS06 wheel dimensions, offsets, tyre sizes, suspension and owner-reported rubbing/modification details from notes into the dedicated fitment field so the verified-record renderer can display them consistently. Source caveat remains in notes."
+    },
+    {
+      "source": "Custom Offsets — 2024 Mustang ESR CS12 and Carroll Shelby CS11 direct owner builds",
+      "url": "https://www.customwheeloffset.com/wheel-offset-gallery?make=Ford&model=Mustang&year=2024",
+      "reviewedAt": "2026-11-30",
+      "listedBuildCount": 2160,
+      "individualBuildDetailsCaptured": 2,
+      "distinctNamedModelsCaptured": 2,
+      "evidenceType": "owner-submitted-individual-build-details-with-photographs",
+      "note": "Upgraded two existing Mustang candidates using direct owner build pages: ESR CS12 (Build #3324394, 2024 EcoBoost, 19x9.5 +22, Nitto NT555 G2 275/35R19, Eibach Sportline, no rubbing/no mods/no spacers) and Carroll Shelby CS11 (Build #3128633, 2024 GT Premium, 20x9.5 +40 / 20x11 +50, Lexani LX-Twenty, stock suspension, no rubbing/no mods/no spacers)."
     }
   ],
   "publicationRule": "No record may be counted toward the production 30-model threshold until its exact individual build detail URL and corresponding real installation image are captured and checked. Do not render third-party brand or model names publicly.",
