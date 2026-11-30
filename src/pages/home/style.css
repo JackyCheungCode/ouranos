@@ -188,6 +188,20 @@ main.ouranos-home .porsche-home__hero-copy > a.porsche-home__cta:not(.porsche-ho
 }
 .porsche-home__text-link span { font-size:18px; transition:transform 180ms ease; }
 .porsche-home__text-link:hover span { transform:translateX(4px); }
+/* Visible keyboard focus across editorial links, search modes and carousel controls. */
+.porsche-home :is(a,button,p-button,p-input-text,p-select):focus-visible {
+  outline: 2px solid #0066cc;
+  outline-offset: 3px;
+}
+.porsche-home .porsche-home__hero-control:focus-visible,
+.porsche-home .porsche-home__hero-pause:focus-visible,
+.porsche-home .porsche-home__hero-dots button:focus-visible {
+  outline-color: #fff;
+}
+.porsche-home .home-super-search__mode:focus-visible {
+  outline-offset: 2px;
+  border-radius: 2px;
+}
 .porsche-home__finder {
   display:grid;
   grid-template-columns:minmax(0,1.2fr) minmax(300px,.8fr);
