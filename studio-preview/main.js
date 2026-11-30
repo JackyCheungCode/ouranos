@@ -230,7 +230,10 @@ async function loadMarkets(){
 async function loadMakes(){
   const make=byId('make-select'); make.disabled=true;
   try {
-    const makes=await vehicleApi('makes',{region:val('market-select')||'usdm'}); await setPdsOptions('make-select',makes,'Select manufacturer'); make.disabled=false;
+    const makes=await vehicleApi('makes',{region:val('market-select')||'usdm'}); await setPdsOptions('make-select',makes,'Select manufacturer');
+    const marks={audi:'audi',bmw:'bmw','mercedes-benz':'mercedesbenz','mercedes benz':'mercedesbenz',porsche:'porsche',volkswagen:'volkswagen',toyota:'toyota',honda:'honda',nissan:'nissan',ford:'ford',chevrolet:'chevrolet',lexus:'lexus',subaru:'subaru',mazda:'mazda',hyundai:'hyundai',kia:'kia',volvo:'volvo',tesla:'tesla',mini:'mini',mclaren:'mclaren',bentley:'bentley',ferrari:'ferrari',lamborghini:'lamborghini'};
+    [...make.querySelectorAll('p-select-option')].forEach(option=>{const item=makes.find(x=>String(optionValue(x))===option.value);const key=String(optionName(item)).toLowerCase();const icon=marks[key];if(!icon)return;const img=document.createElement('img');img.className='manufacturer-option-mark';img.src='https://cdn.simpleicons.org/'+icon;img.alt='';img.setAttribute('aria-hidden','true');img.onerror=()=>img.remove();option.prepend(img);});
+    make.disabled=false;
   } catch(error){setText('vehicle-status-text','Vehicle API unavailable · '+error.message);}
 }
 async function onMakeChange(){
