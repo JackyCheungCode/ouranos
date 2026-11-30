@@ -9,22 +9,26 @@
   <body>
     <!-- OURANOS:HEADER -->
 
-    <main class="ouranos-home grid-template gap-y-fluid-2xl pb-fluid-2xl">
-      <section class="home-hero scheme-dark col-full grid grid-cols-subgrid relative" aria-labelledby="home-title">
-        <video class="home-hero__video col-span-full row-span-full" loop muted autoplay playsinline aria-hidden="true" poster="https://cdn.sanity.io/images/c8ihu5xk/production/590d943606b38e22443193de2bfc803dced2ff64-7008x4672.jpg">
-          <source src="/videos/mood-porsche-gts.mp4" type="video/mp4">
-        </video>
-        <div class="home-hero__copy col-extended row-span-full">
-          <p-text class="home-eyebrow" color="inherit" size="xs">OURANOS / WHEEL DESIGN & ENGINEERING</p-text>
-          <p-heading id="home-title" tag="h1" size="2xl" color="inherit">Precision in Every Form.</p-heading>
-          <p-text class="home-hero__lead" color="inherit" size="lg">Explore OURANOS wheels by construction, vehicle and design.</p-text>
-
+    <main class="ouranos-home scheme-only-dark grid-template gap-y-0 pb-fluid-2xl" style="--pm-config-color:#343b41">
+      <section id="pm-hero" class="home-hero scheme-dark col-full grid grid-cols-subgrid relative" aria-labelledby="home-title">
+        <div id="pm-hero-frame" class="home-hero__frame col-span-full row-span-full">
+          <video id="hero-video" class="home-hero__video col-span-full row-span-full" loop muted autoplay playsinline aria-label="OURANOS automotive film" poster="https://cdn.sanity.io/images/c8ihu5xk/production/590d943606b38e22443193de2bfc803dced2ff64-7008x4672.jpg">
+            <source src="/videos/mood-porsche-gts.mp4" type="video/mp4">
+          </video>
+          <div class="home-hero__shade col-span-full row-span-full" aria-hidden="true"></div>
+          <div class="home-hero__copy col-extended row-span-full">
+            <p-text class="home-eyebrow" color="inherit" size="xs">OURANOS / WHEEL DESIGN &amp; ENGINEERING</p-text>
+            <p-heading id="home-title" tag="h1" size="2xl" color="inherit">Made for your vehicle. Defined by you.</p-heading>
+            <p-text class="home-hero__lead" color="inherit" size="lg">A considered wheel programme shaped around vehicle-specific engineering, individual design and exacting detail.</p-text>
+            <p-link href="#home-super-search" class="home-hero__cta" icon="arrow-down" variant="secondary">Find your wheel</p-link>
+          </div>
         </div>
         <p-button class="home-hero__pause" variant="secondary" compact="true" hide-label="true" icon="pause" id="pause-button">Pause Video</p-button>
+        <p-button id="pm-scroll-next" class="home-hero__scroll" variant="secondary" compact="true" hide-label="true" icon="arrow-down">Scroll down</p-button>
         <span class="home-hero__index">DESIGN / ENGINEERING / FITMENT</span>
       </section>
 
-      <section class="home-super-search" id="home-super-search" aria-label="Find your wheel">
+      <section class="home-super-search" id="home-super-search" aria-label="Find your wheel" data-reveal>
             <p-text class="home-super-search__eyebrow" size="xs">01 / FIND YOUR WHEEL</p-text>
             <nav class="home-super-search__modes" aria-label="Search type">
               <button class="home-super-search__mode is-active" type="button" data-home-search-mode="keyword" aria-pressed="true"><p-icon name="search" size="small"></p-icon><span>Keyword</span></button>
@@ -64,51 +68,82 @@
             <p-text class="home-super-search__hint" size="xs" color="contrast-medium" id="home-search-hint">Search model names, design language, diameter and available specifications.</p-text>
           </section>
 
-      <section class="home-explore" aria-labelledby="explore-title">
-        <div class="home-section-intro">
-          <p-text size="xs" color="contrast-medium">02 / EXPLORE THE COLLECTION</p-text>
-          <p-heading id="explore-title" tag="h2" size="xl">Explore OURANOS by construction, vehicle and design.</p-heading>
-          <p-text color="contrast-medium">Start with how a wheel is made, the vehicle it is made for, or the design language that defines it.</p-text>
+      <section id="pm-chapter" class="home-chapter col-full grid grid-cols-subgrid" aria-labelledby="home-chapter-title">
+        <div class="home-chapter__lead" data-reveal>
+          <p-text size="xs" color="inherit">02 / THE OURANOS APPROACH</p-text>
+          <p-text size="lg" color="inherit">A wheel is more than a component. It is the point where vehicle dynamics, engineering and personal expression meet.</p-text>
+        </div>
+        <div class="home-chapter__visual" data-reveal>
+          <span class="home-chapter__ghost" aria-hidden="true">OURANOS</span>
+          <img src="https://cimg2.ibsrv.net/gimg/rennlist.com-vbulletin/1280x1280/6d191821_111b_4f9d_8fb1_f02248a4d4b1_5b961c842d3e333a7481f3262be2e9ca0a8d6d1a.jpeg" alt="Detailed view of a multi-spoke performance wheel fitted to a sports car" width="1280" height="1280" loading="eager" decoding="async">
+        </div>
+        <div class="home-chapter__copy" data-reveal>
+          <p-heading id="home-chapter-title" tag="h2" size="xl" color="inherit">Precision in every fitment.</p-heading>
+          <p-text color="inherit">From the first vehicle data point to the final surface finish, every decision is considered as part of one complete wheel programme.</p-text>
+          <p-link href="/fitment-guide/" variant="secondary" icon="arrow-right">Explore fitment engineering</p-link>
+        </div>
+        <dl class="home-chapter__metrics" id="home-kpis">
+          <div><dd><strong data-countup="6061">6061</strong><span>T6</span></dd><dt>Forged aluminium alloy</dt></div>
+          <div><dd><strong data-countup="10000">10,000</strong><span>tonne-class</span></dd><dt>Forging press class</dt></div>
+          <div><dd><strong>JWL / VIA</strong></dd><dt>Wheel certification standards</dt></div>
+        </dl>
+      </section>
+
+      <section class="home-explore col-full" aria-labelledby="explore-title">
+        <div class="home-section-intro" data-reveal>
+          <p-text size="xs" color="contrast-medium">03 / EXPLORE THE COLLECTION</p-text>
+          <p-heading id="explore-title" tag="h2" size="xl">Three ways into the OURANOS collection.</p-heading>
+          <p-text color="contrast-medium">Choose the engineering, vehicle or design perspective that best describes what you are looking for.</p-text>
         </div>
         <div class="home-explore__grid">
-          <article class="home-explore-card">
-            <div class="home-explore-card__summary">
-              <p-text class="home-explore-card__eyebrow" size="xs" color="contrast-medium">01 / CONSTRUCTION</p-text>
-              <div class="home-explore-card__copy">
-                <p-heading tag="h3" size="lg">By Construction</p-heading>
-                <p-text color="contrast-medium" size="sm">How it is made. The structure, specification and level of customisation.</p-text>
-              </div>
-            </div>
-            <div class="home-explore-card__links">
+          <article class="home-explore-card" data-home-category-card>
+            <button class="home-explore-card__trigger" type="button" data-home-category-trigger="construction" aria-expanded="false" aria-controls="home-category-construction">
+              <img src="https://vesserforged.com/upload/gallery_phpGNGLTQ1765455282.jpg" alt="" loading="lazy">
+              <span class="home-explore-card__shade" aria-hidden="true"></span>
+              <span class="home-explore-card__eyebrow">01 / ENGINEERING</span>
+              <span class="home-explore-card__copy"><strong>By Construction</strong><small>Forged and cast architectures, each with a distinct production logic.</small></span>
+              <p-icon name="plus" size="large" color="inherit"></p-icon>
+            </button>
+            <div class="home-explore-card__links" id="home-category-construction" hidden>
               <a href="/discover/?type=forged"><span><strong>Forged Wheels</strong><small>Made-to-order. Vehicle-specific specification.</small></span><p-icon name="arrow-right" size="small"></p-icon></a>
               <a href="/discover/?type=cast"><span><strong>Cast Wheels</strong><small>Defined designs and published specifications.</small></span><p-icon name="arrow-right" size="small"></p-icon></a>
               <a href="/discover/?construction=One-Piece"><span><strong>One-Piece Construction</strong><small>Single-piece wheel architecture.</small></span><p-icon name="arrow-right" size="small"></p-icon></a>
-              <a href="/discover/?construction=Two-Piece"><span><strong>Multi-Piece Construction</strong><small>Explore available multi-piece references.</small></span><p-icon name="arrow-right" size="small"></p-icon></a>
             </div>
           </article>
-
-          <article class="home-explore-card">
-            <div class="home-explore-card__summary">
-              <p-text class="home-explore-card__eyebrow" size="xs" color="contrast-medium">03 / DESIGN LANGUAGE</p-text>
-              <div class="home-explore-card__copy">
-                <p-heading tag="h3" size="lg">By Design Style</p-heading>
-                <p-text color="contrast-medium" size="sm">Choose the spoke architecture, visual rhythm and character that suit your vehicle.</p-text>
-              </div>
+          <article class="home-explore-card" data-home-category-card>
+            <button class="home-explore-card__trigger" type="button" data-home-category-trigger="vehicle" aria-expanded="false" aria-controls="home-category-vehicle">
+              <img src="https://cimg2.ibsrv.net/gimg/rennlist.com-vbulletin/1280x1280/6d191821_111b_4f9d_8fb1_f02248a4d4b1_5b961c842d3e333a7481f3262be2e9ca0a8d6d1a.jpeg" alt="" loading="lazy">
+              <span class="home-explore-card__shade" aria-hidden="true"></span>
+              <span class="home-explore-card__eyebrow">02 / APPLICATION</span>
+              <span class="home-explore-card__copy"><strong>By Vehicle &amp; Scenario</strong><small>Start with your vehicle, its factory data and the way you drive.</small></span>
+              <p-icon name="plus" size="large" color="inherit"></p-icon>
+            </button>
+            <div class="home-explore-card__links" id="home-category-vehicle" hidden>
+              <a href="/discover/?mode=vehicle"><span><strong>Find by Vehicle</strong><small>Identify your exact make, model, year and modification.</small></span><p-icon name="arrow-right" size="small"></p-icon></a>
+              <a href="/my-garage/"><span><strong>My Garage</strong><small>Keep more than one vehicle configuration.</small></span><p-icon name="arrow-right" size="small"></p-icon></a>
+              <a href="/fitment-guide/"><span><strong>Fitment Guidance</strong><small>Understand the critical wheel and vehicle parameters.</small></span><p-icon name="arrow-right" size="small"></p-icon></a>
             </div>
-            <div class="home-explore-card__links">
+          </article>
+          <article class="home-explore-card" data-home-category-card>
+            <button class="home-explore-card__trigger" type="button" data-home-category-trigger="design" aria-expanded="false" aria-controls="home-category-design">
+              <img src="https://forzaaa.com/cdn/shop/products/20-inch-forged-wheels-rims-for-ferrari-488-spider-2016-2020-custom-fit-p107sc.jpg?v=1751976922" alt="" loading="lazy">
+              <span class="home-explore-card__shade" aria-hidden="true"></span>
+              <span class="home-explore-card__eyebrow">03 / DESIGN LANGUAGE</span>
+              <span class="home-explore-card__copy"><strong>By Design Style</strong><small>Spoke architecture, proportion, finish and visual character.</small></span>
+              <p-icon name="plus" size="large" color="inherit"></p-icon>
+            </button>
+            <div class="home-explore-card__links" id="home-category-design" hidden>
               <a href="/discover/?design=Five-Spoke"><span><strong>Five-Spoke</strong><small>Clean geometry and a focused silhouette.</small></span><p-icon name="arrow-right" size="small"></p-icon></a>
               <a href="/discover/?design=Multi-Spoke"><span><strong>Multi-Spoke</strong><small>Fine detailing and visual complexity.</small></span><p-icon name="arrow-right" size="small"></p-icon></a>
               <a href="/discover/?design=Split-Spoke"><span><strong>Y-Spoke &amp; Split-Spoke</strong><small>Directional spoke architecture.</small></span><p-icon name="arrow-right" size="small"></p-icon></a>
               <a href="/discover/?design=Mesh"><span><strong>Mesh &amp; Cross-Spoke</strong><small>Interlaced structures and motorsport influence.</small></span><p-icon name="arrow-right" size="small"></p-icon></a>
-              <a href="/discover/?design=Seven-Spoke"><span><strong>Seven-Spoke</strong><small>Balanced proportions with a distinctive cadence.</small></span><p-icon name="arrow-right" size="small"></p-icon></a>
-              <a href="/discover/?design=Split-Spoke"><span><strong>Split-Spoke</strong><small>Layered forms and a technical appearance.</small></span><p-icon name="arrow-right" size="small"></p-icon></a>
             </div>
           </article>
         </div>
       </section>
 
 
-      <section class="home-manufacturing" id="manufacturing" aria-labelledby="manufacturing-title">
+      <section class="home-manufacturing" id="manufacturing" aria-labelledby="manufacturing-title" data-reveal>
         <div class="home-manufacturing__intro">
           <p-text class="home-manufacturing__eyebrow" size="xs" color="contrast-medium">04 / ENGINEERING &amp; MANUFACTURING</p-text>
           <p-heading id="manufacturing-title" tag="h2" size="x-large">Precision is not inspected in. It is engineered from the billet.</p-heading>
@@ -168,7 +203,28 @@
         <div slot="footer" class="home-dossier-flyout__actions"><p-button id="home-dossier-submit" type="submit" form="home-dossier-form" variant="primary">Submit request</p-button><p-button id="home-dossier-close" type="button" variant="secondary">Close</p-button></div>
         <p-text slot="sub-footer" size="xs" color="contrast-medium">Submitted details are used to respond to this business enquiry. See our <a href="/privacy-policy/">Privacy Policy</a>.</p-text>
       </p-flyout>
+
+      <section id="pm-contact" class="home-contact-section col-full" aria-labelledby="home-contact-title" data-reveal>
+        <div class="home-contact-section__mark" aria-hidden="true">O</div>
+        <p-text size="xs" color="contrast-medium">05 / YOUR OURANOS CONTACT</p-text>
+        <p-heading id="home-contact-title" tag="h2" size="xl">The right wheel starts with the right conversation.</p-heading>
+        <p-text color="contrast-medium">Share your vehicle, preferred design and intended use. Our team can help you take the next step with the right technical information.</p-text>
+        <div class="home-contact-section__actions">
+          <p-link href="/contact/" variant="primary" icon="arrow-right">Contact OURANOS</p-link>
+          <p-link href="/fitment-guide/" variant="secondary" icon="arrow-right">Review fitment guidance</p-link>
+        </div>
+      </section>
     </main>
+
+    <aside id="home-contact-bar" class="home-contact-bar" aria-label="OURANOS specialist contact" inert>
+      <div class="home-contact-bar__inner">
+        <div class="home-contact-bar__brand"><span class="home-contact-bar__mark">O</span><span><strong>OURANOS</strong><small>Wheel design &amp; fitment specialists</small></span></div>
+        <div class="home-contact-bar__actions">
+          <p-link href="/contact/" variant="secondary" icon="email">Contact our team</p-link>
+          <p-button type="button" variant="primary" id="home-contact-discover" icon="arrow-right">Find your wheel</p-button>
+        </div>
+      </div>
+    </aside>
 
     <!-- OURANOS:FOOTER -->
 

@@ -298,12 +298,20 @@ const pauseButton = document.getElementById('pause-button');
 const video = document.querySelector('.home-hero__video');
 
 if (pauseButton && video instanceof HTMLVideoElement) {
+  const syncPauseButton = () => {
+    pauseButton.textContent = video.paused ? 'Play Video' : 'Pause Video';
+    pauseButton.icon = video.paused ? 'play' : 'pause';
+  };
+  video.addEventListener('play', syncPauseButton);
+  video.addEventListener('pause', syncPauseButton);
   pauseButton.addEventListener('click', () => {
-    const isPaused = video.paused;
-    video[isPaused ? 'play' : 'pause']();
-    pauseButton.textContent = isPaused ? 'Pause Video' : 'Play Video';
-    pauseButton.icon = isPaused ? 'pause' : 'play';
+    video[video.paused ? 'play' : 'pause']();
   });
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    video.autoplay = false;
+    video.pause();
+  }
+  syncPauseButton();
 }
 
 const processSwitch=document.querySelector('#home-process-switch');
@@ -351,4 +359,129 @@ dossierForm?.addEventListener('submit',async event=>{
   else dossierStatus.textContent='Audit request received. Reference: '+result.reference+'. Our team will contact you to arrange a suitable time.';
  }catch(error){dossierStatus.textContent=error instanceof Error?error.message:'The request could not be submitted.';}
  finally{dossierSubmit.removeAttribute('loading');}
+});
+
+
+// PDS personalized-mailing hero: the full-bleed video insets into a rounded frame as it scrolls away.
+const personalizedHero = document.getElementById('pm-hero');
+const personalizedFrame = document.getElementById('pm-hero-frame');
+const scrollNext = document.getElementById('pm-scroll-next');
+const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const clamp01 = (value) => Math.min(1, Math.max(0, value));
+const easeInOut = (value) => value < 0.5 ? 2 * value * value : 1 - Math.pow(-2 * value + 2, 2) / 2;
+let heroFrameRequest = 0;
+
+function updatePersonalizedHero() {
+  if (!personalizedHero || !personalizedFrame) return;
+  const progress = clamp01(-personalizedHero.getBoundingClientRect().top / (window.innerHeight * 0.85));
+  const eased = reducedMotion ? 0 : easeInOut(progress);
+  personalizedFrame.style.setProperty('--pm-hero-inset', `${eased * 6}vh ${eased * 6}vw`);
+  personalizedFrame.style.setProperty('--pm-hero-radius', `${eased * 1.5}rem`);
+  if (scrollNext) {
+    const opacity = clamp01(1 - progress * 2.5);
+    scrollNext.style.opacity = String(opacity);
+    scrollNext.inert = opacity === 0;
+  }
+}
+window.addEventListener('scroll', () => {
+  cancelAnimationFrame(heroFrameRequest);
+  heroFrameRequest = requestAnimationFrame(updatePersonalizedHero);
+}, { passive: true });
+window.addEventListener('resize', updatePersonalizedHero);
+scrollNext?.addEventListener('click', () => {
+  window.scrollBy({ top: window.innerHeight * 0.9, behavior: reducedMotion ? 'auto' : 'smooth' });
+});
+updatePersonalizedHero();
+
+// The three discovery tiles behave as a single-open accordion, retaining the PDS editorial tile composition.
+const categoryTriggers = [...document.querySelectorAll('[data-home-category-trigger]')];
+categoryTriggers.forEach((trigger) => {
+  trigger.addEventListener('click', () => {
+    const wasOpen = trigger.getAttribute('aria-expanded') === 'true';
+    categoryTriggers.forEach((item) => {
+      item.setAttribute('aria-expanded', 'false');
+      const panel = document.getElementById(item.getAttribute('aria-controls'));
+      if (panel) panel.hidden = true;
+      item.closest('.home-explore-card')?.classList.remove('is-open');
+    });
+    if (!wasOpen) {
+      trigger.setAttribute('aria-expanded', 'true');
+      const panel = document.getElementById(trigger.getAttribute('aria-controls'));
+      if (panel) panel.hidden = false;
+      trigger.closest('.home-explore-card')?.classList.add('is-open');
+    }
+  });
+});
+
+// Staggered reveal on scroll, matching the template's once-only entrance behaviour.
+if ('IntersectionObserver' in window) {
+  const revealObserver = new IntersectionObserver((entries, observer) => {
+    entries.forEach((entry) => {
+      if (!entry.isIntersecting) return;
+      entry.target.dataset.revealed = '';
+      observer.unobserve(entry.target);
+    });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('[data-reveal]').forEach((element) => revealObserver.observe(element));
+} else {
+  document.querySelectorAll('[data-reveal]').forEach((element) => element.dataset.revealed = '');
+}
+
+// The key figures count up on entry; their final values remain available in the text content.
+const homeKpis = document.getElementById('home-kpis');
+if (homeKpis && !reducedMotion && 'IntersectionObserver' in window) {
+  const countUps = [...homeKpis.querySelectorAll('[data-countup]')];
+  countUps.forEach((element) => { element.textContent = '0'; });
+  const countObserver = new IntersectionObserver((entries, observer) => {
+    if (!entries.some((entry) => entry.isIntersecting)) return;
+    observer.disconnect();
+    countUps.forEach((element) => {
+      const target = Number(element.dataset.countup);
+      let start;
+      const tick = (time) => {
+        start ??= time;
+        const progress = Math.min(1, (time - start) / 1200);
+        element.textContent = String(Math.round(target * (1 - Math.pow(1 - progress, 3))));
+        if (progress < 1) requestAnimationFrame(tick);
+      };
+      requestAnimationFrame(tick);
+    });
+  }, { threshold: 0.4 });
+  countObserver.observe(homeKpis);
+}
+
+// A compact OURANOS specialist bar replaces the personal sales-advisor bar of the reference template.
+const contactBar = document.getElementById('home-contact-bar');
+const homeFooter = document.querySelector('footer');
+const homeContactSection = document.getElementById('pm-contact');
+let heroIsVisible = true;
+let contactIsVisible = false;
+let footerIsVisible = false;
+function syncContactBar() {
+  if (!contactBar) return;
+  const shown = !heroIsVisible && !contactIsVisible && !footerIsVisible;
+  contactBar.toggleAttribute('data-shown', shown);
+  contactBar.inert = !shown;
+}
+if (contactBar && 'IntersectionObserver' in window) {
+  const heroObserver = new IntersectionObserver((entries) => {
+    heroIsVisible = entries[0]?.isIntersecting ?? true;
+    syncContactBar();
+  }, { threshold: 0.08 });
+  if (personalizedHero) heroObserver.observe(personalizedHero);
+  const footerObserver = new IntersectionObserver((entries) => {
+    footerIsVisible = entries[0]?.isIntersecting ?? false;
+    syncContactBar();
+  }, { threshold: 0.01 });
+  if (homeContactSection) {
+    const contactObserver = new IntersectionObserver((entries) => {
+      contactIsVisible = entries[0]?.isIntersecting ?? false;
+      syncContactBar();
+    }, { threshold: 0.08 });
+    contactObserver.observe(homeContactSection);
+  }
+  if (homeFooter) footerObserver.observe(homeFooter);
+}
+document.getElementById('home-contact-discover')?.addEventListener('click', () => {
+  document.getElementById('home-super-search')?.scrollIntoView({ behavior: reducedMotion ? 'auto' : 'smooth', block: 'center' });
 });
