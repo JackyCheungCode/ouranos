@@ -79,7 +79,7 @@ test('Home header retains the white OURANOS script brand over the PDS video them
     await expect(headerButtons.nth(index)).toHaveCSS('color', 'rgb(255, 255, 255)');
   }
   await expect(header.locator('#ouranos-language-trigger')).toHaveCount(0);
-  await expect(page.locator('main.ouranos-home')).toHaveCSS('color-scheme', 'dark');
+  await expect(page.locator('main.ouranos-home')).toHaveCSS('color-scheme', 'dark only');
 });
 
 test('PDS font preload links are emitted into the Home document head', async ({ page }) => {
