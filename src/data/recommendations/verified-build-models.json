@@ -1853,19 +1853,24 @@
       "source": "Custom Offsets — Tesla Model 3 owner-submitted fitment gallery",
       "url": "https://www.customwheeloffset.com/wheel-offset-gallery?make=Tesla&model=3&results=original&rubbing=All&sort=date&suspension=All&trimming=All&wheel_offset_from=38&year=2026",
       "reviewedAt": "2026-11-30",
-      "listedBuildCount": 113,
+      "listedBuildCount": 149,
       "evidenceType": "owner-submitted-real-build-gallery-with-wheel-model-and-fitment-specifications",
-      "note": "The source page returns 113 Tesla 3 build records and displays many named wheel models with sizes, offsets, tyre and suspension details. The URL retains an offset/year filter despite mixed build years in the listing; treat this as a candidate source only, normalize distinct models and use an unfiltered vehicle gallery before publication."
+      "note": "The 2024 Tesla Model 3 gallery reports 149 owner-submitted builds. Search-indexed visible examples identify Konig Heliogram, BBS RGR, Konig Dekagram, BBS FI-R, Konig Oversteer, MFlow Racing MFR4, Fifteen52 Holeshot RSR and ESR CS11. This is a verified sample of 8 distinct models only; do not infer the full 30-model threshold from the gallery's build count. Capture further listing pages and individual build detail URLs/images.",
+      "sourceUrl": "https://www.customwheeloffset.com/wheel-offset-gallery?make=Tesla&model=3&year=2024",
+      "visibleDistinctModelsVerified": 8
     },
     {
       "source": "Custom Offsets — Ford Mustang owner-submitted fitment gallery",
       "url": "https://www.customwheeloffset.com/wheel-offset-gallery?make=Ford&model=Mustang",
       "reviewedAt": "2026-11-30",
-      "listedBuildCount": 153,
-      "evidenceType": "owner-submitted-real-build-gallery-with-wheel-model-and-fitment-specifications",
-      "note": "Search-indexed Custom Offsets Mustang gallery pages show substantial owner-build volume, including a 153-build result set and specific named wheel models with fitment specifications. The sample currently retrieved does not establish 30 distinct models; further pagination and deduplication are required."
+      "listedBuildCount": 2160,
+      "evidenceType": "owner-submitted-real-build-gallery-with-vehicle-year-trim-wheel-model-and-fitment-specifications",
+      "note": "The 2024 Ford Mustang gallery currently reports 2,160 owner-submitted builds. Its visible listing explicitly names model/build combinations including Anovia Elder, Aodhan AH11/AFF7/AH02, Dolce Aria, Ferrada FR3/FR4/F8-FR9/F8-FR11/F8-FR12, Kansei Astro, SVE SP2, Variant AURE/Helium, ESR CS12, Carroll Shelby CS11, Niche Misano/Gamma, Black Diamond BD-F18, F1R F103, Rohana RFC10/RFG-3/RC7 and Vossen HF5. Deduplication of the 25 visible rows yields 24 distinct wheel models (Ferrada F8-FR11 repeats). This is direct gallery-level evidence, not yet 30 distinct models; individual build detail URLs and images must be captured before productionCountable can be true.",
+      "auditedListingEntries": 25,
+      "distinctWheelModelsVerifiedFromVisibleListing": 24,
+      "sourceUrl": "https://www.customwheeloffset.com/wheel-offset-gallery?make=Ford&model=Mustang&year=2024"
     }
   ],
   "publicationRule": "No record may be counted toward the production 30-model threshold until its exact individual build detail URL and corresponding real installation image are captured and checked. Do not render third-party brand or model names publicly.",
-  "researchNote": "The current sourceUrl fields point to model-specific gallery result pages, not unique per-build detail URLs. The records identify candidate distinct models visible in real installation galleries; they are not yet production-verified records."
+  "researchNote": "Latest audit: 2024 Ford Mustang gallery 2,160 builds / 24 distinct models across the 25 visible listing rows (below 30); 2024 Tesla Model 3 gallery 149 builds / 8 distinct models in indexed visible examples (below 30). All 154 pre-existing candidate records remain non-countable until individual build URLs/images and fitment evidence are attached."
 }
