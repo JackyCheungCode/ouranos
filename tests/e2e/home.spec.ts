@@ -93,3 +93,17 @@ test('reduced motion keeps homepage content visible and disables carousel autopl
   await expect(page.locator('.porsche-home__category-card')).toHaveCount(3);
   await expect(page.locator('[data-home-toggle]')).toHaveAttribute('aria-label', 'Play slideshow');
 });
+
+test('image search reports a missing server job ID instead of polling an invalid endpoint', async ({ page }) => {
+  await page.route('**/api/discover/image', async (route) => {
+    await route.fulfill({ status: 202, contentType: 'application/json', body: JSON.stringify({ accepted: true }) });
+  });
+  await page.goto('/', { waitUntil: 'domcontentloaded' });
+  await page.locator('#home-image-file').setInputFiles({
+    name: 'wheel-reference.png',
+    mimeType: 'image/png',
+    buffer: Buffer.from('test-image'),
+  });
+  await page.locator('#home-image-submit').click();
+  await expect(page.locator('#home-image-status')).toContainText('server did not return a job ID');
+});
