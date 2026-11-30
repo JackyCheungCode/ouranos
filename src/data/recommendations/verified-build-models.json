@@ -131,25 +131,29 @@
     },
     {
       "id": "porsche-911-esr-es11-st",
-      "vehicle": "Porsche 911",
+      "vehicle": "2001 Porsche 911 Turbo",
       "sourceBrand": "ESR",
       "wheelModel": "ES11-ST",
-      "sourceUrl": "https://www.threepiece.us/gallery/make/porsche/911",
-      "evidenceType": "real-owner-installation-gallery",
-      "notes": "Named as a fitted wheel in the Porsche 911 build gallery. The same model appearing in multiple builds is counted once.",
-      "evidenceStatus": "gallery-indexed; individual-build-deep-link-and-image-pending",
-      "productionCountable": false
+      "sourceUrl": "https://www.fitmentindustries.com/wheel-offset-gallery/721795/2001-porsche-911-esr-es11-st-moton-suspension-coilovers-michelin-pilot-sport-4-s",
+      "evidenceType": "owner-submitted-individual-build-detail-with-multiple-photos-and-fitment",
+      "notes": "Fitment Industries Build #721795 identifies a 2001 Porsche 911 Turbo and ESR ES11-ST Gunmetal, with multiple real build photos and full wheel/tire/suspension data. Owner documents radiator-bracket modification, heated front liner, pulled/rolled fenders and 5mm/13mm spacers. No rubbing is reported; this is a highly modified clearance-dependent build.",
+      "evidenceStatus": "individual-build-detail-and-image-verified-with-fitment-caveats",
+      "productionCountable": true,
+      "imageUrl": "https://images.fitmentindustries.com/thumb/721795-1-2001-911-porsche-turbo-moton-coilovers-esr-es11-st-gunmetal.jpg",
+      "fitment": "Front 19x9 +38, 235/35R19; rear 19x12 +34, 305/30R19; Michelin Pilot Sport 4 S; Moton coilovers; front radiator-bracket modification and heated front liner; fenders pulled and rolled; 5mm front / 13mm rear spacers; no rubbing reported"
     },
     {
       "id": "porsche-911-rotiform-ind-t",
-      "vehicle": "Porsche 911",
+      "vehicle": "2009 Porsche 911",
       "sourceBrand": "Rotiform",
       "wheelModel": "IND-T",
-      "sourceUrl": "https://www.threepiece.us/gallery/make/porsche/911",
-      "evidenceType": "real-owner-installation-gallery",
-      "notes": "Named as a fitted wheel in the Porsche 911 build gallery. The same model appearing in multiple builds is counted once.",
-      "evidenceStatus": "gallery-indexed; individual-build-deep-link-and-image-pending",
-      "productionCountable": false
+      "sourceUrl": "https://www.threepiece.us/gallery/1320/2009-Porsche-911-Rotiform-IND-T-Anthracite-Rotiform-Wheels-Coilovers",
+      "evidenceType": "owner-submitted-individual-build-detail-with-five-photos-and-fitment",
+      "notes": "ThreePiece Build #1320 identifies a 2009 Porsche 911 and Rotiform IND-T Anthracite, with five real build photos and exact staggered wheel/tire/suspension details. The owner reports some rubbing, no spacers and no fender work. This is a documented fitment with a rubbing caveat, not a no-rub recommendation.",
+      "evidenceStatus": "individual-build-detail-and-image-verified-with-fitment-caveat",
+      "productionCountable": true,
+      "imageUrl": "https://www.threepiece.us/_vercel/image?q=100&url=https%3A%2F%2Fstorage.googleapis.com%2Ffitment-gallery-images%2F09d0d289-f380-4a14-9fea-284206ebd754&w=1920",
+      "fitment": "Front 19x9 +40, 235/35R19; rear 19x11 +40, 295/30R19; Hankook Ventus V12 EVO2 K120; BC Racing coilovers; some rubbing; no spacers; no fender work"
     },
     {
       "id": "porsche-911-fikse-profile-701",
@@ -234,14 +238,16 @@
     },
     {
       "id": "porsche-911-bc-forged-kl12",
-      "vehicle": "Porsche 911",
+      "vehicle": "2011 Porsche 911",
       "sourceBrand": "BC Forged",
       "wheelModel": "KL12",
-      "sourceUrl": "https://www.threepiece.us/gallery/make/porsche/911",
-      "evidenceType": "real-owner-installation-gallery",
-      "notes": "Named as a fitted wheel in the Porsche 911 build gallery. The same model appearing in multiple builds is counted once.",
-      "evidenceStatus": "gallery-indexed; individual-build-deep-link-and-image-pending",
-      "productionCountable": false
+      "sourceUrl": "https://www.threepiece.us/gallery/1310/2011-Porsche-911-BCForged-KL12-BC-Forged-NA-Stock",
+      "evidenceType": "owner-submitted-individual-build-detail-with-five-photos-and-fitment",
+      "notes": "ThreePiece Build #1310 identifies a 2011 Porsche 911 and BC Forged NA KL12, with five real vehicle photos, full staggered dimensions/offsets, Falken tyre sizes, stock suspension and flush stance. The owner record reports no rubbing, no spacers and no fender work.",
+      "evidenceStatus": "individual-build-detail-and-image-verified",
+      "productionCountable": true,
+      "imageUrl": "https://www.threepiece.us/_vercel/image?q=100&url=https%3A%2F%2Fstorage.googleapis.com%2Ffitment-gallery-images%2Fcb41b575-9571-448e-8d43-9913a94596a7&w=1920",
+      "fitment": "Front 19x9 +43, 235/35R19; rear 19x12 +48, 295/30R19; Falken Azenis FK510; stock suspension; no rubbing; no spacers; no fender work"
     },
     {
       "id": "porsche-911-adv1-adv05-mv1-sl",
@@ -3732,6 +3738,16 @@
       "distinctNamedModelsCaptured": 11,
       "evidenceType": "owner-submitted-individual-build-pages-with-photographs-and-full-fitment",
       "note": "Upgraded two existing candidate records (ESM ESM-004M Build #635987; Fikse Profile 701 #1711909) and added nine distinct models with direct build pages: Rotiform FUC (#761942), K7 Forged VLC-502 (#3225262), Forgelite SV07 (#2790580), Apex EC-7RS (#3269101), HRE Classic 300 (#746880), Eta Beta Turbo (#690732), Rohana RF2 (#620072), BBS E88 (#807149), and Speedline Corse Mistrals (#641975). All include exact 911 trim/year, named wheel model, actual photos and fitment details. Material caveats are preserved: Fikse has slight full-lock rub and overfender/radiator bracket work; Eta Beta requires rolled fenders, liner trim and spacers; Rohana RF2 requires radiator-bracket/liner modification, pulled/rolled fenders and spacers; BBS E88 and Speedline require rolled fenders."
+    },
+    {
+      "source": "Fitment Industries / ThreePiece — three Porsche 911 direct owner builds",
+      "url": "https://www.fitmentindustries.com/wheel-offset-gallery?make=Porsche&model=911",
+      "reviewedAt": "2026-11-30",
+      "listedBuildCount": 3,
+      "individualBuildDetailsCaptured": 3,
+      "distinctNamedModelsCaptured": 3,
+      "evidenceType": "owner-submitted-individual-build-pages-with-photographs-and-fitment",
+      "note": "Upgraded three existing Porsche 911 candidate models with direct owner build records: ESR ES11-ST (2001 911 Turbo, Fitment Industries #721795, 19x9 +38 / 19x12 +34, Michelin PS4S, Moton coilovers, radiator-bracket/liner work, pulled/rolled fenders and 5mm/13mm spacers); BC Forged KL12 (2011 911, ThreePiece #1310, 19x9 +43 / 19x12 +48, Falken FK510, stock suspension, no rub/no spacers/no fender work); Rotiform IND-T (2009 911, ThreePiece #1320, 19x9 +40 / 19x11 +40, Hankook V12 EVO2, BC Racing coilovers, some rubbing, no spacers/no fender work). All caveats remain explicit."
     }
   ],
   "publicationRule": "No record may be counted toward the production 30-model threshold until its exact individual build detail URL and corresponding real installation image are captured and checked. Do not render third-party brand or model names publicly.",
