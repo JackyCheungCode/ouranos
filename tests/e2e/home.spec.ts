@@ -7,7 +7,7 @@ test('homepage keeps the shared brand shell, hero, super search and three discov
   await expect(page).toHaveTitle('Ouranos | Precision in Every Form');
   await expect(page.locator('.ouranos-header')).toBeVisible();
   await expect(page.locator('main.ouranos-home')).toHaveCount(1);
-  await expect(page.locator('#home-title')).toContainText('Precision in Every Form.');
+  await expect(page.locator('#home-title')).toContainText('Made for your vehicle. Defined by you.');
   const response = await request.get('/');
   const source = await response.text();
   expect(source).toContain('class="ouranos-banner-video');
@@ -95,4 +95,38 @@ test('home process visual sources are explicitly attributed', async ({ page }) =
   });
   await expect(page.locator('#home-process-credit')).toContainText('Public Domain');
   await expect(page.locator('#home-process-credit')).toHaveAttribute('href',/commons.wikimedia.org/);
+});
+
+
+test('PDS video hero insets into a rounded frame as the page scrolls', async ({ page }) => {
+  await page.goto('/', { waitUntil: 'domcontentloaded' });
+  const frame = page.locator('#pm-hero-frame');
+  await expect(frame).toBeVisible();
+  const initialRadius = await frame.evaluate((element) => getComputedStyle(element).getPropertyValue('--pm-hero-radius').trim());
+  expect(initialRadius).toBe('0px');
+  await page.evaluate(() => window.scrollTo(0, window.innerHeight * 0.7));
+  await expect.poll(() => frame.evaluate((element) => getComputedStyle(element).getPropertyValue('--pm-hero-radius').trim())).not.toBe('0px');
+  await expect(page.locator('#pm-scroll-next')).toHaveCSS('opacity', '0');
+});
+
+test('collection cards expand one category at a time', async ({ page }) => {
+  await page.goto('/', { waitUntil: 'domcontentloaded' });
+  const construction = page.locator('[data-home-category-trigger="construction"]');
+  const vehicle = page.locator('[data-home-category-trigger="vehicle"]');
+  await construction.click();
+  await expect(construction).toHaveAttribute('aria-expanded', 'true');
+  await expect(page.locator('#home-category-construction')).toBeVisible();
+  await vehicle.click();
+  await expect(vehicle).toHaveAttribute('aria-expanded', 'true');
+  await expect(construction).toHaveAttribute('aria-expanded', 'false');
+  await expect(page.locator('#home-category-construction')).toBeHidden();
+  await expect(page.locator('#home-category-vehicle')).toBeVisible();
+});
+
+test('reduced motion disables hero autoplay and leaves page content visible', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto('/', { waitUntil: 'domcontentloaded' });
+  await expect(page.locator('#hero-video')).toHaveJSProperty('autoplay', false);
+  await expect(page.locator('#home-chapter-title')).toBeVisible();
+  await expect(page.locator('.home-explore-card')).toHaveCount(3);
 });
