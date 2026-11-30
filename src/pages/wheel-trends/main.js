@@ -31,7 +31,6 @@ const references = [
   { title:'Deep concave · Royal gold', style:'concave', note:'A deep concave face with a bold metallic finish.', image:'https://bcforged.com.tw/zh-tw/upload_image/gallery/gallery_41132.jpg', source:'https://bcforged.com.tw/zh-tw/gallery.php?c=2' },
   { title:'Multi-spoke · Satin black', style:'multi', note:'A modern multi-spoke layout with restrained dark detailing.', image:'https://s.turbifycdn.com/aah/wheelsperformancecom/bmw-m3-g80-hre-300-classic-1.gif', source:'https://www.wheelsperformance.com/bmw-m3-g80-hre-300-classic.html' },
   { title:'Classic mesh · Polished', style:'mesh', note:'A timeless mesh arrangement with a bright outer rim.', image:'https://armotorwerkzshop.com/cdn/shop/files/DSC3444_750x.jpg?v=1737598357', source:'https://armotorwerkzshop.com/products/20-ar-signature-bbs-lm-for-bmw-g87-m2' },
-  { title:'Multi-spoke · Gold', style:'multi', note:'A fine multi-spoke face with a motorsport gold finish.', image:'https://armotorwerkz.com/wp-content/uploads/2019/07/BMW-F90-M5-GOLD-BBS-LMS.jpg', source:'https://armotorwerkz.com/bmw-f90-m5-gold-bbs-lms/' }
 ];
 
 const grid = document.querySelector('#wheel-trends-grid');
