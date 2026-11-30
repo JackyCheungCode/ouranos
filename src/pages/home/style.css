@@ -1111,3 +1111,96 @@
     flex-direction: column;
   }
 }
+
+/* Collection cards: one continuous outer frame, no stacked borders. */
+.home-explore-card {
+  border: 1px solid var(--pds-theme-light-contrast-low, #d7d7d7);
+  background: var(--pds-theme-light-background-base, #fff);
+}
+.home-explore-card__summary {
+  border: 0 !important;
+  background: transparent;
+}
+.home-explore-card__links {
+  border: 0 !important;
+  border-top: 0 !important;
+  background: transparent;
+}
+.home-explore-card__links a {
+  border-top: 1px solid var(--pds-theme-light-contrast-low, #dedede);
+}
+.home-explore-card__links a:first-child {
+  border-top: 1px solid var(--pds-theme-light-contrast-low, #dedede);
+}
+.home-explore-card__visual {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 16 / 10;
+  padding: clamp(20px, 3vw, 40px);
+  overflow: hidden;
+  background: #f0f1ee;
+}
+.home-explore-card__visual::after {
+  display: none;
+}
+.home-explore-card__visual img.home-explore-card__cutout {
+  position: relative;
+  inset: auto;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center;
+  transition: transform 500ms cubic-bezier(.2,.7,.2,1);
+}
+.home-explore-card__visual img.home-explore-card__cutout--wheel,
+.home-explore-card__visual img.home-explore-card__cutout--design {
+  mix-blend-mode: screen;
+  filter: grayscale(1) contrast(1.12);
+}
+.home-explore-card__visual img.home-explore-card__cutout--vehicle {
+  width: 94%;
+  height: 94%;
+  opacity: .82;
+  filter: grayscale(1) contrast(1.12);
+}
+.home-explore-card:hover .home-explore-card__visual img.home-explore-card__cutout {
+  transform: scale(1.035);
+}
+.home-explore-card__visual > span {
+  z-index: 2;
+  top: 16px;
+  right: 18px;
+  bottom: auto;
+  left: 18px;
+  color: #626762;
+  font-size: 9px;
+  letter-spacing: .16em;
+}
+.home-explore-card__credit {
+  display: block;
+  padding: 7px clamp(16px, 2vw, 24px) 0;
+  color: var(--pds-theme-light-contrast-medium, #777);
+  font-size: 9px;
+  line-height: 1.4;
+  text-decoration: none;
+}
+.home-explore-card__credit:hover {
+  text-decoration: underline;
+}
+.home-explore-card__copy {
+  padding-top: 14px;
+}
+.home-explore-card:hover .home-explore-card__summary {
+  border-color: transparent;
+  box-shadow: none;
+}
+@media (max-width: 767px) {
+  .home-explore-card__visual {
+    aspect-ratio: 16 / 10;
+    padding: 24px;
+  }
+  .home-explore-card__copy {
+    padding-top: 14px;
+  }
+}
