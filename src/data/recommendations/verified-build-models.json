@@ -1446,7 +1446,7 @@
       "evidenceType": "owner-submitted-individual-build-detail-with-photo",
       "fitment": "Front 19x9.5 +22; rear 19x10.5 +22; Michelin Pilot Sport Cup 2 255/35R19 front / 295/35R19 rear; D2 Racing coilovers",
       "wheelSpecification": "19x9.5 / 19x10",
-      "notes": "Custom Offsets Build #2216288 identifies the 2010 BMW M3 Base and APEX ARC-8 with eight real build photos and full wheel/tire/suspension data. This upgrades the existing ThreePiece gallery candidate to an independently linked owner build. No no-rub claim is made here.",
+      "notes": "Custom Offsets Build #2216288 identifies the 2010 BMW M3 Base and APEX ARC-8 with eight real build photos and full wheel/tire/suspension data. Upgrades the existing gallery candidate to a direct owner build record; no no-rub claim is made.",
       "evidenceStatus": "individual-build-detail-and-image-verified",
       "productionCountable": true,
       "imageUrl": "https://images.customwheeloffset.com/web-compressed/2216288-1-2010-m3-bmw-base-d2-racing-coilovers-apex-arc-8-hyperblack.jpg"
@@ -2015,7 +2015,7 @@
       "wheelModel": "Emotion T7R",
       "sourceUrl": "https://www.customwheeloffset.com/wheel-offset-gallery/1229100/2010-bmw-m3-work-emotion-t7r-hsd-coilovers-michelin-pilot-sport-cup-2",
       "evidenceType": "owner-submitted-individual-build-detail-with-photo",
-      "notes": "Custom Offsets Build #1229100 identifies the 2010 BMW M3 4dr Sedan and Work Emotion T7R, with eight build photos and full fitment data. This upgrades the existing ThreePiece candidate. The source page's owner build details should be treated as an owner-submitted setup, not a universal fitment guarantee.",
+      "notes": "Custom Offsets Build #1229100 identifies the 2010 BMW M3 4dr Sedan and Work Emotion T7R, with eight build photos and full fitment data. Upgrades the existing gallery candidate; this remains an owner-submitted configuration, not a universal fitment guarantee.",
       "evidenceStatus": "individual-build-detail-and-image-verified",
       "productionCountable": true,
       "imageUrl": "https://images.customwheeloffset.com/web-compressed/1229100-1-2010-m3-bmw-4dr-sedan-40l-8cyl-6m-hsd-coilovers-work-emotion-t7r-bronze.jpg",
@@ -2713,6 +2713,16 @@
       "distinctNamedModelsCaptured": 6,
       "evidenceType": "owner-submitted-individual-build-details-with-photographs",
       "note": "Added four new countable models (Work Meister L1 3P, BBS FI, APEX EC-7, ESR CS2) and upgraded two existing gallery candidates (APEX ARC-8, Work Emotion T7R) using direct Custom Offsets owner build pages. Each has an independent build URL, actual vehicle photos, exact model identity and wheel/tire/suspension data. BBS FI record explicitly retains owner-reported metal trimming; other records do not infer a universal no-rub fitment."
+    },
+    {
+      "source": "Custom Offsets — 2010 BMW M3 direct build-page verification batch",
+      "url": "https://www.customwheeloffset.com/wheel-offset-gallery?make=BMW&model=M3&year=2010",
+      "reviewedAt": "2026-11-30",
+      "listedBuildCount": 289,
+      "individualBuildDetailsCaptured": 6,
+      "distinctNamedModelsCaptured": 6,
+      "evidenceType": "owner-submitted-individual-build-details-with-photographs",
+      "note": "Added four new distinct models (Work Meister L1 3P, BBS FI, APEX EC-7, ESR CS2) and upgraded two existing candidate models (APEX ARC-8, Work Emotion T7R). Direct build pages provide model identity, actual vehicle images and wheel/tire/suspension details. BBS FI record retains its owner-reported metal-trimming caveat; no fitment caveats were normalized away."
     }
   ],
   "publicationRule": "No record may be counted toward the production 30-model threshold until its exact individual build detail URL and corresponding real installation image are captured and checked. Do not render third-party brand or model names publicly.",
