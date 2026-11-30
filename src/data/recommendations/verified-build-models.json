@@ -2924,6 +2924,58 @@
       "notes": "Vibe Motorsports' dedicated BMW X5M EVO-4 gallery identifies the vehicle, Vossen EVO-4 wheel model, monoblock construction, front/rear 23x11 dimensions and Gloss Black Solid finish. The page includes ten actual installation photographs. Offsets and tyre sizes are not published.",
       "evidenceStatus": "individual-build-page-and-multiple-photos-verified-specs-incomplete",
       "productionCountable": true
+    },
+    {
+      "id": "bmw-x5-m-bc-forged-rz22-f15-travis",
+      "vehicle": "BMW F15 X5 M",
+      "sourceBrand": "BC Forged",
+      "wheelModel": "RZ22",
+      "sourceUrl": "https://bcforged-na.com/project/travis-f15-bmw-x5m-22-rz22/",
+      "imageUrl": "https://bcforged-na.com/wp-content/uploads/2022/03/unnamed-119RS1600WM.jpeg",
+      "evidenceType": "wheel-manufacturer-individual-customer-project-with-photo",
+      "fitment": "Front 22x10.5; rear 22x12; Pirelli Scorpion Zero 295/30R22 front / 335/25R22 rear; Gloss Brushed Dark Black; offsets not published",
+      "notes": "BC Forged's individual customer project identifies Travis' F15 BMW X5M and exact RZ22 wheel design, with actual vehicle photographs, front/rear widths, finish and Pirelli Scorpion Zero tyre sizes. Offset values are not published and remain unknown.",
+      "evidenceStatus": "manufacturer-build-page-and-photo-verified",
+      "productionCountable": true
+    },
+    {
+      "id": "bmw-x5-m-hre-p101sc-prestige-2022",
+      "vehicle": "2022 BMW X5 M",
+      "sourceBrand": "HRE",
+      "wheelModel": "P101SC",
+      "sourceUrl": "https://www.prestigewheelcentre.co.uk/gallery/bmw-x5m-2022-installed-with-hre-p101sc-forged/",
+      "imageUrl": "https://www.prestigewheelcentre.co.uk/_uploads/img/gallery/large/52046260217_961486aed6_c.jpg",
+      "evidenceType": "wheel-specialist-individual-installation-page-with-multiple-photos",
+      "fitment": "Front 22x10.5; rear 22x11.5; Brushed Gloss Clear; lowered suspension; offset and tyre sizes not published",
+      "notes": "Prestige Wheel Centre's dedicated 2022 BMW X5M installation page identifies HRE P101SC, Brushed Gloss Clear finish, 22x10.5 / 22x11.5 stagger and lowered suspension, with four actual vehicle photos. This is distinct from the HRE P101 model on the X6 M and from the HRE P103SC model already recorded for the X5 M.",
+      "evidenceStatus": "individual-installation-page-and-photos-verified",
+      "productionCountable": true
+    },
+    {
+      "id": "bmw-x5-m-bc-forged-kl01-wheelsperformance",
+      "vehicle": "BMW X5 M",
+      "sourceBrand": "BC Forged",
+      "wheelModel": "KL01",
+      "sourceUrl": "https://www.wheelsperformance.com/bmw-x5m-bc-forged-kl01-brushed-monoblock-wheels.html",
+      "imageUrl": "https://s.turbifycdn.com/aah/wheelsperformancecom/bmw-x5m-bc-forged-kl01-9.gif",
+      "evidenceType": "wheel-dealer-individual-customer-installation-page-with-photo",
+      "fitment": "BC Forged KL01 Brushed Monoblock; size options 18–24 inches; exact installed dimensions, offset and tyre sizes not published",
+      "notes": "WheelsPerformance's dedicated BMW X5M BC Forged KL01 page identifies the exact vehicle and wheel model, labels the model as a brushed monoblock and includes an installed vehicle photograph. Exact installed wheel dimensions, offsets and tyre sizes are not published; left unknown.",
+      "evidenceStatus": "individual-installation-page-and-photo-verified-specs-incomplete",
+      "productionCountable": true
+    },
+    {
+      "id": "bmw-x5-m-hre-s200-wheelsperformance",
+      "vehicle": "BMW X5 M",
+      "sourceBrand": "HRE",
+      "wheelModel": "S200",
+      "sourceUrl": "https://www.wheelsperformance.com/bmw-x5m-hre-s200.html",
+      "imageUrl": "https://s.turbifycdn.com/aah/wheelsperformancecom/bmw-x5m-hre-s200-44.gif",
+      "evidenceType": "wheel-dealer-individual-customer-installation-page-with-photo",
+      "fitment": "HRE S200 forged wheel; size range 20–24 inches listed; separate Wheels Boutique project documents 22x10.5 / 22x12 with Pirelli Scorpion Zero 295/30R22 front / 335/25R22 rear; do not assume those specs belong to this dealer photo",
+      "notes": "WheelsPerformance has a dedicated BMW X5M HRE S200 page with an installed-vehicle photograph and exact wheel model. A separate Wheels Boutique customer project documents an X5M with HRE S200 in 22x10.5 / 22x12 and Pirelli Scorpion Zero 295/30R22 / 335/25R22. Since the two sources may show different vehicles, the external specs are not merged into this image record.",
+      "evidenceStatus": "individual-installation-page-and-photo-verified-specs-not-cross-assigned",
+      "productionCountable": true
     }
   ],
   "status": "research-index-only",
@@ -3155,6 +3207,16 @@
       "distinctNamedModelsCaptured": 4,
       "evidenceType": "dedicated-installation-pages-and-authorized-dealer-vehicle-gallery-photographs",
       "note": "Added four distinct documented BMW X5M models: Vossen HF-7, HF-3, HF-1 from WheelsPerformance dedicated customer installation pages, and Vossen EVO-4 from Vibe Motorsports' ten-photo BMW X5M vehicle gallery. The EVO-4 page confirms monoblock construction, 23x11 front/rear and Gloss Black Solid. The three WheelsPerformance pages show real X5M installations but do not disclose full installed fitment; exact offsets/tyres are intentionally left unknown."
+    },
+    {
+      "source": "BC Forged, Prestige Wheel Centre and WheelsPerformance — BMW X5 M project builds",
+      "url": "https://bcforged-na.com/project/travis-f15-bmw-x5m-22-rz22/",
+      "reviewedAt": "2026-11-30",
+      "listedBuildCount": 4,
+      "individualBuildDetailsCaptured": 4,
+      "distinctNamedModelsCaptured": 4,
+      "evidenceType": "manufacturer-and-specialist-individual-build-pages-with-real-vehicle-photographs",
+      "note": "Added four distinct models: BC Forged RZ22 (F15 X5M, 22x10.5 / 22x12, Pirelli Scorpion Zero 295/30R22 and 335/25R22); HRE P101SC (2022 X5M, 22x10.5 / 22x11.5, lowered, Brushed Gloss Clear); BC Forged KL01 (dedicated X5M installation page and photo, detailed dimensions absent); HRE S200 (dedicated X5M installation page/photo, with a separate Wheels Boutique X5M project documenting its own dimensions/tyres, not merged into the WheelsPerformance photo record)."
     }
   ],
   "publicationRule": "No record may be counted toward the production 30-model threshold until its exact individual build detail URL and corresponding real installation image are captured and checked. Do not render third-party brand or model names publicly.",
