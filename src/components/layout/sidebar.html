@@ -7,43 +7,36 @@
     <p-drilldown-link><a href="/fitment-guide/">Wheel Fitment Guide</a></p-drilldown-link>
   </p-drilldown-item>
   <p-drilldown-item identifier="ouranos-recommendations" label="OURANOS Recommendations">
-    <p-drilldown-link><a href="https://ouranos-wheel-trends-preview.xg-y.workers.dev/wheel-trends/">BMW M Series Popular Wheel Styles</a></p-drilldown-link>
+    <p-drilldown-item identifier="rec-european" label="European Performance">
+      <p-drilldown-link><a href="https://ouranos-wheel-trends-preview.xg-y.workers.dev/wheel-trends/">BMW M Series</a></p-drilldown-link>
+      <p-drilldown-link><a href="/wheel-trends/porsche-911/">Porsche 911</a></p-drilldown-link>
+      <p-drilldown-link><a href="/wheel-trends/mercedes-amg/">Mercedes-AMG</a></p-drilldown-link>
+      <p-drilldown-link><a href="/wheel-trends/audi-rs/">Audi RS</a></p-drilldown-link>
+    </p-drilldown-item>
+    <p-drilldown-item identifier="rec-american" label="American Performance">
+      <p-drilldown-link><a href="/wheel-trends/ford-mustang/">Ford Mustang</a></p-drilldown-link>
+      <p-drilldown-link><a href="/wheel-trends/chevrolet-corvette/">Chevrolet Corvette</a></p-drilldown-link>
+    </p-drilldown-item>
+    <p-drilldown-item identifier="rec-japanese" label="Japanese Performance">
+      <p-drilldown-link><a href="/wheel-trends/toyota-gr-supra/">Toyota GR Supra</a></p-drilldown-link>
+    </p-drilldown-item>
+    <p-drilldown-item identifier="rec-suv-ev" label="Performance SUV &amp; EV">
+      <p-drilldown-link><a href="/wheel-trends/porsche-cayenne-macan/">Porsche Cayenne / Macan</a></p-drilldown-link>
+      <p-drilldown-link><a href="/wheel-trends/tesla-model-3-model-y/">Tesla Model 3 / Model Y</a></p-drilldown-link>
+      <p-drilldown-link><a href="/wheel-trends/bmw-x5-x6-m/">BMW X5 / X6 M</a></p-drilldown-link>
+    </p-drilldown-item>
   </p-drilldown-item>
   <p-drilldown-link><a href="/fitment-report/">Fitment Engineering Report</a></p-drilldown-link>
   <p-drilldown-link><a href="/technical-support/">Technical Support / FAQ</a></p-drilldown-link>
   <p-drilldown-link><a href="/about-us/">About Ouranos</a></p-drilldown-link>
   <p-drilldown-link><a href="/customize/"><span class="nav-design-studio-label">Wheel Design Studio <p-tag variant="info">BETA</p-tag></span></a></p-drilldown-link>
   <p-drilldown-link><a href="/contact/">Contact us</a></p-drilldown-link>
-
-  <!-- Personal services are intentionally separated from the primary site navigation. -->
-  <p-drilldown-link class="nav-utility-link nav-utility-link--first">
-    <a href="/my-garage/" aria-label="Open My Vehicles">
-      <p-icon name="car" size="small" aria-hidden="true"></p-icon>
-      <span>My Vehicles</span>
-    </a>
-  </p-drilldown-link>
-  <p-drilldown-link class="nav-utility-link">
-    <a href="/account/" aria-label="Sign in or create an OURANOS account">
-      <p-icon name="user" size="small" aria-hidden="true"></p-icon>
-      <span>Sign in / My Account</span>
-    </a>
-  </p-drilldown-link>
+  <p-drilldown-link class="nav-utility-link nav-utility-link--first"><a href="/my-garage/" aria-label="Open My Vehicles"><p-icon name="car" size="small" aria-hidden="true"></p-icon><span>My Vehicles</span></a></p-drilldown-link>
+  <p-drilldown-link class="nav-utility-link"><a href="/account/" aria-label="Sign in or create an OURANOS account"><p-icon name="user" size="small" aria-hidden="true"></p-icon><span>Sign in / My Account</span></a></p-drilldown-link>
 </p-drilldown>
 <style>
-  .nav-design-studio-label { display: inline-flex; align-items: center; gap: 8px; }
-  #nav-drilldown .nav-utility-link--first {
-    display: block;
-    margin-top: 20px;
-    padding-top: 18px;
-    border-top: 1px solid var(--pds-theme-light-border-subtle, #d8d8d8);
-  }
-  #nav-drilldown .nav-utility-link a {
-    display: inline-flex;
-    align-items: center;
-    gap: 12px;
-    text-decoration: none;
-  }
-  #nav-drilldown .nav-utility-link p-icon {
-    flex: 0 0 18px;
-  }
+.nav-design-studio-label{display:inline-flex;align-items:center;gap:8px}
+#nav-drilldown .nav-utility-link--first{display:block;margin-top:20px;padding-top:18px;border-top:1px solid var(--pds-theme-light-border-subtle,#d8d8d8)}
+#nav-drilldown .nav-utility-link a{display:inline-flex;align-items:center;gap:12px;text-decoration:none}
+#nav-drilldown .nav-utility-link p-icon{flex:0 0 18px}
 </style>
