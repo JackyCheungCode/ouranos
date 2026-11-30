@@ -195,3 +195,7 @@
 .home-contact-section__actions{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:8px}
 .home-contact-section__actions p-link{padding:12px 18px;border:1px solid rgb(255 255 255 / 25%);border-radius:999px}
 @media(max-width:767px){.home-contact-section{width:calc(100% - 32px);margin:72px auto}.home-contact-section__actions{width:100%;flex-direction:column}.home-contact-section__actions p-link{justify-content:center}}
+
+.home-dossier-flyout__field{color:#e5e9ea}
+.home-dossier-flyout__field span{color:#aeb5b8}
+.home-dossier-flyout__content a{color:#fff}
