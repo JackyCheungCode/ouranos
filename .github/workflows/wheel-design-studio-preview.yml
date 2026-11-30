@@ -4,6 +4,7 @@ on:
   push:
     branches:
       - feat/wheel-design-studio-preview
+      - feat/wheel-design-studio-porsche
     paths:
       - 'customize/**'
       - 'src/pages/customize/**'
