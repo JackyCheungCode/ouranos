@@ -324,7 +324,6 @@ main.ouranos-home .porsche-home__hero-copy > a.porsche-home__cta:not(.porsche-ho
   .porsche-home__discover { padding-top:64px; padding-bottom:76px; }
   .porsche-home__discover-card { aspect-ratio:1.12 / 1; }
   .porsche-home__discover-copy { right:20px; bottom:20px; left:20px; }
-  .porsche-home__media-credits ul { display:block; }
 }
 @media (prefers-reduced-motion: reduce) {
   .porsche-home *, .porsche-home *::before, .porsche-home *::after {
