@@ -281,7 +281,7 @@ main.ouranos-home .porsche-home__hero-copy > a.porsche-home__cta:not(.porsche-ho
 .home-vehicle-configurations th,.home-vehicle-configurations td { padding:10px 9px; border:1px solid #ddd; color:#333; text-align:left; white-space:nowrap; }
 .home-vehicle-configurations th { background:#eee; font-weight:600; }
 .home-vehicle-configurations tr.is-selected { background:#f1f1f1; }
-.home-vehicle-config-select { padding:5px 9px; border:1px solid #aaa; background:#fff; color:#222; cursor:pointer; }
+.home-vehicle-config-select { white-space:nowrap; }
 .porsche-home img.is-broken { visibility:hidden; }
 .porsche-home__image-fallback {
   position:absolute;
