@@ -188,8 +188,10 @@
             <div class="home-dossier-flyout__honeypot" aria-hidden="true"><label>Website <input name="website" tabindex="-1" autocomplete="off"></label></div>
             <p-text id="home-dossier-status" size="xs" color="contrast-medium" role="status" aria-live="polite"></p-text>
             <div id="home-dossier-download" hidden><p-inline-notification state="success" dismiss-button="false">Your request has been recorded. The whitepaper is ready.</p-inline-notification><p-link-pure href="/documents/ouranos-manufacturing-and-quality-whitepaper.pdf" target="_blank" icon="download">Download Manufacturing &amp; Quality Whitepaper</p-link-pure></div>
-            <div class="home-dossier-flyout__actions"><p-button id="home-dossier-submit" type="submit" variant="primary">Submit request</p-button><p-button id="home-dossier-close" type="button" variant="secondary">Close</p-button></div>
-          </form>
+            </form>
+        </div>
+        <div slot="footer" class="home-dossier-flyout__actions"><p-button id="home-dossier-submit" type="submit" form="home-dossier-form" variant="primary">Submit request</p-button><p-button id="home-dossier-close" type="button" variant="secondary">Close</p-button></div>
+        <div class="home-dossier-flyout__content">
           <p-text size="xs" color="contrast-medium">Submitted details are used to respond to this business enquiry. See our <a href="/privacy-policy/">Privacy Policy</a>.</p-text>
         </div>
       </p-flyout>
