@@ -3,198 +3,331 @@
 @import '@porsche-design-system/components-js/tailwindcss';
 @import '../../components/layout/header.css';
 @import '../../design-system/ouranos-foundation.css';
-:root{color-scheme:light}
-:not(:defined){visibility:hidden}
-.ouranos-home{display:block;width:100%;overflow:clip;padding:0 0 clamp(72px,8vw,120px);color:#17191b;background:#fff}
-.ouranos-home>section{min-width:0}
-.home-hero{position:relative;display:grid;width:100%;min-height:clamp(520px,76svh,820px);align-items:end;overflow:hidden;isolation:isolate;color:#fff!important;background:#15191c}
-.home-hero__copy{position:relative;z-index:2;width:min(calc(100% - 48px),1320px);margin-inline:auto;padding-block:clamp(150px,22vh,230px) clamp(70px,9vh,110px);color:#fff!important}
-.home-hero__copy :is(p-heading,p-text){color:#fff!important}.home-hero__copy p-heading{display:block;max-width:900px;margin-top:12px}.home-hero__lead{max-width:620px;margin-top:20px}
-.home-hero__pause{position:absolute;z-index:3;right:max(24px,calc((100vw - 1320px)/2));bottom:24px}.home-hero__index{position:absolute;z-index:2;top:clamp(190px,25vh,250px);right:max(24px,calc((100vw - 1320px)/2));color:rgb(255 255 255 / 78%);font-size:10px;letter-spacing:.2em}
-.home-super-search{display:grid;gap:0;width:min(calc(100% - 48px),1320px);margin:clamp(28px,4vw,56px) auto 0;overflow:hidden;border:1px solid #d9dcde;background:#fff;color:#17191b;color-scheme:light;box-shadow:0 12px 36px rgb(0 0 0 / 5%)}
-.home-super-search__eyebrow{display:block;padding:22px 28px 8px;color:#6b7175;font-size:10px;font-weight:600;letter-spacing:.16em}
-.home-super-search__modes{display:flex;align-items:stretch;gap:0;padding:0 18px;border-bottom:1px solid #d9dcde;background:#fff}
-.home-super-search__mode{position:relative;display:inline-flex;min-height:62px;align-items:center;justify-content:center;gap:9px;padding:0 clamp(12px,1.8vw,22px);border:0;background:transparent;color:#646b70;font:inherit;font-size:13px;cursor:pointer}
-.home-super-search__mode::after{position:absolute;right:12px;bottom:-1px;left:12px;height:2px;background:transparent;content:''}
-.home-super-search__mode:hover,.home-super-search__mode.is-active{color:#17191b}.home-super-search__mode.is-active{font-weight:600}.home-super-search__mode.is-active::after{background:currentColor}.home-super-search__mode p-icon{font-size:17px}
-.home-super-search__input-row{display:flex;min-height:76px;align-items:center;gap:12px;padding:18px 28px}.home-super-search__input-row[hidden]{display:none}.home-super-search__input{display:block;flex:1 1 auto;min-width:0}.home-super-search__input p-input-text{display:block;width:100%;--p-input-text-height:52px}.home-super-search__input-row p-button{flex:0 0 auto}
-.home-super-search__hint{display:block;padding:0 28px 20px;color:#646b70}.home-super-search__image-panel,.home-super-search__vehicle-panel{padding:20px 28px 24px;border-top:1px solid #dedede}.home-super-search__image-panel[hidden],.home-super-search__vehicle-panel[hidden]{display:none}
-.home-image-drop{display:flex;align-items:center;gap:18px;min-height:90px;padding:20px 22px;border:1px dashed #aeb2ae;background:#f7f7f5}.home-image-drop>p-icon{color:#454a46}.home-image-drop>div{display:grid;flex:1;gap:5px;min-width:0}.home-image-drop strong{font-size:14px;font-weight:600}.home-image-drop span{color:#696d69;font-size:12px}.home-image-selected{margin-top:12px;color:#4d6256;font-size:12px}
-.home-image-actions{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-top:14px}.home-image-results{display:grid;gap:12px;margin-top:18px;padding-top:16px;border-top:1px solid #dedfdb}.home-image-results>strong{font-size:14px}.home-image-results>div{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px 0;border-top:1px solid #e7e8e4}.home-image-results>div span{color:#666c67;font-size:12px}
-.home-vehicle-fields{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px;align-items:end}.home-vehicle-fields label{display:grid;gap:8px;min-width:0;color:#555b56;font-size:12px}.home-vehicle-fields p-select{width:100%;min-width:0}#home-vehicle-status{display:block;margin-top:16px}
-.home-vehicle-configurations{margin-top:16px;overflow-x:auto}.home-vehicle-configurations strong{display:block;margin-bottom:10px}.home-vehicle-configurations table{width:100%;border-collapse:collapse;font-size:12px;text-align:left}.home-vehicle-configurations th{padding:10px 12px;background:#f2f3f0;color:#5d625e;font-size:10px;letter-spacing:.08em;text-transform:uppercase}.home-vehicle-configurations td{padding:12px;border-top:1px solid #e1e3df}.home-vehicle-configurations tr.is-selected{background:#eef1ed}.home-vehicle-config-select{min-width:78px;padding:8px 12px;border:1px solid #303632;background:transparent;color:#242925;font:inherit;font-size:12px;cursor:pointer}.home-vehicle-configurations tr.is-selected .home-vehicle-config-select{background:#242925;color:#fff}.home-vehicle-config-select:focus-visible{outline:2px solid #0070d1;outline-offset:3px}.home-super-search :is(p-text,p-heading){color:#17191b}
-.home-explore{display:grid;grid-template-columns:minmax(0,1fr);gap:clamp(28px,4vw,52px);width:100%;margin-top:clamp(72px,8vw,112px);padding:clamp(64px,8vw,112px) max(24px,calc((100% - 1320px)/2));background:#f3f4f2}
-.home-explore>.home-section-intro,.home-explore__grid{grid-column:1;width:100%;min-width:0;margin-inline:auto}.home-section-intro{display:grid;gap:12px;max-width:760px}.home-section-intro p-heading{max-width:700px}.home-section-intro p-text:last-child{max-width:620px}
-.home-explore__grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,2vw,28px);align-items:stretch;min-width:0}.home-explore-card{display:flex;min-width:0;flex-direction:column;overflow:hidden;border:1px solid #d7dadd;background:#fff;color:#17191b}.home-explore-card__summary{display:grid;min-width:0;flex:1;gap:0}.home-explore-card__eyebrow{display:block;margin:0 0 8px;letter-spacing:.14em;font-size:10px}
-.home-explore-card__copy{display:grid;align-content:start;gap:9px;min-height:142px;padding:26px 26px 20px}.home-explore-card__copy p-heading{color:#17191b;font-size:clamp(21px,2vw,27px)}.home-explore-card__copy p-text{max-width:360px;line-height:1.55}
-.home-explore-card__links{display:grid;padding:0 26px 20px;background:#fff}.home-explore-card__links a{display:flex;min-width:0;align-items:center;justify-content:space-between;gap:16px;padding:14px 0;border-top:1px solid #dedede;color:#17191b;text-decoration:none;transition:color 160ms ease}.home-explore-card__links a:hover{color:#626262}.home-explore-card__links a>span{display:grid;min-width:0;gap:4px}.home-explore-card__links strong{font-size:14px;font-weight:600;line-height:1.35}.home-explore-card__links small{color:#626262;font-size:12px;line-height:1.45}.home-explore-card__links p-icon{flex:0 0 auto}
 
-.home-manufacturing{display:grid;gap:clamp(52px,7vw,96px);width:min(calc(100% - 48px),1320px);margin:clamp(88px,10vw,144px) auto 0}.home-manufacturing__intro{display:grid;gap:18px;width:min(100%,640px)}.home-manufacturing__eyebrow{letter-spacing:.16em}.home-manufacturing__intro p-heading{max-width:640px}.home-manufacturing__intro p-text{max-width:620px;line-height:1.65}
-.home-process{display:grid;gap:24px}.home-process__header{display:flex;align-items:end;justify-content:space-between;gap:28px;padding-bottom:22px;border-bottom:1px solid #cfd3d5}.home-process__header>div{display:grid;gap:12px}.home-process__header p-heading{margin:0}.home-process__header p-segmented-control{flex:0 0 auto;max-width:100%}
-.home-process__grid{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(28px,4vw,64px);align-items:stretch}.home-process__visual{position:relative;min-width:0;margin:0;overflow:hidden;background:#161a1d;aspect-ratio:16/11}.home-process__visual::after{position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,rgb(0 0 0 / 58%));content:'';pointer-events:none}.home-process__visual img{display:block;width:100%;height:100%;object-fit:cover;filter:grayscale(.75) contrast(1.12) brightness(.78);transition:opacity 180ms ease}
-.home-process__visual figcaption{position:absolute;z-index:1;right:22px;bottom:18px;left:22px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 18px;color:#fff;font-size:9px;letter-spacing:.12em}.home-process__visual figcaption a{color:rgb(255 255 255 / 78%);font-size:9px;letter-spacing:0;text-decoration:underline}
-.home-process__specs{display:flex;min-width:0;flex-direction:column;justify-content:center}.home-process__specs-heading{display:grid;gap:10px;padding-bottom:14px}.home-process__parameters{display:grid}.home-process__parameter{display:grid;gap:8px;padding:16px 0}.home-process__parameter strong{color:#17191b;font-size:clamp(14px,1.2vw,17px);font-weight:500;line-height:1.45}
-.home-validation{display:grid;gap:26px}.home-validation__intro{display:grid;gap:12px}.home-validation__grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border:1px solid #d7dadd}.home-validation-card{display:flex;min-width:0;flex-direction:column;align-items:flex-start;gap:18px;padding:clamp(22px,2.8vw,36px);background:#fff}.home-validation-card+.home-validation-card{border-left:1px solid #d7dadd}.home-validation-card p-heading{min-height:2.6em}.home-validation-card p-text{line-height:1.7}.home-validation-card__metric{display:grid;gap:3px;margin-top:auto;padding-top:20px;color:#17191b;font-size:20px;font-weight:500;letter-spacing:-.02em}.home-validation-card__metric span{color:#6b7175;font-size:11px;font-weight:400;letter-spacing:.04em}.home-validation-card p-link-pure{margin-top:4px}
-.home-dossier{display:flex;align-items:center;justify-content:space-between;gap:28px;padding:clamp(28px,4vw,48px);border:1px solid #d7dadd;background:#f4f5f3}.home-dossier__copy{display:grid;gap:12px;max-width:560px}.home-dossier__copy p-text:last-child{line-height:1.65}
-.home-dossier-flyout__content{display:grid;gap:22px;padding:20px 0}p-flyout#home-dossier-flyout{--p-flyout-width:min(560px,calc(100vw - 24px))}.home-dossier-flyout__content form{display:grid;gap:18px}.home-dossier-flyout__field{display:grid;gap:8px;color:#33383b;font-size:13px}.home-dossier-flyout__field span{color:#777;font-size:11px}.home-dossier-flyout__field :is(p-input-email,p-input-text,p-select){display:block;width:100%}.home-dossier-flyout__honeypot{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)}.home-dossier-flyout__actions{display:flex;flex-wrap:wrap;gap:10px;padding-top:10px}#home-dossier-download{display:grid;gap:14px}#home-dossier-download[hidden]{display:none}
-@media(max-width:767px){
-.home-hero{min-height:min(78svh,720px)}.home-hero__copy{width:calc(100% - 40px);padding-block:132px 92px}.home-hero__index{display:none}.home-hero__pause{right:20px;bottom:16px}
-.home-super-search{width:calc(100% - 40px);margin-top:24px}.home-super-search__eyebrow{padding:18px 16px 6px}.home-super-search__modes{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));padding-inline:6px}.home-super-search__mode{min-height:62px;flex-direction:column;gap:5px;padding:8px 4px;font-size:10px}.home-super-search__mode::after{right:5px;left:5px}.home-super-search__input-row{min-height:0;flex-wrap:wrap;padding:14px}.home-super-search__input-row p-button,.home-super-search__input-row p-button::part(root){width:100%}.home-super-search__image-panel,.home-super-search__vehicle-panel{padding:14px 16px 18px}.home-image-drop{align-items:flex-start;flex-wrap:wrap;padding:16px}.home-image-drop>div{flex-basis:calc(100% - 48px)}.home-image-drop p-button{width:100%}.home-image-actions{align-items:stretch;flex-direction:column}.home-vehicle-fields{grid-template-columns:repeat(2,minmax(0,1fr))}
-.home-explore{grid-template-columns:minmax(0,1fr);gap:28px;margin-top:64px;padding:56px 20px}.home-explore__grid{grid-template-columns:minmax(0,1fr);gap:16px}.home-explore-card:last-child{grid-column:auto}.home-explore-card:last-child .home-explore-card__summary{grid-template-columns:1fr}.home-explore-card__copy{min-height:0;padding:22px 20px}.home-explore-card__links{padding:0 20px 16px}
-.home-manufacturing{width:calc(100% - 40px);margin-top:76px;gap:56px}.home-process__header{align-items:flex-start;flex-direction:column}.home-process__header p-segmented-control{width:100%}.home-process__grid{grid-template-columns:minmax(0,1fr);gap:24px}.home-process__visual{aspect-ratio:4/3}.home-process__parameter{padding:14px 0}.home-validation__grid{grid-template-columns:minmax(0,1fr)}.home-validation-card+.home-validation-card{border-left:0;border-top:1px solid #d7dadd}.home-validation-card p-heading{min-height:0}.home-dossier{align-items:flex-start;flex-direction:column;padding:24px 20px}.home-dossier p-button,.home-dossier p-button::part(root){width:100%}.home-dossier-flyout__actions{flex-direction:column}.home-dossier-flyout__actions p-button,.home-dossier-flyout__actions p-button::part(root){width:100%}
+:root { color-scheme: light; }
+:not(:defined) { visibility: hidden; }
+.porsche-home {
+  --porsche-ink: #171717;
+  --porsche-muted: #62666a;
+  --porsche-line: #d8d8d8;
+  display: block;
+  width: 100%;
+  overflow: clip;
+  background: #fff;
+  color: var(--porsche-ink);
+  color-scheme: light;
 }
-@media(prefers-reduced-motion:reduce){.ouranos-home img,.home-super-search__mode{transition:none}}
-
-
-
-/* OURANOS / PDS personalized-mailing video composition */
-.ouranos-home{position:relative;overflow:clip;background:#111518;color:#f7f8f8}
-.home-hero{position:relative;display:grid;min-height:100svh;min-height:100dvh;align-items:stretch;overflow:hidden;isolation:isolate;background:#101416;color:#fff}
-.home-hero__frame{position:relative;display:grid;grid-column:1/-1;grid-row:1/-1;min-height:100svh;min-height:100dvh;overflow:hidden;clip-path:inset(var(--pm-hero-inset,0) round var(--pm-hero-radius,0));will-change:clip-path}
-.home-hero__video{position:absolute;inset:0;z-index:0;width:100%;height:100%;min-height:100%;object-fit:cover;object-position:center 52%}
-.home-hero__shade{position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(0,0,0,.22) 0%,rgba(0,0,0,.04) 38%,rgba(0,0,0,.58) 100%);pointer-events:none}
-.home-hero__copy{position:absolute;inset:0;z-index:2;display:flex;flex-direction:column;justify-content:flex-end;align-items:flex-start;width:min(calc(100% - 64px),1320px);min-height:100svh;min-height:100dvh;margin-inline:auto;padding:clamp(170px,23vh,250px) 0 clamp(92px,13vh,150px);color:#fff}
-.home-hero__copy :is(p-heading,p-text){color:#fff!important}
-.home-hero__copy p-heading{display:block;max-width:1000px;margin-top:14px;font-size:clamp(42px,6.2vw,88px);line-height:1.02;letter-spacing:-.045em}
-.home-hero__lead{max-width:620px;margin-top:22px;line-height:1.6}
-.home-hero__cta{margin-top:30px}
-.home-hero__pause{position:absolute;z-index:4;right:max(28px,calc((100vw - 1320px)/2));bottom:28px}
-.home-hero__scroll{position:fixed;z-index:20;left:50%;bottom:24px;transform:translateX(-50%)}
-.home-hero__index{position:absolute;z-index:3;top:clamp(150px,22vh,220px);right:max(28px,calc((100vw - 1320px)/2));color:rgb(255 255 255 / 72%);font-size:10px;letter-spacing:.2em}
-.home-chapter{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,1fr);justify-items:center;gap:clamp(26px,4vw,52px);padding:clamp(76px,10vw,144px) 24px clamp(70px,8vw,112px);border-radius:0 0 44px 44px;background:var(--pm-config-color);color:#fff}
-.home-chapter__lead,.home-chapter__copy{display:flex;width:min(100%,760px);flex-direction:column;align-items:center;gap:16px;text-align:center}
-.home-chapter__lead p-text:last-child{max-width:660px;font-size:clamp(18px,2vw,26px);line-height:1.5}
-.home-chapter__visual{position:relative;display:grid;width:min(100%,1100px);min-height:clamp(240px,43vw,560px);place-items:center;isolation:isolate}
-.home-chapter__ghost{position:absolute;z-index:-1;top:50%;left:50%;width:100%;transform:translate(-50%,-50%);color:rgb(255 255 255 / 10%);font-size:clamp(64px,17vw,220px);font-weight:600;letter-spacing:.12em;line-height:1;text-align:center;white-space:nowrap}
-.home-chapter__visual img{display:block;width:min(88%,760px);height:clamp(240px,43vw,560px);object-fit:cover;object-position:center;border-radius:24px;box-shadow:0 28px 80px rgb(0 0 0 / 24%)}
-.home-chapter__copy p-heading{max-width:760px;color:#fff!important;font-size:clamp(32px,4.5vw,58px);line-height:1.05}
-.home-chapter__copy p-text{max-width:620px;color:rgb(255 255 255 / 78%)!important;line-height:1.65}
-.home-chapter__copy p-link{margin-top:8px}
-.home-chapter__metrics{display:flex;width:min(100%,1120px);flex-wrap:wrap;justify-content:space-around;gap:28px;margin:clamp(20px,3vw,38px) auto 0;padding-top:30px;border-top:1px solid rgb(255 255 255 / 24%)}
-.home-chapter__metrics>div{display:grid;min-width:150px;gap:8px;text-align:center}
-.home-chapter__metrics dd{display:flex;align-items:baseline;justify-content:center;gap:7px;margin:0}
-.home-chapter__metrics dd strong{font-size:clamp(28px,3.4vw,46px);font-weight:400;letter-spacing:-.04em}
-.home-chapter__metrics dd span{font-size:12px;color:rgb(255 255 255 / 75%)}
-.home-chapter__metrics dt{font-size:12px;color:rgb(255 255 255 / 68%)}
-.home-super-search{grid-column:1/-1;width:min(calc(100% - 64px),1240px);margin:clamp(64px,8vw,112px) auto 0;border:1px solid rgb(255 255 255 / 15%);border-radius:20px;background:#20262a;color:#f5f6f6;box-shadow:0 24px 70px rgb(0 0 0 / 22%)}
-.home-super-search__eyebrow{padding:28px 32px 12px;color:#aeb5b8}
-.home-super-search__modes{padding:0 24px;border-color:rgb(255 255 255 / 15%);background:transparent}
-.home-super-search__mode{color:#aeb5b8}
-.home-super-search__mode:hover,.home-super-search__mode.is-active{color:#fff}
-.home-super-search__input-row{padding:22px 32px}
-.home-super-search__hint{padding:0 32px 24px;color:#aeb5b8}
-.home-super-search :is(p-text,p-heading){color:inherit}
-.home-super-search__image-panel,.home-super-search__vehicle-panel{border-color:rgb(255 255 255 / 15%)}
-.home-image-drop{border-color:#657076;background:#171d20;color:#fff}
-.home-image-drop>div span,.home-super-search__hint{color:#aeb5b8}
-.home-image-selected{color:#d4e0d9}
-.home-vehicle-fields label{color:#d2d7d9}
-.home-vehicle-configurations th{background:#343c41;color:#e1e5e6}
-.home-vehicle-configurations td{border-color:#485157;color:#f5f6f6}
-.home-vehicle-configurations tr.is-selected{background:#343c41}
-.home-vehicle-config-select{border-color:#d6dcde;color:#fff}
-.home-vehicle-configurations tr.is-selected .home-vehicle-config-select{background:#fff;color:#171b1d}
-.home-explore{display:grid;grid-template-columns:minmax(0,1fr);gap:clamp(28px,4vw,52px);width:100%;margin-top:clamp(90px,11vw,150px);padding:clamp(64px,8vw,112px) 0;background:#171d20}
-.home-explore>.home-section-intro,.home-explore__grid{width:min(calc(100% - 64px),1320px);margin-inline:auto}
-.home-section-intro{display:grid;gap:14px}
-.home-section-intro p-heading{max-width:950px;color:#f5f6f6!important;font-size:clamp(34px,4.5vw,58px);line-height:1.08}
-.home-section-intro p-text:last-child{max-width:650px;color:#aeb5b8}
-.home-explore__grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;align-items:start}
-.home-explore-card{min-width:0;overflow:hidden;border:1px solid rgb(255 255 255 / 12%);border-radius:18px;background:#242b2f}
-.home-explore-card__trigger{position:relative;display:flex;width:100%;min-height:clamp(360px,40vw,540px);flex-direction:column;justify-content:flex-end;align-items:flex-start;gap:14px;overflow:hidden;padding:28px;border:0;background:#252c30;color:#fff;text-align:left;cursor:pointer;isolation:isolate}
-.home-explore-card__trigger>img{position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover;transition:transform .8s cubic-bezier(.2,.65,.3,1)}
-.home-explore-card__shade{position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(0,0,0,.08) 15%,rgba(0,0,0,.12) 40%,rgba(0,0,0,.86) 100%)}
-.home-explore-card__trigger:hover>img{transform:scale(1.045)}
-.home-explore-card__eyebrow{color:rgb(255 255 255 / 76%);font-size:10px;letter-spacing:.18em}
-.home-explore-card__copy{display:grid;gap:9px;max-width:340px;padding:0;color:#fff}
-.home-explore-card__copy strong{font-size:clamp(24px,2.4vw,34px);font-weight:400;line-height:1.08}
-.home-explore-card__copy small{font-size:13px;line-height:1.55;color:rgb(255 255 255 / 78%)}
-.home-explore-card__trigger>p-icon{position:absolute;right:24px;bottom:28px;display:grid;width:42px;height:42px;place-items:center;border:1px solid rgb(255 255 255 / 70%);border-radius:50%;transition:transform .25s ease,background .25s ease}
-.home-explore-card.is-open .home-explore-card__trigger>p-icon{transform:rotate(45deg);background:#fff;color:#171d20}
-.home-explore-card__links{display:grid;gap:0;padding:8px 22px 18px;background:#242b2f}
-.home-explore-card__links[hidden]{display:none}
-.home-explore-card__links>a{display:flex;min-height:68px;align-items:center;justify-content:space-between;gap:16px;padding:14px 0;border-top:1px solid rgb(255 255 255 / 13%);color:#fff;text-decoration:none}
-.home-explore-card__links>a span{display:grid;gap:5px}
-.home-explore-card__links>a strong{font-size:14px;font-weight:500}
-.home-explore-card__links>a small{font-size:11px;color:#aeb5b8;line-height:1.4}
-.home-explore-card__links>a p-icon{flex:none;color:#fff}
-.home-explore-card__links>a:hover strong{text-decoration:underline;text-underline-offset:4px}
-.home-manufacturing{grid-column:1/-1;width:min(calc(100% - 64px),1320px);margin:clamp(96px,12vw,160px) auto 0;color:#f4f6f6}
-.home-manufacturing__intro{max-width:920px}
-.home-manufacturing__intro p-heading{color:#fff!important;font-size:clamp(34px,4.8vw,64px);line-height:1.06}
-.home-manufacturing__intro p-text{color:#aeb5b8!important}
-.home-process{border-color:rgb(255 255 255 / 16%);background:#20262a}
-.home-process__header{border-color:rgb(255 255 255 / 12%)}
-.home-process__header p-heading,.home-process__specs-heading p-heading{color:#fff!important}
-.home-process__visual{background:#252c30}
-.home-process__visual figcaption{background:rgb(12 16 18 / 86%);color:#e9eded}
-.home-process__visual figcaption a{color:#d4dadd}
-.home-process__specs{background:#20262a;color:#fff}
-.home-process__parameter{border-color:rgb(255 255 255 / 15%)}
-.home-process__parameter strong{color:#f4f6f6}
-.home-validation__intro p-heading{color:#fff!important}
-.home-validation-card{border-color:rgb(255 255 255 / 18%);background:#20262a}
-.home-validation-card p-heading{color:#fff!important}
-.home-validation-card p-text{color:#b5bdc0!important}
-.home-validation-card__metric{color:#fff}
-.home-validation-card__metric span{color:#aeb5b8}
-.home-dossier{border-color:rgb(255 255 255 / 18%);background:#20262a}
-.home-dossier__copy p-heading{color:#fff!important}
-.home-dossier__copy p-text{color:#aeb5b8!important}
-.home-contact-bar{position:fixed;z-index:40;inset:auto 0 0;display:flex;justify-content:center;padding:0 24px 24px;transform:translateY(130%);opacity:0;pointer-events:none;transition:transform .55s cubic-bezier(.2,.65,.3,1),opacity .35s ease}
-.home-contact-bar[data-shown]{transform:translateY(0);opacity:1;pointer-events:auto}
-.home-contact-bar__inner{display:flex;width:min(100%,900px);align-items:center;justify-content:space-between;gap:20px;padding:10px 14px 10px 18px;border:1px solid rgb(255 255 255 / 18%);border-radius:999px;background:rgb(32 38 42 / 88%);box-shadow:0 14px 50px rgb(0 0 0 / 30%);backdrop-filter:blur(24px)}
-.home-contact-bar__brand{display:flex;min-width:0;align-items:center;gap:12px}
-.home-contact-bar__mark{display:grid;width:42px;height:42px;flex:none;place-items:center;border:1px solid rgb(255 255 255 / 50%);border-radius:50%;font-family:serif;font-size:24px}
-.home-contact-bar__brand>span:last-child{display:grid;gap:3px}
-.home-contact-bar__brand strong{font-size:12px;letter-spacing:.18em}
-.home-contact-bar__brand small{font-size:10px;color:#aeb5b8}
-.home-contact-bar__actions{display:flex;align-items:center;gap:10px}
-.home-contact-bar__actions p-link{--p-link-color:#fff}
-.home-contact-bar__actions p-button{flex:none}
-[data-reveal]{opacity:1}
-@media(prefers-reduced-motion:no-preference){[data-reveal]{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.65,.3,1)}[data-reveal][data-revealed]{opacity:1;transform:translateY(0)}.home-hero__frame{transition:clip-path .12s linear}}
-@media(max-width:1023px){.home-explore__grid{grid-template-columns:repeat(2,minmax(0,1fr))}.home-explore-card:last-child{grid-column:1/-1}.home-explore-card__trigger{min-height:420px}}
-@media(max-width:767px){
- .home-hero__copy{width:calc(100% - 40px);padding:150px 0 112px}
- .home-hero__copy p-heading{font-size:clamp(38px,11vw,58px)}
- .home-hero__index{display:none}
- .home-hero__pause{right:16px;bottom:16px}
- .home-hero__scroll{left:50%;bottom:16px;transform:translateX(-50%)}
- .home-chapter{gap:26px;padding:72px 20px 64px;border-radius:0 0 28px 28px}
- .home-chapter__visual{min-height:260px}
- .home-chapter__visual img{width:100%;height:260px;border-radius:14px}
- .home-chapter__ghost{font-size:18vw}
- .home-chapter__metrics{justify-content:space-between;gap:18px}
- .home-chapter__metrics>div{min-width:calc(50% - 12px)}
- .home-super-search{width:calc(100% - 32px);margin-top:64px;border-radius:14px}
- .home-super-search__eyebrow{padding:20px 18px 8px}
- .home-super-search__modes{grid-template-columns:repeat(4,minmax(0,1fr));padding-inline:6px}
- .home-super-search__mode{min-height:62px;flex-direction:column;gap:5px;padding:8px 4px;font-size:10px}
- .home-super-search__input-row{padding:16px}
- .home-super-search__hint{padding:0 18px 18px}
- .home-explore{margin-top:72px;padding:64px 0}
- .home-explore>.home-section-intro,.home-explore__grid{width:calc(100% - 32px)}
- .home-explore__grid{grid-template-columns:minmax(0,1fr);gap:14px}
- .home-explore-card:last-child{grid-column:auto}
- .home-explore-card__trigger{min-height:390px;padding:22px}
- .home-manufacturing{width:calc(100% - 32px);margin-top:80px}
- .home-contact-bar{padding:0 10px 10px}
- .home-contact-bar__inner{align-items:flex-start;flex-direction:column;gap:12px;padding:14px;border-radius:20px}
- .home-contact-bar__actions{width:100%;justify-content:space-between}
- .home-contact-bar__actions p-button{flex:1}
- .home-contact-bar__actions p-button::part(root){width:100%}
+.porsche-home :is(h1,h2,h3,p) { margin: 0; }
+.porsche-home__hero {
+  position: relative;
+  width: 100%;
+  height: min(760px, calc(100svh - 12px));
+  min-height: 590px;
+  overflow: hidden;
+  isolation: isolate;
+  background: #17191b;
+  color: #fff;
 }
-@media(prefers-reduced-motion:reduce){.home-hero__frame,.home-explore-card__trigger>img,.home-contact-bar{transition:none!important}.home-hero__scroll{display:none}}
-
-.home-contact-section{grid-column:1/-1;display:flex;flex-direction:column;align-items:center;gap:18px;width:min(calc(100% - 48px),780px);margin:clamp(80px,10vw,136px) auto clamp(80px,10vw,136px);text-align:center}
-.home-contact-section__mark{display:grid;width:76px;height:76px;place-items:center;border:1px solid rgb(255 255 255 / 45%);border-radius:50%;color:#fff;font-family:serif;font-size:42px}
-.home-contact-section p-heading{max-width:720px;color:#fff!important;font-size:clamp(34px,4.5vw,56px);line-height:1.06}
-.home-contact-section>p-text:last-of-type{max-width:620px;color:#aeb5b8!important;line-height:1.65}
-.home-contact-section__actions{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:8px}
-.home-contact-section__actions p-link{padding:12px 18px;border:1px solid rgb(255 255 255 / 25%);border-radius:999px}
-@media(max-width:767px){.home-contact-section{width:calc(100% - 32px);margin:72px auto}.home-contact-section__actions{width:100%;flex-direction:column}.home-contact-section__actions p-link{justify-content:center}}
-
-.home-dossier-flyout__field{color:#e5e9ea}
-.home-dossier-flyout__field span{color:#aeb5b8}
-.home-dossier-flyout__content a{color:#fff}
+.porsche-home__hero-slide {
+  position: absolute;
+  inset: 0;
+  display: block;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 900ms ease, visibility 900ms ease;
+}
+.porsche-home__hero-slide[hidden] { display: none; }
+.porsche-home__hero-slide.is-active { opacity: 1; visibility: visible; }
+.porsche-home__hero-media {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  background: #242629;
+}
+.porsche-home__hero-shade {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, rgb(0 0 0 / 56%) 0%, rgb(0 0 0 / 22%) 52%, transparent 100%), linear-gradient(0deg, rgb(0 0 0 / 48%) 0%, transparent 52%);
+}
+.porsche-home__hero-copy {
+  position: absolute;
+  z-index: 2;
+  right: max(6vw, calc((100vw - 1440px) / 2));
+  bottom: clamp(100px, 13vh, 150px);
+  left: max(6vw, calc((100vw - 1440px) / 2));
+  max-width: 850px;
+  color: #fff;
+}
+.porsche-home__hero-kicker,.porsche-home__section-kicker {
+  display: block;
+  margin-bottom: 18px;
+  color: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: .18em;
+  text-transform: uppercase;
+}
+.porsche-home__hero-title {
+  display: block;
+  max-width: 850px;
+  color: #fff !important;
+  font-size: clamp(40px, 5.1vw, 76px);
+  font-weight: 600;
+  line-height: 1.04;
+  letter-spacing: -.045em;
+}
+.porsche-home__hero-lead {
+  display: block;
+  max-width: 650px;
+  margin-top: 18px;
+  color: #fff;
+  font-size: clamp(17px, 1.7vw, 22px);
+  line-height: 1.45;
+}
+.porsche-home__cta {
+  display: inline-flex;
+  min-width: 190px;
+  min-height: 52px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 30px;
+  margin-top: 30px;
+  padding: 0 22px;
+  border: 1px solid #fff;
+  background: #fff;
+  color: #171717 !important;
+  -webkit-text-fill-color: #171717;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.2;
+  text-decoration: none !important;
+  opacity: 1;
+  visibility: visible;
+  transition: background 180ms ease, color 180ms ease;
+}
+.porsche-home__cta:hover { background: #d5001c; color: #fff !important; -webkit-text-fill-color: #fff; }
+.porsche-home__cta--dark { border-color: #171717; background: #171717; color: #fff !important; -webkit-text-fill-color: #fff; }
+.porsche-home__cta--dark:hover { border-color: #3a3a3a; background: #3a3a3a; color: #fff !important; -webkit-text-fill-color: #fff; }
+.porsche-home__hero-controls {
+  position: absolute;
+  z-index: 3;
+  right: max(6vw, calc((100vw - 1440px) / 2));
+  bottom: 34px;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  color: #fff;
+}
+.porsche-home__hero-control,.porsche-home__hero-pause {
+  display: inline-grid;
+  width: 38px;
+  height: 38px;
+  place-items: center;
+  border: 1px solid rgb(255 255 255 / 60%);
+  border-radius: 50%;
+  background: rgb(0 0 0 / 12%);
+  color: #fff;
+  font: inherit;
+  font-size: 23px;
+  line-height: 1;
+  cursor: pointer;
+  transition: background 180ms ease, border-color 180ms ease;
+}
+.porsche-home__hero-control:hover,.porsche-home__hero-pause:hover { border-color: #fff; background: rgb(255 255 255 / 18%); }
+.porsche-home__hero-dots { display: flex; align-items: center; gap: 9px; }
+.porsche-home__hero-dots button { width: 7px; height: 7px; padding: 0; border: 0; border-radius: 50%; background: rgb(255 255 255 / 55%); cursor: pointer; }
+.porsche-home__hero-dots button.is-active { width: 24px; border-radius: 6px; background: #fff; }
+.porsche-home__hero-progress { position: absolute; z-index: 3; right: 0; bottom: 0; left: 0; height: 2px; background: rgb(255 255 255 / 25%); }
+.porsche-home__hero-progress span { display: block; width: 100%; height: 100%; transform: scaleX(0); transform-origin: left; background: #fff; }
+.porsche-home__section { width: min(100% - 80px, 1440px); margin-inline: auto; }
+.porsche-home__models { padding-top: clamp(76px, 8vw, 116px); padding-bottom: clamp(76px, 8vw, 116px); }
+.porsche-home__section-heading { margin-bottom: 38px; }
+.porsche-home__section-heading p-heading,.porsche-home__finder-copy p-heading,.porsche-home__search-intro p-heading,.porsche-home__engineering-copy p-heading,.porsche-home__partnership-copy p-heading {
+  display: block;
+  color: #171717;
+  font-size: clamp(30px, 3.4vw, 48px);
+  font-weight: 600;
+  line-height: 1.1;
+  letter-spacing: -.04em;
+}
+.porsche-home__section-heading > p-text:last-child { display:block; max-width:700px; margin-top:16px; color:#62666a; font-size:15px; line-height:1.6; }
+.porsche-home__section-kicker { margin-bottom:14px; color:#666; }
+.porsche-home__category-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:26px; }
+.porsche-home__category-card { min-width:0; }
+.porsche-home__category-image { display:block; overflow:hidden; background:#f1f1f1; }
+.porsche-home__category-image img { display:block; width:100%; aspect-ratio: 1.12 / 1; object-fit:cover; transition:transform 650ms cubic-bezier(.2,.65,.3,1); }
+.porsche-home__category-image:hover img { transform:scale(1.035); }
+.porsche-home__category-copy { padding-top:20px; }
+.porsche-home__category-copy p-text { display:block; margin-bottom:10px; color:#666; font-size:11px; letter-spacing:.13em; }
+.porsche-home__category-copy h3,.porsche-home__expertise-copy h3 { color:#171717; font-size:26px; font-weight:600; line-height:1.18; letter-spacing:-.03em; }
+.porsche-home__category-copy p:not(.porsche-home__model-type),.porsche-home__expertise-copy p { margin-top:12px; color:#55595c; font-size:14px; line-height:1.6; }
+.porsche-home__text-link {
+  display:inline-flex;
+  align-items:center;
+  gap:28px;
+  margin-top:20px;
+  padding-bottom:5px;
+  border-bottom:1px solid #171717;
+  color:#171717;
+  font-size:14px;
+  font-weight:600;
+  text-decoration:none;
+}
+.porsche-home__text-link span { font-size:18px; transition:transform 180ms ease; }
+.porsche-home__text-link:hover span { transform:translateX(4px); }
+.porsche-home__finder {
+  display:grid;
+  grid-template-columns:minmax(0,1.2fr) minmax(300px,.8fr);
+  align-items:stretch;
+  gap:clamp(40px,6vw,90px);
+  padding-top:clamp(70px,8vw,112px);
+  padding-bottom:clamp(78px,9vw,124px);
+  border-top:1px solid #e4e4e4;
+}
+.porsche-home__search-panel { min-width:0; padding:clamp(24px,3.2vw,46px); background:#f5f5f5; }
+.porsche-home__search-intro p-text:last-child { display:block; max-width:600px; margin-top:15px; color:#62666a; font-size:15px; line-height:1.6; }
+.home-super-search__modes { display:flex; flex-wrap:wrap; gap:4px; margin-top:30px; border-bottom:1px solid #d4d4d4; }
+.home-super-search__mode { display:inline-flex; min-height:46px; align-items:center; gap:9px; padding:0 14px; border:0; border-bottom:2px solid transparent; background:transparent; color:#55595c; font:inherit; font-size:13px; cursor:pointer; }
+.home-super-search__mode.is-active { border-bottom-color:#171717; color:#171717; font-weight:600; }
+.home-super-search__input-row { display:flex; align-items:stretch; gap:10px; margin-top:22px; }
+.home-super-search__input { display:block; flex:1; min-width:0; }
+.home-super-search__input p-input-text { display:block; width:100%; }
+.home-super-search__input-row p-button { flex:none; align-self:stretch; }
+.home-super-search__image-panel,.home-super-search__vehicle-panel { margin-top:20px; }
+.home-image-drop { display:flex; min-height:90px; align-items:center; gap:16px; padding:18px; border:1px dashed #9a9a9a; background:#fff; }
+.home-image-drop>p-icon { flex:none; }
+.home-image-drop>div { display:grid; flex:1; gap:5px; min-width:0; }
+.home-image-drop strong { color:#222; font-size:14px; font-weight:600; overflow-wrap:anywhere; }
+.home-image-drop span { color:#666; font-size:12px; }
+.home-image-selected { margin-top:10px; color:#444; font-size:12px; }
+.home-image-actions { display:flex; align-items:center; justify-content:space-between; gap:14px; margin-top:16px; }
+.home-image-actions p-text { flex:1; }
+.home-image-results { display:grid; gap:10px; margin-top:18px; padding:16px; background:#fff; }
+.home-image-results>div { display:flex; justify-content:space-between; gap:16px; padding-top:10px; border-top:1px solid #e4e4e4; }
+.home-image-results strong { color:#222; font-size:13px; }
+.home-image-results span { color:#666; font-size:12px; text-align:right; }
+.home-super-search__vehicle-panel { display:grid; gap:16px; }
+.home-vehicle-fields { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px; }
+.home-vehicle-fields label { display:grid; gap:7px; color:#414141; font-size:12px; font-weight:600; }
+.home-vehicle-fields p-select { width:100%; }
+.home-super-search__hint { display:block; margin-top:16px; color:#666; line-height:1.5; }
+.porsche-home__search-aside { display:flex; flex-direction:column; justify-content:space-between; min-width:0; }
+.porsche-home__search-aside>img { display:block; width:100%; height:250px; object-fit:cover; background:#e9e9e9; }
+.porsche-home__search-aside>div { padding-top:24px; }
+.porsche-home__search-aside p-heading { display:block; max-width:420px; margin-top:12px; color:#171717; font-size:28px; font-weight:600; line-height:1.15; letter-spacing:-.035em; }
+.porsche-home__search-aside p-text:last-of-type { display:block; max-width:430px; margin-top:12px; color:#62666a; font-size:14px; line-height:1.6; }
+.porsche-home__engineering { display:grid; grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr); align-items:center; gap:clamp(42px,7vw,110px); padding-top:clamp(76px,9vw,130px); padding-bottom:clamp(76px,9vw,130px); border-top:1px solid #e4e4e4; }
+.porsche-home__engineering-visual img { display:block; width:100%; aspect-ratio:1.18 / 1; object-fit:cover; background:#eee; }
+.porsche-home__engineering-copy>p-text:not(.porsche-home__section-kicker) { display:block; margin-top:18px; color:#62666a; font-size:15px; line-height:1.7; }
+.porsche-home__engineering-list { display:grid; gap:0; margin:28px 0 0; padding:0; list-style:none; border-top:1px solid #dedede; }
+.porsche-home__engineering-list li { display:grid; grid-template-columns:minmax(130px,.8fr) minmax(0,1.2fr); gap:18px; padding:14px 0; border-bottom:1px solid #dedede; }
+.porsche-home__engineering-list strong { color:#242424; font-size:13px; font-weight:600; }
+.porsche-home__engineering-list span { color:#666; font-size:13px; line-height:1.5; }
+.porsche-home__expertise { padding-top:clamp(70px,8vw,110px); padding-bottom:clamp(76px,9vw,124px); border-top:1px solid #e4e4e4; }
+.porsche-home__expertise-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:28px; }
+.porsche-home__expertise-image { display:block; overflow:hidden; background:#f0f0f0; }
+.porsche-home__expertise-image img { display:block; width:100%; aspect-ratio:1.5 / 1; object-fit:cover; transition:transform 650ms ease; }
+.porsche-home__expertise-image:hover img { transform:scale(1.035); }
+.porsche-home__expertise-copy { padding-top:20px; }
+.porsche-home__expertise-copy p-text { display:block; margin-bottom:10px; color:#666; font-size:11px; letter-spacing:.12em; }
+.porsche-home__partnership { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); align-items:center; gap:clamp(40px,7vw,100px); padding-top:clamp(70px,8vw,110px); padding-bottom:clamp(70px,8vw,110px); border-top:1px solid #e4e4e4; }
+.porsche-home__partnership-visual img { display:block; width:100%; aspect-ratio:1.2 / 1; object-fit:cover; background:#eee; }
+.porsche-home__partnership-copy>p-text:not(.porsche-home__section-kicker) { display:block; margin-top:18px; color:#62666a; font-size:15px; line-height:1.65; }
+.porsche-home__partnership-actions { display:flex; flex-wrap:wrap; align-items:center; gap:20px; }
+.porsche-home__partnership-actions .porsche-home__text-link { margin-top:30px; }
+.porsche-home__discover { padding-top:clamp(70px,8vw,110px); padding-bottom:clamp(80px,9vw,130px); border-top:1px solid #e4e4e4; }
+.porsche-home__discover-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:24px; }
+.porsche-home__discover-card { position:relative; display:block; overflow:hidden; aspect-ratio:1 / 1; background:#e8e8e8; color:#fff; text-decoration:none; }
+.porsche-home__discover-card::after { position:absolute; inset:35% 0 0; background:linear-gradient(0deg,rgb(0 0 0 / 68%),transparent); content:''; }
+.porsche-home__discover-card>img { display:block; width:100%; height:100%; object-fit:cover; transition:transform 700ms cubic-bezier(.2,.65,.3,1); }
+.porsche-home__discover-card:hover>img { transform:scale(1.04); }
+.porsche-home__discover-copy { position:absolute; z-index:1; right:24px; bottom:26px; left:24px; display:grid; gap:5px; color:#fff; }
+.porsche-home__discover-copy strong { font-size:clamp(20px,2vw,28px); font-weight:600; line-height:1.15; }
+.porsche-home__discover-copy small { font-size:13px; opacity:.92; }
+.porsche-home__discover-copy>span { display:flex; align-items:center; justify-content:space-between; margin-top:13px; padding-top:13px; border-top:1px solid rgb(255 255 255 / 55%); font-size:13px; font-weight:600; }
+.porsche-home__discover-copy b { font-size:19px; font-weight:400; }
+.porsche-home__media-credits { margin-top:28px; padding-top:16px; border-top:1px solid #e2e2e2; color:#777; font-size:11px; line-height:1.6; }
+.porsche-home__media-credits summary { width:max-content; cursor:pointer; color:#555; font-weight:600; }
+.porsche-home__media-credits p { max-width:900px; margin-top:12px; }
+.porsche-home__media-credits ul { display:flex; flex-wrap:wrap; gap:8px 20px; margin:10px 0 0; padding-left:18px; }
+.porsche-home__media-credits a { color:#555; text-underline-offset:3px; }
+.porsche-reveal { opacity:0; transform:translateY(24px); transition:opacity 700ms ease,transform 700ms cubic-bezier(.2,.65,.3,1); }
+.porsche-reveal.is-visible { opacity:1; transform:translateY(0); }
+.home-vehicle-configurations { overflow-x:auto; margin-top:16px; background:#fff; }
+.home-vehicle-configurations strong { display:block; margin-bottom:10px; color:#222; font-size:13px; }
+.home-vehicle-configurations table { width:100%; border-collapse:collapse; font-size:12px; }
+.home-vehicle-configurations th,.home-vehicle-configurations td { padding:10px 9px; border:1px solid #ddd; color:#333; text-align:left; white-space:nowrap; }
+.home-vehicle-configurations th { background:#eee; font-weight:600; }
+.home-vehicle-configurations tr.is-selected { background:#f1f1f1; }
+.home-vehicle-config-select { padding:5px 9px; border:1px solid #aaa; background:#fff; color:#222; cursor:pointer; }
+.porsche-home img.is-broken { visibility:hidden; }
+@media (max-width: 900px) {
+  .porsche-home__section { width:min(100% - 48px,1440px); }
+  .porsche-home__hero { height:min(720px,calc(100svh - 8px)); min-height:540px; }
+  .porsche-home__hero-copy { right:32px; bottom:112px; left:32px; }
+  .porsche-home__hero-controls { right:28px; bottom:26px; }
+  .porsche-home__category-grid { grid-template-columns:repeat(2,minmax(0,1fr)); gap:36px 22px; }
+  .porsche-home__category-card:last-child { grid-column:1 / -1; }
+  .porsche-home__finder { grid-template-columns:minmax(0,1fr); gap:32px; }
+  .porsche-home__search-aside { display:grid; grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr); gap:28px; align-items:center; }
+  .porsche-home__search-aside>img { height:100%; min-height:250px; }
+  .porsche-home__discover-grid { gap:16px; }
+  .porsche-home__discover-copy { right:16px; bottom:18px; left:16px; }
+}
+@media (max-width: 600px) {
+  .porsche-home__hero { height:78svh; min-height:580px; max-height:760px; }
+  .porsche-home__hero-media { object-position:55% center; }
+  .porsche-home__hero-shade { background:linear-gradient(0deg,rgb(0 0 0 / 65%) 0%,rgb(0 0 0 / 12%) 80%); }
+  .porsche-home__hero-copy { right:22px; bottom:105px; left:22px; }
+  .porsche-home__hero-kicker { margin-bottom:12px; font-size:10px; }
+  .porsche-home__hero-title { font-size:clamp(36px,10vw,52px); }
+  .porsche-home__hero-lead { font-size:17px; }
+  .porsche-home__cta { min-height:48px; margin-top:22px; }
+  .porsche-home__hero-controls { right:18px; bottom:20px; left:18px; justify-content:flex-end; gap:12px; }
+  .porsche-home__hero-control,.porsche-home__hero-pause { width:34px; height:34px; }
+  .porsche-home__hero-dots { margin-right:auto; }
+  .porsche-home__section { width:calc(100% - 40px); }
+  .porsche-home__models { padding-top:64px; padding-bottom:68px; }
+  .porsche-home__section-heading { margin-bottom:26px; }
+  .porsche-home__section-heading p-heading,.porsche-home__finder-copy p-heading,.porsche-home__search-intro p-heading,.porsche-home__engineering-copy p-heading,.porsche-home__partnership-copy p-heading { font-size:32px; }
+  .porsche-home__category-grid,.porsche-home__expertise-grid,.porsche-home__discover-grid { grid-template-columns:minmax(0,1fr); gap:34px; }
+  .porsche-home__category-card:last-child { grid-column:auto; }
+  .porsche-home__category-image img { aspect-ratio:1.18 / 1; }
+  .porsche-home__category-copy h3,.porsche-home__expertise-copy h3 { font-size:24px; }
+  .porsche-home__finder { padding-top:62px; padding-bottom:70px; }
+  .porsche-home__search-panel { padding:22px 18px; }
+  .home-super-search__modes { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:0; margin-top:22px; }
+  .home-super-search__mode { min-height:62px; flex-direction:column; justify-content:center; gap:5px; padding:7px 3px; font-size:10px; }
+  .home-super-search__mode p-icon { --p-icon-size:16px; }
+  .home-super-search__input-row { flex-direction:column; }
+  .home-super-search__input-row p-button { width:100%; }
+  .home-image-drop { flex-wrap:wrap; }
+  .home-image-drop>div { flex-basis:calc(100% - 42px); }
+  .home-image-drop p-button { width:100%; }
+  .home-image-actions { align-items:stretch; flex-direction:column; }
+  .home-vehicle-fields { grid-template-columns:minmax(0,1fr); }
+  .home-vehicle-configurations table { min-width:620px; }
+  .porsche-home__search-aside { grid-template-columns:minmax(0,1fr); gap:0; }
+  .porsche-home__search-aside>img { height:auto; min-height:0; aspect-ratio:1.2 / 1; }
+  .porsche-home__engineering,.porsche-home__partnership { grid-template-columns:minmax(0,1fr); gap:28px; padding-top:68px; padding-bottom:68px; }
+  .porsche-home__engineering-visual img,.porsche-home__partnership-visual img { aspect-ratio:1.18 / 1; }
+  .porsche-home__engineering-list li { grid-template-columns:minmax(0,1fr); gap:5px; }
+  .porsche-home__expertise { padding-top:64px; padding-bottom:72px; }
+  .porsche-home__discover { padding-top:64px; padding-bottom:76px; }
+  .porsche-home__discover-card { aspect-ratio:1.12 / 1; }
+  .porsche-home__discover-copy { right:20px; bottom:20px; left:20px; }
+  .porsche-home__media-credits ul { display:block; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .porsche-home *, .porsche-home *::before, .porsche-home *::after {
+    scroll-behavior:auto !important;
+    transition-duration:.01ms !important;
+    animation-duration:.01ms !important;
+    animation-iteration-count:1 !important;
+  }
+  .porsche-reveal { opacity:1; transform:none; }
+}
