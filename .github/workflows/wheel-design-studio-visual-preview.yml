@@ -84,13 +84,32 @@ jobs:
             if (!footerBg || footerBg === 'rgba(0, 0, 0, 0)') throw new Error('Shared footer surface background is not applied.');
             await page.screenshot({ path: 'artifacts/studio-desktop.png', fullPage: true });
             await page.locator('#next-button').click();
+            await page.getByRole('heading', { name: 'Find your vehicle.' }).waitFor();
+            for (const id of ['#market-select','#make-select','#vehicle-model','#vehicle-year','#vehicle-trim']) {
+              const field = page.locator(id);
+              await field.waitFor({ state: 'visible' });
+              const box = await field.boundingBox();
+              if (!box || box.width < 80 || box.height < 24) throw new Error('Vehicle selector is not visibly rendered: ' + id);
+            }
             await page.locator('[data-skip-vehicle]').click();
             await page.getByRole('heading', { name: 'Set your dimensions.' }).waitFor();
+            for (const id of ['#front-diameter','#front-width','#front-offset','#front-pcd','#front-bore','#front-load','#rear-diameter','#rear-width','#rear-offset','#rear-pcd','#rear-bore','#rear-load']) {
+              const field = page.locator(id);
+              await field.waitFor({ state: 'visible' });
+              const box = await field.boundingBox();
+              if (!box || box.width < 45 || box.height < 20) throw new Error('Dimension form field is not visibly rendered: ' + id);
+            }
             await page.locator('#next-button').click();
             await page.getByRole('heading', { name: 'Define the finish.' }).waitFor();
             await page.locator('[data-colour="Bronze"]').click();
             await page.locator('#next-button').click();
             await page.getByRole('heading', { name: 'Your specification.' }).waitFor();
+            for (const id of ['#finish-notes','#vehicle-mods','#special-requests','#customer-name','#customer-email']) {
+              const field = page.locator(id);
+              await field.waitFor({ state: 'visible' });
+              const box = await field.boundingBox();
+              if (!box || box.width < 100 || box.height < 20) throw new Error('Review form field is not visibly rendered: ' + id);
+            }
             const finish = await page.locator('#summary-finish').innerText();
             if (!finish.includes('Bronze')) throw new Error('Finish selection did not update the summary.');
             await page.screenshot({ path: 'artifacts/studio-summary.png', fullPage: true });
