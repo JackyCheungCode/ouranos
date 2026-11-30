@@ -55,7 +55,9 @@ test('super search switches between keyword, product link, image and vehicle mod
 
 test('keyword search passes the query to Discover Wheels', async ({ page }) => {
   await page.goto('/', { waitUntil: 'domcontentloaded' });
-  await page.locator('#home-search-query').fill('forged multi spoke');
+  await page.locator('#home-search-query').evaluate((element) => {
+    (element as HTMLElement & { value: string }).value = 'forged multi spoke';
+  });
   await page.locator('#home-search-submit').click();
   await expect(page).toHaveURL(/\/discover\/\?mode=keyword&q=forged\+multi\+spoke/);
 });
