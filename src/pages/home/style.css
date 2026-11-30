@@ -259,11 +259,6 @@ main.ouranos-home .porsche-home__hero-copy > a.porsche-home__cta:not(.porsche-ho
 .porsche-home__discover-copy small { font-size:13px; opacity:.92; }
 .porsche-home__discover-copy>span { display:flex; align-items:center; justify-content:space-between; margin-top:13px; padding-top:13px; border-top:1px solid rgb(255 255 255 / 55%); font-size:13px; font-weight:600; }
 .porsche-home__discover-copy b { font-size:19px; font-weight:400; }
-.porsche-home__media-credits { margin-top:28px; padding-top:16px; border-top:1px solid #e2e2e2; color:#777; font-size:11px; line-height:1.6; }
-.porsche-home__media-credits summary { width:max-content; cursor:pointer; color:#555; font-weight:600; }
-.porsche-home__media-credits p { max-width:900px; margin-top:12px; }
-.porsche-home__media-credits ul { display:flex; flex-wrap:wrap; gap:8px 20px; margin:10px 0 0; padding-left:18px; }
-.porsche-home__media-credits a { color:#555; text-underline-offset:3px; }
 .porsche-reveal { opacity:0; transform:translateY(24px); transition:opacity 700ms ease,transform 700ms cubic-bezier(.2,.65,.3,1); }
 .porsche-reveal.is-visible { opacity:1; transform:translateY(0); }
 .home-vehicle-configurations { overflow-x:auto; margin-top:16px; background:#fff; }
