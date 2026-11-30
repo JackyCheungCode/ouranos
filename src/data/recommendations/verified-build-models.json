@@ -2582,6 +2582,71 @@
       "notes": "Custom Offsets Build #1871420 identifies the 2010 BMW M3 4dr Sedan and ESR CS2, with four build photos and detailed staggered specifications. Owner reports no rubbing, no modifications and no spacers.",
       "evidenceStatus": "individual-build-detail-and-image-verified",
       "productionCountable": true
+    },
+    {
+      "id": "bmw-m3-weds-sa55m-custom-offsets-259994",
+      "vehicle": "2010 BMW M3 4dr Sedan",
+      "sourceBrand": "Weds",
+      "wheelModel": "SA55M",
+      "sourceUrl": "https://www.customwheeloffset.com/wheel-offset-gallery/259994/2010-bmw-m3-weds-sa55m-bc-racing-coilovers-hankook-v12",
+      "imageUrl": "https://images.customwheeloffset.com/web-compressed/259994-1-2010-m3-bmw-bc-racing-coilovers-weds-sa55m-bronze.jpg",
+      "evidenceType": "owner-submitted-individual-build-detail-with-photo",
+      "fitment": "Front 19x9.5 +24, 255/45R19; rear 19x10.5 +24, 285/35R19; Hankook V12; BC Racing coilovers; no rubbing; no modifications; no spacers",
+      "notes": "Custom Offsets Build #259994 identifies a 2010 BMW M3 4dr Sedan and Weds SA55M, with real build photographs, exact wheel/tire sizes and BC Racing suspension. Owner reports no rubbing and no modification.",
+      "evidenceStatus": "individual-build-detail-and-image-verified",
+      "productionCountable": true
+    },
+    {
+      "id": "bmw-m3-ambit-ff2-custom-offsets-420383",
+      "vehicle": "2010 BMW M3",
+      "sourceBrand": "Ambit Wheels",
+      "wheelModel": "FF2",
+      "sourceUrl": "https://www.customwheeloffset.com/wheel-offset-gallery/420383/2010-bmw-m3-ambit-wheels-ff2-megan-racing-lowering-springs-vercelli-strada-ii",
+      "imageUrl": "https://images.customwheeloffset.com/web-compressed/420383-1-2010-m3-bmw-megan-racing-lowering-springs-doss-ff2-gunmetal.jpg",
+      "evidenceType": "owner-submitted-individual-build-detail-with-photo",
+      "fitment": "18x9.5 +25; Vercelli Strada II 275/35R18; Megan Racing lowering springs",
+      "notes": "Custom Offsets Build #420383 identifies a 2010 BMW M3 and Ambit Wheels FF2, with six actual build photos and exact wheel/tire/suspension data. The page does not state rubbing or trimming outcome; none is inferred.",
+      "evidenceStatus": "individual-build-detail-and-image-verified",
+      "productionCountable": true
+    },
+    {
+      "id": "bmw-m3-volk-te37sl-custom-offsets-967808",
+      "vehicle": "2010 BMW M3 4dr Sedan",
+      "sourceBrand": "Volk Racing",
+      "wheelModel": "TE37SL",
+      "sourceUrl": "https://www.customwheeloffset.com/wheel-offset-gallery/967808/2010-bmw-m3-volk-te37sl-oem-stock-michelin-pilot-super-sport",
+      "imageUrl": "https://images.customwheeloffset.com/web-compressed/967808-1-2010-m3-bmw-4dr-sedan-40l-8cyl-6m-stock-air-suspension-volk-te37sl-gunmetal.jpg",
+      "evidenceType": "owner-submitted-individual-build-detail-with-photo",
+      "fitment": "Front 19x9.5 +22, 275/30R19; rear 19x10.5 +22, 295/30R19; Michelin Pilot Super Sport; OEM stock suspension; no rubbing; no modifications; no spacers",
+      "notes": "Custom Offsets Build #967808 identifies a 2010 BMW M3 4dr Sedan and Volk TE37SL, with four actual build photos and exact staggered specifications. Owner reports no rubbing, no modifications and no spacers.",
+      "evidenceStatus": "individual-build-detail-and-image-verified",
+      "productionCountable": true
+    },
+    {
+      "id": "bmw-m3-rohana-rc5-custom-offsets-462",
+      "vehicle": "2010 BMW M3 2dr Convertible",
+      "sourceBrand": "Rohana",
+      "wheelModel": "RC5",
+      "sourceUrl": "https://www.customwheeloffset.com/wheel-offset-gallery/462/2010-bmw-m3-rohana-rc5-oem-stock-other-n-a",
+      "imageUrl": "https://images.customwheeloffset.com/web-compressed/462-1-2010-m3-bmw-2dr-convertible-40l-8cyl-6m-stock-rohana-rc5-machined-accents-flush.jpg",
+      "evidenceType": "owner-submitted-individual-build-detail-with-photo",
+      "fitment": "Front 20x9 +20, 245/35R20; rear 20x10.5 +25, 275/30R20; tire brand/model not specified; OEM stock suspension; no spacers",
+      "notes": "Custom Offsets Build #462 identifies a 2010 BMW M3 Convertible and Rohana RC5, with six real vehicle photographs and exact wheel dimensions/offsets. Tire brand/model is recorded as Other N/A; the source does not state rubbing or trimming outcome.",
+      "evidenceStatus": "individual-build-detail-and-image-verified",
+      "productionCountable": true
+    },
+    {
+      "id": "bmw-m3-k3-projekt-projekt-1-custom-offsets-439",
+      "vehicle": "2010 BMW M3 4dr Sedan",
+      "sourceBrand": "K3 Projekt",
+      "wheelModel": "Projekt 1",
+      "sourceUrl": "https://www.customwheeloffset.com/wheel-offset-gallery/439/2010-bmw-m3-k3-projekt-projekt-1-lowered-adj-coil-overs-other-n-a",
+      "imageUrl": "https://images.customwheeloffset.com/web-compressed/439-1-2010-m3-bmw-4dr-sedan-40l-8cyl-6m-dropped-3-k3-projekt-projekt-1-silver-nearly-flush.jpg",
+      "evidenceType": "owner-submitted-individual-build-detail-with-photo",
+      "fitment": "Front 20x9 +20, 235/30R20; rear 20x11 +25, 285/30R20; tire brand/model not specified; lowered adjustable coilovers; no spacers",
+      "notes": "Custom Offsets Build #439 identifies a 2010 BMW M3 4dr Sedan and K3 Projekt Projekt 1, with five actual vehicle photographs and exact wheel/tire dimensions. Tire brand/model is Other N/A; no rubbing or trimming outcome is claimed.",
+      "evidenceStatus": "individual-build-detail-and-image-verified",
+      "productionCountable": true
     }
   ],
   "status": "research-index-only",
@@ -2723,6 +2788,16 @@
       "distinctNamedModelsCaptured": 6,
       "evidenceType": "owner-submitted-individual-build-details-with-photographs",
       "note": "Added four new distinct models (Work Meister L1 3P, BBS FI, APEX EC-7, ESR CS2) and upgraded two existing candidate models (APEX ARC-8, Work Emotion T7R). Direct build pages provide model identity, actual vehicle images and wheel/tire/suspension details. BBS FI record retains its owner-reported metal-trimming caveat; no fitment caveats were normalized away."
+    },
+    {
+      "source": "Custom Offsets — 2010 BMW M3 additional individual owner builds",
+      "url": "https://www.customwheeloffset.com/wheel-offset-gallery?make=BMW&model=M3&year=2010",
+      "reviewedAt": "2026-11-30",
+      "listedBuildCount": 289,
+      "individualBuildDetailsCaptured": 5,
+      "distinctNamedModelsCaptured": 5,
+      "evidenceType": "owner-submitted-individual-build-details-with-photographs",
+      "note": "Added five distinct BMW M3 models from direct Custom Offsets owner build pages: Weds SA55M (Build #259994), Ambit FF2 (#420383), Volk TE37SL (#967808), Rohana RC5 (#462), and K3 Projekt Projekt 1 (#439). Each page explicitly identifies the 2010 BMW M3, exact wheel model, actual vehicle photo and wheel fitment dimensions. Where tire brand/model or rubbing outcome was absent, that absence is preserved rather than inferred."
     }
   ],
   "publicationRule": "No record may be counted toward the production 30-model threshold until its exact individual build detail URL and corresponding real installation image are captured and checked. Do not render third-party brand or model names publicly.",
