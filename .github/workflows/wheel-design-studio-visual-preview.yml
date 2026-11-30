@@ -76,8 +76,8 @@ jobs:
             const modelData = await modelResponse.json();
             if (!Array.isArray(modelData.models) || modelData.models.length === 0) throw new Error('No real GLB models found in the R2 archive.');
             await page.locator('#model-options p-button').first().waitFor({ timeout: 30000 });
-            await page.locator('#model-loading').waitFor({ state: 'visible', timeout: 30000 });
-            await page.locator('#model-loading').waitFor({ state: 'hidden', timeout: 90000 });
+            if (!(await page.locator('#model-progress-fill').count())) throw new Error('Model loading progress indicator is missing.');
+            await page.waitForFunction(() => document.querySelector('#preview-status')?.textContent?.includes('GLB LOADED'), null, { timeout: 90000 });
             if (!(await page.locator('#preview-status').innerText()).includes('GLB LOADED')) throw new Error('Selected GLB did not load successfully.');
             if (await page.locator('button,select,input:not([type="hidden"])').count()) throw new Error('Non-PDS native controls detected in the studio preview.');
             const footerBg = await page.locator('body > footer').evaluate((node) => getComputedStyle(node).backgroundColor);
