@@ -922,3 +922,10 @@
 .home-vehicle-config-select { min-width:78px; padding:8px 12px; border:1px solid #303632; background:transparent; color:#242925; font:inherit; font-size:12px; cursor:pointer; }
 .home-vehicle-configurations tr.is-selected .home-vehicle-config-select { background:#242925; color:#fff; }
 .home-vehicle-config-select:focus-visible { outline:2px solid #0070d1; outline-offset:3px; }
+
+.home-image-actions { display:flex; align-items:center; justify-content:space-between; gap:16px; margin-top:14px; }
+.home-image-results { display:grid; gap:12px; margin-top:18px; padding-top:16px; border-top:1px solid #dedfdb; }
+.home-image-results > strong { font-size:14px; }
+.home-image-results > div { display:flex; align-items:center; justify-content:space-between; gap:16px; padding:12px 0; border-top:1px solid #e7e8e4; }
+.home-image-results > div span { color:#666c67; font-size:12px; }
+@media(max-width:767px) { .home-image-actions { align-items:stretch; flex-direction:column; } }
