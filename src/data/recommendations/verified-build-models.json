@@ -3241,6 +3241,45 @@
       "notes": "Fitment Industries Build #3277477 identifies a 2023 Ford Mustang GT and TSW Sebring Silver, with multiple actual build photos, exact wheel/tyre dimensions and Eibach suspension. Owner reports no rubbing, no modifications and no spacers.",
       "evidenceStatus": "individual-build-detail-and-image-verified",
       "productionCountable": true
+    },
+    {
+      "id": "ford-mustang-avid1-av20-build-2653207",
+      "vehicle": "2023 Ford Mustang GT Premium",
+      "sourceBrand": "AVID1",
+      "wheelModel": "AV20",
+      "sourceUrl": "https://www.customwheeloffset.com/wheel-offset-gallery/2653207/2023-ford-mustang-avid1-av20-stock-continental-extremecontact-sport",
+      "imageUrl": "https://images.customwheeloffset.com/web-compressed/2653207-1-2023-mustang-ford-gt-premium-stock-stock-avid1-av20-gloss-black.jpg",
+      "evidenceType": "owner-submitted-individual-build-detail-with-photo-and-fitment",
+      "fitment": "19x9.5 +35 square; Continental ExtremeContact Sport 285/35R19; stock non-Performance Pack suspension; no rubbing; no modifications; no spacers",
+      "notes": "Custom Offsets Build #2653207 identifies a 2023 Ford Mustang GT Premium and AVID1 AV20 Gloss Black, with a real installation photo and exact square wheel/tyre dimensions. Owner reports stock non-Performance Pack suspension, no rubbing, no modifications and no spacers.",
+      "evidenceStatus": "individual-build-detail-and-image-verified",
+      "productionCountable": true
+    },
+    {
+      "id": "ford-mustang-niche-misano-build-3054786",
+      "vehicle": "2023 Ford Mustang GT Premium",
+      "sourceBrand": "Niche",
+      "wheelModel": "Misano",
+      "sourceUrl": "https://www.customwheeloffset.com/wheel-offset-gallery/3054786/2023-ford-mustang-niche-misano-eibach-lowering-springs-nitto-nt555-g2",
+      "imageUrl": "https://images.customwheeloffset.com/thumb/3054786-1-2023-mustang-ford-gt-premium-eibach-lowering-springs-niche-misano-matte-black.jpg",
+      "evidenceType": "owner-submitted-individual-build-detail-with-multiple-photos-and-fitment",
+      "fitment": "Front 20x9 +25, 235/30R20; rear 20x10.5 +30, 275/30R20; Nitto NT555 G2; Eibach Sportline lowering springs (1.5-inch drop); no rubbing; no modifications; no spacers",
+      "notes": "Custom Offsets Build #3054786 identifies a 2023 Ford Mustang GT Premium and Niche Misano Matte Black, with multiple real build photos and full staggered wheel/tyre/suspension data. Owner reports no rubbing, no modifications and no spacers.",
+      "evidenceStatus": "individual-build-detail-and-image-verified",
+      "productionCountable": true
+    },
+    {
+      "id": "ford-mustang-variant-xenon-build-2753144",
+      "vehicle": "2023 Ford Mustang GT",
+      "sourceBrand": "Variant",
+      "wheelModel": "Xenon",
+      "sourceUrl": "https://www.customwheeloffset.com/wheel-offset-gallery/2753144/2023-ford-mustang-variant-xenon-bmr-suspension-lowering-springs-pirelli-pzero-all-season",
+      "imageUrl": "https://images.customwheeloffset.com/thumb/2753144-1-2023-mustang-ford-gt-bmr-lowering-springs-variant-xenon-brushed-bronze.jpg",
+      "evidenceType": "owner-submitted-individual-build-detail-with-multiple-photos-and-fitment",
+      "fitment": "Front 19x10 +0, 275/35R19; rear 19x11 +0, 305/35R19; Pirelli PZERO All Season; BMR lowering springs; no rubbing; no modifications; spacer status not stated",
+      "notes": "Custom Offsets Build #2753144 identifies a 2023 Ford Mustang GT and Variant Xenon Brushed Bronze, with multiple real installation photos, staggered wheel/tyre dimensions and BMR lowering springs. Owner reports no rubbing and no modifications; spacer status is not stated and is not inferred.",
+      "evidenceStatus": "individual-build-detail-and-image-verified",
+      "productionCountable": true
     }
   ],
   "status": "research-index-only",
@@ -3552,6 +3591,16 @@
       "distinctNamedModelsCaptured": 4,
       "evidenceType": "owner-submitted-individual-build-pages-with-photographs-and-full-fitment",
       "note": "Added Aodhan AFF7 (Build #2955313, 2024 EcoBoost, 19x9.5 +35 square, Nitto NT555 G2 255/40R19, Eibach Sportline, no rubbing/no mods/no spacers); SVE SP2 (#3430177, 2024 GT Premium, 19x10 +35 / 19x11 +50, Michelin Pilot Sport 4 S 285/35R19 / 305/30R19, Steeda springs, no rubbing/no mods/no spacers); Ferrada F8-FR9 (#3441331, 2024 GT Premium, 20x10 +28 / 20x11 +50, Nitto NT555 G2 275/35R20 / 305/35R20, stock, no rubbing/no mods/no spacers); and TSW Sebring (#3277477, 2023 GT, 20x10 +25 square, Continental ExtremeContact DWS06 PLUS 285/30R20, Eibach springs, no rubbing/no mods/no spacers)."
+    },
+    {
+      "source": "Custom Offsets — three 2023 Ford Mustang individual owner builds",
+      "url": "https://www.customwheeloffset.com/wheel-offset-gallery?make=Ford&model=Mustang&year=2023",
+      "reviewedAt": "2026-11-30",
+      "listedBuildCount": 2160,
+      "individualBuildDetailsCaptured": 3,
+      "distinctNamedModelsCaptured": 3,
+      "evidenceType": "owner-submitted-individual-build-details-with-photographs-and-fitment",
+      "note": "Added AVID1 AV20 (Build #2653207, 2023 GT Premium, 19x9.5 +35 square, Continental ExtremeContact Sport 285/35R19, stock non-PP suspension, no rubbing/no modifications/no spacers); Niche Misano (#3054786, 2023 GT Premium, 20x9 +25 / 20x10.5 +30, Nitto NT555 G2 235/30R20 / 275/30R20, Eibach Sportline springs, no rubbing/no mods/no spacers); and Variant Xenon (#2753144, 2023 GT, 19x10 +0 / 19x11 +0, Pirelli PZERO All Season 275/35R19 / 305/35R19, BMR lowering springs, no rubbing/no modifications, spacer status not stated)."
     }
   ],
   "publicationRule": "No record may be counted toward the production 30-model threshold until its exact individual build detail URL and corresponding real installation image are captured and checked. Do not render third-party brand or model names publicly.",
