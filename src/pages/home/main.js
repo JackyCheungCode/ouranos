@@ -134,7 +134,8 @@ async function homeVehicleApi(path, params = {}) {
   const response = await fetch('/api/wheel-size/' + path + '?' + query, { headers: { accept: 'application/json' } });
   const data = await response.json().catch(() => ({}));
   if (!response.ok) throw new Error(data.message || data.error || 'Vehicle data is unavailable.');
-  const list = Array.isArray(data) ? data : Array.isArray(data.data) ? data.data : Array.isArray(data.results) ? data.results : Array.isArray(data.items) ? data.items : [];\n  return list;
+  const list = Array.isArray(data) ? data : Array.isArray(data.data) ? data.data : Array.isArray(data.results) ? data.results : Array.isArray(data.items) ? data.items : [];
+  return list;
 }
 function homeVehicleStatus(message) {
   const status = document.querySelector('#home-vehicle-status');
