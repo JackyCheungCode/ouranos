@@ -307,6 +307,31 @@ async function createWheelInquiry(request: Request, env: Env): Promise<Response>
   }
 }
 
+
+async function createManufacturingRequest(request: Request, env: Env): Promise<Response> {
+  if (request.method !== 'POST') return json({ error: 'METHOD_NOT_ALLOWED' }, 405);
+  let body: Record<string, unknown>;
+  try { body = (await request.json()) as Record<string, unknown>; }
+  catch { return json({ error: 'INVALID_JSON' }, 400); }
+  const field = (key: string, max = 254) => typeof body[key] === 'string' ? String(body[key]).trim().slice(0, max) : '';
+  const email = field('company_email').toLowerCase();
+  const company = field('company_name', 160);
+  const partnerType = field('partner_type', 30);
+  const requestType = field('request_type', 20);
+  if (field('website', 200)) return json({ ok: true }, 202);
+  if (!/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(email) || !['oem','distributor','workshop'].includes(partnerType) || !['dossier','audit'].includes(requestType)) {
+    return json({ error: 'INVALID_MANUFACTURING_REQUEST', message: 'Provide a valid company email and select a cooperation type and request.' }, 400);
+  }
+  const reference = 'MR-' + crypto.randomUUID().slice(0, 8).toUpperCase();
+  try {
+    await env.DB.prepare('INSERT INTO manufacturing_requests (id, reference, company_email, company_name, partner_type, request_type) VALUES (?, ?, ?, ?, ?, ?)')
+      .bind(crypto.randomUUID(), reference, email, company, partnerType, requestType).run();
+    return json({ ok: true, reference, ...(requestType === 'dossier' ? { pdf_url: '/documents/ouranos-manufacturing-and-quality-whitepaper.pdf' } : {}) }, 201);
+  } catch {
+    return json({ error: 'MANUFACTURING_REQUEST_STORAGE_FAILED', message: 'Your request could not be stored. Please try again.' }, 503);
+  }
+}
+
 async function wheelSizeRequest(request: Request, env: Env): Promise<Response> {
   const url = new URL(request.url);
   const route = url.pathname.replace(/^\/api\/wheel-size\/?/, '').replace(/\/$/, '');
@@ -1385,6 +1410,7 @@ const handler = {
       if (!access.ok) return json({ error: access.error }, access.status);
     }
     if (url.pathname === '/api/wheel-inquiries') return createWheelInquiry(request, env);
+    if (url.pathname === '/api/manufacturing-requests') return createManufacturingRequest(request, env);
     if (url.pathname === '/api/privacy-requests') return createPrivacyRequest(request, env);
     if (url.pathname === '/api/ai/chat') return aiAssistantRequest(request, env);
     if (url.pathname === '/api/discover/image') return createImageDiscovery(request, env);
