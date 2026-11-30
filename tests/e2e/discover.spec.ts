@@ -156,7 +156,9 @@ test('Discover vehicle mode retrieves Wheel-Size configurations and searches OUR
       body: JSON.stringify(responses[path] || { data: [] }),
     });
   });
-  await page.route('**/api/products**', async (route) => {
+  let productsRequestIntercepted = false;
+  await page.route(/\\/api\\/products(?:\\?.*)?$/, async (route) => {
+    productsRequestIntercepted = true;
     await route.fulfill({
       status: 200,
       contentType: 'application/json',
@@ -204,6 +206,7 @@ test('Discover vehicle mode retrieves Wheel-Size configurations and searches OUR
   await expect(page.locator('#vehicle-search-products')).toBeEnabled();
   await page.locator('#vehicle-search-products').click();
   await expect(page.locator('#vehicle-catalog-results')).toBeVisible();
+  await expect.poll(() => productsRequestIntercepted).toBe(true);
   await expect(page.locator('#vehicle-catalog-count')).toHaveText('1 matching product');
   await expect(page.locator('#vehicle-catalog-grid')).toContainText('OURANOS 911 Forged');
 });
