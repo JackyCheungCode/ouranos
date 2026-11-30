@@ -1,8 +1,10 @@
-name: BMW M Series Wheel Trends Preview
+name: OURANOS Recommendations Preview
 
 on:
   push:
-    branches: [feat/bmw-m-series-wheel-trends]
+    branches:
+      - feat/bmw-m-series-wheel-trends
+      - feat/recommendations-factual-wheel-catalogs
   pull_request:
     branches: [homepage-porsche-website-rebuild]
     paths:
