@@ -1,5 +1,6 @@
 import './style.css';
 import { attachProductPagination } from '../../components/product-pagination.js';
+import { attachFilterDrawer } from '../../components/filter-drawer.js';
 import { forgedReferenceProducts } from '../forged-wheel-collection/products.js';
 import { castProducts } from '../cast-wheel-collection/demo-products.js';
 import { getActiveVehicle, productMatchesVehicle, subscribeToVehicleChanges } from '../../features/vehicle-fitment/vehicle-context.js';
@@ -60,12 +61,24 @@ if (finderGrid) {
     finderGrid.hidden = items.length === 0;
     finderPagination.refresh({ resetPage: true });
   }
-  [finderType, finderConstruction, finderDesign, finderDiameter].forEach((control) => control.addEventListener('change', renderFinder));
-  finderKeyword?.addEventListener('input', renderFinder);
-  document.querySelector('#finder-reset').addEventListener('click', () => {
-    finderType.value = 'all'; finderConstruction.value = 'all'; finderDesign.value = 'all'; finderDiameter.value = 'all';
-    if (finderKeyword) finderKeyword.value = '';
-    renderFinder();
+  document.querySelector('#finder-reset')?.remove();
+  const filterDrawer = attachFilterDrawer({
+    content: document.querySelector('.discover-filter-panel'),
+    controls: [finderType, finderConstruction, finderDesign, finderDiameter],
+    before: document.querySelector('.discover-filter-panel'),
+    defaults: { 'finder-type': 'all', 'finder-construction': 'all', 'finder-design': 'all', 'finder-diameter': 'all' },
+    onApply: renderFinder,
+    onDraftChange: ({ controls, content }) => {
+      const type = controls['finder-type']?.value || 'all';
+      const diameterField = content.querySelector('#finder-diameter-filter--draft');
+      if (diameterField) diameterField.hidden = type === 'forged';
+    },
+    onClose: () => {
+      if (finderForgedNote) finderForgedNote.hidden = (finderType.value || 'all') !== 'forged';
+    },
+  });
+  finderKeyword?.addEventListener('input', () => {
+    if (!filterDrawer.isOpen()) renderFinder();
   });
   renderFinder();
   subscribeToVehicleChanges(() => renderFinder());
