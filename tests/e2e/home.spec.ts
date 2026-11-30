@@ -90,13 +90,13 @@ test('category cards use exclusive PDS accordion expansion', async ({ page }) =>
   await expect(cards).toHaveCount(3);
 
   await cards.nth(0).locator('[slot="summary"]').click();
-  await expect.poll(() => cards.nth(0).evaluate((element: any) => element.open)).toBe(true);
+  await expect.poll(() => cards.nth(0).evaluate((element) => (element as HTMLElement & { open: boolean }).open)).toBe(true);
   await expect(cards.nth(0)).toContainText('Forged Wheels');
   await expect(cards.nth(0)).toContainText('Cast Wheels');
 
   await cards.nth(2).locator('[slot="summary"]').click();
-  await expect.poll(() => cards.nth(2).evaluate((element: any) => element.open)).toBe(true);
-  await expect.poll(() => cards.nth(0).evaluate((element: any) => element.open)).toBe(false);
+  await expect.poll(() => cards.nth(2).evaluate((element) => (element as HTMLElement & { open: boolean }).open)).toBe(true);
+  await expect.poll(() => cards.nth(0).evaluate((element) => (element as HTMLElement & { open: boolean }).open)).toBe(false);
   await expect(cards.nth(2)).toContainText('Five-Spoke');
   await expect(cards.nth(2)).toContainText('Mesh');
 });
