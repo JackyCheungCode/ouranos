@@ -2501,6 +2501,32 @@
       "notes": "Element Wheels individual build page labels this as Verified Fitment, identifies the exact wheel model and BMW M3 vehicle, provides build photography and fitment specifications. Counts as one distinct wheel model.",
       "evidenceStatus": "individual-build-detail-and-image-verified",
       "productionCountable": true
+    },
+    {
+      "id": "bmw-m3-esr-sr01-custom-offsets-2971434",
+      "vehicle": "2010 BMW M3 Base",
+      "sourceBrand": "ESR",
+      "wheelModel": "SR01",
+      "sourceUrl": "https://www.customwheeloffset.com/wheel-offset-gallery/2971434/2010-bmw-m3-esr-sr01-mss-automotive-lowering-springs-continental-extremecontact-dws06-plus",
+      "imageUrl": "https://images.customwheeloffset.com/thumb/2971434-1-2010-m3-bmw-base-mss-automotive-lowering-springs-esr-sr01-gray.jpg",
+      "evidenceType": "owner-submitted-individual-build-detail-with-photo",
+      "fitment": "Front 19x9.5 +22, 285/30R19; rear 19x10.5 +22, 255/35R19; Continental ExtremeContact DWS06 PLUS; MSS Automotive lowering springs; no rubbing; no modifications; no spacers",
+      "notes": "Custom Offsets Build #2971434 identifies 2010 BMW M3 Base and ESR SR01 by exact model name, includes an actual vehicle photo, wheel widths and offsets, tire model/sizes, suspension, and owner-reported no-rub/no-modification status. Tire front/rear sizes are transcribed as published; validate unusual stagger before using as a fitment recommendation.",
+      "evidenceStatus": "individual-build-detail-and-image-verified",
+      "productionCountable": true
+    },
+    {
+      "id": "bmw-m3-vorsteiner-v-ff103-custom-offsets-1721630",
+      "vehicle": "2010 BMW M3 4dr Sedan",
+      "sourceBrand": "Vorsteiner",
+      "wheelModel": "V-FF103",
+      "sourceUrl": "https://www.customwheeloffset.com/wheel-offset-gallery/1721630/2010-bmw-m3-vorsteiner-v-ff103-swift-springs-lowering-springs-michelin-pilot-sport",
+      "imageUrl": "https://images.customwheeloffset.com/web-compressed/1721630-1-2010-m3-bmw-4dr-sedan-40l-8cyl-6m-swift-spec-r-lowering-springs-vorsteiner-v-ff103-black.jpg",
+      "evidenceType": "owner-submitted-individual-build-detail-with-photo",
+      "fitment": "Front 19x9.5 +22, 255/35R19; rear 19x10.5 +25, 285/30R19; Michelin Pilot Sport; Swift Springs lowering springs; no rubbing; no modifications; no spacers",
+      "notes": "Custom Offsets Build #1721630 identifies 2010 BMW M3 4dr Sedan and Vorsteiner V-FF103, includes a vehicle photograph and exact staggered wheel/tire setup. Owner reports no rubbing, no trimming and no spacers. Distinct from the same model's appearance in other BMW chassis; count once within BMW M3 recommendations.",
+      "evidenceStatus": "individual-build-detail-and-image-verified",
+      "productionCountable": true
     }
   ],
   "status": "research-index-only",
@@ -2612,6 +2638,16 @@
       "distinctNamedModelsCaptured": 1,
       "evidenceType": "verified-fitment-individual-build-detail-with-photographs",
       "note": "Upgraded the existing Variant Sena candidate to production-countable after locating its direct Element Wheels detail page. Page identifies the exact model and 2021-2025 BMW M3, labels Verified Fitment, shows four build photographs, and specifies 19x10 +12 front / 20x11 +14 rear, 275/35R19 / 305/30R20 Michelin Pilot Sport 4S, stock height, no rubbing, no modifications."
+    },
+    {
+      "source": "Custom Offsets — 2010 BMW M3 individual owner build details",
+      "url": "https://www.customwheeloffset.com/wheel-offset-gallery?make=BMW&model=M3&year=2010",
+      "reviewedAt": "2026-11-30",
+      "listedBuildCount": 289,
+      "individualBuildDetailsCaptured": 2,
+      "distinctNamedModelsCaptured": 2,
+      "evidenceType": "owner-submitted-individual-build-details-with-photographs",
+      "note": "Added two distinct BMW M3 wheel models after opening their individual owner build pages: ESR SR01 (Build #2971434) and Vorsteiner V-FF103 (Build #1721630). Both pages identify the exact 2010 BMW M3, wheel model, real vehicle photo, wheel dimensions/offsets and tyre/suspension details. ESR tyre front/rear sizes are unusual in the published record and are explicitly preserved as source-reported data rather than normalized."
     }
   ],
   "publicationRule": "No record may be counted toward the production 30-model threshold until its exact individual build detail URL and corresponding real installation image are captured and checked. Do not render third-party brand or model names publicly.",
