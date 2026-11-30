@@ -15,11 +15,15 @@ sourceCard.className = 'wheel-trends-card';
 const imageLink = document.createElement('a');
 imageLink.className = 'wheel-trends-card__image';
 imageLink.href = source; imageLink.target = '_blank'; imageLink.rel = 'noopener noreferrer';
-const image = document.createElement('img');
-image.src = imageUrl; image.alt = make + ' ' + model + ' real-world aftermarket wheel installation';
-image.loading = 'eager'; image.decoding = 'async'; image.referrerPolicy = 'no-referrer';
-image.addEventListener('error', () => imageLink.classList.add('is-unavailable'));
-imageLink.append(image);
+if (imageUrl) {
+  const image = document.createElement('img');
+  image.src = imageUrl; image.alt = make + ' ' + model + ' real-world aftermarket wheel installation';
+  image.loading = 'eager'; image.decoding = 'async'; image.referrerPolicy = 'no-referrer';
+  image.addEventListener('error', () => imageLink.classList.add('is-unavailable'));
+  imageLink.append(image);
+} else {
+  imageLink.classList.add('is-unavailable');
+}
 const meta = document.createElement('div'); meta.className = 'wheel-trends-card__meta';
 const category = document.createElement('span'); category.textContent = 'REAL-WORLD BUILDS';
 const total = document.createElement('span'); total.textContent = count.toUpperCase();
