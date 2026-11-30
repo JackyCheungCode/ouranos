@@ -2976,6 +2976,58 @@
       "notes": "WheelsPerformance has a dedicated BMW X5M HRE S200 page with an installed-vehicle photograph and exact wheel model. A separate Wheels Boutique customer project documents an X5M with HRE S200 in 22x10.5 / 22x12 and Pirelli Scorpion Zero 295/30R22 / 335/25R22. Since the two sources may show different vehicles, the external specs are not merged into this image record.",
       "evidenceStatus": "individual-installation-page-and-photo-verified-specs-not-cross-assigned",
       "productionCountable": true
+    },
+    {
+      "id": "bmw-x5-m-hre-p200-megawheel-f85",
+      "vehicle": "BMW F85 X5 M",
+      "sourceBrand": "HRE",
+      "wheelModel": "P200",
+      "sourceUrl": "https://megawheel.ru/gallery/bmw-x5-m-hre-p200-brushed-dark-clear/",
+      "imageUrl": "https://megawheel.ru/upload/resize_cache/iblock/498/750_500_0/498dbccf8ea19aceaa661e172edf12bb.jpg",
+      "evidenceType": "wheel-specialist-individual-customer-gallery-with-multiple-photos",
+      "fitment": "HRE P200 monoblock forged; Brushed Dark Clear; BMW F85 X5M; exact installed dimensions and tyre sizes not published on this gallery page",
+      "notes": "Megawheel's dedicated gallery page explicitly identifies a BMW F85 X5M fitted with HRE P200 monoblock forged wheels in Brushed Dark Clear and provides a real vehicle photo gallery. The page does not publish installed wheel widths, offsets or tyre sizes; those remain unknown. This model is distinct from HRE P201, P101SC and P103SC.",
+      "evidenceStatus": "individual-build-gallery-and-photo-verified-specs-incomplete",
+      "productionCountable": true
+    },
+    {
+      "id": "bmw-x5-m-hre-s204h-wheelsperformance",
+      "vehicle": "BMW X5 M",
+      "sourceBrand": "HRE",
+      "wheelModel": "S204H",
+      "sourceUrl": "https://www.wheelsperformance.com/bmw-x5-hre-s204h.html",
+      "imageUrl": "https://s.turbifycdn.com/aah/wheelsperformancecom/bmw-x5-hre-s204h-36.gif",
+      "evidenceType": "wheel-dealer-individual-customer-installation-page-with-photo",
+      "fitment": "HRE S204H forged wheel; bronze finish; size range 20–24 inches listed; exact installed widths, offsets and tyre sizes not published on this page",
+      "notes": "WheelsPerformance's dedicated BMW X5M HRE S204H page and image identify the vehicle and exact wheel model. The image shows a red X5M with bronze S204H wheels; the page lists wheel size availability but does not publish the exact installed widths, offsets or tyre sizes.",
+      "evidenceStatus": "individual-installation-page-and-photo-verified-specs-incomplete",
+      "productionCountable": true
+    },
+    {
+      "id": "bmw-x5-m-bc-forged-hca162s-wheelsperformance",
+      "vehicle": "BMW F15 X5 M",
+      "sourceBrand": "BC Forged",
+      "wheelModel": "HCA162S",
+      "sourceUrl": "https://www.wheelsperformance.com/bmw-x5m-bc-forged-hca162s-modular-wheels.html",
+      "imageUrl": "https://s.turbifycdn.com/aah/wheelsperformancecom/bmw-x5m-bc-forged-hca162s-modular-wheels-33.gif",
+      "evidenceType": "wheel-dealer-individual-customer-installation-page-with-photo-and-fitment-specs",
+      "fitment": "Front 22x10.5; rear 22x12; Pirelli Scorpion Zero 295/30R22 front / 335/25R22 rear; Gloss Brushed Black centre and lip; black hardware; offsets not published",
+      "notes": "WheelsPerformance's dedicated BMW X5M HCA162S page explicitly publishes the wheel model, front/rear dimensions, finish/hardware and Pirelli Scorpion Zero tyre sizes, alongside a real installed F15 X5M photo. Offset values are not published and remain unknown.",
+      "evidenceStatus": "individual-installation-page-photo-and-specs-verified",
+      "productionCountable": true
+    },
+    {
+      "id": "bmw-x5-m-hre-p201-hodoor-gallery",
+      "vehicle": "BMW X5 M",
+      "sourceBrand": "HRE",
+      "wheelModel": "P201",
+      "sourceUrl": "https://hodoor.world/gpb/bmw-x5-m-hre-p201-forged-wheels",
+      "imageUrl": "https://files.hodoor.world/images/products/images-products-1-7593-314899881-8_2.jpg",
+      "evidenceType": "wheel-specialist-vehicle-gallery-page-with-real-installation-photo",
+      "fitment": "HRE P201 forged wheels; exact installed wheel dimensions, offsets, finish and tyre sizes not published on the page",
+      "notes": "Hodoor's dedicated BMW X5 M / HRE P201 gallery page identifies the exact vehicle and model and displays real BMW X5 M installation photographs. The page does not publish the installed fitment dimensions or tyre sizes, so those fields remain unknown.",
+      "evidenceStatus": "individual-vehicle-gallery-and-photo-verified-specs-incomplete",
+      "productionCountable": true
     }
   ],
   "status": "research-index-only",
@@ -3217,6 +3269,16 @@
       "distinctNamedModelsCaptured": 4,
       "evidenceType": "manufacturer-and-specialist-individual-build-pages-with-real-vehicle-photographs",
       "note": "Added four distinct models: BC Forged RZ22 (F15 X5M, 22x10.5 / 22x12, Pirelli Scorpion Zero 295/30R22 and 335/25R22); HRE P101SC (2022 X5M, 22x10.5 / 22x11.5, lowered, Brushed Gloss Clear); BC Forged KL01 (dedicated X5M installation page and photo, detailed dimensions absent); HRE S200 (dedicated X5M installation page/photo, with a separate Wheels Boutique X5M project documenting its own dimensions/tyres, not merged into the WheelsPerformance photo record)."
+    },
+    {
+      "source": "Megawheel, WheelsPerformance and Hodoor — additional BMW X5 M HRE / BC Forged installations",
+      "url": "https://megawheel.ru/gallery/bmw-x5-m-hre-p200-brushed-dark-clear/",
+      "reviewedAt": "2026-11-30",
+      "listedBuildCount": 4,
+      "individualBuildDetailsCaptured": 4,
+      "distinctNamedModelsCaptured": 4,
+      "evidenceType": "dedicated-wheel-specialist-customer-installation-pages-with-real-vehicle-photographs",
+      "note": "Added HRE P200 (F85 X5M, Megawheel customer gallery), HRE S204H (WheelsPerformance BMW X5M installation page), BC Forged HCA162S (WheelsPerformance page with 22x10.5 / 22x12 and Pirelli Scorpion Zero tyre specs), and HRE P201 (Hodoor BMW X5 M gallery page with real installation photos). Missing offsets and other specs are explicitly left unknown."
     }
   ],
   "publicationRule": "No record may be counted toward the production 30-model threshold until its exact individual build detail URL and corresponding real installation image are captured and checked. Do not render third-party brand or model names publicly.",
