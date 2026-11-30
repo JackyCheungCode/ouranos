@@ -103,9 +103,9 @@ test('PDS video hero insets into a rounded frame as the page scrolls', async ({ 
   const frame = page.locator('#pm-hero-frame');
   await expect(frame).toBeVisible();
   const initialRadius = await frame.evaluate((element) => getComputedStyle(element).getPropertyValue('--pm-hero-radius').trim());
-  expect(initialRadius).toBe('0px');
+  expect(initialRadius).toBe('0rem');
   await page.evaluate(() => window.scrollTo(0, window.innerHeight * 0.7));
-  await expect.poll(() => frame.evaluate((element) => getComputedStyle(element).getPropertyValue('--pm-hero-radius').trim())).not.toBe('0px');
+  await expect.poll(() => frame.evaluate((element) => getComputedStyle(element).getPropertyValue('--pm-hero-radius').trim())).not.toBe('0rem');
   await expect(page.locator('#pm-scroll-next')).toHaveCSS('opacity', '0');
 });
 
