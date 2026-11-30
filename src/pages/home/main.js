@@ -8,6 +8,8 @@ const reducedMotionQuery = window.matchMedia('(prefers-reduced-motion: reduce)')
 let activeIndex = 0;
 let paused = reducedMotionQuery.matches;
 let timer = null;
+let pointerInsideHero = false;
+let focusInsideHero = false;
 const interval = 7200;
 
 function resetProgress() {
@@ -47,7 +49,7 @@ function setSlide(index) {
 function startAutoplay() {
   stopAutoplay();
   resetProgress();
-  if (paused || reducedMotionQuery.matches || slides.length < 2) return;
+  if (paused || reducedMotionQuery.matches || pointerInsideHero || focusInsideHero || document.hidden || slides.length < 2) return;
   timer = window.setInterval(() => setSlide(activeIndex + 1), interval);
 }
 
@@ -77,12 +79,24 @@ dots.forEach((dot) => {
 });
 toggleButton?.addEventListener('click', () => setPaused(!paused));
 const heroCarousel = document.querySelector('#porsche-home-hero');
-heroCarousel?.addEventListener('mouseenter', stopAutoplay);
-heroCarousel?.addEventListener('mouseleave', startAutoplay);
+heroCarousel?.addEventListener('mouseenter', () => {
+  pointerInsideHero = true;
+  stopAutoplay();
+});
+heroCarousel?.addEventListener('mouseleave', () => {
+  pointerInsideHero = false;
+  startAutoplay();
+});
 // Pause while a keyboard or assistive-technology user is interacting with carousel controls.
-heroCarousel?.addEventListener('focusin', stopAutoplay);
+heroCarousel?.addEventListener('focusin', () => {
+  focusInsideHero = true;
+  stopAutoplay();
+});
 heroCarousel?.addEventListener('focusout', (event) => {
-  if (!heroCarousel.contains(event.relatedTarget)) startAutoplay();
+  if (!heroCarousel.contains(event.relatedTarget)) {
+    focusInsideHero = false;
+    startAutoplay();
+  }
 });
 document.addEventListener('visibilitychange', () => {
   if (document.hidden) stopAutoplay();
