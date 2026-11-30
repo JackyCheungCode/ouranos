@@ -18,8 +18,14 @@
           <p-text class="home-eyebrow" color="inherit" size="xs">OURANOS / WHEEL DESIGN & ENGINEERING</p-text>
           <p-heading id="home-title" tag="h1" size="2xl" color="inherit">Precision in Every Form.</p-heading>
           <p-text class="home-hero__lead" color="inherit" size="lg">Explore OURANOS wheels by construction, vehicle and design.</p-text>
-          <section class="home-super-search" aria-label="Find your wheel">
-            <p-text class="home-super-search__eyebrow" size="xs">FIND YOUR WHEEL</p-text>
+
+        </div>
+        <p-button class="home-hero__pause" variant="secondary" compact="true" hide-label="true" icon="pause" id="pause-button">Pause Video</p-button>
+        <span class="home-hero__index">DESIGN / ENGINEERING / FITMENT</span>
+      </sectio
+
+      <section class="home-super-search" id="home-super-search" aria-label="Find your wheel">
+            <p-text class="home-super-search__eyebrow" size="xs">01 / FIND YOUR WHEEL</p-text>
             <nav class="home-super-search__modes" aria-label="Search type">
               <button class="home-super-search__mode is-active" type="button" data-home-search-mode="keyword" aria-pressed="true"><p-icon name="search" size="small"></p-icon><span>Keyword</span></button>
               <button class="home-super-search__mode" type="button" data-home-search-mode="url" aria-pressed="false"><p-icon name="link" size="small"></p-icon><span>Product link</span></button>
@@ -33,26 +39,39 @@
               </label>
               <p-button id="home-search-submit" type="button" variant="primary" icon="search">Search</p-button>
             </div>
-            <div class="home-super-search__prompt" id="home-search-prompt" hidden>
-              <p-text id="home-search-prompt-text" color="contrast-medium" size="sm">Continue to Discover Wheels to upload a reference image.</p-text>
-              <p-button id="home-search-continue" type="button" variant="primary">Continue</p-button>
+            <div class="home-super-search__image-panel" id="home-image-panel" hidden>
+              <input id="home-image-file" type="file" accept="image/jpeg,image/png,image/webp" hidden>
+              <div class="home-image-drop">
+                <p-icon name="image" size="large"></p-icon>
+                <div><strong id="home-image-name">Choose a wheel reference image</strong><span>JPG, PNG or WEBP · Up to 10 MB</span></div>
+                <p-button id="home-image-choose" type="button" variant="secondary" icon="camera">Choose image</p-button>
+              </div>
+              <div class="home-image-selected" id="home-image-selected" hidden></div>
+            </div>
+            <div class="home-super-search__vehicle-panel" id="home-vehicle-panel" hidden>
+              <div class="home-vehicle-fields">
+                <label>Market<p-select id="home-vehicle-market" value="usdm"><p-select-option value="usdm">United States</p-select-option><p-select-option value="eudm">Europe</p-select-option><p-select-option value="jdm">Japan</p-select-option><p-select-option value="cdm">Canada</p-select-option><p-select-option value="chdm">China</p-select-option></p-select></label>
+                <label>Manufacturer<p-select id="home-vehicle-make" disabled><p-select-option value="">Select manufacturer</p-select-option></p-select></label>
+                <label>Model<p-select id="home-vehicle-model" disabled><p-select-option value="">Select model</p-select-option></p-select></label>
+                <label>Year<p-select id="home-vehicle-year" disabled><p-select-option value="">Select year</p-select-option></p-select></label>
+                <label>Modification<p-select id="home-vehicle-modification" disabled><p-select-option value="">Select modification</p-select-option></p-select></label>
+              </div>
+              <p-text id="home-vehicle-status" size="xs" color="contrast-medium" aria-live="polite">Loading vehicle manufacturers…</p-text>
+              <div id="home-vehicle-configurations" class="home-vehicle-configurations" hidden></div>
             </div>
             <p-text class="home-super-search__hint" size="xs" color="contrast-medium" id="home-search-hint">Search model names, design language, diameter and available specifications.</p-text>
           </section>
-        </div>
-        <p-button class="home-hero__pause" variant="secondary" compact="true" hide-label="true" icon="pause" id="pause-button">Pause Video</p-button>
-        <span class="home-hero__index">DESIGN / ENGINEERING / FITMENT</span>
-      </section>
+n>
 
       <section class="home-explore col-full grid" aria-labelledby="explore-title">
         <div class="home-section-intro">
           <p-text size="xs" color="contrast-medium">01 / EXPLORE THE COLLECTION</p-text>
-          <p-heading id="explore-title" tag="h2" size="xl">Three ways to find your direction.</p-heading>
+          <p-heading id="explore-title" tag="h2" size="xl">Explore OURANOS by construction, vehicle and design.</p-heading>
           <p-text color="contrast-medium">Start with how a wheel is made, the vehicle it is made for, or the design language that defines it.</p-text>
         </div>
         <div class="home-explore__grid">
-          <p-accordion class="home-explore-card" background="surface">
-            <div slot="summary" class="home-explore-card__summary">
+          <article class="home-explore-card">
+            <div class="home-explore-card__summary">
               <div class="home-explore-card__visual">
                 <img src="https://cdn.sanity.io/images/c8ihu5xk/production/590d943606b38e22443193de2bfc803dced2ff64-7008x4672.jpg" alt="Close-up of a forged performance wheel" loading="lazy" decoding="async">
                 <span>01 / CONSTRUCTION</span>
@@ -68,10 +87,10 @@
               <a href="/discover/?construction=One-Piece"><span><strong>One-Piece Construction</strong><small>Single-piece wheel architecture.</small></span><p-icon name="arrow-right" size="small"></p-icon></a>
               <a href="/discover/?construction=Two-Piece"><span><strong>Multi-Piece Construction</strong><small>Explore available multi-piece references.</small></span><p-icon name="arrow-right" size="small"></p-icon></a>
             </div>
-          </p-accordion>
+          </article>
 
-          <p-accordion class="home-explore-card" background="surface">
-            <div slot="summary" class="home-explore-card__summary">
+          <article class="home-explore-card">
+            <div class="home-explore-card__summary">
               <div class="home-explore-card__visual">
                 <img src="https://s1.cdn.autoevolution.com/images/news/gallery/all-you-need-to-stand-out-in-a-crowd-with-the-mercedes-s-63-e-performance-are-new-shoes_6.jpg" alt="Luxury performance vehicle fitted with alloy wheels" loading="lazy" decoding="async">
                 <span>02 / VEHICLE & APPLICATION</span>
@@ -87,10 +106,10 @@
               <a href="/fitment-guide/"><span><strong>Performance &amp; Brake Clearance</strong><small>Understand fitment beyond basic dimensions.</small></span><p-icon name="arrow-right" size="small"></p-icon></a>
               <a href="/customize/"><span><strong>Bespoke Vehicle Specification</strong><small>Configure a forged design around your vehicle.</small></span><p-icon name="arrow-right" size="small"></p-icon></a>
             </div>
-          </p-accordion>
+          </article>
 
-          <p-accordion class="home-explore-card" background="surface">
-            <div slot="summary" class="home-explore-card__summary">
+          <article class="home-explore-card">
+            <div class="home-explore-card__summary">
               <div class="home-explore-card__visual">
                 <img src="https://work-wheels.co.jp/img_save/main/5f39ca7051870.jpg" alt="Intricate multi-spoke alloy wheel design" loading="lazy" decoding="async">
                 <span>03 / DESIGN LANGUAGE</span>
@@ -108,7 +127,7 @@
               <a href="/discover/?design=Seven-Spoke"><span><strong>Seven-Spoke</strong><small>Balanced proportions with a distinctive cadence.</small></span><p-icon name="arrow-right" size="small"></p-icon></a>
               <a href="/discover/?design=Split-Spoke"><span><strong>Split-Spoke</strong><small>Layered forms and a technical appearance.</small></span><p-icon name="arrow-right" size="small"></p-icon></a>
             </div>
-          </p-accordion>
+          </article>
         </div>
       </section>
 
