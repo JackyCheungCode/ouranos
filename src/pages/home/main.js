@@ -431,6 +431,7 @@ if ('IntersectionObserver' in window) {
 const homeKpis = document.getElementById('home-kpis');
 if (homeKpis && !reducedMotion && 'IntersectionObserver' in window) {
   const countUps = [...homeKpis.querySelectorAll('[data-countup]')];
+  countUps.forEach((element) => { element.textContent = '0'; });
   const countObserver = new IntersectionObserver((entries, observer) => {
     if (!entries.some((entry) => entry.isIntersecting)) return;
     observer.disconnect();
@@ -443,7 +444,6 @@ if (homeKpis && !reducedMotion && 'IntersectionObserver' in window) {
         element.textContent = String(Math.round(target * (1 - Math.pow(1 - progress, 3))));
         if (progress < 1) requestAnimationFrame(tick);
       };
-      element.textContent = '0';
       requestAnimationFrame(tick);
     });
   }, { threshold: 0.4 });
