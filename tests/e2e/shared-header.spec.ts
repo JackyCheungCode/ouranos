@@ -101,6 +101,13 @@ test('sidebar exposes About Ouranos and Support links as first-level destination
   );
   await expect(drilldown.locator('p-drilldown-item[label="Support"]')).toHaveCount(0);
   await expect(drilldown.locator('p-drilldown-item[label="OURANOS"]')).toHaveCount(0);
+
+  const myVehicles = drilldown.locator(':scope > p-drilldown-link a[href="/my-garage/"]');
+  await expect(myVehicles).toContainText('My Vehicles');
+  await expect(myVehicles.locator('p-icon[name="car"]')).toHaveCount(1);
+  const account = drilldown.locator(':scope > p-drilldown-link a[href="/account/"]');
+  await expect(account).toContainText('Sign in / My Account');
+  await expect(account.locator('p-icon[name="user"]')).toHaveCount(1);
 });
 
 test('shared header controls remain clickable on every public page', async ({ page }) => {
