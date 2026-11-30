@@ -1827,6 +1827,45 @@
       "notes": "Owner-submitted 2024 Chevrolet Corvette Z06 build with MRR FS06 Matte Bronze. Front 20x9 +45, rear 21x12 +50; Michelin Pilot Sport S 5, front 245/30 and rear 325/25; stock suspension; no rubbing and no modifications reported. Source page explicitly states owner-submitted information and cautions that fitment should be cross-checked against multiple vehicles.",
       "evidenceStatus": "individual-build-detail-and-image-verified",
       "productionCountable": true
+    },
+    {
+      "id": "bmw-m3-ferrada-f8-fr9-build-3283314",
+      "vehicle": "2024 BMW M3 Base",
+      "sourceBrand": "Ferrada",
+      "wheelModel": "F8-FR9",
+      "sourceUrl": "https://www.customwheeloffset.com/wheel-offset-gallery/3283314/2024-bmw-m3-ferrada-f8-fr9-stock-stock-lexani-lx-twenty",
+      "imageUrl": "https://images.customwheeloffset.com/thumb/3283314-1-2024-m3-bmw-base-stock-stock-ferrada-f8-fr9-storm-gray.jpg",
+      "evidenceType": "individual-owner-build-detail-with-photo-and-full-fitment-specification",
+      "fitment": "Front 20x10 +10; rear 20x11 +15; Lexani LX-Twenty 285/35R20 front and 305/30R20 rear; stock suspension",
+      "notes": "2024 BMW M3 Base owner build. Source reports flush stance, no rubbing and no modifications. One distinct model.",
+      "evidenceStatus": "individual-build-detail-and-image-verified",
+      "productionCountable": true
+    },
+    {
+      "id": "bmw-m3-rohana-rfx11-build-2957789",
+      "vehicle": "2024 BMW M3 Competition",
+      "sourceBrand": "Rohana",
+      "wheelModel": "RFX11",
+      "sourceUrl": "https://www.customwheeloffset.com/wheel-offset-gallery/2957789/2024-bmw-m3-rohana-rfx11-stock-suspension-pirelli-pzero",
+      "imageUrl": "https://images.customwheeloffset.com/web-compressed/2957789-1-2024-m3-bmw-competition-stock-stock-rohana-rfx11-silver.jpg",
+      "evidenceType": "individual-owner-build-detail-with-photo-and-full-fitment-specification",
+      "fitment": "Front 20x10 +15; rear 20x11 +22; Pirelli P ZERO 275/30R20 front and 305/30R20 rear; stock suspension",
+      "notes": "2024 BMW M3 Competition owner build. Owner text identifies Rohana RFX11 Flow Forged; flush stance, no rubbing and no modifications. One distinct model.",
+      "evidenceStatus": "individual-build-detail-and-image-verified",
+      "productionCountable": true
+    },
+    {
+      "id": "bmw-m3-ferrada-f8-fr11-build-3256800",
+      "vehicle": "2024 BMW M3 Competition",
+      "sourceBrand": "Ferrada",
+      "wheelModel": "F8-FR11",
+      "sourceUrl": "https://www.customwheeloffset.com/wheel-offset-gallery/3256800/2024-bmw-m3-ferrada-f8-fr11-stock-suspension-falken-azenis-fk460-a-s",
+      "imageUrl": "https://images.customwheeloffset.com/web-compressed/3256800-1-2024-m3-bmw-competition-stock-stock-ferrada-f8-fr11-bronze.jpg",
+      "evidenceType": "individual-owner-build-detail-with-photo-and-full-fitment-specification",
+      "fitment": "Front 20x10 +8; rear 20x11 +15; Falken Azenis FK460 A/S 255/35R20 front and 305/30R20 rear; stock suspension",
+      "notes": "2024 BMW M3 Competition owner build. Source reports flush stance, no rubbing and no modifications. One distinct model.",
+      "evidenceStatus": "individual-build-detail-and-image-verified",
+      "productionCountable": true
     }
   ],
   "status": "research-index-only",
@@ -1884,5 +1923,5 @@
     }
   ],
   "publicationRule": "No record may be counted toward the production 30-model threshold until its exact individual build detail URL and corresponding real installation image are captured and checked. Do not render third-party brand or model names publicly.",
-  "researchNote": "Latest audit: 2024 Ford Mustang gallery 2,160 builds / 24 distinct models across the 25 visible listing rows; 2024 Tesla Model 3 gallery 149 builds / 8 distinct models in indexed visible examples. Chevrolet Corvette now has one production-countable model (MRR FS06) with an individual owner-build detail URL, photo and full fitment specification. All other pre-existing candidate records remain non-countable pending individual build evidence."
+  "researchNote": "Latest audit: 4 production-countable distinct models now have individual owner-build detail URLs, photos and fitment specifications: Chevrolet Corvette Z06 / MRR FS06; BMW M3 / Ferrada F8-FR9, Rohana RFX11 and Ferrada F8-FR11. Vehicle gallery-level counts remain below 30 distinct models where audited (Mustang 24 distinct models across 25 visible rows; Tesla Model 3 8 distinct models in indexed examples). All other candidate records remain non-countable pending individual build evidence."
 }
