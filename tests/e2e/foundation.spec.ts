@@ -7,7 +7,7 @@ test('Home page is served at the root with shared Ouranos layout', async ({ page
   await page.goto('/', { waitUntil: 'domcontentloaded' });
   await expect(page).toHaveTitle('Ouranos | Precision in Every Form');
   await expect(page.locator('p-heading#home-title')).toContainText('Precision in Every Form.');
-  await expect(page.locator('.home-hero__lead')).toContainText('Forged and cast wheels');
+  await expect(page.locator('.home-hero__lead')).toContainText('Explore OURANOS wheels by construction, vehicle and design.');
   await expect(page.locator('header a[aria-label="Ouranos Home"] svg title').first()).toHaveText(
     'Ouranos',
   );
@@ -38,27 +38,21 @@ test('Home page is served at the root with shared Ouranos layout', async ({ page
   expect(pageErrors).toEqual([]);
 });
 
-test('Home presents Discover, Forged and Cast as the primary product journeys', async ({
-  page,
-}) => {
+test('Home presents the hero search and three expandable discovery categories', async ({ page }) => {
   await page.goto('/', { waitUntil: 'domcontentloaded' });
 
-  await expect(page.locator('.home-hero p-button[href="/discover/"]')).toContainText(
-    'Discover Wheels',
-  );
-  await expect(
-    page.locator('.home-hero p-button[href="/forged-wheels/collection/"]'),
-  ).toContainText('Explore Forged Wheels');
-  await expect(page.locator('.home-category--forged p-button')).toHaveAttribute(
-    'href',
-    '/forged-wheels/collection/',
-  );
-  await expect(page.locator('.home-category--cast p-button')).toHaveAttribute(
-    'href',
-    '/cast-wheel-collection/',
-  );
-  await expect(page.locator('.home-discovery__note')).toContainText('IMAGE SEARCH');
-  await expect(page.locator('main.ouranos-home > section')).toHaveCount(8);
+  await expect(page.locator('.home-super-search')).toBeVisible();
+  await expect(page.locator('.home-super-search__mode')).toHaveCount(4);
+  await expect(page.locator('.home-explore-card')).toHaveCount(3);
+  await expect(page.locator('.home-explore-card')).toContainText([
+    'By Construction',
+    'By Vehicle & Scenario',
+    'By Design Style',
+  ]);
+  await expect(page.locator('main a[href="/discover/?type=forged"]')).toBeAttached();
+  await expect(page.locator('main a[href="/discover/?type=cast"]')).toBeAttached();
+  await expect(page.locator('main a[href="/discover/?mode=vehicle"]')).toBeAttached();
+  await expect(page.locator('main.ouranos-home > section')).toHaveCount(7);
 });
 
 test('Home header retains the white OURANOS script brand over the light page theme', async ({
