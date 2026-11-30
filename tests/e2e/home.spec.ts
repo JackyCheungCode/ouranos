@@ -16,6 +16,7 @@ test('OURANOS homepage preserves the shared shell and presents the official bran
   await expect(heroCta).toContainText('Explore our wheels');
   await expect(heroCta).toHaveAttribute('href', '/discover/');
   await expect(heroCta).toHaveCSS('color', 'rgb(23, 23, 23)');
+  await expect(heroCta).toHaveCSS('-webkit-text-fill-color', 'rgb(23, 23, 23)');
   await expect(heroCta).toHaveCSS('background-color', 'rgb(255, 255, 255)');
   await expect(page.locator('.porsche-home__category-card')).toHaveCount(3);
   await expect(page.locator('.porsche-home__category-copy h3')).toContainText(['Forged & Cast Wheels', 'Design & Finishes', 'Vehicle & Fitment']);
