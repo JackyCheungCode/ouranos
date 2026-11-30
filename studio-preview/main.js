@@ -75,7 +75,9 @@ async function loadWheel(model) {
   try {
     const THREE = await import('https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js');
     const { GLTFLoader } = await import('https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/loaders/GLTFLoader.js');
-    const canvas = byId('wheel-canvas');
+    const previousCanvas = byId('wheel-canvas');
+    const canvas = previousCanvas.cloneNode(false);
+    previousCanvas.replaceWith(canvas);
     const scene = new THREE.Scene();
     const camera = new THREE.PerspectiveCamera(44, 1, .1, 100);
     const defaultZoom = 6.1; camera.position.set(0, .1, defaultZoom);
