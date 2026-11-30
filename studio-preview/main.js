@@ -216,26 +216,37 @@ async function setPdsOptions(id,items,placeholder) {
   el.value=''; el.setAttribute('value',''); el.disabled=!items.length;
 }
 async function resetVehicleChild(id,label){await setPdsOptions(id,[],label);}
+async function loadMarkets(){
+ const select=byId('market-select');if(!select)return;
+ try{
+  const rows=await vehicleApi('regions');
+  await setPdsOptions('market-select',rows,'Select market');
+  const preferred=rows.find(x=>String(optionValue(x)).toLowerCase()==='usdm')||rows.find(x=>/united states/i.test(optionName(x)));
+  const value=preferred?optionValue(preferred):'usdm';
+  select.value=String(value);select.setAttribute('value',String(value));select.disabled=false;
+  await loadMarkets();
+ }catch(error){setText('vehicle-status-text','Market list unavailable · '+error.message);select.disabled=false;}
+}
 async function loadMakes(){
   const make=byId('make-select'); make.disabled=true;
   try {
-    const makes=await vehicleApi('makes',{region:'usdm'}); await setPdsOptions('make-select',makes,'Select manufacturer'); make.disabled=false;
+    const makes=await vehicleApi('makes',{region:val('market-select')||'usdm'}); await setPdsOptions('make-select',makes,'Select manufacturer'); make.disabled=false;
   } catch(error){setText('vehicle-status-text','Vehicle API unavailable · '+error.message);}
 }
 async function onMakeChange(){
   const make=val('make-select'); await resetVehicleChild('vehicle-model','Select model'); await resetVehicleChild('vehicle-year','Select year'); await resetVehicleChild('vehicle-trim','All modifications / trims');
   vehicleLabel='Not selected'; if(!make){updateSummary();return;}
-  try{const items=await vehicleApi('models',{region:'usdm',make});await setPdsOptions('vehicle-model',items,'Select model');byId('vehicle-model').disabled=false;setText('vehicle-status-text','Manufacturer selected · Select model');}catch(e){setText('vehicle-status-text','Model lookup unavailable · '+e.message);}
+  try{const items=await vehicleApi('models',{region:val('market-select')||'usdm',make});await setPdsOptions('vehicle-model',items,'Select model');byId('vehicle-model').disabled=false;setText('vehicle-status-text','Manufacturer selected · Select model');}catch(e){setText('vehicle-status-text','Model lookup unavailable · '+e.message);}
 }
 async function onModelChange(){
   const make=val('make-select'),model=val('vehicle-model'); await resetVehicleChild('vehicle-year','Select year');await resetVehicleChild('vehicle-trim','All modifications / trims');
   if(!make||!model)return;
-  try{const items=await vehicleApi('years',{region:'usdm',make,model});await setPdsOptions('vehicle-year',items,'Select year');byId('vehicle-year').disabled=false;setText('vehicle-status-text','Model selected · Select year');}catch(e){setText('vehicle-status-text','Year lookup unavailable · '+e.message);}
+  try{const items=await vehicleApi('years',{region:val('market-select')||'usdm',make,model});await setPdsOptions('vehicle-year',items,'Select year');byId('vehicle-year').disabled=false;setText('vehicle-status-text','Model selected · Select year');}catch(e){setText('vehicle-status-text','Year lookup unavailable · '+e.message);}
 }
 async function onYearChange(){
   const make=val('make-select'),model=val('vehicle-model'),year=val('vehicle-year');await resetVehicleChild('vehicle-trim','All modifications / trims');
   if(!make||!model||!year)return;
-  try{const items=await vehicleApi('modifications',{region:'usdm',make,model,year});await setPdsOptions('vehicle-trim',items,'All modifications / trims');byId('vehicle-trim').disabled=false;setText('vehicle-status-text','Vehicle selected · Fitment not checked');vehicleLabel=[year,make,model,val('vehicle-trim')].filter(Boolean).join(' ');updateSummary();}catch(e){setText('vehicle-status-text','Trim lookup unavailable · '+e.message);}
+  try{const items=await vehicleApi('modifications',{region:val('market-select')||'usdm',make,model,year});await setPdsOptions('vehicle-trim',items,'All modifications / trims');byId('vehicle-trim').disabled=false;setText('vehicle-status-text','Vehicle selected · Fitment not checked');vehicleLabel=[year,make,model,val('vehicle-trim')].filter(Boolean).join(' ');updateSummary();}catch(e){setText('vehicle-status-text','Trim lookup unavailable · '+e.message);}
 }
 function fitmentSide(record,axle){
  const s=record?.[axle]||record?.[axle+'_wheel']||record?.[axle+'Wheel']||{},r=s.rim||s.wheel||s,t=record.technical||record.specifications||{};
@@ -272,7 +283,7 @@ async function searchVehicleFitment(){
  if(!make||!model||!year)return;
  setText('vehicle-status-text','Searching OE and alternative fitment data…');
  try{
-  const data=await vehicleApi('search/by_model',{region:'usdm',make,model,year,...(trim?{modification:trim}:{})});
+  const data=await vehicleApi('search/by_model',{region:val('market-select')||'usdm',make,model,year,...(trim?{modification:trim}:{})});
   const records=Array.isArray(data)?data:Array.isArray(data.data)?data.data:Array.isArray(data.results)?data.results:[];
   renderFitments(records);
   vehicleLabel=[year,make,model,trim].filter(Boolean).join(' ');
@@ -305,6 +316,7 @@ byId('model-next')?.addEventListener('click',()=>{modelPage++;renderModels();});
 document.querySelectorAll('[data-edit-step]').forEach(button=>button.addEventListener('click',()=>showStep(Number(button.dataset.editStep))));
 document.querySelectorAll('[data-skip-vehicle]').forEach(button=>button.addEventListener('click',()=>{vehicleLabel='Not selected · Fitment not checked';setText('vehicle-status-text','Vehicle skipped · Fitment not checked');showStep(2);}));
 byId('back-button')?.addEventListener('click',()=>showStep(currentStep-1));
+byId('market-select')?.addEventListener('change',async()=>{await loadMakes();await resetVehicleChild('vehicle-model','Select model');await resetVehicleChild('vehicle-year','Select year');await resetVehicleChild('vehicle-trim','All modifications / trims');vehicleLabel='Not selected';updateSummary();});
 byId('next-button')?.addEventListener('click',()=>{
  if(currentStep===1 && val('make-select') && val('vehicle-model') && val('vehicle-year') && !selectedFitment) searchVehicleFitment();
  if(currentStep===0&&!selectedModel){setText('action-detail','Select a wheel model before continuing.');return;}
@@ -315,6 +327,20 @@ byId('next-button')?.addEventListener('click',()=>{
  }
 });
 document.querySelector('[data-viewer="reset"]')?.addEventListener('click',()=>{if(selectedModel)loadWheel(selectedModel);});
+
+const persistedIds=['front-diameter','front-width','front-offset','front-pcd','front-bore','front-load','rear-diameter','rear-width','rear-offset','rear-pcd','rear-bore','rear-load','surface-select','centre-cap','engraving','finish-notes','vehicle-mods','special-requests','customer-name','customer-email'];
+function restoreConfiguration(){
+ try{const saved=JSON.parse(localStorage.getItem('ouranos-studio-config-v1')||'null');if(!saved)return;
+  for(const id of persistedIds){const el=byId(id);if(el&&saved[id]!==undefined){el.value=saved[id];el.setAttribute('value',saved[id]);}}
+  if(saved.colour){selectedColour=saved.colour;document.querySelectorAll('.colour-swatch').forEach(el=>{const active=el.dataset.colour===selectedColour;el.setAttribute('aria-pressed',String(active));el.classList.toggle('is-selected',active);});setText('selected-colour',selectedColour);}
+ }catch(error){console.warn('Could not restore saved studio configuration',error);}
+}
+function persistConfiguration(){
+ try{const saved={colour:selectedColour};for(const id of persistedIds)saved[id]=val(id);localStorage.setItem('ouranos-studio-config-v1',JSON.stringify(saved));}catch(error){console.warn('Could not save studio configuration',error);}
+}
+
+restoreConfiguration();
+document.querySelectorAll('.studio-config p-input-text,.studio-config p-input-email,.studio-config p-input-number,.studio-config p-select,.studio-config p-textarea').forEach(el=>{el.addEventListener('input',persistConfiguration);el.addEventListener('change',persistConfiguration);});
 showStep(0);
 loadModelLibrary();
 loadMakes();
