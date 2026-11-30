@@ -68,7 +68,7 @@ jobs:
             if (await page.locator('.studio-step').count() !== 5) throw new Error('Expected five configuration steps.');
             if (await page.locator('.model-option').count() < 4) throw new Error('Wheel model selector is missing options.');
             await page.screenshot({ path: 'artifacts/studio-desktop.png', fullPage: true });
-            await page.locator('.studio-step[data-step="1"]').click();
+            await page.locator('#next-button').click();
             await page.locator('[data-skip-vehicle]').click();
             await page.getByRole('heading', { name: 'Set your dimensions.' }).waitFor();
             await page.locator('#next-button').click();
