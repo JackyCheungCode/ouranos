@@ -73,8 +73,8 @@ async function loadWheel(model) {
   byId('model-load-error').hidden = true;
   progress(0, 'Preparing model…');
   try {
-    const THREE = await import('https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js');
-    const { GLTFLoader } = await import('https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/loaders/GLTFLoader.js');
+    const THREE = await import('https://esm.sh/three@0.170.0');
+    const { GLTFLoader } = await import('https://esm.sh/three@0.170.0/examples/jsm/loaders/GLTFLoader.js');
     const previousCanvas = byId('wheel-canvas');
     const canvas = previousCanvas.cloneNode(false);
     previousCanvas.replaceWith(canvas);
