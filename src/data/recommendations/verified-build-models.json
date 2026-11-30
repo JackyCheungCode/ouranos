@@ -1843,9 +1843,11 @@
       "source": "Custom Offsets — BMW M3 owner-submitted fitment gallery",
       "url": "https://www.customwheeloffset.com/wheel-offset-gallery?make=BMW&model=M3&results=original&rubbing=All&sort=date&suspension=All&trimming=All&year=",
       "reviewedAt": "2026-11-30",
-      "listedBuildCount": 326,
+      "listedBuildCount": 325,
       "evidenceType": "owner-submitted-real-build-gallery-with-wheel-model-and-fitment-specifications",
-      "note": "The source page identifies 326 BMW M3 builds and visibly lists named wheel brands/models with sizes, offsets, tyre and suspension details. It is a high-volume candidate source for a 30-model set. The current extracted page sample is insufficient to certify 30 distinct models; paginate, normalize aliases and capture individual build URLs/images before counting."
+      "note": "The source page exposes 325 BMW M3 owner-build records across 11 pages. The first 30 visible build entries include repeated models (for example MV Forged MVF5 and Ferrada F8-FR9/F8-FR11); normalization yields 22 distinct wheel models on page one. The remaining pages are a strong source for completing the 30-model set, but must be paginated and deduplicated before any page is marked qualified. Each displayed entry includes vehicle year/trim and wheel model/specification; individual build-detail URLs/images still need capture.",
+      "visibleBuildsAuditedOnFirstPage": 30,
+      "visibleDistinctModelsAfterDeduplication": 22
     },
     {
       "source": "Custom Offsets — Tesla Model 3 owner-submitted fitment gallery",
