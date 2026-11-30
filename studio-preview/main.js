@@ -53,6 +53,7 @@ function showStep(next) {
   updateSummary();
 }
 
+// Step navigation permits revisiting completed steps; forward progression uses Continue.
 steps.forEach((step) => step.addEventListener('click', () => {
   const target = Number(step.dataset.step);
   if (target <= currentStep) showStep(target);
