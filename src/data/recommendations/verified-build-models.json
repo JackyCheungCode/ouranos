@@ -2755,6 +2755,19 @@
       "notes": "Custom Offsets Build #1386376 explicitly identifies a 2020 BMW X5 M and ANGLE A1-S450, with eight actual vehicle photos, exact staggered dimensions/offsets, Pirelli tyre sizes and stock suspension. Owner reports no rubbing, no modifications and no spacers.",
       "evidenceStatus": "individual-build-detail-and-image-verified",
       "productionCountable": true
+    },
+    {
+      "id": "bmw-x6-m-angle-a1-s405-custom-offsets-1735963",
+      "vehicle": "2021 BMW X6 M",
+      "sourceBrand": "ANGLE",
+      "wheelModel": "A1-S405",
+      "sourceUrl": "https://www.customwheeloffset.com/wheel-offset-gallery/1735963/2021-bmw-x6-angle-a1-s405-eibach-lowering-springs-pirelli-p-zero",
+      "imageUrl": "https://images.customwheeloffset.com/web-compressed/1735963-1-2021-x6-bmw-m-eibach-lowering-springs-angle-a1-s405-custom.jpg",
+      "evidenceType": "owner-submitted-individual-build-detail-with-photo",
+      "fitment": "Front 21x10.5 +16, 295/35R21; rear 21x11.5 +29, 315/35R21; Pirelli P Zero; Eibach lowering springs; no rubbing; no modifications; no spacers",
+      "notes": "Custom Offsets Build #1735963 explicitly identifies a 2021 BMW X6 M and ANGLE A1-S405. The individual page includes multiple actual vehicle photos, wheel model, front/rear wheel dimensions and offsets, Pirelli P Zero tyre sizes, Eibach lowering springs, and owner-reported no rubbing/no modifications/no spacers. Custom Offsets notes its gallery data is owner-submitted and recommends independent fitment verification.",
+      "evidenceStatus": "individual-build-detail-and-image-verified-owner-reported",
+      "productionCountable": true
     }
   ],
   "status": "research-index-only",
@@ -2936,6 +2949,16 @@
       "distinctNamedModelsCaptured": 2,
       "evidenceType": "owner-submitted-individual-build-details-with-photographs",
       "note": "Upgraded the Ferrada F8-FR10 candidate using direct Build #3510848 for a 2025 BMW X5 M Competition, with exact staggered wheel/tire data and stock suspension. Added ANGLE A1-S450 from Build #1386376 for a 2020 BMW X5 M, with eight photos, full fitment details and no-rub/no-modification owner report."
+    },
+    {
+      "source": "Custom Offsets — 2021 BMW X6 M ANGLE A1-S405 individual owner build",
+      "url": "https://www.customwheeloffset.com/wheel-offset-gallery/1735963/2021-bmw-x6-angle-a1-s405-eibach-lowering-springs-pirelli-p-zero",
+      "reviewedAt": "2026-11-30",
+      "listedBuildCount": 1,
+      "individualBuildDetailsCaptured": 1,
+      "distinctNamedModelsCaptured": 1,
+      "evidenceType": "owner-submitted-individual-build-detail-with-multiple-photographs",
+      "note": "Added ANGLE A1-S405 from Custom Offsets Build #1735963. Direct page explicitly identifies 2021 BMW X6 M and the exact wheel model; includes multiple vehicle photos, staggered wheel dimensions/offsets, Pirelli P Zero tyre sizes, Eibach lowering springs, and owner-reported no rubbing/no modifications/no spacers. Retain owner-submitted caveat: gallery fitment is not independently guaranteed by Custom Offsets."
     }
   ],
   "publicationRule": "No record may be counted toward the production 30-model threshold until its exact individual build detail URL and corresponding real installation image are captured and checked. Do not render third-party brand or model names publicly.",
