@@ -22,14 +22,12 @@ document.querySelectorAll('.ouranos-home img').forEach((image) => {
 const searchModeButtons = [...document.querySelectorAll('[data-home-search-mode]')];
 const searchInput = document.querySelector('#home-search-query');
 const searchInputRow = document.querySelector('#home-search-input-row');
-const searchPrompt = document.querySelector('#home-search-prompt');
 const imagePanel = document.querySelector('#home-image-panel');
 const vehiclePanel = document.querySelector('#home-vehicle-panel');
 const imageInput = document.querySelector('#home-image-file');
 const imageChoose = document.querySelector('#home-image-choose');
 const imageName = document.querySelector('#home-image-name');
 const imageSelected = document.querySelector('#home-image-selected');
-let selectedHomeImage = null;
 let homeVehicleState = { market: 'usdm', makes: [], models: [], years: [], modifications: [] };
 const searchHint = document.querySelector('#home-search-hint');
 const searchSubmit = document.querySelector('#home-search-submit');
@@ -68,7 +66,6 @@ function setHomeSearchMode(mode) {
 
   const usesInput = mode === 'keyword' || mode === 'url';
   searchInputRow.hidden = !usesInput;
-  if (searchPrompt) searchPrompt.hidden = true;
   if (imagePanel) imagePanel.hidden = mode !== 'image';
   if (vehiclePanel) vehiclePanel.hidden = mode !== 'vehicle';
   searchHint.textContent = searchModeCopy[mode].hint;
@@ -110,14 +107,24 @@ searchInput?.addEventListener('keydown', (event) => {
 });
 setHomeSearchMode('keyword');
 
-function setHomeSelectOptions(select, items, placeholder) {
-  const options = [new Option(placeholder, ''), ...items.map((item) => {
+async function setHomeSelectOptions(select, items, placeholder) {
+  await Promise.all(['p-select', 'p-select-option'].map((tag) => customElements.whenDefined(tag)));
+  const fragment = document.createDocumentFragment();
+  const empty = document.createElement('p-select-option');
+  empty.value = '';
+  empty.textContent = placeholder;
+  fragment.append(empty);
+  items.forEach((item) => {
     const label = typeof item === 'string' ? item : item?.name || item?.title || item?.label || item?.slug || item?.code || '';
     const value = typeof item === 'string' ? item.toLowerCase().replace(/\\s+/g, '-') : item?.slug || item?.id || item?.code || String(label).toLowerCase().replace(/\\s+/g, '-');
-    return new Option(label, String(value));
-  })];
-  select.replaceChildren(...options);
+    const option = document.createElement('p-select-option');
+    option.value = String(value);
+    option.textContent = String(label);
+    fragment.append(option);
+  });
+  select.replaceChildren(fragment);
   select.value = '';
+  select.setAttribute('value', '');
 }
 async function homeVehicleApi(path, params = {}) {
   const query = new URLSearchParams({ region: homeVehicleState.market, ...params });
@@ -134,7 +141,7 @@ async function loadHomeVehicleMakes() {
   const make = document.querySelector('#home-vehicle-make');
   try {
     homeVehicleState.makes = await homeVehicleApi('makes');
-    setHomeSelectOptions(make, homeVehicleState.makes, 'Select manufacturer');
+    await setHomeSelectOptions(make, homeVehicleState.makes, 'Select manufacturer');
     make.disabled = false;
     homeVehicleStatus('Select a manufacturer to continue.');
   } catch (error) { homeVehicleStatus(error.message); }
@@ -145,12 +152,11 @@ const homeModel = document.querySelector('#home-vehicle-model');
 const homeYear = document.querySelector('#home-vehicle-year');
 const homeModification = document.querySelector('#home-vehicle-modification');
 const homeConfigurations = document.querySelector('#home-vehicle-configurations');
-const homeVehicleLabel = (item) => typeof item === 'string' ? item : item?.name || item?.title || item?.label || item?.slug || item?.code || '';
 async function loadHomeVehicleSelect(path, params, target, placeholder) {
   target.disabled = true;
-  setHomeSelectOptions(target, [], placeholder);
+  await setHomeSelectOptions(target, [], placeholder);
   const items = await homeVehicleApi(path, params);
-  setHomeSelectOptions(target, items, placeholder);
+  await setHomeSelectOptions(target, items, placeholder);
   target.disabled = false;
 }
 homeMarket?.addEventListener('change', async () => {
@@ -219,28 +225,13 @@ imageInput?.addEventListener('change', () => {
   if (!file) return;
   if (!['image/jpeg','image/png','image/webp'].includes(file.type) || file.size > 10 * 1024 * 1024) {
     imageName.textContent = 'Choose a JPG, PNG or WEBP image up to 10 MB.';
-    selectedHomeImage = null; return;
+    return;
   }
-  selectedHomeImage = file;
   imageName.textContent = file.name;
   imageSelected.hidden = false;
   imageSelected.textContent = (file.size / 1024 / 1024).toFixed(2) + ' MB · Ready to search';
 });
 
-
-// Keep the three PDS accordions mutually exclusive.
-const exploreAccordions = [...document.querySelectorAll('.home-explore-card')];
-exploreAccordions.forEach((accordion) => {
-  accordion.addEventListener('update', (event) => {
-    const isOpening = Boolean(event.detail?.open);
-    if (isOpening) {
-      exploreAccordions.forEach((other) => {
-        if (other !== accordion) other.open = false;
-      });
-    }
-    accordion.open = isOpening;
-  });
-});
 
 const pauseButton = document.getElementById('pause-button');
 const video = document.querySelector('.home-hero__video');
