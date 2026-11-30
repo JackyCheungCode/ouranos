@@ -8,7 +8,10 @@ test('Discover Wheels is served as a standalone PDS page', async ({ page }) => {
   await expect(page.locator('#super-search-submit')).toBeVisible();
   await expect(page.locator('#finder-keyword')).toBeVisible();
   await expect(page.locator('[data-search-mode]')).toHaveCount(4);
-  await expect(page.locator('[data-search-mode="keyword"]')).toHaveAttribute('aria-pressed', 'true');
+  await expect(page.locator('[data-search-mode="keyword"]')).toHaveAttribute(
+    'aria-pressed',
+    'true',
+  );
   await expect(page.locator('#search-panel-keyword')).toBeVisible();
   await expect(page.locator('#search-panel-url')).toBeHidden();
   await page.locator('[data-search-mode="image"]').click();
@@ -130,8 +133,9 @@ test('URL discovery shows extracted product details and waits for explicit confi
   await expect(page.locator('#discover-api-results')).toContainText('specification similar');
 });
 
-
-test('Discover vehicle mode retrieves Wheel-Size configurations and searches OURANOS variants', async ({ page }) => {
+test('Discover vehicle mode retrieves Wheel-Size configurations and searches OURANOS variants', async ({
+  page,
+}) => {
   await page.route('**/api/wheel-size/**', async (route) => {
     const path = new URL(route.request().url()).pathname;
     const responses: Record<string, unknown> = {
@@ -140,14 +144,18 @@ test('Discover vehicle mode retrieves Wheel-Size configurations and searches OUR
       '/api/wheel-size/years': { data: [{ name: '2025', slug: '2025' }] },
       '/api/wheel-size/modifications': { data: [{ name: 'Carrera GTS', slug: 'carrera-gts' }] },
       '/api/wheel-size/search/by_model': {
-        data: [{
-          type: 'oe',
-          technical: { bolt_pattern: '5x130', centre_bore: 71.6 },
-          wheels: [{
-            front: { rim: { diameter: 20, width: 8.5, offset: 50 } },
-            rear: { rim: { diameter: 21, width: 11.5, offset: 45 } },
-          }],
-        }],
+        data: [
+          {
+            type: 'oe',
+            technical: { bolt_pattern: '5x130', centre_bore: 71.6 },
+            wheels: [
+              {
+                front: { rim: { diameter: 20, width: 8.5, offset: 50 } },
+                rear: { rim: { diameter: 21, width: 11.5, offset: 45 } },
+              },
+            ],
+          },
+        ],
       },
     };
     await route.fulfill({
@@ -157,27 +165,48 @@ test('Discover vehicle mode retrieves Wheel-Size configurations and searches OUR
     });
   });
   let productsRequestIntercepted = false;
-  await page.route((url) => new URL(url).pathname === '/api/products', async (route) => {
-    productsRequestIntercepted = true;
-    await route.fulfill({
-      status: 200,
-      contentType: 'application/json',
-      body: JSON.stringify({
-        products: [{
-          id: 'ouranos-911-forged',
-          product_type: 'forged',
-          product_name: 'OURANOS 911 Forged',
-          model: 'O-911',
-          image_url: '/images/wheel-placeholder.svg',
-          specs: [
-            { diameter_in: 20, width_in: 8.5, pcd_holes: 5, pcd_mm: 130, offset_mm: 50, center_bore_mm: 71.6, axle_position: 'front' },
-            { diameter_in: 21, width_in: 11.5, pcd_holes: 5, pcd_mm: 130, offset_mm: 45, center_bore_mm: 71.6, axle_position: 'rear' },
+  await page.route(
+    (url) => new URL(url).pathname === '/api/products',
+    async (route) => {
+      productsRequestIntercepted = true;
+      await route.fulfill({
+        status: 200,
+        contentType: 'application/json',
+        body: JSON.stringify({
+          products: [
+            {
+              id: 'ouranos-911-forged',
+              product_type: 'forged',
+              product_name: 'OURANOS 911 Forged',
+              model: 'O-911',
+              image_url: '/images/wheel-placeholder.svg',
+              specs: [
+                {
+                  diameter_in: 20,
+                  width_in: 8.5,
+                  pcd_holes: 5,
+                  pcd_mm: 130,
+                  offset_mm: 50,
+                  center_bore_mm: 71.6,
+                  axle_position: 'front',
+                },
+                {
+                  diameter_in: 21,
+                  width_in: 11.5,
+                  pcd_holes: 5,
+                  pcd_mm: 130,
+                  offset_mm: 45,
+                  center_bore_mm: 71.6,
+                  axle_position: 'rear',
+                },
+              ],
+            },
           ],
-        }],
-        pagination: { page: 1, limit: 100, total: 1, pages: 1 },
-      }),
-    });
-  });
+          pagination: { page: 1, limit: 100, total: 1, pages: 1 },
+        }),
+      });
+    },
+  );
   await page.goto('/discover/', { waitUntil: 'domcontentloaded' });
   await page.locator('[data-search-mode="vehicle"]').click();
   await expect(page.locator('#vehicle-make')).toBeEnabled();
@@ -185,11 +214,13 @@ test('Discover vehicle mode retrieves Wheel-Size configurations and searches OUR
     await page.locator(selector).evaluate((element, nextValue) => {
       const select = element as HTMLElement & { value: string; name: string };
       select.value = nextValue;
-      select.dispatchEvent(new CustomEvent('change', {
-        bubbles: true,
-        composed: true,
-        detail: { name: select.name, value: nextValue },
-      }));
+      select.dispatchEvent(
+        new CustomEvent('change', {
+          bubbles: true,
+          composed: true,
+          detail: { name: select.name, value: nextValue },
+        }),
+      );
     }, value);
   };
   await choose('#vehicle-make', 'porsche');
@@ -314,5 +345,9 @@ test('super search submits keywords through the unified search control and expos
     el.dispatchEvent(new Event('input', { bubbles: true }));
   });
   await page.locator('#super-search-submit').click();
-  await expect(page.getByRole('navigation', { name: 'Wheel search results pagination' }).locator('.product-pagination__pages p-button')).toHaveCount(4);
+  await expect(
+    page
+      .getByRole('navigation', { name: 'Wheel search results pagination' })
+      .locator('.product-pagination__pages p-button'),
+  ).toHaveCount(4);
 });
