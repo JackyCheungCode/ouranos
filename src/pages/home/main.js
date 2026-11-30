@@ -76,8 +76,14 @@ dots.forEach((dot) => {
   });
 });
 toggleButton?.addEventListener('click', () => setPaused(!paused));
-document.querySelector('#porsche-home-hero')?.addEventListener('mouseenter', stopAutoplay);
-document.querySelector('#porsche-home-hero')?.addEventListener('mouseleave', startAutoplay);
+const heroCarousel = document.querySelector('#porsche-home-hero');
+heroCarousel?.addEventListener('mouseenter', stopAutoplay);
+heroCarousel?.addEventListener('mouseleave', startAutoplay);
+// Pause while a keyboard or assistive-technology user is interacting with carousel controls.
+heroCarousel?.addEventListener('focusin', stopAutoplay);
+heroCarousel?.addEventListener('focusout', (event) => {
+  if (!heroCarousel.contains(event.relatedTarget)) startAutoplay();
+});
 document.addEventListener('visibilitychange', () => {
   if (document.hidden) stopAutoplay();
   else startAutoplay();
