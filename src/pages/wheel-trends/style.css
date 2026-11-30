@@ -9,7 +9,7 @@
 .wheel-trends { display:grid; gap:clamp(64px,8vw,112px); padding-bottom:clamp(64px,8vw,112px); }
 .wheel-trends-width { width:min(100% - 48px, 1360px); margin-inline:auto; }
 .wheel-trends-hero { min-height:clamp(560px,76vh,780px); position:relative; isolation:isolate; display:grid; align-items:center; overflow:hidden; background:#252729; }
-.wheel-trends-hero__visual { position:absolute; z-index:-1; inset:0; background:linear-gradient(90deg,rgba(0,0,0,.76) 0%,rgba(0,0,0,.48) 46%,rgba(0,0,0,.06) 100%),url('https://cdn.sanity.io/images/c8ihu5xk/production/927e29d25bd837f0129bbd13a1bf6e6d85406773-2133x1600.jpg?fit=min&fm=webp&q=80&w=2880') center 52%/cover no-repeat; }
+.wheel-trends-hero__visual { display:none; }
 .wheel-trends-hero__copy { width:min(100% - 48px,1360px); margin-inline:auto; padding:130px 0 100px; display:grid; justify-items:start; gap:20px; color:#fff; }
 .wheel-trends-hero__copy p-heading { max-width:760px; letter-spacing:-.045em; }
 .wheel-trends-hero__copy p-text[size='lg'] { max-width:590px; }
@@ -19,10 +19,10 @@
 .wheel-trends-intro > div { display:grid; gap:14px; }
 .wheel-trends-intro > p-text { max-width:600px; line-height:1.7; }
 .wheel-trends-filters { display:flex; flex-wrap:wrap; gap:8px 24px; border-bottom:1px solid #d9d9d6; margin-bottom:28px; }
-.wheel-trends-filters button { position:relative; border:0; background:transparent; color:#666; padding:14px 0; font:inherit; font-size:13px; cursor:pointer; }
-.wheel-trends-filters button.is-active { color:#171717; font-weight:600; }
-.wheel-trends-filters button.is-active::after { content:''; position:absolute; left:0; right:0; bottom:-1px; height:2px; background:#171717; }
-.wheel-trends-filters span { margin-left:5px; color:#888; font-size:10px; }
+.wheel-trends-filters p-button-pure { position:relative; padding:14px 0; color:#666; font-size:13px; }
+.wheel-trends-filters p-button-pure.is-active { color:#171717; font-weight:600; }
+.wheel-trends-filters p-button-pure.is-active::after { content:''; position:absolute; left:0; right:0; bottom:-1px; height:2px; background:#171717; }
+
 .wheel-trends-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:34px 22px; }
 .wheel-trends-card { min-width:0; display:grid; gap:13px; }
 .wheel-trends-card__image { display:block; aspect-ratio:1.28/1; overflow:hidden; background:#f0f0ee; }
