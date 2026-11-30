@@ -41,3 +41,10 @@
 @media(max-width:900px) { .wheel-trends-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } .wheel-trends-next__inner { align-items:start; flex-direction:column; } }
 @media(max-width:600px) { .wheel-trends-width,.wheel-trends-hero__copy { width:calc(100% - 36px); } .wheel-trends-hero { min-height:620px; } .wheel-trends-hero__visual { background-position:58% center; } .wheel-trends-intro { grid-template-columns:1fr; gap:16px; } .wheel-trends-grid { grid-template-columns:1fr; gap:28px; } .wheel-trends-filters { gap:4px 18px; } .wheel-trends-card__image { aspect-ratio:1.35/1; } .wheel-trends-next__actions { flex-direction:column; align-items:stretch; width:100%; } }
 @media(prefers-reduced-motion:reduce) { .wheel-trends-card__image img { transition:none; } }
+
+.wheel-trends-hero { background-position:center; background-size:cover; background-repeat:no-repeat; }
+.wheel-trends-models { display:grid; grid-template-columns:minmax(220px,.75fr) 2fr; gap:40px; align-items:start; }
+.wheel-trends-models__heading { display:grid; gap:12px; }
+.wheel-trends-models__list { list-style:none; padding:0; margin:0; display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px 24px; }
+.wheel-trends-models__list li { padding:0 0 10px; border-bottom:1px solid #dededb; color:#333; font-size:13px; line-height:1.45; }
+@media(max-width:760px) { .wheel-trends-models { grid-template-columns:1fr; gap:18px; } .wheel-trends-models__list { grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px 16px; } }

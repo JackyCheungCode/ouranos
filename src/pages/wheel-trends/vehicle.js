@@ -8,6 +8,8 @@ const count = body.dataset.galleryCount || '30 curated references';
 const imageUrl = body.dataset.heroImage || '';
 const grid = document.querySelector('#wheel-trends-grid');
 const hero = document.querySelector('.wheel-trends-hero');
+if (hero && imageUrl) hero.style.backgroundImage = 'linear-gradient(90deg,rgba(0,0,0,.62),rgba(0,0,0,.08)),url(\"' + imageUrl + '\")';
+const hero = document.querySelector('.wheel-trends-hero');
 if (hero && imageUrl) hero.style.backgroundImage = 'linear-gradient(90deg,rgba(0,0,0,.68),rgba(0,0,0,.12)),url("' + imageUrl + '")';
 
 const sourceCard = document.createElement('article');
