@@ -37,6 +37,8 @@ function showStep(next) {
   setText('process-title', titles[currentStep]);
   setText('step-count', String(currentStep + 1).padStart(2, '0') + ' / 05');
   byId('back-button').disabled = currentStep === 0;
+  if (currentStep === 0) byId('back-button').setAttribute('disabled', '');
+  else byId('back-button').removeAttribute('disabled');
   byId('next-button').textContent = currentStep === 4 ? 'Prepare specification' : 'Continue';
   updateSummary();
 }
@@ -276,7 +278,7 @@ function renderFitments(records){
   const fmt=s=>[s.width?s.width+'J':'',s.diameter?'×'+s.diameter:'',s.offset?'ET'+s.offset:''].filter(Boolean).join(' ')||'—';
   [p.type,fmt(p.front),fmt(p.rear)].forEach((v,j)=>{const td=document.createElement('td');td.textContent=v;if(j===0)td.className='fitment-type';tr.append(td);});
   const td=document.createElement('td'),btn=document.createElement('p-button');btn.setAttribute('variant','secondary');btn.type='button';btn.textContent='Select';
-  btn.addEventListener('click',()=>{selectedFitment={...p};for(const axle of ['front','rear'])for(const key of ['diameter','width','offset','pcd','bore','load']){const el=byId(axle+'-'+key);if(el){el.value=p[axle][key]??'';el.setAttribute('value',p[axle][key]??'');}}setText('front-source','REFERENCE · '+p.type);setText('rear-source','REFERENCE · '+p.type);setText('fitment-selection-text',p.type+' selected · Front '+fmt(p.front)+' · Rear '+fmt(p.rear));byId('fitment-selection').hidden=false;updateSummary();});
+  btn.addEventListener('click',()=>{selectedFitment={...p};for(const axle of ['front','rear'])for(const key of ['diameter','width','offset','pcd','bore','load']){const el=byId(axle+'-'+key);if(el){el.value=p[axle][key]??'';el.setAttribute('value',p[axle][key]??'');}}setText('front-source','REFERENCE · '+p.type);setText('rear-source','REFERENCE · '+p.type);setText('fitment-selection-text',p.type+' selected · Front '+fmt(p.front)+' · Rear '+fmt(p.rear));byId('fitment-selection').hidden=false;setText('vehicle-status-text','Wheel Size API specification selected · Ready to continue');updateSummary();});
   td.append(btn);tr.append(td);rows.append(tr);
  });
 }
@@ -290,14 +292,23 @@ async function searchVehicleFitment(){
   const records=Array.isArray(data)?data:Array.isArray(data.data)?data.data:Array.isArray(data.results)?data.results:[];
   renderFitments(records);
   vehicleLabel=[year,make,model,trim].filter(Boolean).join(' ');
-  setText('vehicle-status-text',records.length?'Fitment data loaded · Select a specification':'No fitment records · Enter dimensions manually');
+  setText('vehicle-status-text',records.length?'Fitment data loaded · Select a specification':'No fitment records · You may enter dimensions manually');
   updateSummary();
  }catch(e){setText('vehicle-status-text','Fitment lookup unavailable · '+e.message);setText('fitment-empty','Could not retrieve vehicle specifications. You can continue with manual dimensions.');byId('fitment-empty').hidden=false;}
 }
 byId('make-select')?.addEventListener('change',onMakeChange);
 byId('vehicle-model')?.addEventListener('change',onModelChange);
-byId('vehicle-year')?.addEventListener('change',async()=>{await onYearChange();await searchVehicleFitment();});
-byId('vehicle-trim')?.addEventListener('change',async()=>{await searchVehicleFitment();vehicleLabel=[val('vehicle-year'),val('make-select'),val('vehicle-model'),val('vehicle-trim')].filter(Boolean).join(' ');setText('vehicle-status-text','Vehicle selected · Fitment not checked');updateSummary();});
+byId('vehicle-year')?.addEventListener('change',async()=>{
+ selectedFitment=null;byId('fitment-selection').hidden=true;
+ await onYearChange();
+ await searchVehicleFitment();
+});
+byId('vehicle-trim')?.addEventListener('change',async()=>{
+ selectedFitment=null;byId('fitment-selection').hidden=true;
+ vehicleLabel=[val('vehicle-year'),val('make-select'),val('vehicle-model'),val('vehicle-trim')].filter(Boolean).join(' ');
+ await searchVehicleFitment();
+ updateSummary();
+});
 document.querySelectorAll('#front-diameter,#front-width,#front-offset,#front-pcd,#front-bore,#front-load,#rear-diameter,#rear-width,#rear-offset,#rear-pcd,#rear-bore,#rear-load').forEach(el=>el.addEventListener('change',updateSummary));
 byId('same-spec')?.addEventListener('change',event=>{
  const rear=byId('rear-axle-block');rear?.classList.toggle('is-disabled',event.target.checked);
@@ -318,10 +329,21 @@ byId('model-prev')?.addEventListener('click',()=>{modelPage=Math.max(0,modelPage
 byId('model-next')?.addEventListener('click',()=>{modelPage++;renderModels();});
 document.querySelectorAll('[data-edit-step]').forEach(button=>button.addEventListener('click',()=>showStep(Number(button.dataset.editStep))));
 document.querySelectorAll('[data-skip-vehicle]').forEach(button=>button.addEventListener('click',()=>{vehicleLabel='Not selected · Fitment not checked';setText('vehicle-status-text','Vehicle skipped · Fitment not checked');showStep(2);}));
-byId('back-button')?.addEventListener('click',()=>showStep(currentStep-1));
+// Capture composed clicks from the PDS custom element, including its shadow-root button.
+document.addEventListener('click', event => {
+ const back = byId('back-button');
+ if (back && currentStep > 0 && event.composedPath().includes(back)) {
+  event.preventDefault();
+  showStep(currentStep - 1);
+ }
+}, true);
 byId('market-select')?.addEventListener('change',async()=>{await loadMakes();await resetVehicleChild('vehicle-model','Select model');await resetVehicleChild('vehicle-year','Select year');await resetVehicleChild('vehicle-trim','All modifications / trims');vehicleLabel='Not selected';updateSummary();});
 byId('next-button')?.addEventListener('click',()=>{
- if(currentStep===1 && val('make-select') && val('vehicle-model') && val('vehicle-year') && !selectedFitment) searchVehicleFitment();
+ if(currentStep===1 && val('make-select') && val('vehicle-model') && val('vehicle-year') && !selectedFitment && !byId('fitment-table-wrap').hidden) {
+  setText('vehicle-status-text','Select an available OE or alternative wheel specification before continuing.');
+  byId('fitment-table-wrap').scrollIntoView({behavior:'smooth',block:'center'});
+  return;
+ }
  if(currentStep===0&&!selectedModel){setText('action-detail','Select a wheel model before continuing.');return;}
  if(currentStep<4)showStep(currentStep+1);else {
  const customerName=val('customer-name').trim(),customerEmail=val('customer-email').trim();
