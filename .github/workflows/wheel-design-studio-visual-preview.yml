@@ -85,6 +85,7 @@ jobs:
             await page.screenshot({ path: 'artifacts/studio-desktop.png', fullPage: true });
             await page.locator('#next-button').click();
             await page.getByRole('heading', { name: 'Find your vehicle.' }).waitFor();
+            if (!(await page.locator('.config-panel.is-active').getAttribute('data-panel') === '1')) throw new Error('Vehicle step panel did not become active.');
             for (const id of ['#market-select','#make-select','#vehicle-model','#vehicle-year','#vehicle-trim']) {
               const field = page.locator(id);
               await field.waitFor({ state: 'visible' });
