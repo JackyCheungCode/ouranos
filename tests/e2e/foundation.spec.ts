@@ -7,7 +7,9 @@ test('Home page is served at the root with shared Ouranos layout', async ({ page
   await page.goto('/', { waitUntil: 'domcontentloaded' });
   await expect(page).toHaveTitle('Ouranos | Precision in Every Form');
   await expect(page.locator('p-heading#home-title')).toContainText('Precision in Every Form.');
-  await expect(page.locator('.home-hero__lead')).toContainText('Explore OURANOS wheels by construction, vehicle and design.');
+  await expect(page.locator('.home-hero__lead')).toContainText(
+    'Explore OURANOS wheels by construction, vehicle and design.',
+  );
   await expect(page.locator('header a[aria-label="Ouranos Home"] svg title').first()).toHaveText(
     'Ouranos',
   );
@@ -38,7 +40,9 @@ test('Home page is served at the root with shared Ouranos layout', async ({ page
   expect(pageErrors).toEqual([]);
 });
 
-test('Home presents the hero search and three expandable discovery categories', async ({ page }) => {
+test('Home presents the hero search and three expandable discovery categories', async ({
+  page,
+}) => {
   await page.goto('/', { waitUntil: 'domcontentloaded' });
 
   await expect(page.locator('.home-super-search')).toBeVisible();

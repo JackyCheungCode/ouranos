@@ -1,6 +1,9 @@
 import { expect, test } from '@playwright/test';
 
-test('homepage presents the OURANOS brand, hero search and three discovery journeys', async ({ page, request }) => {
+test('homepage presents the OURANOS brand, hero search and three discovery journeys', async ({
+  page,
+  request,
+}) => {
   const pageErrors: string[] = [];
   page.on('pageerror', (error) => pageErrors.push(error.message));
 
@@ -15,7 +18,10 @@ test('homepage presents the OURANOS brand, hero search and three discovery journ
   expect(homeHtml).toContain('<source src="/videos/mood-porsche-gts.mp4"');
   await expect(page.locator('.ouranos-header__video')).toHaveCount(0);
   await expect(page.locator('.ouranos-banner-video')).toHaveCount(1);
-  await expect(page.locator('.ouranos-banner-video source')).toHaveAttribute('src', '/videos/mood-porsche-gts.mp4');
+  await expect(page.locator('.ouranos-banner-video source')).toHaveAttribute(
+    'src',
+    '/videos/mood-porsche-gts.mp4',
+  );
 
   const sharedHeroLayer = await page.evaluate(() => ({
     headerTop: document.querySelector('.ouranos-header')!.getBoundingClientRect().top,
@@ -43,7 +49,9 @@ test('homepage presents the OURANOS brand, hero search and three discovery journ
     '/customize/',
     '/contact/',
   ]) {
-    await expect(page.locator(`main a[href="${href}"], main p-button[href="${href}"]`).first()).toBeAttached();
+    await expect(
+      page.locator(`main a[href="${href}"], main p-button[href="${href}"]`).first(),
+    ).toBeAttached();
   }
 
   await expect(page.locator('main a[href="/fitment"]')).toHaveCount(0);
@@ -54,7 +62,9 @@ test('homepage presents the OURANOS brand, hero search and three discovery journ
   expect(pageErrors).toEqual([]);
 });
 
-test('hero search switches between keyword, product link, image and vehicle modes', async ({ page }) => {
+test('hero search switches between keyword, product link, image and vehicle modes', async ({
+  page,
+}) => {
   await page.goto('/', { waitUntil: 'domcontentloaded' });
 
   const inputRow = page.locator('#home-search-input-row');
@@ -91,13 +101,25 @@ test('category cards use exclusive PDS accordion expansion', async ({ page }) =>
   await expect(cards).toHaveCount(3);
 
   await cards.nth(0).locator('[slot="summary"]').click();
-  await expect.poll(() => cards.nth(0).evaluate((element) => (element as HTMLElement & { open: boolean }).open)).toBe(true);
+  await expect
+    .poll(() =>
+      cards.nth(0).evaluate((element) => (element as HTMLElement & { open: boolean }).open),
+    )
+    .toBe(true);
   await expect(cards.nth(0)).toContainText('Forged Wheels');
   await expect(cards.nth(0)).toContainText('Cast Wheels');
 
   await cards.nth(2).locator('[slot="summary"]').click();
-  await expect.poll(() => cards.nth(2).evaluate((element) => (element as HTMLElement & { open: boolean }).open)).toBe(true);
-  await expect.poll(() => cards.nth(0).evaluate((element) => (element as HTMLElement & { open: boolean }).open)).toBe(false);
+  await expect
+    .poll(() =>
+      cards.nth(2).evaluate((element) => (element as HTMLElement & { open: boolean }).open),
+    )
+    .toBe(true);
+  await expect
+    .poll(() =>
+      cards.nth(0).evaluate((element) => (element as HTMLElement & { open: boolean }).open),
+    )
+    .toBe(false);
   await expect(cards.nth(2)).toContainText('Five-Spoke');
   await expect(cards.nth(2)).toContainText('Mesh');
 });

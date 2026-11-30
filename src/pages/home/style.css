@@ -532,7 +532,6 @@
   }
 }
 
-
 /* Banner search: the first functional element in the Home hero. */
 .home-hero__copy {
   max-width: 1040px;
@@ -584,7 +583,7 @@
   left: 12px;
   height: 2px;
   background: transparent;
-  content: "";
+  content: '';
 }
 .home-super-search__mode:hover,
 .home-super-search__mode.is-active {
@@ -687,7 +686,7 @@
   position: absolute;
   inset: 35% 0 0;
   background: linear-gradient(180deg, transparent, rgb(0 0 0 / 48%));
-  content: "";
+  content: '';
   pointer-events: none;
 }
 .home-explore-card__visual img {
@@ -849,7 +848,6 @@
     transition: none;
   }
 }
-
 
 .home-super-search__eyebrow {
   display: block;
