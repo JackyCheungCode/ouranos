@@ -547,6 +547,526 @@
       "sourceUrl": "https://www.customwheeloffset.com/wheel-offset-gallery?make=Chevrolet&model=Corvette&year=2025",
       "evidenceType": "real-owner-installation-gallery",
       "notes": "2011 Chevrolet Corvette Base owner installation."
+    },
+    {
+      "id": "mercedes-amg-e63-s-bbs-lm-r",
+      "vehicle": "Mercedes-AMG E63 S",
+      "sourceBrand": "BBS",
+      "wheelModel": "LM-R",
+      "sourceUrl": "https://www.threepiece.us/gallery/make/mercedes-benz/e63-amg-s",
+      "evidenceType": "real-owner-installation-gallery",
+      "fitment": "E63 AMG S owner build gallery",
+      "notes": "Specific named wheel model shown on a real owner-submitted installation for this exact vehicle; duplicate model/build variants must be deduplicated."
+    },
+    {
+      "id": "mercedes-amg-e63-s-bbs-ci-r",
+      "vehicle": "Mercedes-AMG E63 S",
+      "sourceBrand": "BBS",
+      "wheelModel": "CI-R",
+      "sourceUrl": "https://www.threepiece.us/gallery/make/mercedes-benz/e63-amg-s",
+      "evidenceType": "real-owner-installation-gallery",
+      "fitment": "E63 AMG S owner build gallery",
+      "notes": "Specific named wheel model shown on a real owner-submitted installation for this exact vehicle; duplicate model/build variants must be deduplicated."
+    },
+    {
+      "id": "mercedes-amg-e63-s-vossen-vle1",
+      "vehicle": "Mercedes-AMG E63 S",
+      "sourceBrand": "Vossen",
+      "wheelModel": "VLE1",
+      "sourceUrl": "https://www.threepiece.us/gallery/make/mercedes-benz/e63-amg-s",
+      "evidenceType": "real-owner-installation-gallery",
+      "fitment": "E63 AMG S owner build gallery",
+      "notes": "Specific named wheel model shown on a real owner-submitted installation for this exact vehicle; duplicate model/build variants must be deduplicated."
+    },
+    {
+      "id": "mercedes-amg-e63-s-rohana-rf2",
+      "vehicle": "Mercedes-AMG E63 S",
+      "sourceBrand": "Rohana",
+      "wheelModel": "RF2",
+      "sourceUrl": "https://www.threepiece.us/gallery/make/mercedes-benz/e63-amg-s",
+      "evidenceType": "real-owner-installation-gallery",
+      "fitment": "E63 AMG S owner build gallery",
+      "notes": "Specific named wheel model shown on a real owner-submitted installation for this exact vehicle; duplicate model/build variants must be deduplicated."
+    },
+    {
+      "id": "mercedes-amg-e63-s-avant-garde-f411",
+      "vehicle": "Mercedes-AMG E63 S",
+      "sourceBrand": "Avant Garde",
+      "wheelModel": "F411",
+      "sourceUrl": "https://www.threepiece.us/gallery/make/mercedes-benz/e63-amg-s",
+      "evidenceType": "real-owner-installation-gallery",
+      "fitment": "E63 AMG S owner build gallery",
+      "notes": "Specific named wheel model shown on a real owner-submitted installation for this exact vehicle; duplicate model/build variants must be deduplicated."
+    },
+    {
+      "id": "mercedes-amg-e63-s-hre-classic-305",
+      "vehicle": "Mercedes-AMG E63 S",
+      "sourceBrand": "HRE",
+      "wheelModel": "Classic 305",
+      "sourceUrl": "https://www.threepiece.us/gallery/make/mercedes-benz/e63-amg-s",
+      "evidenceType": "real-owner-installation-gallery",
+      "fitment": "E63 AMG S owner build gallery",
+      "notes": "Specific named wheel model shown on a real owner-submitted installation for this exact vehicle; duplicate model/build variants must be deduplicated."
+    },
+    {
+      "id": "mercedes-amg-e63-s-hre-300-classic-series",
+      "vehicle": "Mercedes-AMG E63 S",
+      "sourceBrand": "HRE",
+      "wheelModel": "300 Classic Series",
+      "sourceUrl": "https://www.threepiece.us/gallery/make/mercedes-benz/e63-amg-s",
+      "evidenceType": "real-owner-installation-gallery",
+      "fitment": "E63 AMG S owner build gallery",
+      "notes": "Specific named wheel model shown on a real owner-submitted installation for this exact vehicle; duplicate model/build variants must be deduplicated."
+    },
+    {
+      "id": "mercedes-amg-e63-s-signature-wheels-sv301",
+      "vehicle": "Mercedes-AMG E63 S",
+      "sourceBrand": "Signature Wheels",
+      "wheelModel": "SV301",
+      "sourceUrl": "https://www.threepiece.us/gallery/make/mercedes-benz/e63-amg-s",
+      "evidenceType": "real-owner-installation-gallery",
+      "fitment": "E63 AMG S owner build gallery",
+      "notes": "Specific named wheel model shown on a real owner-submitted installation for this exact vehicle; duplicate model/build variants must be deduplicated."
+    },
+    {
+      "id": "mercedes-amg-e63-s-nlw-forged-2pc-design",
+      "vehicle": "Mercedes-AMG E63 S",
+      "sourceBrand": "NLW Forged",
+      "wheelModel": "2PC Design",
+      "sourceUrl": "https://www.threepiece.us/gallery/make/mercedes-benz/e63-amg-s",
+      "evidenceType": "real-owner-installation-gallery",
+      "fitment": "E63 AMG S owner build gallery",
+      "notes": "Specific named wheel model shown on a real owner-submitted installation for this exact vehicle; duplicate model/build variants must be deduplicated."
+    },
+    {
+      "id": "mercedes-amg-e63-s-hre-classic-300-fmr",
+      "vehicle": "Mercedes-AMG E63 S",
+      "sourceBrand": "HRE",
+      "wheelModel": "Classic 300 FMR",
+      "sourceUrl": "https://www.threepiece.us/gallery/make/mercedes-benz/e63-amg-s",
+      "evidenceType": "real-owner-installation-gallery",
+      "fitment": "E63 AMG S owner build gallery",
+      "notes": "Specific named wheel model shown on a real owner-submitted installation for this exact vehicle; duplicate model/build variants must be deduplicated."
+    },
+    {
+      "id": "mercedes-amg-e63-s-avant-garde-m520r",
+      "vehicle": "Mercedes-AMG E63 S",
+      "sourceBrand": "Avant Garde",
+      "wheelModel": "M520R",
+      "sourceUrl": "https://www.threepiece.us/gallery/make/mercedes-benz/e63-amg-s",
+      "evidenceType": "real-owner-installation-gallery",
+      "fitment": "E63 AMG S owner build gallery",
+      "notes": "Specific named wheel model shown on a real owner-submitted installation for this exact vehicle; duplicate model/build variants must be deduplicated."
+    },
+    {
+      "id": "mercedes-amg-e63-s-bc-forged-hca162",
+      "vehicle": "Mercedes-AMG E63 S",
+      "sourceBrand": "BC Forged",
+      "wheelModel": "HCA162",
+      "sourceUrl": "https://www.threepiece.us/gallery/make/mercedes-benz/e63-amg-s",
+      "evidenceType": "real-owner-installation-gallery",
+      "fitment": "E63 AMG S owner build gallery",
+      "notes": "Specific named wheel model shown on a real owner-submitted installation for this exact vehicle; duplicate model/build variants must be deduplicated."
+    },
+    {
+      "id": "mercedes-amg-e63-s-vossen-evo-3",
+      "vehicle": "Mercedes-AMG E63 S",
+      "sourceBrand": "Vossen",
+      "wheelModel": "EVO-3",
+      "sourceUrl": "https://www.threepiece.us/gallery/make/mercedes-benz/e63-amg-s",
+      "evidenceType": "real-owner-installation-gallery",
+      "fitment": "E63 AMG S owner build gallery",
+      "notes": "Specific named wheel model shown on a real owner-submitted installation for this exact vehicle; duplicate model/build variants must be deduplicated."
+    },
+    {
+      "id": "mercedes-amg-e63-s-volk-racing-te37-saga-sl",
+      "vehicle": "Mercedes-AMG E63 S",
+      "sourceBrand": "Volk Racing",
+      "wheelModel": "TE37 Saga SL",
+      "sourceUrl": "https://www.threepiece.us/gallery/make/mercedes-benz/e63-amg-s",
+      "evidenceType": "real-owner-installation-gallery",
+      "fitment": "E63 AMG S owner build gallery",
+      "notes": "Specific named wheel model shown on a real owner-submitted installation for this exact vehicle; duplicate model/build variants must be deduplicated."
+    },
+    {
+      "id": "mercedes-amg-e63-s-vossen-vfs-2",
+      "vehicle": "Mercedes-AMG E63 S",
+      "sourceBrand": "Vossen",
+      "wheelModel": "VFS-2",
+      "sourceUrl": "https://www.threepiece.us/gallery/make/mercedes-benz/e63-amg-s",
+      "evidenceType": "real-owner-installation-gallery",
+      "fitment": "E63 AMG S owner build gallery",
+      "notes": "Specific named wheel model shown on a real owner-submitted installation for this exact vehicle; duplicate model/build variants must be deduplicated."
+    },
+    {
+      "id": "mercedes-amg-e63-s-vossen-vff-2",
+      "vehicle": "Mercedes-AMG E63 S",
+      "sourceBrand": "Vossen",
+      "wheelModel": "VFF-2",
+      "sourceUrl": "https://www.threepiece.us/gallery/make/mercedes-benz/e63-amg-s",
+      "evidenceType": "real-owner-installation-gallery",
+      "fitment": "E63 AMG S owner build gallery",
+      "notes": "Specific named wheel model shown on a real owner-submitted installation for this exact vehicle; duplicate model/build variants must be deduplicated."
+    },
+    {
+      "id": "mercedes-amg-e63-s-hre-monoblock-521m",
+      "vehicle": "Mercedes-AMG E63 S",
+      "sourceBrand": "HRE",
+      "wheelModel": "Monoblock 521M",
+      "sourceUrl": "https://www.threepiece.us/gallery/make/mercedes-benz/e63-amg-s",
+      "evidenceType": "real-owner-installation-gallery",
+      "fitment": "E63 AMG S owner build gallery",
+      "notes": "Specific named wheel model shown on a real owner-submitted installation for this exact vehicle; duplicate model/build variants must be deduplicated."
+    },
+    {
+      "id": "mercedes-amg-e63-s-vossen-hf-5",
+      "vehicle": "Mercedes-AMG E63 S",
+      "sourceBrand": "Vossen",
+      "wheelModel": "HF-5",
+      "sourceUrl": "https://www.threepiece.us/gallery/make/mercedes-benz/e63-amg-s",
+      "evidenceType": "real-owner-installation-gallery",
+      "fitment": "E63 AMG S owner build gallery",
+      "notes": "Specific named wheel model shown on a real owner-submitted installation for this exact vehicle; duplicate model/build variants must be deduplicated."
+    },
+    {
+      "id": "mercedes-amg-e63-s-gmr-gs-10",
+      "vehicle": "Mercedes-AMG E63 S",
+      "sourceBrand": "GMR",
+      "wheelModel": "GS-10",
+      "sourceUrl": "https://www.threepiece.us/gallery/make/mercedes-benz/e63-amg-s",
+      "evidenceType": "real-owner-installation-gallery",
+      "fitment": "E63 AMG S owner build gallery",
+      "notes": "Specific named wheel model shown on a real owner-submitted installation for this exact vehicle; duplicate model/build variants must be deduplicated."
+    },
+    {
+      "id": "mercedes-amg-e63-s-stance-sf03",
+      "vehicle": "Mercedes-AMG E63 S",
+      "sourceBrand": "Stance",
+      "wheelModel": "SF03",
+      "sourceUrl": "https://www.threepiece.us/gallery/make/mercedes-benz/e63-amg-s",
+      "evidenceType": "real-owner-installation-gallery",
+      "fitment": "E63 AMG S owner build gallery",
+      "notes": "Specific named wheel model shown on a real owner-submitted installation for this exact vehicle; duplicate model/build variants must be deduplicated."
+    },
+    {
+      "id": "mercedes-amg-e63-s-stance-sf07",
+      "vehicle": "Mercedes-AMG E63 S",
+      "sourceBrand": "Stance",
+      "wheelModel": "SF07",
+      "sourceUrl": "https://www.threepiece.us/gallery/make/mercedes-benz/e63-amg-s",
+      "evidenceType": "real-owner-installation-gallery",
+      "fitment": "E63 AMG S owner build gallery",
+      "notes": "Specific named wheel model shown on a real owner-submitted installation for this exact vehicle; duplicate model/build variants must be deduplicated."
+    },
+    {
+      "id": "mercedes-amg-e63-s-work-wheels-zeast-st1",
+      "vehicle": "Mercedes-AMG E63 S",
+      "sourceBrand": "Work Wheels",
+      "wheelModel": "Zeast ST1",
+      "sourceUrl": "https://www.threepiece.us/gallery/make/mercedes-benz/e63-amg-s",
+      "evidenceType": "real-owner-installation-gallery",
+      "fitment": "E63 AMG S owner build gallery",
+      "notes": "Specific named wheel model shown on a real owner-submitted installation for this exact vehicle; duplicate model/build variants must be deduplicated."
+    },
+    {
+      "id": "mercedes-amg-e63-s-work-wheels-vsxx",
+      "vehicle": "Mercedes-AMG E63 S",
+      "sourceBrand": "Work Wheels",
+      "wheelModel": "VSXX",
+      "sourceUrl": "https://www.threepiece.us/gallery/make/mercedes-benz/e63-amg-s",
+      "evidenceType": "real-owner-installation-gallery",
+      "fitment": "E63 AMG S owner build gallery",
+      "notes": "Specific named wheel model shown on a real owner-submitted installation for this exact vehicle; duplicate model/build variants must be deduplicated."
+    },
+    {
+      "id": "mercedes-amg-e63-s-zito-zf01",
+      "vehicle": "Mercedes-AMG E63 S",
+      "sourceBrand": "Zito",
+      "wheelModel": "ZF01",
+      "sourceUrl": "https://www.threepiece.us/gallery/make/mercedes-benz/e63-amg-s",
+      "evidenceType": "real-owner-installation-gallery",
+      "fitment": "E63 AMG S owner build gallery",
+      "notes": "Specific named wheel model shown on a real owner-submitted installation for this exact vehicle; duplicate model/build variants must be deduplicated."
+    },
+    {
+      "id": "mercedes-amg-e63-s-vossen-vfs1",
+      "vehicle": "Mercedes-AMG E63 S",
+      "sourceBrand": "Vossen",
+      "wheelModel": "VFS1",
+      "sourceUrl": "https://www.threepiece.us/gallery/make/mercedes-benz/e63-amg-s",
+      "evidenceType": "real-owner-installation-gallery",
+      "fitment": "E63 AMG S owner build gallery",
+      "notes": "Specific named wheel model shown on a real owner-submitted installation for this exact vehicle; duplicate model/build variants must be deduplicated."
+    },
+    {
+      "id": "mercedes-amg-e63-s-bc-forged-eh172",
+      "vehicle": "Mercedes-AMG E63 S",
+      "sourceBrand": "BC Forged",
+      "wheelModel": "EH172",
+      "sourceUrl": "https://www.threepiece.us/gallery/make/mercedes-benz/e63-amg-s",
+      "evidenceType": "real-owner-installation-gallery",
+      "fitment": "E63 AMG S owner build gallery",
+      "notes": "Specific named wheel model shown on a real owner-submitted installation for this exact vehicle; duplicate model/build variants must be deduplicated."
+    },
+    {
+      "id": "mercedes-amg-e63-s-hre-ff01",
+      "vehicle": "Mercedes-AMG E63 S",
+      "sourceBrand": "HRE",
+      "wheelModel": "FF01",
+      "sourceUrl": "https://www.threepiece.us/gallery/make/mercedes-benz/e63-amg-s",
+      "evidenceType": "real-owner-installation-gallery",
+      "fitment": "E63 AMG S owner build gallery",
+      "notes": "Specific named wheel model shown on a real owner-submitted installation for this exact vehicle; duplicate model/build variants must be deduplicated."
+    },
+    {
+      "id": "mercedes-amg-e63-s-bc-forged-eh172",
+      "vehicle": "Mercedes-AMG E63 S",
+      "sourceBrand": "BC Forged",
+      "wheelModel": "EH172",
+      "sourceUrl": "https://www.threepiece.us/gallery/make/mercedes-benz/e63-amg-s",
+      "evidenceType": "real-owner-installation-gallery",
+      "fitment": "E63 AMG S owner build gallery",
+      "notes": "Specific named wheel model shown on a real owner-submitted installation for this exact vehicle; duplicate model/build variants must be deduplicated."
+    },
+    {
+      "id": "mercedes-amg-e63-bbs-lm",
+      "vehicle": "Mercedes-AMG E63",
+      "sourceBrand": "BBS",
+      "wheelModel": "LM",
+      "sourceUrl": "https://www.threepiece.us/gallery/make/mercedes-benz/e63-amg",
+      "evidenceType": "real-owner-installation-gallery",
+      "fitment": "E63 AMG owner build gallery",
+      "notes": "Specific named wheel model shown on a real owner-submitted installation for this exact vehicle; duplicate model/build variants must be deduplicated."
+    },
+    {
+      "id": "mercedes-amg-e63-vorsteiner-vff-110",
+      "vehicle": "Mercedes-AMG E63",
+      "sourceBrand": "Vorsteiner",
+      "wheelModel": "VFF-110",
+      "sourceUrl": "https://www.threepiece.us/gallery/make/mercedes-benz/e63-amg",
+      "evidenceType": "real-owner-installation-gallery",
+      "fitment": "E63 AMG owner build gallery",
+      "notes": "Specific named wheel model shown on a real owner-submitted installation for this exact vehicle; duplicate model/build variants must be deduplicated."
+    },
+    {
+      "id": "mercedes-amg-e63-bbs-ch-r",
+      "vehicle": "Mercedes-AMG E63",
+      "sourceBrand": "BBS",
+      "wheelModel": "CH-R",
+      "sourceUrl": "https://www.threepiece.us/gallery/make/mercedes-benz/e63-amg",
+      "evidenceType": "real-owner-installation-gallery",
+      "fitment": "E63 AMG owner build gallery",
+      "notes": "Specific named wheel model shown on a real owner-submitted installation for this exact vehicle; duplicate model/build variants must be deduplicated."
+    },
+    {
+      "id": "mercedes-amg-e63-vorsteiner-vff-103",
+      "vehicle": "Mercedes-AMG E63",
+      "sourceBrand": "Vorsteiner",
+      "wheelModel": "VFF-103",
+      "sourceUrl": "https://www.threepiece.us/gallery/make/mercedes-benz/e63-amg",
+      "evidenceType": "real-owner-installation-gallery",
+      "fitment": "E63 AMG owner build gallery",
+      "notes": "Specific named wheel model shown on a real owner-submitted installation for this exact vehicle; duplicate model/build variants must be deduplicated."
+    },
+    {
+      "id": "mercedes-amg-e63-hre-p43sc",
+      "vehicle": "Mercedes-AMG E63",
+      "sourceBrand": "HRE",
+      "wheelModel": "P43SC",
+      "sourceUrl": "https://www.threepiece.us/gallery/make/mercedes-benz/e63-amg",
+      "evidenceType": "real-owner-installation-gallery",
+      "fitment": "E63 AMG owner build gallery",
+      "notes": "Specific named wheel model shown on a real owner-submitted installation for this exact vehicle; duplicate model/build variants must be deduplicated."
+    },
+    {
+      "id": "toyota-gr-supra-bbs-lm",
+      "vehicle": "Toyota GR Supra",
+      "sourceBrand": "BBS",
+      "wheelModel": "LM",
+      "sourceUrl": "https://www.customwheeloffset.com/wheel-offset-gallery?make=Toyota&model=GR+Supra",
+      "evidenceType": "real-owner-installation-gallery",
+      "fitment": "GR Supra owner build gallery",
+      "notes": "Specific named wheel model shown on a real owner-submitted installation for this exact vehicle; duplicate model/build variants must be deduplicated."
+    },
+    {
+      "id": "toyota-gr-supra-volk-racing-te37-saga-s-plus-black-shadow-ltd",
+      "vehicle": "Toyota GR Supra",
+      "sourceBrand": "Volk Racing",
+      "wheelModel": "TE37 Saga S-Plus Black Shadow Ltd",
+      "sourceUrl": "https://www.customwheeloffset.com/wheel-offset-gallery?make=Toyota&model=GR+Supra",
+      "evidenceType": "real-owner-installation-gallery",
+      "fitment": "GR Supra owner build gallery",
+      "notes": "Specific named wheel model shown on a real owner-submitted installation for this exact vehicle; duplicate model/build variants must be deduplicated."
+    },
+    {
+      "id": "toyota-gr-supra-kansei-astro",
+      "vehicle": "Toyota GR Supra",
+      "sourceBrand": "Kansei",
+      "wheelModel": "Astro",
+      "sourceUrl": "https://www.customwheeloffset.com/wheel-offset-gallery?make=Toyota&model=GR+Supra",
+      "evidenceType": "real-owner-installation-gallery",
+      "fitment": "GR Supra owner build gallery",
+      "notes": "Specific named wheel model shown on a real owner-submitted installation for this exact vehicle; duplicate model/build variants must be deduplicated."
+    },
+    {
+      "id": "toyota-gr-supra-volk-racing-te37-saga-s-plus",
+      "vehicle": "Toyota GR Supra",
+      "sourceBrand": "Volk Racing",
+      "wheelModel": "TE37 Saga S-Plus",
+      "sourceUrl": "https://www.customwheeloffset.com/wheel-offset-gallery?make=Toyota&model=GR+Supra",
+      "evidenceType": "real-owner-installation-gallery",
+      "fitment": "GR Supra owner build gallery",
+      "notes": "Specific named wheel model shown on a real owner-submitted installation for this exact vehicle; duplicate model/build variants must be deduplicated."
+    },
+    {
+      "id": "toyota-gr-supra-work-emotion-zr10",
+      "vehicle": "Toyota GR Supra",
+      "sourceBrand": "Work Emotion",
+      "wheelModel": "ZR10",
+      "sourceUrl": "https://www.customwheeloffset.com/wheel-offset-gallery?make=Toyota&model=GR+Supra",
+      "evidenceType": "real-owner-installation-gallery",
+      "fitment": "GR Supra owner build gallery",
+      "notes": "Specific named wheel model shown on a real owner-submitted installation for this exact vehicle; duplicate model/build variants must be deduplicated."
+    },
+    {
+      "id": "toyota-gr-supra-bbs-lm",
+      "vehicle": "Toyota GR Supra",
+      "sourceBrand": "BBS",
+      "wheelModel": "LM",
+      "sourceUrl": "https://www.customwheeloffset.com/wheel-offset-gallery?make=Toyota&model=GR+Supra",
+      "evidenceType": "real-owner-installation-gallery",
+      "fitment": "GR Supra owner build gallery",
+      "notes": "Specific named wheel model shown on a real owner-submitted installation for this exact vehicle; duplicate model/build variants must be deduplicated."
+    },
+    {
+      "id": "toyota-gr-supra-esr-cs11",
+      "vehicle": "Toyota GR Supra",
+      "sourceBrand": "ESR",
+      "wheelModel": "CS11",
+      "sourceUrl": "https://www.customwheeloffset.com/wheel-offset-gallery?make=Toyota&model=GR+Supra",
+      "evidenceType": "real-owner-installation-gallery",
+      "fitment": "GR Supra owner build gallery",
+      "notes": "Specific named wheel model shown on a real owner-submitted installation for this exact vehicle; duplicate model/build variants must be deduplicated."
+    },
+    {
+      "id": "toyota-gr-supra-ssr-professor-sp1",
+      "vehicle": "Toyota GR Supra",
+      "sourceBrand": "SSR",
+      "wheelModel": "Professor SP1",
+      "sourceUrl": "https://www.customwheeloffset.com/wheel-offset-gallery?make=Toyota&model=GR+Supra",
+      "evidenceType": "real-owner-installation-gallery",
+      "fitment": "GR Supra owner build gallery",
+      "notes": "Specific named wheel model shown on a real owner-submitted installation for this exact vehicle; duplicate model/build variants must be deduplicated."
+    },
+    {
+      "id": "toyota-gr-supra-hre-527s",
+      "vehicle": "Toyota GR Supra",
+      "sourceBrand": "HRE",
+      "wheelModel": "527S",
+      "sourceUrl": "https://www.customwheeloffset.com/wheel-offset-gallery?make=Toyota&model=GR+Supra",
+      "evidenceType": "real-owner-installation-gallery",
+      "fitment": "GR Supra owner build gallery",
+      "notes": "Specific named wheel model shown on a real owner-submitted installation for this exact vehicle; duplicate model/build variants must be deduplicated."
+    },
+    {
+      "id": "toyota-gr-supra-ferrada-f8-fr12",
+      "vehicle": "Toyota GR Supra",
+      "sourceBrand": "Ferrada",
+      "wheelModel": "F8-FR12",
+      "sourceUrl": "https://www.customwheeloffset.com/wheel-offset-gallery?make=Toyota&model=GR+Supra",
+      "evidenceType": "real-owner-installation-gallery",
+      "fitment": "GR Supra owner build gallery",
+      "notes": "Specific named wheel model shown on a real owner-submitted installation for this exact vehicle; duplicate model/build variants must be deduplicated."
+    },
+    {
+      "id": "toyota-gr-supra-velgen-vf5",
+      "vehicle": "Toyota GR Supra",
+      "sourceBrand": "Velgen",
+      "wheelModel": "VF5",
+      "sourceUrl": "https://www.customwheeloffset.com/wheel-offset-gallery?make=Toyota&model=GR+Supra",
+      "evidenceType": "real-owner-installation-gallery",
+      "fitment": "GR Supra owner build gallery",
+      "notes": "Specific named wheel model shown on a real owner-submitted installation for this exact vehicle; duplicate model/build variants must be deduplicated."
+    },
+    {
+      "id": "toyota-gr-supra-rohana-rfx13",
+      "vehicle": "Toyota GR Supra",
+      "sourceBrand": "Rohana",
+      "wheelModel": "RFX13",
+      "sourceUrl": "https://www.customwheeloffset.com/wheel-offset-gallery?make=Toyota&model=GR+Supra",
+      "evidenceType": "real-owner-installation-gallery",
+      "fitment": "GR Supra owner build gallery",
+      "notes": "Specific named wheel model shown on a real owner-submitted installation for this exact vehicle; duplicate model/build variants must be deduplicated."
+    },
+    {
+      "id": "tesla-model-3-vs-forged-vs10",
+      "vehicle": "Tesla Model 3",
+      "sourceBrand": "VS Forged",
+      "wheelModel": "VS10",
+      "sourceUrl": "https://www.threepiece.us/gallery/make/tesla",
+      "evidenceType": "real-owner-installation-gallery",
+      "fitment": "Tesla Model 3 owner build gallery",
+      "notes": "Specific named wheel model shown on a real owner-submitted installation for this exact vehicle; duplicate model/build variants must be deduplicated."
+    },
+    {
+      "id": "tesla-model-3-vmr-v710ff",
+      "vehicle": "Tesla Model 3",
+      "sourceBrand": "VMR",
+      "wheelModel": "V710FF",
+      "sourceUrl": "https://www.threepiece.us/gallery/make/tesla",
+      "evidenceType": "real-owner-installation-gallery",
+      "fitment": "Tesla Model 3 owner build gallery",
+      "notes": "Specific named wheel model shown on a real owner-submitted installation for this exact vehicle; duplicate model/build variants must be deduplicated."
+    },
+    {
+      "id": "tesla-model-3-forgestar-f14",
+      "vehicle": "Tesla Model 3",
+      "sourceBrand": "Forgestar",
+      "wheelModel": "F14",
+      "sourceUrl": "https://www.threepiece.us/gallery/make/tesla",
+      "evidenceType": "real-owner-installation-gallery",
+      "fitment": "Tesla Model 3 owner build gallery",
+      "notes": "Specific named wheel model shown on a real owner-submitted installation for this exact vehicle; duplicate model/build variants must be deduplicated."
+    },
+    {
+      "id": "tesla-model-3-enkei-raijin",
+      "vehicle": "Tesla Model 3",
+      "sourceBrand": "Enkei",
+      "wheelModel": "Raijin",
+      "sourceUrl": "https://www.threepiece.us/gallery/make/tesla",
+      "evidenceType": "real-owner-installation-gallery",
+      "fitment": "Tesla Model 3 owner build gallery",
+      "notes": "Specific named wheel model shown on a real owner-submitted installation for this exact vehicle; duplicate model/build variants must be deduplicated."
+    },
+    {
+      "id": "bmw-x5-m-rohana-rfx11",
+      "vehicle": "BMW X5 M",
+      "sourceBrand": "Rohana",
+      "wheelModel": "RFX11",
+      "sourceUrl": "https://www.elementwheels.com/wheel-gallery/bmw/x5m",
+      "evidenceType": "real-owner-installation-gallery",
+      "fitment": "X5M verified fitment gallery",
+      "notes": "Specific named wheel model shown on a real owner-submitted installation for this exact vehicle; duplicate model/build variants must be deduplicated."
+    },
+    {
+      "id": "bmw-x5-m-al13-fr80",
+      "vehicle": "BMW X5 M",
+      "sourceBrand": "AL13",
+      "wheelModel": "FR80",
+      "sourceUrl": "https://www.elementwheels.com/wheel-gallery/bmw/x5m",
+      "evidenceType": "real-owner-installation-gallery",
+      "fitment": "X5M verified fitment gallery",
+      "notes": "Specific named wheel model shown on a real owner-submitted installation for this exact vehicle; duplicate model/build variants must be deduplicated."
+    },
+    {
+      "id": "bmw-x5-m-mv-forged-mvf5",
+      "vehicle": "BMW X5 M",
+      "sourceBrand": "MV Forged",
+      "wheelModel": "MVF5",
+      "sourceUrl": "https://www.elementwheels.com/wheel-gallery/bmw/x5m",
+      "evidenceType": "real-owner-installation-gallery",
+      "fitment": "X5M verified fitment gallery",
+      "notes": "Specific named wheel model shown on a real owner-submitted installation for this exact vehicle; duplicate model/build variants must be deduplicated."
     }
   ],
   "status": "partial-research-seed",
