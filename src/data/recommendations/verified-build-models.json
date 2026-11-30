@@ -2647,6 +2647,19 @@
       "notes": "Custom Offsets Build #439 identifies a 2010 BMW M3 4dr Sedan and K3 Projekt Projekt 1, with five actual vehicle photographs and exact wheel/tire dimensions. Tire brand/model is Other N/A; no rubbing or trimming outcome is claimed.",
       "evidenceStatus": "individual-build-detail-and-image-verified",
       "productionCountable": true
+    },
+    {
+      "id": "bmw-m3-velgen-vmb7-custom-offsets-17397",
+      "vehicle": "2010 BMW M3 2dr Convertible",
+      "sourceBrand": "Velgen",
+      "wheelModel": "VMB7",
+      "sourceUrl": "https://www.customwheeloffset.com/wheel-offset-gallery/17397/2010-bmw-m3-velgen-vmb7-accuair-air-suspension-nitto-invo",
+      "imageUrl": "https://images.customwheeloffset.com/web-compressed/17397-1-2010-m3-bmw-bagged-velgen-wheels-vmb7-silver-flush.jpg",
+      "evidenceType": "owner-submitted-individual-build-detail-with-photo",
+      "fitment": "Front 20x9 +18, 255/30R20; rear 20x10.5 +20, 305/25R20; Nitto Invo; AccuAir air suspension; no rubbing; no modifications; no spacers",
+      "notes": "Custom Offsets Build #17397 identifies a 2010 BMW M3 Convertible and Velgen VMB7, with eight actual vehicle photographs, exact wheel/tire specifications and AccuAir air suspension. Owner reports no rubbing, no trimming and no spacers.",
+      "evidenceStatus": "individual-build-detail-and-image-verified",
+      "productionCountable": true
     }
   ],
   "status": "research-index-only",
@@ -2798,6 +2811,16 @@
       "distinctNamedModelsCaptured": 5,
       "evidenceType": "owner-submitted-individual-build-details-with-photographs",
       "note": "Added five distinct BMW M3 models from direct Custom Offsets owner build pages: Weds SA55M (Build #259994), Ambit FF2 (#420383), Volk TE37SL (#967808), Rohana RC5 (#462), and K3 Projekt Projekt 1 (#439). Each page explicitly identifies the 2010 BMW M3, exact wheel model, actual vehicle photo and wheel fitment dimensions. Where tire brand/model or rubbing outcome was absent, that absence is preserved rather than inferred."
+    },
+    {
+      "source": "Custom Offsets — Velgen VMB7 2010 BMW M3 owner build",
+      "url": "https://www.customwheeloffset.com/wheel-offset-gallery/17397/2010-bmw-m3-velgen-vmb7-accuair-air-suspension-nitto-invo",
+      "reviewedAt": "2026-11-30",
+      "listedBuildCount": 1,
+      "individualBuildDetailsCaptured": 1,
+      "distinctNamedModelsCaptured": 1,
+      "evidenceType": "owner-submitted-individual-build-detail-with-photographs",
+      "note": "Added Velgen VMB7 from Custom Offsets Build #17397. Direct page identifies 2010 BMW M3 Convertible, exact wheel model, eight vehicle photographs, staggered dimensions and offsets, Nitto Invo tire sizes, AccuAir suspension, and owner-reported no rubbing/no trimming/no spacers."
     }
   ],
   "publicationRule": "No record may be counted toward the production 30-model threshold until its exact individual build detail URL and corresponding real installation image are captured and checked. Do not render third-party brand or model names publicly.",
