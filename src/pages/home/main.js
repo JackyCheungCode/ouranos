@@ -325,14 +325,15 @@ homeModification?.addEventListener('change', async () => {
           tr.append(td);
         });
         const action = document.createElement('td');
-        const select = document.createElement('button');
+        const select = document.createElement('p-button');
         select.type = 'button';
+        select.setAttribute('variant', 'secondary');
         select.className = 'home-vehicle-config-select';
         select.textContent = 'Select';
         select.setAttribute('aria-pressed', 'false');
         select.addEventListener('click', () => {
           body.querySelectorAll('tr').forEach((row) => row.classList.remove('is-selected'));
-          body.querySelectorAll('button').forEach((button) => {
+          body.querySelectorAll('p-button').forEach((button) => {
             button.textContent = 'Select';
             button.setAttribute('aria-pressed', 'false');
           });
