@@ -1,0 +1,455 @@
+{
+  "schemaVersion": 1,
+  "purpose": "Evidence-backed seed records for OURANOS Recommendations. These are research references, not fitment guarantees or a claim that any page has reached 30 unique models.",
+  "countingRules": [
+    "Count distinct wheel model names only.",
+    "Do not count finish, colour, size, angle, or repeated vehicle builds as a new model.",
+    "A record must identify both a wheel model and a real vehicle installation.",
+    "Keep source brand and model internally; do not expose third-party branding in the customer-facing UI."
+  ],
+  "records": [
+    {
+      "id": "mustang-aodhan-ds05",
+      "vehicle": "Ford Mustang",
+      "sourceBrand": "Aodhan",
+      "wheelModel": "DS05",
+      "sourceUrl": "https://www.aodhanwheels.com/community/gallery?model=Mustang",
+      "evidenceType": "manufacturer-real-world-fitment-gallery",
+      "notes": "Model explicitly listed against Ford Mustang installations; repeated builds and finishes deduplicated."
+    },
+    {
+      "id": "mustang-aodhan-ds06",
+      "vehicle": "Ford Mustang",
+      "sourceBrand": "Aodhan",
+      "wheelModel": "DS06",
+      "sourceUrl": "https://www.aodhanwheels.com/community/gallery?model=Mustang",
+      "evidenceType": "manufacturer-real-world-fitment-gallery",
+      "notes": "Model explicitly listed against Ford Mustang installations; repeated builds and finishes deduplicated."
+    },
+    {
+      "id": "mustang-aodhan-aff7",
+      "vehicle": "Ford Mustang",
+      "sourceBrand": "Aodhan",
+      "wheelModel": "AFF7",
+      "sourceUrl": "https://www.aodhanwheels.com/community/gallery?model=Mustang",
+      "evidenceType": "manufacturer-real-world-fitment-gallery",
+      "notes": "Model explicitly listed against Ford Mustang installations; repeated builds and finishes deduplicated."
+    },
+    {
+      "id": "mustang-aodhan-ds08",
+      "vehicle": "Ford Mustang",
+      "sourceBrand": "Aodhan",
+      "wheelModel": "DS08",
+      "sourceUrl": "https://www.aodhanwheels.com/community/gallery?model=Mustang",
+      "evidenceType": "manufacturer-real-world-fitment-gallery",
+      "notes": "Model explicitly listed against Ford Mustang installations; repeated builds and finishes deduplicated."
+    },
+    {
+      "id": "mustang-aodhan-ds02",
+      "vehicle": "Ford Mustang",
+      "sourceBrand": "Aodhan",
+      "wheelModel": "DS02",
+      "sourceUrl": "https://www.aodhanwheels.com/community/gallery?model=Mustang",
+      "evidenceType": "manufacturer-real-world-fitment-gallery",
+      "notes": "Model explicitly listed against Ford Mustang installations; repeated builds and finishes deduplicated."
+    },
+    {
+      "id": "mustang-aodhan-ds-x",
+      "vehicle": "Ford Mustang",
+      "sourceBrand": "Aodhan",
+      "wheelModel": "DS-X",
+      "sourceUrl": "https://www.aodhanwheels.com/community/gallery?model=Mustang",
+      "evidenceType": "manufacturer-real-world-fitment-gallery",
+      "notes": "Model explicitly listed against Ford Mustang installations; repeated builds and finishes deduplicated."
+    },
+    {
+      "id": "mustang-aodhan-ah11",
+      "vehicle": "Ford Mustang",
+      "sourceBrand": "Aodhan",
+      "wheelModel": "AH11",
+      "sourceUrl": "https://www.aodhanwheels.com/community/gallery?model=Mustang",
+      "evidenceType": "manufacturer-real-world-fitment-gallery",
+      "notes": "Model explicitly listed against Ford Mustang installations; repeated builds and finishes deduplicated."
+    },
+    {
+      "id": "mustang-aodhan-aff1",
+      "vehicle": "Ford Mustang",
+      "sourceBrand": "Aodhan",
+      "wheelModel": "AFF1",
+      "sourceUrl": "https://www.aodhanwheels.com/community/gallery?model=Mustang",
+      "evidenceType": "manufacturer-real-world-fitment-gallery",
+      "notes": "Model explicitly listed against Ford Mustang installations; repeated builds and finishes deduplicated."
+    },
+    {
+      "id": "mustang-aodhan-ds07",
+      "vehicle": "Ford Mustang",
+      "sourceBrand": "Aodhan",
+      "wheelModel": "DS07",
+      "sourceUrl": "https://www.aodhanwheels.com/community/gallery?model=Mustang",
+      "evidenceType": "manufacturer-real-world-fitment-gallery",
+      "notes": "Model explicitly listed against Ford Mustang installations; repeated builds and finishes deduplicated."
+    },
+    {
+      "id": "porsche-911-bbs-ch-r",
+      "vehicle": "Porsche 911",
+      "sourceBrand": "BBS",
+      "wheelModel": "CH-R",
+      "sourceUrl": "https://www.threepiece.us/gallery/make/porsche/911",
+      "evidenceType": "real-owner-installation-gallery",
+      "notes": "Named as a fitted wheel in the Porsche 911 build gallery. The same model appearing in multiple builds is counted once."
+    },
+    {
+      "id": "porsche-911-forgestar-f14",
+      "vehicle": "Porsche 911",
+      "sourceBrand": "Forgestar",
+      "wheelModel": "F14",
+      "sourceUrl": "https://www.threepiece.us/gallery/make/porsche/911",
+      "evidenceType": "real-owner-installation-gallery",
+      "notes": "Named as a fitted wheel in the Porsche 911 build gallery. The same model appearing in multiple builds is counted once."
+    },
+    {
+      "id": "porsche-911-esr-es11-st",
+      "vehicle": "Porsche 911",
+      "sourceBrand": "ESR",
+      "wheelModel": "ES11-ST",
+      "sourceUrl": "https://www.threepiece.us/gallery/make/porsche/911",
+      "evidenceType": "real-owner-installation-gallery",
+      "notes": "Named as a fitted wheel in the Porsche 911 build gallery. The same model appearing in multiple builds is counted once."
+    },
+    {
+      "id": "porsche-911-rotiform-ind-t",
+      "vehicle": "Porsche 911",
+      "sourceBrand": "Rotiform",
+      "wheelModel": "IND-T",
+      "sourceUrl": "https://www.threepiece.us/gallery/make/porsche/911",
+      "evidenceType": "real-owner-installation-gallery",
+      "notes": "Named as a fitted wheel in the Porsche 911 build gallery. The same model appearing in multiple builds is counted once."
+    },
+    {
+      "id": "porsche-911-fikse-profile-701",
+      "vehicle": "Porsche 911",
+      "sourceBrand": "Fikse",
+      "wheelModel": "Profile 701",
+      "sourceUrl": "https://www.threepiece.us/gallery/make/porsche/911",
+      "evidenceType": "real-owner-installation-gallery",
+      "notes": "Named as a fitted wheel in the Porsche 911 build gallery. The same model appearing in multiple builds is counted once."
+    },
+    {
+      "id": "porsche-911-esm-004m",
+      "vehicle": "Porsche 911",
+      "sourceBrand": "ESM",
+      "wheelModel": "004M",
+      "sourceUrl": "https://www.threepiece.us/gallery/make/porsche/911",
+      "evidenceType": "real-owner-installation-gallery",
+      "notes": "Named as a fitted wheel in the Porsche 911 build gallery. The same model appearing in multiple builds is counted once."
+    },
+    {
+      "id": "porsche-911-hre-flow-form-ff1",
+      "vehicle": "Porsche 911",
+      "sourceBrand": "HRE",
+      "wheelModel": "Flow Form FF1",
+      "sourceUrl": "https://www.threepiece.us/gallery/make/porsche/911",
+      "evidenceType": "real-owner-installation-gallery",
+      "notes": "Named as a fitted wheel in the Porsche 911 build gallery. The same model appearing in multiple builds is counted once."
+    },
+    {
+      "id": "porsche-911-bc-forged-mle-81",
+      "vehicle": "Porsche 911",
+      "sourceBrand": "BC Forged",
+      "wheelModel": "MLE-81",
+      "sourceUrl": "https://www.threepiece.us/gallery/make/porsche/911",
+      "evidenceType": "real-owner-installation-gallery",
+      "notes": "Named as a fitted wheel in the Porsche 911 build gallery. The same model appearing in multiple builds is counted once."
+    },
+    {
+      "id": "porsche-911-bbs-lm",
+      "vehicle": "Porsche 911",
+      "sourceBrand": "BBS",
+      "wheelModel": "LM",
+      "sourceUrl": "https://www.threepiece.us/gallery/make/porsche/911",
+      "evidenceType": "real-owner-installation-gallery",
+      "notes": "Named as a fitted wheel in the Porsche 911 build gallery. The same model appearing in multiple builds is counted once."
+    },
+    {
+      "id": "porsche-911-apex-gt3",
+      "vehicle": "Porsche 911",
+      "sourceBrand": "Apex",
+      "wheelModel": "GT3",
+      "sourceUrl": "https://www.threepiece.us/gallery/make/porsche/911",
+      "evidenceType": "real-owner-installation-gallery",
+      "notes": "Named as a fitted wheel in the Porsche 911 build gallery. The same model appearing in multiple builds is counted once."
+    },
+    {
+      "id": "porsche-911-ruf-schmieder-der",
+      "vehicle": "Porsche 911",
+      "sourceBrand": "RUF",
+      "wheelModel": "Schmiederäder",
+      "sourceUrl": "https://www.threepiece.us/gallery/make/porsche/911",
+      "evidenceType": "real-owner-installation-gallery",
+      "notes": "Named as a fitted wheel in the Porsche 911 build gallery. The same model appearing in multiple builds is counted once."
+    },
+    {
+      "id": "porsche-911-ruf-996-c2-twist",
+      "vehicle": "Porsche 911",
+      "sourceBrand": "RUF",
+      "wheelModel": "996 C2 twist",
+      "sourceUrl": "https://www.threepiece.us/gallery/make/porsche/911",
+      "evidenceType": "real-owner-installation-gallery",
+      "notes": "Named as a fitted wheel in the Porsche 911 build gallery. The same model appearing in multiple builds is counted once."
+    },
+    {
+      "id": "porsche-911-bc-forged-kl12",
+      "vehicle": "Porsche 911",
+      "sourceBrand": "BC Forged",
+      "wheelModel": "KL12",
+      "sourceUrl": "https://www.threepiece.us/gallery/make/porsche/911",
+      "evidenceType": "real-owner-installation-gallery",
+      "notes": "Named as a fitted wheel in the Porsche 911 build gallery. The same model appearing in multiple builds is counted once."
+    },
+    {
+      "id": "porsche-911-adv1-adv05-mv1-sl",
+      "vehicle": "Porsche 911",
+      "sourceBrand": "ADV1",
+      "wheelModel": "ADV05 Mv1 SL",
+      "sourceUrl": "https://www.threepiece.us/gallery/make/porsche/911",
+      "evidenceType": "real-owner-installation-gallery",
+      "notes": "Named as a fitted wheel in the Porsche 911 build gallery. The same model appearing in multiple builds is counted once."
+    },
+    {
+      "id": "porsche-911-champion-motorsport-rs171",
+      "vehicle": "Porsche 911",
+      "sourceBrand": "Champion Motorsport",
+      "wheelModel": "RS171",
+      "sourceUrl": "https://www.threepiece.us/gallery/make/porsche/911",
+      "evidenceType": "real-owner-installation-gallery",
+      "notes": "Named as a fitted wheel in the Porsche 911 build gallery. The same model appearing in multiple builds is counted once."
+    },
+    {
+      "id": "porsche-911-rtf-wheels-track-spec-5cl",
+      "vehicle": "Porsche 911",
+      "sourceBrand": "RTF Wheels",
+      "wheelModel": "Track Spec-5CL",
+      "sourceUrl": "https://www.threepiece.us/gallery/make/porsche/911",
+      "evidenceType": "real-owner-installation-gallery",
+      "notes": "Named as a fitted wheel in the Porsche 911 build gallery. The same model appearing in multiple builds is counted once."
+    },
+    {
+      "id": "porsche-911-esm-f04-forged",
+      "vehicle": "Porsche 911",
+      "sourceBrand": "ESM",
+      "wheelModel": "F04 Forged",
+      "sourceUrl": "https://www.threepiece.us/gallery/make/porsche/911",
+      "evidenceType": "real-owner-installation-gallery",
+      "notes": "Named as a fitted wheel in the Porsche 911 build gallery. The same model appearing in multiple builds is counted once."
+    },
+    {
+      "id": "porsche-911-augment-wheel-company-augment-wheel",
+      "vehicle": "Porsche 911",
+      "sourceBrand": "Augment Wheel Company",
+      "wheelModel": "Augment Wheel",
+      "sourceUrl": "https://www.threepiece.us/gallery/make/porsche/911",
+      "evidenceType": "real-owner-installation-gallery",
+      "notes": "Named as a fitted wheel in the Porsche 911 build gallery. The same model appearing in multiple builds is counted once."
+    },
+    {
+      "id": "porsche-911-avant-garde-ruger-mesh",
+      "vehicle": "Porsche 911",
+      "sourceBrand": "Avant Garde",
+      "wheelModel": "Ruger Mesh",
+      "sourceUrl": "https://www.threepiece.us/gallery/make/porsche/911",
+      "evidenceType": "real-owner-installation-gallery",
+      "notes": "Named as a fitted wheel in the Porsche 911 build gallery. The same model appearing in multiple builds is counted once."
+    },
+    {
+      "id": "porsche-911-heritage-wheel-kokoro-duo",
+      "vehicle": "Porsche 911",
+      "sourceBrand": "Heritage Wheel",
+      "wheelModel": "KOKORO-DUO",
+      "sourceUrl": "https://www.threepiece.us/gallery/make/porsche/911",
+      "evidenceType": "real-owner-installation-gallery",
+      "notes": "Named as a fitted wheel in the Porsche 911 build gallery. The same model appearing in multiple builds is counted once."
+    },
+    {
+      "id": "tesla-model-3-aodhan-aff7",
+      "vehicle": "Tesla Model 3",
+      "sourceBrand": "Aodhan",
+      "wheelModel": "AFF7",
+      "sourceUrl": "https://www.aodhanwheels.com/community/gallery?model=Model+3",
+      "evidenceType": "manufacturer-real-world-fitment-gallery",
+      "notes": "Model explicitly shown on Tesla Model 3 owner installations; finishes and repeated installations deduplicated."
+    },
+    {
+      "id": "tesla-model-3-aodhan-aff3",
+      "vehicle": "Tesla Model 3",
+      "sourceBrand": "Aodhan",
+      "wheelModel": "AFF3",
+      "sourceUrl": "https://www.aodhanwheels.com/community/gallery?model=Model+3",
+      "evidenceType": "manufacturer-real-world-fitment-gallery",
+      "notes": "Model explicitly shown on Tesla Model 3 owner installations; finishes and repeated installations deduplicated."
+    },
+    {
+      "id": "tesla-model-3-aodhan-ah09",
+      "vehicle": "Tesla Model 3",
+      "sourceBrand": "Aodhan",
+      "wheelModel": "AH09",
+      "sourceUrl": "https://www.aodhanwheels.com/community/gallery?model=Model+3",
+      "evidenceType": "manufacturer-real-world-fitment-gallery",
+      "notes": "Model explicitly shown on Tesla Model 3 owner installations; finishes and repeated installations deduplicated."
+    },
+    {
+      "id": "tesla-model-3-aodhan-ah02",
+      "vehicle": "Tesla Model 3",
+      "sourceBrand": "Aodhan",
+      "wheelModel": "AH02",
+      "sourceUrl": "https://www.aodhanwheels.com/community/gallery?model=Model+3",
+      "evidenceType": "manufacturer-real-world-fitment-gallery",
+      "notes": "Model explicitly shown on Tesla Model 3 owner installations; finishes and repeated installations deduplicated."
+    },
+    {
+      "id": "tesla-model-3-aodhan-ah11",
+      "vehicle": "Tesla Model 3",
+      "sourceBrand": "Aodhan",
+      "wheelModel": "AH11",
+      "sourceUrl": "https://www.aodhanwheels.com/community/gallery?model=Model+3",
+      "evidenceType": "manufacturer-real-world-fitment-gallery",
+      "notes": "Model explicitly shown on Tesla Model 3 owner installations; finishes and repeated installations deduplicated."
+    },
+    {
+      "id": "tesla-model-3-aodhan-aff9",
+      "vehicle": "Tesla Model 3",
+      "sourceBrand": "Aodhan",
+      "wheelModel": "AFF9",
+      "sourceUrl": "https://www.aodhanwheels.com/community/gallery?model=Model+3",
+      "evidenceType": "manufacturer-real-world-fitment-gallery",
+      "notes": "Model explicitly shown on Tesla Model 3 owner installations; finishes and repeated installations deduplicated."
+    },
+    {
+      "id": "tesla-model-y-aodhan-aff7",
+      "vehicle": "Tesla Model Y",
+      "sourceBrand": "Aodhan",
+      "wheelModel": "AFF7",
+      "sourceUrl": "https://www.aodhanwheels.com/community/gallery?model=Model+Y&wheel_brand=Aodhan",
+      "evidenceType": "manufacturer-real-world-fitment-gallery",
+      "notes": "Model explicitly shown on Tesla Model Y owner installations; finishes and repeated installations deduplicated."
+    },
+    {
+      "id": "tesla-model-y-aodhan-aff3",
+      "vehicle": "Tesla Model Y",
+      "sourceBrand": "Aodhan",
+      "wheelModel": "AFF3",
+      "sourceUrl": "https://www.aodhanwheels.com/community/gallery?model=Model+Y&wheel_brand=Aodhan",
+      "evidenceType": "manufacturer-real-world-fitment-gallery",
+      "notes": "Model explicitly shown on Tesla Model Y owner installations; finishes and repeated installations deduplicated."
+    },
+    {
+      "id": "tesla-model-y-aodhan-aff2",
+      "vehicle": "Tesla Model Y",
+      "sourceBrand": "Aodhan",
+      "wheelModel": "AFF2",
+      "sourceUrl": "https://www.aodhanwheels.com/community/gallery?model=Model+Y&wheel_brand=Aodhan",
+      "evidenceType": "manufacturer-real-world-fitment-gallery",
+      "notes": "Model explicitly shown on Tesla Model Y owner installations; finishes and repeated installations deduplicated."
+    },
+    {
+      "id": "tesla-model-y-titan7-ts-5",
+      "vehicle": "Tesla Model Y",
+      "sourceBrand": "Titan7",
+      "wheelModel": "TS-5",
+      "sourceUrl": "https://www.threepiece.us/gallery/make/tesla",
+      "evidenceType": "real-owner-installation-gallery",
+      "notes": "Named as a fitted wheel on a Tesla Model Y build in the Tesla owner gallery; other Tesla models are excluded."
+    },
+    {
+      "id": "tesla-model-y-forgestar-cf10",
+      "vehicle": "Tesla Model Y",
+      "sourceBrand": "Forgestar",
+      "wheelModel": "CF10",
+      "sourceUrl": "https://www.threepiece.us/gallery/make/tesla",
+      "evidenceType": "real-owner-installation-gallery",
+      "notes": "Named as a fitted wheel on a Tesla Model Y build in the Tesla owner gallery; other Tesla models are excluded."
+    },
+    {
+      "id": "tesla-model-y-vmr-v802",
+      "vehicle": "Tesla Model Y",
+      "sourceBrand": "VMR",
+      "wheelModel": "V802",
+      "sourceUrl": "https://www.threepiece.us/gallery/make/tesla",
+      "evidenceType": "real-owner-installation-gallery",
+      "notes": "Named as a fitted wheel on a Tesla Model Y build in the Tesla owner gallery; other Tesla models are excluded."
+    },
+    {
+      "id": "tesla-model-y-avant-garde-m610",
+      "vehicle": "Tesla Model Y",
+      "sourceBrand": "Avant Garde",
+      "wheelModel": "M610",
+      "sourceUrl": "https://www.threepiece.us/gallery/make/tesla",
+      "evidenceType": "real-owner-installation-gallery",
+      "notes": "Named as a fitted wheel on a Tesla Model Y build in the Tesla owner gallery; other Tesla models are excluded."
+    },
+    {
+      "id": "tesla-model-y-vossen-hf",
+      "vehicle": "Tesla Model Y",
+      "sourceBrand": "Vossen",
+      "wheelModel": "HF",
+      "sourceUrl": "https://www.threepiece.us/gallery/make/tesla",
+      "evidenceType": "real-owner-installation-gallery",
+      "notes": "Named as a fitted wheel on a Tesla Model Y build in the Tesla owner gallery; other Tesla models are excluded."
+    },
+    {
+      "id": "tesla-model-y-tss-flow-forged",
+      "vehicle": "Tesla Model Y",
+      "sourceBrand": "TSS",
+      "wheelModel": "Flow Forged",
+      "sourceUrl": "https://www.threepiece.us/gallery/make/tesla",
+      "evidenceType": "real-owner-installation-gallery",
+      "notes": "Named as a fitted wheel on a Tesla Model Y build in the Tesla owner gallery; other Tesla models are excluded."
+    },
+    {
+      "id": "tesla-model-y-tsportline-tsv-flow-forged",
+      "vehicle": "Tesla Model Y",
+      "sourceBrand": "TSportline",
+      "wheelModel": "TSV Flow Forged",
+      "sourceUrl": "https://www.threepiece.us/gallery/make/tesla",
+      "evidenceType": "real-owner-installation-gallery",
+      "notes": "Named as a fitted wheel on a Tesla Model Y build in the Tesla owner gallery; other Tesla models are excluded."
+    },
+    {
+      "id": "tesla-model-y-ty-117-forged",
+      "vehicle": "Tesla Model Y",
+      "sourceBrand": "TY",
+      "wheelModel": "117 Forged",
+      "sourceUrl": "https://www.threepiece.us/gallery/make/tesla",
+      "evidenceType": "real-owner-installation-gallery",
+      "notes": "Named as a fitted wheel on a Tesla Model Y build in the Tesla owner gallery; other Tesla models are excluded."
+    },
+    {
+      "id": "tesla-model-y-falcon-y-limited-edition",
+      "vehicle": "Tesla Model Y",
+      "sourceBrand": "Falcon",
+      "wheelModel": "Y Limited Edition",
+      "sourceUrl": "https://www.threepiece.us/gallery/make/tesla",
+      "evidenceType": "real-owner-installation-gallery",
+      "notes": "Named as a fitted wheel on a Tesla Model Y build in the Tesla owner gallery; other Tesla models are excluded."
+    },
+    {
+      "id": "bmw-m3-aodhan-ah-x",
+      "vehicle": "BMW M3",
+      "sourceBrand": "Aodhan",
+      "wheelModel": "AH-X",
+      "sourceUrl": "https://www.aodhanwheels.com/community/gallery?make=BMW&model=M3",
+      "evidenceType": "manufacturer-real-world-fitment-gallery",
+      "notes": "Explicit 2004 BMW M3 installation; single distinct model."
+    },
+    {
+      "id": "corvette-aodhan-ds08",
+      "vehicle": "Chevrolet Corvette",
+      "sourceBrand": "Aodhan",
+      "wheelModel": "DS08",
+      "sourceUrl": "https://www.aodhanwheels.com/community/gallery?model=Corvette",
+      "evidenceType": "manufacturer-real-world-fitment-gallery",
+      "notes": "Explicit 2007 Chevrolet Corvette installation; single distinct model."
+    }
+  ],
+  "status": "partial-research-seed",
+  "warning": "Do not display these records as a 30-model recommendation list. Further source-level verification and per-model build URLs/images are required before production publication."
+}
