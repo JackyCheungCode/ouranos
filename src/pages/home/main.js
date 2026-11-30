@@ -28,6 +28,9 @@ const imageInput = document.querySelector('#home-image-file');
 const imageChoose = document.querySelector('#home-image-choose');
 const imageName = document.querySelector('#home-image-name');
 const imageSelected = document.querySelector('#home-image-selected');
+const imageSubmit = document.querySelector('#home-image-submit');
+const imageStatus = document.querySelector('#home-image-status');
+const imageResults = document.querySelector('#home-image-results');
 let homeVehicleState = { market: 'usdm', makes: [], models: [], years: [], modifications: [] };
 const searchHint = document.querySelector('#home-search-hint');
 const searchSubmit = document.querySelector('#home-search-submit');
@@ -219,6 +222,61 @@ homeModification?.addEventListener('change', async () => {
   } catch (error) { homeVehicleStatus('Factory wheel data unavailable: ' + error.message); }
 });
 loadHomeVehicleMakes();
+imageSubmit?.addEventListener('click', async () => {
+  const file = imageInput?.files?.[0];
+  if (!file || imageSubmit.disabled) return;
+  imageSubmit.disabled = true;
+  imageSubmit.textContent = 'Analysing image…';
+  imageStatus.textContent = 'Uploading the reference image and analysing wheel design features…';
+  imageResults.hidden = true;
+  try {
+    const form = new FormData();
+    form.append('image', file, file.name);
+    const response = await fetch('/api/discover/image', { method: 'POST', body: form, headers: { accept: 'application/json' } });
+    const data = await response.json().catch(() => ({}));
+    if (!response.ok) throw new Error(data.message || data.error || 'Image upload failed.');
+    const jobId = data.jobId;
+    const started = Date.now();
+    while (Date.now() - started < 120000) {
+      await new Promise((resolve) => setTimeout(resolve, 1800));
+      const statusResponse = await fetch('/api/discover/jobs/' + encodeURIComponent(jobId), { headers: { accept: 'application/json' } });
+      const statusData = await statusResponse.json().catch(() => ({}));
+      if (!statusResponse.ok) throw new Error(statusData.error || 'Unable to retrieve image search status.');
+      if (statusData.job?.status === 'failed') throw new Error(statusData.job.error_message || 'Image analysis failed.');
+      if (statusData.job?.status === 'completed') {
+        const matches = statusData.matches || [];
+        imageResults.replaceChildren();
+        const heading = document.createElement('strong');
+        heading.textContent = 'OURANOS visual matches';
+        imageResults.append(heading);
+        if (!matches.length) {
+          const empty = document.createElement('p');
+          empty.textContent = 'No indexed OURANOS products matched this reference yet.';
+          imageResults.append(empty);
+        }
+        matches.forEach((match) => {
+          const item = document.createElement('div');
+          const title = document.createElement('strong');
+          title.textContent = match.product_name || match.slug || 'OURANOS wheel';
+          const detail = document.createElement('span');
+          detail.textContent = String(match.match_type || 'visual match').replaceAll('_', ' ') + (Number.isFinite(match.similarity_score) ? ' · ' + (match.similarity_score * 100).toFixed(1) + '%' : '');
+          item.append(title, detail);
+          imageResults.append(item);
+        });
+        imageResults.hidden = false;
+        imageStatus.textContent = 'Image analysis complete.';
+        break;
+      }
+      imageStatus.textContent = 'Analysing the wheel image and searching the OURANOS catalogue…';
+    }
+  } catch (error) {
+    imageStatus.textContent = error instanceof Error ? error.message : 'Image search failed.';
+  } finally {
+    imageSubmit.disabled = false;
+    imageSubmit.textContent = 'Find matching wheels';
+  }
+});
+
 imageChoose?.addEventListener('click', () => imageInput?.click());
 imageInput?.addEventListener('change', () => {
   const file = imageInput.files?.[0];
@@ -230,6 +288,8 @@ imageInput?.addEventListener('change', () => {
   imageName.textContent = file.name;
   imageSelected.hidden = false;
   imageSelected.textContent = (file.size / 1024 / 1024).toFixed(2) + ' MB · Ready to search';
+  imageSubmit.disabled = false;
+  imageStatus.textContent = 'Reference image ready. Select Find matching wheels to search OURANOS designs.';
 });
 
 
