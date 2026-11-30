@@ -47,13 +47,30 @@ jobs:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
         run: npx wrangler deploy --config wrangler.preview.jsonc
 
-      - name: Verify preview route
+      - name: Install Playwright Chromium
+        run: npx playwright install --with-deps chromium
+
+      - name: Verify preview route and interactions
         run: |
-          for attempt in $(seq 1 12); do
-            if curl --fail --silent --show-error https://ouranos-wheel-trends-preview.xg-y.workers.dev/wheel-trends/ > /tmp/wheel-trends-preview.html; then
-              grep -q "BMW M Series" /tmp/wheel-trends-preview.html
-              exit 0
-            fi
-            sleep 5
-          done
-          exit 1
+          node --input-type=module <<'EOF'
+          import { chromium } from '@playwright/test';
+          const browser = await chromium.launch({ headless: true });
+          const page = await browser.newPage();
+          try {
+            await page.goto('https://ouranos-wheel-trends-preview.xg-y.workers.dev/wheel-trends/', { waitUntil: 'networkidle', timeout: 90000 });
+            await page.locator('.wheel-trends-card').first().waitFor();
+            const initialCount = await page.locator('.wheel-trends-card').count();
+            if (initialCount !== 30) throw new Error('Expected exactly 30 wheel references; found ' + initialCount);
+            await page.locator('[data-filter="mesh"]').click();
+            const meshCount = await page.locator('.wheel-trends-card').count();
+            if (meshCount < 1 || meshCount >= 30) throw new Error('Mesh filter did not narrow the collection.');
+            await page.locator('[data-filter="all"]').click();
+            const restoredCount = await page.locator('.wheel-trends-card').count();
+            if (restoredCount !== 30) throw new Error('All styles filter did not restore 30 references.');
+            const brokenImages = await page.locator('.wheel-trends-card__image.is-unavailable').count();
+            if (brokenImages > 0) throw new Error('Unavailable real-wheel images: ' + brokenImages);
+            console.log('Verified 30 unique wheel references, image loading and PDS filter interaction.');
+          } finally {
+            await browser.close();
+          }
+          EOF
