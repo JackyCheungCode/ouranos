@@ -225,7 +225,7 @@ function renderMedia(media) {
     image.alt = item.alt_text || 'Product media';
     const meta = document.createElement('div');
     meta.append(cell('strong', item.media_role), cell('small', item.alt_text));
-    const remove = document.createElement('button');
+    const remove = document.createElement('p-button');
     remove.type = 'button';
     remove.className = 'media-remove';
     remove.textContent = 'Remove';
