@@ -430,8 +430,137 @@
       "sourceUrl": "https://www.aodhanwheels.com/community/gallery?model=Corvette",
       "evidenceType": "manufacturer-real-world-fitment-gallery",
       "notes": "Explicit 2007 Chevrolet Corvette installation; single distinct model."
+    },
+    {
+      "id": "ford-mustang-kansei-astro",
+      "vehicle": "Ford Mustang",
+      "sourceBrand": "Kansei",
+      "wheelModel": "Astro",
+      "sourceUrl": "https://www.customwheeloffset.com/wheel-offset-gallery?make=Ford&model=Mustang&year=2024",
+      "evidenceType": "real-owner-installation-gallery",
+      "notes": "2024 Ford Mustang EcoBoost owner installation, 19x9.5 +22."
+    },
+    {
+      "id": "ford-mustang-esr-cs12",
+      "vehicle": "Ford Mustang",
+      "sourceBrand": "ESR",
+      "wheelModel": "CS12",
+      "sourceUrl": "https://www.customwheeloffset.com/wheel-offset-gallery?make=Ford&model=Mustang&year=2024",
+      "evidenceType": "real-owner-installation-gallery",
+      "notes": "2024 Ford Mustang EcoBoost owner installation, 19x9.5 +22."
+    },
+    {
+      "id": "ford-mustang-carroll-shelby-cs11",
+      "vehicle": "Ford Mustang",
+      "sourceBrand": "Carroll Shelby",
+      "wheelModel": "CS11",
+      "sourceUrl": "https://www.customwheeloffset.com/wheel-offset-gallery?make=Ford&model=Mustang&year=2024",
+      "evidenceType": "real-owner-installation-gallery",
+      "notes": "2024 Ford Mustang GT Premium owner installation."
+    },
+    {
+      "id": "ford-mustang-ferrada-fr3",
+      "vehicle": "Ford Mustang",
+      "sourceBrand": "Ferrada",
+      "wheelModel": "FR3",
+      "sourceUrl": "https://www.customwheeloffset.com/wheel-offset-gallery?make=Ford&model=Mustang&year=2024",
+      "evidenceType": "real-owner-installation-gallery",
+      "notes": "2024 Ford Mustang GT Premium owner installation."
+    },
+    {
+      "id": "ford-mustang-rohana-rfx11",
+      "vehicle": "Ford Mustang",
+      "sourceBrand": "Rohana",
+      "wheelModel": "RFX11",
+      "sourceUrl": "https://www.customwheeloffset.com/wheel-offset-gallery?make=Ford&model=Mustang&spacers=0.25q&year=2024",
+      "evidenceType": "real-owner-installation-gallery",
+      "notes": "2017 Ford Mustang GT owner installation."
+    },
+    {
+      "id": "ford-mustang-esr-sr05",
+      "vehicle": "Ford Mustang",
+      "sourceBrand": "ESR",
+      "wheelModel": "SR05",
+      "sourceUrl": "https://www.customwheeloffset.com/wheel-offset-gallery?make=Ford&model=Mustang&spacers=0.25q&year=2024",
+      "evidenceType": "real-owner-installation-gallery",
+      "notes": "2014 Ford Mustang GT owner installation."
+    },
+    {
+      "id": "chevrolet-corvette-al13-wheels-fr80",
+      "vehicle": "Chevrolet Corvette",
+      "sourceBrand": "AL13 Wheels",
+      "wheelModel": "FR80",
+      "sourceUrl": "https://www.customwheeloffset.com/wheel-offset-gallery?make=Chevrolet&model=Corvette&year=2025",
+      "evidenceType": "real-owner-installation-gallery",
+      "notes": "2025 Chevrolet Corvette Stingray owner installation."
+    },
+    {
+      "id": "chevrolet-corvette-mv-forged-mvf5",
+      "vehicle": "Chevrolet Corvette",
+      "sourceBrand": "MV Forged",
+      "wheelModel": "MVF5",
+      "sourceUrl": "https://www.customwheeloffset.com/wheel-offset-gallery?make=Chevrolet&model=Corvette&year=2025",
+      "evidenceType": "real-owner-installation-gallery",
+      "notes": "2025 Chevrolet Corvette Stingray owner installation."
+    },
+    {
+      "id": "chevrolet-corvette-vossen-hf-3",
+      "vehicle": "Chevrolet Corvette",
+      "sourceBrand": "Vossen",
+      "wheelModel": "HF-3",
+      "sourceUrl": "https://www.customwheeloffset.com/wheel-offset-gallery?make=Chevrolet&model=Corvette&year=2025",
+      "evidenceType": "real-owner-installation-gallery",
+      "notes": "2025 Chevrolet Corvette Stingray owner installation."
+    },
+    {
+      "id": "chevrolet-corvette-factory-reproductions-fr29",
+      "vehicle": "Chevrolet Corvette",
+      "sourceBrand": "Factory Reproductions",
+      "wheelModel": "FR29",
+      "sourceUrl": "https://www.customwheeloffset.com/wheel-offset-gallery?make=Chevrolet&model=Corvette&year=2025",
+      "evidenceType": "real-owner-installation-gallery",
+      "notes": "1994 Chevrolet Corvette Base owner installation."
+    },
+    {
+      "id": "chevrolet-corvette-esr-rf2",
+      "vehicle": "Chevrolet Corvette",
+      "sourceBrand": "ESR",
+      "wheelModel": "RF2",
+      "sourceUrl": "https://www.customwheeloffset.com/wheel-offset-gallery?make=Chevrolet&model=Corvette&year=2025",
+      "evidenceType": "real-owner-installation-gallery",
+      "notes": "2002 Chevrolet Corvette Base owner installation."
+    },
+    {
+      "id": "chevrolet-corvette-factory-reproductions-fr22",
+      "vehicle": "Chevrolet Corvette",
+      "sourceBrand": "Factory Reproductions",
+      "wheelModel": "FR22",
+      "sourceUrl": "https://www.customwheeloffset.com/wheel-offset-gallery?make=Chevrolet&model=Corvette&year=2025",
+      "evidenceType": "real-owner-installation-gallery",
+      "notes": "2000 Chevrolet Corvette Base owner installation."
+    },
+    {
+      "id": "chevrolet-corvette-ipw-w599",
+      "vehicle": "Chevrolet Corvette",
+      "sourceBrand": "IPW",
+      "wheelModel": "W599",
+      "sourceUrl": "https://www.customwheeloffset.com/wheel-offset-gallery?make=Chevrolet&model=Corvette&year=2025",
+      "evidenceType": "real-owner-installation-gallery",
+      "notes": "2011 Chevrolet Corvette Base owner installation."
     }
   ],
   "status": "partial-research-seed",
-  "warning": "Do not display these records as a 30-model recommendation list. Further source-level verification and per-model build URLs/images are required before production publication."
+  "warning": "Do not display these records as a 30-model recommendation list. Further source-level verification and per-model build URLs/images are required before production publication.",
+  "researchUpdates": [
+    {
+      "source": "Custom Offsets owner build galleries",
+      "url": "https://www.customwheeloffset.com/wheel-offset-gallery?make=Ford&model=Mustang&year=2024",
+      "note": "Specific Mustang owner builds with named wheel models and fitment data."
+    },
+    {
+      "source": "Custom Offsets owner build galleries",
+      "url": "https://www.customwheeloffset.com/wheel-offset-gallery?make=Chevrolet&model=Corvette&year=2025",
+      "note": "Specific Corvette owner builds with named wheel models and fitment data."
+    }
+  ]
 }
