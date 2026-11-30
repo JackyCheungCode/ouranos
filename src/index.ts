@@ -319,7 +319,7 @@ async function createManufacturingRequest(request: Request, env: Env): Promise<R
   const partnerType = field('partner_type', 30);
   const requestType = field('request_type', 20);
   if (field('website', 200)) return json({ ok: true }, 202);
-  if (!/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(email) || !['oem','distributor','workshop'].includes(partnerType) || !['dossier','audit'].includes(requestType)) {
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || !['oem','distributor','workshop'].includes(partnerType) || !['dossier','audit'].includes(requestType)) {
     return json({ error: 'INVALID_MANUFACTURING_REQUEST', message: 'Provide a valid company email and select a cooperation type and request.' }, 400);
   }
   const reference = 'MR-' + crypto.randomUUID().slice(0, 8).toUpperCase();
