@@ -453,11 +453,13 @@ if (homeKpis && !reducedMotion && 'IntersectionObserver' in window) {
 // A compact OURANOS specialist bar replaces the personal sales-advisor bar of the reference template.
 const contactBar = document.getElementById('home-contact-bar');
 const homeFooter = document.querySelector('footer');
+const homeContactSection = document.getElementById('pm-contact');
 let heroIsVisible = true;
+let contactIsVisible = false;
 let footerIsVisible = false;
 function syncContactBar() {
   if (!contactBar) return;
-  const shown = !heroIsVisible && !footerIsVisible;
+  const shown = !heroIsVisible && !contactIsVisible && !footerIsVisible;
   contactBar.toggleAttribute('data-shown', shown);
   contactBar.inert = !shown;
 }
@@ -471,6 +473,13 @@ if (contactBar && 'IntersectionObserver' in window) {
     footerIsVisible = entries[0]?.isIntersecting ?? false;
     syncContactBar();
   }, { threshold: 0.01 });
+  if (homeContactSection) {
+    const contactObserver = new IntersectionObserver((entries) => {
+      contactIsVisible = entries[0]?.isIntersecting ?? false;
+      syncContactBar();
+    }, { threshold: 0.08 });
+    contactObserver.observe(homeContactSection);
+  }
   if (homeFooter) footerObserver.observe(homeFooter);
 }
 document.getElementById('home-contact-discover')?.addEventListener('click', () => {
