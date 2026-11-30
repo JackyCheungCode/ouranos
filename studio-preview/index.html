@@ -78,18 +78,18 @@
             <div class="panel-heading"><span class="studio-overline">02 / VEHICLE</span><h3>Find your vehicle.</h3><p>Vehicle selection is optional. Choose a vehicle to retrieve reference fitment data.</p></div>
             <div class="field-stack">
               <label class="field-label" for="market-select">MARKET</label>
-              <p-select id="market-select"><p-select-option value="USDM">United States (USDM)</p-select-option></p-select>
+              <p-select id="market-select"><p-select-option value="usdm">United States (USDM)</p-select-option></p-select>
               <label class="field-label" for="make-select">MANUFACTURER</label>
-              <p-select id="make-select"><p-select-option value="">Select manufacturer</p-select-option><p-select-option>BMW</p-select-option><p-select-option>Porsche</p-select-option><p-select-option>Mercedes-Benz</p-select-option><p-select-option>Audi</p-select-option><p-select-option>Toyota</p-select-option></p-select>
+              <p-select id="make-select"><p-select-option value="">Select manufacturer</p-select-option></p-select>
               <label class="field-label" for="vehicle-model">MODEL</label>
               <p-select id="vehicle-model" disabled><p-select-option value="">Select model</p-select-option></p-select>
               <label class="field-label" for="vehicle-year">MODEL YEAR</label>
               <p-select id="vehicle-year" disabled><p-select-option value="">Select year</p-select-option></p-select>
               <label class="field-label" for="vehicle-trim">TRIM / VARIANT</label>
-              <p-select id="vehicle-trim" disabled><p-select-option value="">Select trim</p-select-option></p-select>
+              <p-select id="vehicle-trim" disabled><p-select-option value="">All modifications / trims</p-select-option></p-select>
             </div>
             <div class="vehicle-status"><span class="status-dot"></span><span id="vehicle-status-text">No vehicle selected · Fitment not checked</span></div>
-            <p class="panel-footnote">This preview uses sample selections only. Production vehicle data and fitment status must come from the connected API.</p>
+            <p class="panel-footnote">Vehicle specifications are retrieved from the connected Wheel Size API. Fitment is not approved until verified.</p>
             <p-button variant="secondary" class="text-action" type="button" data-skip-vehicle>Continue without vehicle <span>→</span></p-button>
           </section>
 
@@ -99,23 +99,23 @@
             <div class="axle-block">
               <div class="axle-title"><b>01</b><strong>FRONT AXLE</strong><span>FRONT</span></div>
               <div class="dimension-grid">
-                <label>DIAMETER<p-select><p-select-option>19 in</p-select-option><p-select-option>20 in</p-select-option><p-select-option>21 in</p-select-option></p-select></label>
-                <label>WIDTH<p-select><p-select-option>9.0 J</p-select-option><p-select-option>8.5 J</p-select-option><p-select-option>10.0 J</p-select-option></p-select></label>
-                <label>OFFSET (ET)<p-input-text value="25" inputmode="numeric"></p-input-text></label>
-                <label>PCD<p-input-text value="5 × 112"></p-input-text></label>
-                <label>CENTRE BORE<p-input-text value="66.6 mm"></p-input-text></label>
-                <label>LOAD RATING<p-input-text value="—" placeholder="Not specified"></p-input-text></label>
+                <label>DIAMETER<p-select id="front-diameter"><p-select-option>19 in</p-select-option><p-select-option>20 in</p-select-option><p-select-option>21 in</p-select-option></p-select></label>
+                <label>WIDTH<p-select id="front-width"><p-select-option>9.0 J</p-select-option><p-select-option>8.5 J</p-select-option><p-select-option>10.0 J</p-select-option></p-select></label>
+                <label>OFFSET (ET)<p-input-text id="front-offset" value="25" inputmode="numeric"></p-input-text></label>
+                <label>PCD<p-input-text id="front-pcd" value=""></p-input-text></label>
+                <label>CENTRE BORE<p-input-text id="front-bore" value=""></p-input-text></label>
+                <label>LOAD RATING<p-input-text id="front-load" value="" placeholder="Not specified"></p-input-text></label>
               </div>
             </div>
             <div class="axle-block" id="rear-axle-block">
               <div class="axle-title"><b>02</b><strong>REAR AXLE</strong><span>REAR</span></div>
               <div class="dimension-grid">
-                <label>DIAMETER<p-select><p-select-option>19 in</p-select-option><p-select-option>20 in</p-select-option><p-select-option>21 in</p-select-option></p-select></label>
-                <label>WIDTH<p-select><p-select-option>10.0 J</p-select-option><p-select-option>9.5 J</p-select-option><p-select-option>10.5 J</p-select-option></p-select></label>
-                <label>OFFSET (ET)<p-input-text value="35" inputmode="numeric"></p-input-text></label>
-                <label>PCD<p-input-text value="5 × 112"></p-input-text></label>
-                <label>CENTRE BORE<p-input-text value="66.6 mm"></p-input-text></label>
-                <label>LOAD RATING<p-input-text value="—" placeholder="Not specified"></p-input-text></label>
+                <label>DIAMETER<p-select id="rear-diameter"><p-select-option>19 in</p-select-option><p-select-option>20 in</p-select-option><p-select-option>21 in</p-select-option></p-select></label>
+                <label>WIDTH<p-select id="rear-width"><p-select-option>10.0 J</p-select-option><p-select-option>9.5 J</p-select-option><p-select-option>10.5 J</p-select-option></p-select></label>
+                <label>OFFSET (ET)<p-input-text id="rear-offset" value="35" inputmode="numeric"></p-input-text></label>
+                <label>PCD<p-input-text id="rear-pcd" value=""></p-input-text></label>
+                <label>CENTRE BORE<p-input-text id="rear-bore" value=""></p-input-text></label>
+                <label>LOAD RATING<p-input-text id="rear-load" value="" placeholder="Not specified"></p-input-text></label>
               </div>
             </div>
             <p class="panel-footnote">Illustrative values only. Production values must be supplied by verified vehicle and engineering data. No fitment approval is implied.</p>
@@ -151,8 +151,8 @@
             <div class="summary-list">
               <div><span>WHEEL MODEL</span><strong id="summary-model">OR — 01 / FORGED</strong><p-button variant="secondary" type="button" data-edit-step="0">EDIT</p-button></div>
               <div><span>VEHICLE</span><strong id="summary-vehicle">Not selected</strong><p-button variant="secondary" type="button" data-edit-step="1">EDIT</p-button></div>
-              <div><span>FRONT AXLE</span><strong>19 × 9.0 J · ET25</strong><p-button variant="secondary" type="button" data-edit-step="2">EDIT</p-button></div>
-              <div><span>REAR AXLE</span><strong>19 × 10.0 J · ET35</strong><p-button variant="secondary" type="button" data-edit-step="2">EDIT</p-button></div>
+              <div><span>FRONT AXLE</span><strong id="summary-front">—</strong><p-button variant="secondary" type="button" data-edit-step="2">EDIT</p-button></div>
+              <div><span>REAR AXLE</span><strong id="summary-rear">—</strong><p-button variant="secondary" type="button" data-edit-step="2">EDIT</p-button></div>
               <div><span>FINISH</span><strong id="summary-finish">Satin black · Painted</strong><p-button variant="secondary" type="button" data-edit-step="3">EDIT</p-button></div>
               <div><span>ENGRAVING</span><strong id="summary-engraving">Not specified</strong><p-button variant="secondary" type="button" data-edit-step="3">EDIT</p-button></div>
             </div>
