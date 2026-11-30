@@ -1,0 +1,111 @@
+@import '@porsche-design-system/components-js';
+@import 'tailwindcss';
+@import '@porsche-design-system/components-js/tailwindcss';
+@import '../../components/layout/header.css';
+@import '../../design-system/ouranos-foundation.css';
+
+:root { color-scheme: light; }
+.vehicle-discovery-page { color-scheme: light; background:#fff; color:#171717; }
+:not(:defined) { visibility:hidden; }
+.m3-discovery { --m3-ink:#171717; --m3-muted:#666; --m3-line:#dededb; display:block; background:#fff; color:var(--m3-ink); }
+.m3-width { width:min(100% - 48px, 1320px); margin-inline:auto; }
+.m3-hero { min-height:clamp(590px,78vh,800px); position:relative; display:grid; align-items:center; overflow:hidden; isolation:isolate; background:#222; color:#fff; }
+.m3-hero__visual { position:absolute; z-index:-1; inset:0; background:linear-gradient(90deg,rgba(0,0,0,.70) 0%,rgba(0,0,0,.35) 48%,rgba(0,0,0,.05) 100%),url('https://mediapool.bmwgroup.com/cache/P9/202405/P90551011/P90551011-the-new-bmw-m3-sedan-05-2024-2000px.jpg') center 58%/cover no-repeat; }
+.m3-hero__copy { width:min(100% - 48px,1320px); margin-inline:auto; padding:130px 0 100px; display:grid; justify-items:start; gap:20px; color:#fff; }
+.m3-hero__copy p-heading { max-width:800px; color:#fff; font-size:clamp(54px,8vw,104px); letter-spacing:-.055em; }
+.m3-hero__copy p-text[size='lg'] { max-width:560px; color:#fff; font-size:clamp(17px,1.6vw,21px); line-height:1.55; }
+.m3-hero__actions { display:flex; flex-wrap:wrap; gap:12px; margin:8px 0; }
+.m3-hero__meta { display:flex; flex-wrap:wrap; gap:24px; margin-top:16px; font-size:11px; letter-spacing:.16em; color:#fff; }
+.m3-hero__index { position:absolute; right:max(24px,calc((100% - 1320px)/2)); bottom:26px; color:#fff; font-size:10px; letter-spacing:.16em; }
+.m3-overview { padding:clamp(64px,8vw,104px) 0; }
+.m3-overview__heading { display:flex; justify-content:space-between; align-items:end; gap:24px; margin-bottom:34px; }
+.m3-overview__heading p-heading,.m3-section-heading p-heading,.m3-cta p-heading { display:block; color:#171717; font-size:clamp(30px,3.5vw,48px); line-height:1.08; letter-spacing:-.04em; }
+.m3-overview__facts { display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); border-top:1px solid var(--m3-line); border-bottom:1px solid var(--m3-line); }
+.m3-overview__facts div { display:grid; gap:12px; padding:22px 18px; border-right:1px solid var(--m3-line); }
+.m3-overview__facts div:first-child { padding-left:0; }
+.m3-overview__facts div:last-child { border:0; }
+.m3-overview__facts span,.m3-fitment-panel__top span { color:#777; font-size:10px; letter-spacing:.14em; }
+.m3-overview__facts strong { font-size:16px; font-weight:600; }
+.m3-note,.m3-disclaimer { color:#777; font-size:12px; line-height:1.6; }
+.m3-note { margin-top:16px; }
+.m3-designs { padding:clamp(68px,8vw,110px) 0; border-top:1px solid #e5e5e5; }
+.m3-section-heading { display:flex; justify-content:space-between; align-items:end; gap:28px; margin-bottom:36px; }
+.m3-section-heading > div { max-width:760px; display:grid; gap:14px; }
+.m3-section-heading p-text:not([size='xs']) { color:#62666a; line-height:1.6; }
+.m3-section-index { flex:none; color:#777; font-size:10px; letter-spacing:.14em; }
+.m3-design-grid { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:18px; }
+.m3-design-card { min-width:0; border:1px solid #e1e1df; background:#fff; }
+.m3-design-card__visual { position:relative; display:grid; place-items:center; min-height:270px; padding:22px; overflow:hidden; background:radial-gradient(circle at 50% 45%,#fff 0,#f4f4f2 64%,#e9e9e7 100%); }
+.m3-design-card__visual > span { position:absolute; top:14px; left:16px; color:#8a8a87; font-size:9px; letter-spacing:.13em; }
+.m3-design-card__visual svg { width:min(100%,230px); height:auto; filter:drop-shadow(0 16px 16px rgba(0,0,0,.16)); }
+.m3-design-card__body { padding:20px; }
+.m3-design-card__title { display:flex; justify-content:space-between; gap:12px; }
+.m3-design-card__title div > span { color:#777; font-size:9px; letter-spacing:.13em; }
+.m3-design-card h3 { margin:7px 0 0; color:#171717; font-size:22px; font-weight:600; letter-spacing:-.03em; }
+.m3-design-card__number { color:#bbb; font-size:24px; font-weight:300; }
+.m3-design-card__body p { min-height:66px; margin:14px 0 18px; color:#62666a; font-size:13px; line-height:1.6; }
+.m3-design-card__tags { display:flex; flex-wrap:wrap; gap:7px; }
+.m3-design-card__tags span { padding:6px 8px; border:1px solid #dededb; color:#555; font-size:10px; }
+.m3-disclaimer { margin-top:18px; }
+.m3-fitment { padding:clamp(68px,8vw,110px) 0; background:#f4f4f2; }
+.m3-fitment-panel { padding:clamp(20px,3vw,34px); background:#fff; border:1px solid #dededb; }
+.m3-fitment-panel__top { display:flex; justify-content:space-between; gap:24px; padding-bottom:22px; border-bottom:1px solid #e5e5e5; }
+.m3-fitment-panel__top div { display:grid; gap:8px; }
+.m3-fitment-panel__top strong { font-size:15px; font-weight:600; }
+.m3-fitment-panel__top .m3-status { color:#9a6a22; font-size:12px; }
+.m3-fitment-table-wrap { overflow-x:auto; }
+.m3-fitment-table { width:100%; min-width:720px; border-collapse:collapse; text-align:left; }
+.m3-fitment-table th { padding:15px 12px; color:#777; background:#f6f6f4; font-size:9px; font-weight:600; letter-spacing:.13em; }
+.m3-fitment-table td { padding:17px 12px; border-bottom:1px solid #e8e8e6; color:#555; font-size:12px; }
+.m3-fitment-table td:first-child { color:#222; font-weight:600; }
+.m3-fitment-footnotes { display:grid; grid-template-columns:repeat(3,1fr); gap:24px; margin-top:30px; }
+.m3-fitment-footnotes article { padding-top:18px; border-top:1px solid #c9c9c6; }
+.m3-fitment-footnotes article > span { color:#888; font-size:10px; letter-spacing:.14em; }
+.m3-fitment-footnotes h3 { margin:16px 0 8px; font-size:17px; font-weight:600; }
+.m3-fitment-footnotes p { margin:0; color:#666; font-size:13px; line-height:1.6; }
+.m3-products { padding:clamp(68px,8vw,110px) 0; }
+.m3-product-results { min-height:180px; }
+.m3-product-empty { display:flex; align-items:center; gap:24px; padding:34px; border:1px solid #dededb; background:#fafaf9; }
+.m3-empty-mark { display:grid; width:54px; height:54px; flex:none; place-items:center; border:1px solid #c9c9c6; border-radius:50%; color:#555; font-family:serif; font-size:27px; }
+.m3-product-empty strong { font-size:16px; font-weight:600; }
+.m3-product-empty p { max-width:680px; margin:8px 0 0; color:#666; font-size:13px; line-height:1.6; }
+.m3-product-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:20px; }
+.m3-product-card { border:1px solid #e0e0dd; background:#fff; }
+.m3-product-card__image { display:grid; place-items:center; min-height:240px; background:#f4f4f2; }
+.m3-product-card__image img { width:100%; height:240px; object-fit:contain; }
+.m3-product-card__body { padding:20px; }
+.m3-product-card__body span { color:#777; font-size:10px; letter-spacing:.12em; }
+.m3-product-card__body h3 { margin:8px 0; font-size:20px; font-weight:600; }
+.m3-product-card__body p { margin:0; color:#666; font-size:13px; line-height:1.5; }
+.m3-product-card__body p-button { margin-top:18px; }
+.m3-cta { padding:clamp(52px,6vw,80px) 0; background:#171717; color:#fff; }
+.m3-cta__inner { display:flex; justify-content:space-between; align-items:center; gap:30px; }
+.m3-cta__inner > div { display:grid; gap:14px; }
+.m3-cta p-heading,.m3-cta p-text { color:#fff; }
+.m3-cta p-heading { font-size:clamp(30px,3.5vw,44px); }
+@media (max-width:1000px) {
+  .m3-design-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .m3-overview__facts { grid-template-columns:repeat(3,minmax(0,1fr)); }
+  .m3-overview__facts div:nth-child(3) { border-right:0; }
+  .m3-overview__facts div:nth-child(n+4) { border-top:1px solid var(--m3-line); }
+}
+@media (max-width:640px) {
+  .m3-width,.m3-hero__copy { width:min(100% - 36px,1320px); }
+  .m3-hero { min-height:620px; }
+  .m3-hero__visual { background-position:58% center; }
+  .m3-hero__copy { padding:110px 0 100px; }
+  .m3-hero__actions { align-items:stretch; }
+  .m3-overview__heading,.m3-section-heading { align-items:start; flex-direction:column; }
+  .m3-overview__facts { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .m3-overview__facts div { padding:16px 12px; }
+  .m3-overview__facts div:nth-child(odd) { padding-left:0; }
+  .m3-overview__facts div:nth-child(3) { border-right:1px solid var(--m3-line); }
+  .m3-overview__facts div:nth-child(2n) { border-right:0; }
+  .m3-overview__facts div:nth-child(n+3) { border-top:1px solid var(--m3-line); }
+  .m3-design-grid,.m3-fitment-footnotes,.m3-product-grid { grid-template-columns:1fr; }
+  .m3-design-card__visual { min-height:260px; }
+  .m3-design-card__body p { min-height:0; }
+  .m3-fitment-panel__top,.m3-cta__inner { align-items:flex-start; flex-direction:column; }
+  .m3-product-empty { align-items:flex-start; flex-direction:column; padding:24px; }
+}
+@media (prefers-reduced-motion: reduce) { .m3-design-card__visual svg { filter:none; } }
