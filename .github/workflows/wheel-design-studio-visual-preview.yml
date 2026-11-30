@@ -8,6 +8,8 @@ on:
       - 'studio-preview/**'
       - 'index.html'
       - 'discover/**'
+      - 'src/pages/discover/**'
+      - 'admin-panel/**'
       - 'src/components/layout/**'
       - 'src/design-system/**'
       - 'vite.config.ts'
