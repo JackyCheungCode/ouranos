@@ -343,4 +343,4 @@ restoreConfiguration();
 document.querySelectorAll('.studio-config p-input-text,.studio-config p-input-email,.studio-config p-input-number,.studio-config p-select,.studio-config p-textarea').forEach(el=>{el.addEventListener('input',persistConfiguration);el.addEventListener('change',persistConfiguration);});
 showStep(0);
 loadModelLibrary();
-loadMakes();
+loadMarkets();
