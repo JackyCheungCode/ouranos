@@ -17,64 +17,97 @@
         <div class="home-hero__copy col-extended row-span-full">
           <p-text class="home-eyebrow" color="inherit" size="xs">OURANOS / WHEEL DESIGN & ENGINEERING</p-text>
           <p-heading id="home-title" tag="h1" size="2xl" color="inherit">Precision in Every Form.</p-heading>
-          <p-text class="home-hero__lead" color="inherit" size="lg">Forged and cast wheels. Defined by design.</p-text>
-          <div class="home-actions">
-            <p-button href="/discover/" variant="primary">Discover Wheels</p-button>
-            <p-button href="/forged-wheels/collection/" variant="secondary">Explore Forged Wheels</p-button>
-          </div>
+          <p-text class="home-hero__lead" color="inherit" size="lg">Explore OURANOS wheels by construction, vehicle and design.</p-text>
+          <section class="home-super-search" aria-label="Find your wheel">
+            <nav class="home-super-search__modes" aria-label="Search type">
+              <button class="home-super-search__mode is-active" type="button" data-home-search-mode="keyword" aria-pressed="true"><p-icon name="search" size="small"></p-icon><span>Keyword</span></button>
+              <button class="home-super-search__mode" type="button" data-home-search-mode="url" aria-pressed="false"><p-icon name="link" size="small"></p-icon><span>Product link</span></button>
+              <button class="home-super-search__mode" type="button" data-home-search-mode="image" aria-pressed="false"><p-icon name="camera" size="small"></p-icon><span>Image</span></button>
+              <button class="home-super-search__mode" type="button" data-home-search-mode="vehicle" aria-pressed="false"><p-icon name="car" size="small"></p-icon><span>By vehicle</span></button>
+            </nav>
+            <div class="home-super-search__input-row" id="home-search-input-row">
+              <label class="home-super-search__input">
+                <span class="sr-only">Search OURANOS wheels</span>
+                <p-input-text id="home-search-query" type="search" placeholder="Search by model, design, diameter or specification" aria-label="Search OURANOS wheels"></p-input-text>
+              </label>
+              <p-button id="home-search-submit" type="button" variant="primary" icon="search">Search</p-button>
+            </div>
+            <div class="home-super-search__prompt" id="home-search-prompt" hidden>
+              <p-text id="home-search-prompt-text" color="contrast-medium" size="sm">Continue to Discover Wheels to upload a reference image.</p-text>
+              <p-button id="home-search-continue" type="button" variant="primary">Continue</p-button>
+            </div>
+            <p-text class="home-super-search__hint" size="xs" color="contrast-medium" id="home-search-hint">Search model names, design language, diameter and available specifications.</p-text>
+          </section>
         </div>
         <p-button class="home-hero__pause" variant="secondary" compact="true" hide-label="true" icon="pause" id="pause-button">Pause Video</p-button>
         <span class="home-hero__index">DESIGN / ENGINEERING / FITMENT</span>
       </section>
 
-      <section class="home-discovery col-basic grid grid-cols-subgrid gap-y-fluid-lg" aria-labelledby="discovery-title">
-        <div class="home-section-intro col-span-full">
-          <p-text size="xs" color="contrast-medium">01 / THE COLLECTION</p-text>
-          <p-heading id="discovery-title" tag="h2" size="xl">Find the wheel that moves you.</p-heading>
-          <p-text color="contrast-medium">Search the OURANOS collection by design, product reference or visual inspiration. Begin with what you know — refine from there.</p-text>
+      <section class="home-explore col-full grid" aria-labelledby="explore-title">
+        <div class="home-section-intro">
+          <p-text size="xs" color="contrast-medium">01 / EXPLORE THE COLLECTION</p-text>
+          <p-heading id="explore-title" tag="h2" size="xl">Three ways to find your direction.</p-heading>
+          <p-text color="contrast-medium">Start with how a wheel is made, the vehicle it is made for, or the design language that defines it.</p-text>
         </div>
-        <a class="home-discovery__visual col-span-full md:col-span-8" href="/discover/" aria-label="Discover OURANOS wheels">
-          <img src="https://www.felgenoutlet.at/felgenbilder/24615_18/seo/r3_wheels_r3f03_flowforged_hyper_black_silver.webp" alt="Close-up of a precision multi-spoke performance wheel" loading="lazy" decoding="async">
-          <span class="home-image-caption">DISCOVER / 01</span>
-        </a>
-        <div class="home-discovery__copy col-span-full md:col-span-4">
-          <p-text size="xs" color="contrast-medium">A MORE DIRECT WAY TO EXPLORE</p-text>
-          <p-heading tag="h3" size="lg">Your search. Your direction.</p-heading>
-          <p-text color="contrast-medium">Use keywords, a reference image or a product page link to find a starting point across forged and cast designs.</p-text>
-          <p-button href="/discover/" variant="primary">Explore the collection</p-button>
-          <p class="home-discovery__note">KEYWORD SEARCH · IMAGE SEARCH · PRODUCT LINK SEARCH</p>
-        </div>
-      </section>
+        <div class="home-explore__grid">
+          <p-accordion class="home-explore-card" background="surface">
+            <div slot="summary" class="home-explore-card__summary">
+              <div class="home-explore-card__visual">
+                <img src="https://cdn.sanity.io/images/c8ihu5xk/production/590d943606b38e22443193de2bfc803dced2ff64-7008x4672.jpg" alt="Close-up of a forged performance wheel" loading="lazy" decoding="async">
+                <span>01 / CONSTRUCTION</span>
+              </div>
+              <div class="home-explore-card__copy">
+                <p-heading tag="h3" size="lg">By Construction</p-heading>
+                <p-text color="contrast-medium" size="sm">How it is made. The structure, specification and level of customisation.</p-text>
+              </div>
+            </div>
+            <div class="home-explore-card__links">
+              <a href="/discover/?type=forged"><span><strong>Forged Wheels</strong><small>Made-to-order. Vehicle-specific specification.</small></span><p-icon name="arrow-right" size="small"></p-icon></a>
+              <a href="/discover/?type=cast"><span><strong>Cast Wheels</strong><small>Defined designs and published specifications.</small></span><p-icon name="arrow-right" size="small"></p-icon></a>
+              <a href="/discover/?construction=One-Piece"><span><strong>One-Piece Construction</strong><small>Single-piece wheel architecture.</small></span><p-icon name="arrow-right" size="small"></p-icon></a>
+              <a href="/discover/?construction=Two-Piece"><span><strong>Multi-Piece Construction</strong><small>Explore available multi-piece references.</small></span><p-icon name="arrow-right" size="small"></p-icon></a>
+            </div>
+          </p-accordion>
 
-      <section class="home-categories col-full grid grid-cols-subgrid gap-y-fluid-lg" aria-labelledby="categories-title">
-        <div class="home-section-intro col-basic">
-          <p-text size="xs" color="contrast-medium">02 / TWO DISTINCT PROGRAMMES</p-text>
-          <p-heading id="categories-title" tag="h2" size="xl">Two ways to define your wheel.</p-heading>
-          <p-text color="contrast-medium">Different manufacturing routes. A shared commitment to proportion, finish and fit.</p-text>
-        </div>
-        <div class="home-category-grid col-basic grid grid-cols-subgrid gap-fluid-md">
-          <article class="home-category home-category--forged col-span-full md:col-span-6">
-            <a class="home-category__image" href="/forged-wheels/collection/" aria-label="Explore forged wheels">
-              <img src="https://cdn.sanity.io/images/c8ihu5xk/production/590d943606b38e22443193de2bfc803dced2ff64-7008x4672.jpg" alt="Performance wheel fitted to a sports car" loading="lazy" decoding="async">
-              <span>01 / FORGED</span>
-            </a>
-            <div class="home-category__body">
-              <div><p-heading tag="h3" size="lg">Forged Wheels</p-heading><p-text color="contrast-medium">A fixed design language, individually specified around your vehicle and requirements.</p-text></div>
-              <ul><li>Made to order</li><li>Vehicle-specific dimensions</li><li>Finish and detail options</li></ul>
-              <p-button href="/forged-wheels/collection/" variant="primary">Explore Forged Wheels</p-button>
+          <p-accordion class="home-explore-card" background="surface">
+            <div slot="summary" class="home-explore-card__summary">
+              <div class="home-explore-card__visual">
+                <img src="https://s1.cdn.autoevolution.com/images/news/gallery/all-you-need-to-stand-out-in-a-crowd-with-the-mercedes-s-63-e-performance-are-new-shoes_6.jpg" alt="Luxury performance vehicle fitted with alloy wheels" loading="lazy" decoding="async">
+                <span>02 / VEHICLE & APPLICATION</span>
+              </div>
+              <div class="home-explore-card__copy">
+                <p-heading tag="h3" size="lg">By Vehicle &amp; Scenario</p-heading>
+                <p-text color="contrast-medium" size="sm">Start with the vehicle, its factory wheel data and the demands of its intended use.</p-text>
+              </div>
             </div>
-          </article>
-          <article class="home-category home-category--cast col-span-full md:col-span-6">
-            <a class="home-category__image" href="/cast-wheel-collection/" aria-label="Explore cast wheels">
-              <img src="https://s1.cdn.autoevolution.com/images/news/gallery/all-you-need-to-stand-out-in-a-crowd-with-the-mercedes-s-63-e-performance-are-new-shoes_6.jpg" alt="Luxury performance sedan with multi-spoke cast wheels" loading="lazy" decoding="async">
-              <span>02 / CAST</span>
-            </a>
-            <div class="home-category__body">
-              <div><p-heading tag="h3" size="lg">Cast Wheels</p-heading><p-text color="contrast-medium">A considered range of defined designs and specifications, with availability confirmed by model.</p-text></div>
-              <ul><li>Selected wheel designs</li><li>Published specifications</li><li>Stock and production enquiries</li></ul>
-              <p-button href="/cast-wheel-collection/" variant="primary">Explore Cast Wheels</p-button>
+            <div class="home-explore-card__links">
+              <a href="/discover/?mode=vehicle"><span><strong>Find by Vehicle</strong><small>Select make, model, year and modification.</small></span><p-icon name="arrow-right" size="small"></p-icon></a>
+              <a href="/discover/?mode=vehicle"><span><strong>Factory Wheel Configurations</strong><small>Compare front and rear factory specifications.</small></span><p-icon name="arrow-right" size="small"></p-icon></a>
+              <a href="/fitment-guide/"><span><strong>Performance &amp; Brake Clearance</strong><small>Understand fitment beyond basic dimensions.</small></span><p-icon name="arrow-right" size="small"></p-icon></a>
+              <a href="/customize/"><span><strong>Bespoke Vehicle Specification</strong><small>Configure a forged design around your vehicle.</small></span><p-icon name="arrow-right" size="small"></p-icon></a>
             </div>
-          </article>
+          </p-accordion>
+
+          <p-accordion class="home-explore-card" background="surface">
+            <div slot="summary" class="home-explore-card__summary">
+              <div class="home-explore-card__visual">
+                <img src="https://work-wheels.co.jp/img_save/main/5f39ca7051870.jpg" alt="Intricate multi-spoke alloy wheel design" loading="lazy" decoding="async">
+                <span>03 / DESIGN LANGUAGE</span>
+              </div>
+              <div class="home-explore-card__copy">
+                <p-heading tag="h3" size="lg">By Design Style</p-heading>
+                <p-text color="contrast-medium" size="sm">Choose the spoke architecture, visual rhythm and character that suit your vehicle.</p-text>
+              </div>
+            </div>
+            <div class="home-explore-card__links">
+              <a href="/discover/?design=Five-Spoke"><span><strong>Five-Spoke</strong><small>Clean geometry and a focused silhouette.</small></span><p-icon name="arrow-right" size="small"></p-icon></a>
+              <a href="/discover/?design=Multi-Spoke"><span><strong>Multi-Spoke</strong><small>Fine detailing and visual complexity.</small></span><p-icon name="arrow-right" size="small"></p-icon></a>
+              <a href="/discover/?design=Y-Spoke"><span><strong>Y-Spoke &amp; Split-Spoke</strong><small>Directional spoke architecture.</small></span><p-icon name="arrow-right" size="small"></p-icon></a>
+              <a href="/discover/?design=Mesh"><span><strong>Mesh &amp; Cross-Spoke</strong><small>Interlaced structures and motorsport influence.</small></span><p-icon name="arrow-right" size="small"></p-icon></a>
+              <a href="/discover/?design=Seven-Spoke"><span><strong>Seven-Spoke</strong><small>Balanced proportions with a distinctive cadence.</small></span><p-icon name="arrow-right" size="small"></p-icon></a>
+              <a href="/discover/?design=Split-Spoke"><span><strong>Split-Spoke</strong><small>Layered forms and a technical appearance.</small></span><p-icon name="arrow-right" size="small"></p-icon></a>
+            </div>
+          </p-accordion>
         </div>
       </section>
 
