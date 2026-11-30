@@ -5,7 +5,9 @@
   "compatibility_date": "2026-11-26",
   "compatibility_flags": ["nodejs_compat"],
   "workers_dev": true,
-  "r2_buckets": [\n    { "binding": "MODELS_BUCKET", "bucket_name": "ouranos-media" }\n  ],\n  "assets": {
+  "r2_buckets": [
+    { "binding": "MODELS_BUCKET", "bucket_name": "ouranos-media" }
+  ],\n  "assets": {
     "directory": "./dist",
     "binding": "ASSETS",
     "not_found_handling": "single-page-application"
