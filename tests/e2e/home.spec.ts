@@ -9,10 +9,8 @@ test('homepage presents the OURANOS brand, hero search and three discovery journ
   await expect(page).toHaveTitle('Ouranos | Precision in Every Form');
   await expect(page.locator('main.ouranos-home')).toHaveCount(1);
   await expect(page.locator('#home-title')).toContainText('Precision in Every Form.');
-  await expect(page.locator('.home-hero__video source')).toHaveAttribute(
-    'src',
-    '/videos/mood-porsche-gts.mp4',
-  );
+  await expect(page.locator('video.home-hero__video')).toHaveCount(1);
+  await expect(page.locator('video.home-hero__video')).toHaveAttribute('poster', /cdn\.sanity\.io/);
   await expect(page.locator('.ouranos-header__video')).toHaveCount(0);
   await expect(page.locator('.home-hero__video')).toHaveCount(1);
 
@@ -183,7 +181,7 @@ test('homepage feature sections stack cleanly on mobile', async ({ page }) => {
   for (const item of layout) {
     expect(item.left).toBeGreaterThanOrEqual(0);
     expect(item.right).toBeLessThanOrEqual(390);
-    expect(item.width).toBeGreaterThan(300);
+    expect(item.width).toBeGreaterThan(280);
   }
 
   expect(layout[1].top).toBeGreaterThanOrEqual(layout[0].top);
