@@ -2276,3 +2276,347 @@ body.customizer-page {
   .customizer-page .summary-grid > div { border-inline-end: 0; padding: 0; }
   .customizer-page .summary-grid > div:last-child { grid-column: 1 / -1; }
 }
+
+
+/* ── Wheel Design Studio / engineering workspace rebuild ── */
+.customizer-page {
+  --studio-ink: #171b1d;
+  --studio-muted: #72797c;
+  --studio-line: #dfe3e2;
+  --studio-paper: #f4f5f3;
+  --studio-white: #fff;
+  --studio-accent: #8a7656;
+  background: var(--studio-paper);
+  color: var(--studio-ink);
+}
+.customizer-page .customizer-shell {
+  padding: 0 0 64px;
+  background: var(--studio-paper);
+}
+.customizer-page .studio-intro {
+  width: min(1720px, calc(100% - clamp(32px, 5vw, 96px)));
+  min-height: 150px;
+  margin: 0 auto;
+  padding: clamp(28px, 3.2vw, 48px) 0 24px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 28px;
+  border-bottom: 1px solid var(--studio-line);
+}
+.customizer-page .studio-intro .eyebrow,
+.customizer-page .eyebrow {
+  color: var(--studio-accent);
+  font-size: 10px;
+  font-weight: 650;
+  letter-spacing: .19em;
+}
+.customizer-page .studio-intro p-heading {
+  display: block;
+  margin: 9px 0 5px;
+  color: var(--studio-ink);
+  font-size: clamp(30px, 3.4vw, 48px);
+  font-weight: 500;
+  letter-spacing: -.045em;
+  line-height: 1.06;
+}
+.customizer-page .studio-intro-copy > p:last-child {
+  margin: 8px 0 0;
+  color: var(--studio-muted);
+  font-size: 13px;
+  letter-spacing: .01em;
+}
+.customizer-page .studio-intro-meta {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 7px;
+  padding-bottom: 4px;
+  color: #777e80;
+  font-size: 9px;
+  font-weight: 650;
+  letter-spacing: .16em;
+  white-space: nowrap;
+}
+.customizer-page .studio-intro-meta span:first-child { color: var(--studio-ink); font-size: 12px; }
+.customizer-page .studio-grid {
+  width: min(1720px, calc(100% - clamp(32px, 5vw, 96px)));
+  grid-template-columns: minmax(0, 1.12fr) minmax(470px, .88fr);
+  align-items: start;
+  gap: clamp(16px, 2vw, 30px);
+  margin: 24px auto 0;
+}
+.customizer-page .preview-panel {
+  position: sticky;
+  top: 20px;
+  height: min(790px, calc(100vh - 40px));
+  min-height: 620px;
+  display: flex;
+  flex-direction: column;
+  padding: 22px;
+  border: 1px solid #e1e4e2;
+  border-radius: 3px;
+  background: #fff;
+  box-shadow: 0 12px 36px rgba(25, 32, 30, .035);
+}
+.customizer-page .preview-topline {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  min-height: 26px;
+  color: #6e7778;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: .17em;
+}
+.customizer-page .preview-product-label { color: var(--studio-ink); }
+.customizer-page #preview-status { color: #8a7656; }
+.customizer-page .wheel-stage {
+  flex: 1;
+  min-height: 0;
+  margin: 10px 0 14px;
+  border: 0;
+  border-radius: 2px;
+  background:
+    radial-gradient(ellipse at 50% 48%, rgba(255,255,255,.98) 0%, rgba(247,248,246,.96) 43%, rgba(237,240,237,.92) 100%);
+}
+.customizer-page .wheel-stage::before {
+  content: "";
+  position: absolute;
+  inset: 7% 10%;
+  pointer-events: none;
+  border: 1px solid rgba(151, 160, 155, .12);
+  border-radius: 50%;
+}
+.customizer-page #wheel-canvas { width: 100%; height: 100%; }
+.customizer-page .stage-hint {
+  left: 18px;
+  bottom: 16px;
+  color: #858d8c;
+  font-size: 9px;
+  letter-spacing: .12em;
+}
+.customizer-page .zoom-controls { right: 18px; bottom: 16px; gap: 7px; }
+.customizer-page .zoom-controls p-button,
+.customizer-page .zoom-controls p-button-pure {
+  filter: drop-shadow(0 2px 5px rgba(0,0,0,.06));
+}
+.customizer-page .preview-caption {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 20px;
+  padding: 14px 2px 0;
+  border-top: 1px solid var(--studio-line);
+}
+.customizer-page .preview-caption > div { display: grid; gap: 6px; }
+.customizer-page .preview-caption strong {
+  color: var(--studio-ink);
+  font-size: 11px;
+  font-weight: 650;
+  letter-spacing: .06em;
+}
+.customizer-page .configuration-panel {
+  position: relative;
+  max-height: none;
+  overflow: visible;
+  padding: 0 0 24px;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+.customizer-page .configuration-panel > .step-navigation {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  margin: 0 0 16px;
+  padding: 13px 12px;
+  border: 1px solid #e1e4e2;
+  border-radius: 3px;
+  background: rgba(255,255,255,.96);
+  backdrop-filter: blur(12px);
+}
+.customizer-page .config-heading {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  margin: 0 0 18px;
+  padding: 10px 0 16px;
+  border-bottom: 1px solid var(--studio-line);
+}
+.customizer-page .config-heading p-heading {
+  color: var(--studio-ink);
+  font-size: 23px;
+  font-weight: 550;
+  letter-spacing: -.035em;
+}
+.customizer-page .step-counter {
+  color: #8a7656;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .14em;
+}
+.customizer-page .config-step {
+  padding: 0;
+  background: transparent;
+}
+.customizer-page .config-step > p-heading {
+  display: block;
+  margin: 9px 0 7px;
+  color: var(--studio-ink);
+  font-size: 25px;
+  font-weight: 550;
+  letter-spacing: -.035em;
+}
+.customizer-page .step-description {
+  max-width: 620px;
+  margin: 0 0 22px;
+  color: #747c7d;
+  font-size: 12px;
+  line-height: 1.75;
+}
+.customizer-page .step-kicker,
+.customizer-page .micro-label {
+  color: #8a7656;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: .16em;
+}
+.customizer-page .model-selection,
+.customizer-page .fitment-heading,
+.customizer-page .axle-spec,
+.customizer-page .review-summary {
+  border: 1px solid #e1e4e2;
+  border-radius: 3px;
+  background: #fff;
+}
+.customizer-page .model-selection { padding: 16px; }
+.customizer-page .model-library-heading strong,
+.customizer-page .fitment-heading strong {
+  display: block;
+  margin-top: 6px;
+  color: var(--studio-ink);
+  font-size: 13px;
+  font-weight: 650;
+}
+.customizer-page .library-intro { color: var(--studio-muted); font-size: 11px; }
+.customizer-page .model-library-toolbar { gap: 10px; margin: 16px 0 10px; }
+.customizer-page .model-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0,1fr));
+  gap: 9px;
+}
+.customizer-page .model-card {
+  min-height: 86px;
+  padding: 13px 14px;
+  border: 1px solid #e1e4e2;
+  border-radius: 2px;
+  background: #fafbf9;
+  transition: border-color .18s ease, background .18s ease, box-shadow .18s ease;
+}
+.customizer-page .model-card:hover { border-color: #9c8a6c; background: #fff; }
+.customizer-page .model-card[aria-selected="true"] {
+  border-color: #8a7656;
+  background: #f7f5f0;
+  box-shadow: inset 0 0 0 1px #8a7656;
+}
+.customizer-page .fitment-heading { padding: 14px 16px; margin: 16px 0 10px; }
+.customizer-page .fitment-table-wrap {
+  overflow-x: auto;
+  border: 1px solid #e1e4e2;
+  background: #fff;
+}
+.customizer-page .fitment-table { width: 100%; border-collapse: collapse; }
+.customizer-page .fitment-table th {
+  padding: 11px 12px;
+  background: #f5f6f4;
+  color: #70797a;
+  font-size: 9px;
+  letter-spacing: .12em;
+  text-align: left;
+}
+.customizer-page .fitment-table td {
+  padding: 13px 12px;
+  border-top: 1px solid #e8ebe8;
+  color: #343b3c;
+  font-size: 11px;
+}
+.customizer-page .axle-spec { padding: 17px; }
+.customizer-page .axle-spec + .axle-spec { margin-top: 10px; }
+.customizer-page .axle-heading {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding-bottom: 13px;
+  margin-bottom: 10px;
+  border-bottom: 1px solid #e8ebe8;
+}
+.customizer-page .axle-heading strong { color: var(--studio-ink); font-size: 11px; letter-spacing: .12em; }
+.customizer-page .axle-heading > span { color: #9b8868; font-size: 10px; }
+.customizer-page .field-grid { gap: 12px; }
+.customizer-page .field-block { margin-top: 10px; }
+.customizer-page .engineering-note {
+  margin-top: 14px;
+  padding: 13px 15px;
+  border-left: 2px solid #a18e6d;
+  background: #f0f1ee;
+  color: #697171;
+  font-size: 11px;
+  line-height: 1.7;
+}
+.customizer-page .form-actions {
+  position: sticky;
+  bottom: 12px;
+  z-index: 6;
+  margin-top: 22px;
+  padding: 12px;
+  border: 1px solid #e1e4e2;
+  background: rgba(255,255,255,.96);
+  box-shadow: 0 8px 24px rgba(25,32,30,.06);
+  backdrop-filter: blur(12px);
+}
+.customizer-page .privacy-note { color: #818988; font-size: 10px; text-align: center; }
+.customizer-page .summary-section {
+  width: min(1720px, calc(100% - clamp(32px, 5vw, 96px)));
+  margin: 30px auto 0;
+  padding: 22px 24px;
+  border: 1px solid #e1e4e2;
+  background: #fff;
+}
+.customizer-page .summary-section p-heading { color: var(--studio-ink); }
+.customizer-page .summary-grid { margin-top: 18px; }
+.customizer-page .summary-grid > div { border-color: #e4e7e4; }
+.customizer-page .summary-grid span { color: #858d8c; }
+.customizer-page .summary-grid strong { color: var(--studio-ink); }
+@media (max-width: 1040px) {
+  .customizer-page .studio-grid {
+    width: min(900px, calc(100% - 32px));
+    grid-template-columns: minmax(0,1fr);
+  }
+  .customizer-page .preview-panel {
+    position: relative;
+    top: auto;
+    height: min(76vw, 680px);
+    min-height: 480px;
+  }
+  .customizer-page .configuration-panel { max-height: none; overflow: visible; }
+  .customizer-page .configuration-panel > .step-navigation { position: sticky; top: 0; }
+  .customizer-page .summary-section { width: min(900px, calc(100% - 32px)); }
+}
+@media (max-width: 640px) {
+  .customizer-page .studio-intro {
+    width: calc(100% - 28px);
+    min-height: 120px;
+    padding: 24px 0 18px;
+  }
+  .customizer-page .studio-intro-meta { display: none; }
+  .customizer-page .studio-intro p-heading { font-size: 30px; }
+  .customizer-page .studio-grid { width: calc(100% - 20px); gap: 12px; margin-top: 12px; }
+  .customizer-page .preview-panel { min-height: 360px; height: 92vw; padding: 13px; }
+  .customizer-page .configuration-panel > .step-navigation { padding: 10px 7px; }
+  .customizer-page .model-list { grid-template-columns: minmax(0,1fr); }
+  .customizer-page .model-library-toolbar { grid-template-columns: minmax(0,1fr); }
+  .customizer-page .summary-section { width: calc(100% - 20px); padding: 14px; }
+}
