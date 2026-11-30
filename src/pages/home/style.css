@@ -1151,7 +1151,7 @@
   height: 100%;
   object-fit: contain;
   object-position: center;
-  transition: transform 500ms cubic-bezier(.2,.7,.2,1);
+  transition: transform 500ms cubic-bezier(0.2, 0.7, 0.2, 1);
 }
 .home-explore-card__visual img.home-explore-card__cutout--wheel,
 .home-explore-card__visual img.home-explore-card__cutout--design {
@@ -1161,7 +1161,7 @@
 .home-explore-card__visual img.home-explore-card__cutout--vehicle {
   width: 94%;
   height: 94%;
-  opacity: .82;
+  opacity: 0.82;
   filter: grayscale(1) contrast(1.12);
 }
 .home-explore-card:hover .home-explore-card__visual img.home-explore-card__cutout {
@@ -1175,7 +1175,7 @@
   left: 18px;
   color: #626762;
   font-size: 9px;
-  letter-spacing: .16em;
+  letter-spacing: 0.16em;
 }
 .home-explore-card__credit {
   display: block;
