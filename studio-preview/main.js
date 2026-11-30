@@ -37,7 +37,7 @@ function showStep(next) {
   setText('process-title', titles[currentStep]);
   setText('step-count', String(currentStep + 1).padStart(2, '0') + ' / 05');
   byId('back-button').disabled = currentStep === 0;
-  byId('next-button').textContent = currentStep === 4 ? 'Finish' : 'Continue';
+  byId('next-button').textContent = currentStep === 4 ? 'Prepare specification' : 'Continue';
   updateSummary();
 }
 stepper?.addEventListener('update', (event) => {
@@ -136,43 +136,51 @@ async function loadWheel(model) {
     console.error(error);
   }
 }
-async function renderModels() {
-  const list = byId('model-options'); list.replaceChildren();
-  const THREE = await import('https://esm.sh/three@0.170.0');
-  const { GLTFLoader } = await import('https://esm.sh/three@0.170.0/examples/jsm/loaders/GLTFLoader.js');
-  async function thumbnail(model) {
-    if (model.thumbnail) return model.thumbnail;
-    try {
-      const response = await fetch(model.url); if (!response.ok) throw Error('thumbnail download failed');
-      const buffer = await response.arrayBuffer();
-      const gltf = await new GLTFLoader().parseAsync(buffer, new URL('.', new URL(model.url, location.origin)).href);
-      const scene = new THREE.Scene(); scene.add(new THREE.HemisphereLight(0xffffff,0x333333,2));
-      const light = new THREE.DirectionalLight(0xffffff,3); light.position.set(3,4,5); scene.add(light);
-      const object = gltf.scene; scene.add(object);
-      const box = new THREE.Box3().setFromObject(object), size=box.getSize(new THREE.Vector3()), center=box.getCenter(new THREE.Vector3());
-      object.position.sub(center);
-      const camera = new THREE.PerspectiveCamera(35,1,.1,100); camera.position.set(3,2.5,4); camera.lookAt(0,0,0);
-      const canvas=document.createElement('canvas'); canvas.width=240; canvas.height=180;
-      const renderer=new THREE.WebGLRenderer({canvas,alpha:true,antialias:true,preserveDrawingBuffer:true});
-      renderer.setSize(240,180); renderer.setPixelRatio(1); renderer.outputColorSpace=THREE.SRGBColorSpace;
-      const max=Math.max(size.x,size.y,size.z)||1; camera.position.multiplyScalar(max/2.2); camera.lookAt(0,0,0); renderer.render(scene,camera);
-      const src=canvas.toDataURL('image/webp',.78); renderer.dispose(); model.thumbnail=src; return src;
-    } catch(error) { console.warn('Model thumbnail failed',model.name,error); return ''; }
-  }
-  modelLibrary.slice(0,5).forEach((model) => {
-    const button=document.createElement('p-button'); button.setAttribute('variant',selectedModel?.key===model.key?'primary':'secondary');
-    button.className='model-option'; button.type='button'; button.dataset.modelKey=model.key;
-    const content=document.createElement('span'); content.className='model-option-content';
-    const img=document.createElement('img'); img.className='model-option-thumb'; img.alt=''; img.loading='lazy';
-    const copy=document.createElement('span'); copy.className='model-option-copy';
-    const name=document.createElement('strong'); name.textContent=model.name;
-    const meta=document.createElement('small'); meta.textContent='OURANOS · GLB MODEL';
-    copy.append(name,meta); content.append(img,copy); button.append(content);
-    const check=document.createElement('p-icon'); check.setAttribute('name','check'); check.setAttribute('size','small'); button.append(check);
-    button.addEventListener('click',()=>{selectedModel=model;renderModels();updateSummary();loadWheel(model);});
-    list.append(button);
-    thumbnail(model).then(src=>{if(src)img.src=src;else img.alt='3D preview unavailable';});
-  });
+function filteredModels(){
+ const q=String(val('model-search')||'').trim().toLowerCase(),sort=val('model-sort')||'newest';
+ const rows=modelLibrary.filter(m=>!q||[m.name,m.key].some(v=>String(v||'').toLowerCase().includes(q)));
+ rows.sort((x,y)=>sort==='name'?String(x.name).localeCompare(String(y.name)):sort==='size'?(Number(y.size)||0)-(Number(x.size)||0):new Date(y.uploaded||0)-new Date(x.uploaded||0));
+ return rows;
+}
+let modelPage=0;
+const MODELS_PER_PAGE=5;
+async function renderModels(){
+ const list=byId('model-options');list.replaceChildren();
+ const rows=filteredModels(),pages=Math.max(1,Math.ceil(rows.length/MODELS_PER_PAGE));
+ modelPage=Math.max(0,Math.min(modelPage,pages-1));
+ setText('model-count',rows.length+' / '+modelLibrary.length+' MODELS');
+ setText('model-results-label',rows.length?'Showing '+(modelPage*5+1)+'–'+Math.min(modelPage*5+5,rows.length)+' of '+rows.length+' models':'No models found');
+ setText('model-page-label','PAGE '+(modelPage+1)+' / '+pages);
+ byId('model-prev').disabled=modelPage===0;byId('model-next').disabled=modelPage>=pages-1;
+ const THREE=await import('https://esm.sh/three@0.170.0');
+ const {GLTFLoader}=await import('https://esm.sh/three@0.170.0/examples/jsm/loaders/GLTFLoader.js');
+ async function thumbnail(model){
+  if(model.thumbnail)return model.thumbnail;
+  try{
+   const response=await fetch(model.url);if(!response.ok)throw Error('thumbnail download failed');
+   const buffer=await response.arrayBuffer(),gltf=await new GLTFLoader().parseAsync(buffer,new URL('.',new URL(model.url,location.origin)).href);
+   const scene=new THREE.Scene();scene.add(new THREE.HemisphereLight(0xffffff,0x333333,2));
+   const light=new THREE.DirectionalLight(0xffffff,3);light.position.set(3,4,5);scene.add(light);
+   const object=gltf.scene;scene.add(object);const box=new THREE.Box3().setFromObject(object),size=box.getSize(new THREE.Vector3()),center=box.getCenter(new THREE.Vector3());object.position.sub(center);
+   const camera=new THREE.PerspectiveCamera(35,4/3,.1,100);const max=Math.max(size.x,size.y,size.z)||1;camera.position.set(max*1.4,max*1.1,max*1.7);camera.lookAt(0,0,0);
+   const canvas=document.createElement('canvas');canvas.width=240;canvas.height=180;
+   const renderer=new THREE.WebGLRenderer({canvas,alpha:true,antialias:true,preserveDrawingBuffer:true});renderer.setSize(240,180,false);renderer.setPixelRatio(1);renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.render(scene,camera);
+   const src=canvas.toDataURL('image/webp',.8);renderer.dispose();scene.clear();model.thumbnail=src;return src;
+  }catch(e){console.warn('GLB thumbnail unavailable',model.name,e);return '';}
+ }
+ const visible=rows.slice(modelPage*5,modelPage*5+5);
+ for(const model of visible){
+  const button=document.createElement('p-button');button.setAttribute('variant',selectedModel?.key===model.key?'primary':'secondary');button.className='model-option';button.type='button';
+  const content=document.createElement('span');content.className='model-option-content';
+  const img=document.createElement('img');img.className='model-option-thumb';img.alt=model.name+' wheel preview';img.loading='lazy';
+  const copy=document.createElement('span');copy.className='model-option-copy';const name=document.createElement('strong');name.textContent=model.name;
+  const meta=document.createElement('small');meta.textContent=[Math.max(1,Math.round((Number(model.size)||0)/1024))+' KB','GLB MODEL'].join(' · ');
+  copy.append(name,meta);content.append(img,copy);button.append(content);
+  const check=document.createElement('p-icon');check.setAttribute('name','check');check.setAttribute('size','small');button.append(check);
+  button.addEventListener('click',()=>{selectedModel=model;renderModels();updateSummary();loadWheel(model);});
+  list.append(button);
+  const src=await thumbnail(model);if(src)img.src=src;else{img.hidden=true;img.alt='Preview unavailable';}
+ }
 }
 async function loadModelLibrary() {
   const list = byId('model-options');
@@ -180,7 +188,7 @@ async function loadModelLibrary() {
     const response = await fetch('/api/models', { cache: 'no-cache' });
     if (!response.ok) throw new Error('Model API HTTP ' + response.status);
     const data = await response.json();
-    modelLibrary = Array.isArray(data.models) ? data.models : [];
+    modelLibrary = Array.isArray(data.models) ? data.models : []; modelPage=0;
     if (!modelLibrary.length) { list.textContent = 'No GLB models found in ouranos-media/models/.'; return; }
     renderModels();
     selectedModel = modelLibrary[0];
@@ -229,10 +237,53 @@ async function onYearChange(){
   if(!make||!model||!year)return;
   try{const items=await vehicleApi('modifications',{region:'usdm',make,model,year});await setPdsOptions('vehicle-trim',items,'All modifications / trims');byId('vehicle-trim').disabled=false;setText('vehicle-status-text','Vehicle selected · Fitment not checked');vehicleLabel=[year,make,model,val('vehicle-trim')].filter(Boolean).join(' ');updateSummary();}catch(e){setText('vehicle-status-text','Trim lookup unavailable · '+e.message);}
 }
+function fitmentSide(record,axle){
+ const s=record?.[axle]||record?.[axle+'_wheel']||record?.[axle+'Wheel']||{},r=s.rim||s.wheel||s,t=record.technical||record.specifications||{};
+ const size=String(r.size||r.title||s.oem_rim||'').match(/([\\d.]+)\\s*J?\\s*[x×]\\s*([\\d.]+)(?:\\s*ET\\s*(-?[\\d.]+))?/i)||[];
+ return {width:r.width||r.rim_width||s.rim_width||size[1]||'',diameter:r.diameter||r.rim_diameter||s.rim_diameter||size[2]||'',offset:r.offset||r.rim_offset||r.et||s.rim_offset||size[3]||'',pcd:r.bolt_pattern||r.pcd||s.bolt_pattern||t.bolt_pattern||t.pcd||'',bore:r.centre_bore||r.center_bore||r.cb||s.centre_bore||t.centre_bore||'',load:r.load||r.load_capacity||s.load_kg||record.load_kg||''};
+}
+function renderFitments(records){
+ const rows=byId('fitment-rows');rows.replaceChildren();const packages=[];
+ for(const record of records){
+  let sets=record.wheels||record.fitments||record.rims||record.wheel_pairs||[];
+  if(!Array.isArray(sets))sets=[sets];
+  if(!sets.length)sets=[record];
+  for(const p of sets){
+   const front=fitmentSide(p,'front'),rear=fitmentSide(p,'rear');
+   const type=String(p.fitment_type||p.type||record.fitment_type||record.type||'OTHER').toUpperCase();
+   packages.push({front,rear,type:/OE|OEM|FACTORY|ORIGINAL/.test(type)?'OE':/UPGRADE|ALTERNATIVE|AFTERMARKET/.test(type)?'UPGRADE':'OTHER'});
+  }
+ }
+ setText('fitment-count',packages.length+' RESULTS');
+ byId('fitment-table-wrap').hidden=!packages.length;byId('fitment-empty').hidden=!!packages.length;
+ if(!packages.length){setText('fitment-empty','No OE or alternative wheel specifications were returned for this vehicle.');return;}
+ packages.forEach((p,i)=>{
+  const tr=document.createElement('tr');
+  const fmt=s=>[s.width?s.width+'J':'',s.diameter?'×'+s.diameter:'',s.offset?'ET'+s.offset:''].filter(Boolean).join(' ')||'—';
+  [p.type,fmt(p.front),fmt(p.rear)].forEach((v,j)=>{const td=document.createElement('td');td.textContent=v;if(j===0)td.className='fitment-type';tr.append(td);});
+  const td=document.createElement('td'),btn=document.createElement('p-button');btn.setAttribute('variant','secondary');btn.type='button';btn.textContent='Select';
+  btn.addEventListener('click',()=>{selectedFitment={...p};for(const axle of ['front','rear'])for(const key of ['diameter','width','offset','pcd','bore','load']){const el=byId(axle+'-'+key);if(el){el.value=p[axle][key]??'';el.setAttribute('value',p[axle][key]??'');}}setText('front-source','REFERENCE · '+p.type);setText('rear-source','REFERENCE · '+p.type);setText('fitment-selection-text',p.type+' selected · Front '+fmt(p.front)+' · Rear '+fmt(p.rear));byId('fitment-selection').hidden=false;updateSummary();});
+  td.append(btn);tr.append(td);rows.append(tr);
+ });
+}
+let selectedFitment=null;
+async function searchVehicleFitment(){
+ const make=val('make-select'),model=val('vehicle-model'),year=val('vehicle-year'),trim=val('vehicle-trim');
+ if(!make||!model||!year)return;
+ setText('vehicle-status-text','Searching OE and alternative fitment data…');
+ try{
+  const data=await vehicleApi('search/by_model',{region:'usdm',make,model,year,...(trim?{modification:trim}:{})});
+  const records=Array.isArray(data)?data:Array.isArray(data.data)?data.data:Array.isArray(data.results)?data.results:[];
+  renderFitments(records);
+  vehicleLabel=[year,make,model,trim].filter(Boolean).join(' ');
+  setText('vehicle-status-text',records.length?'Fitment data loaded · Select a specification':'No fitment records · Enter dimensions manually');
+  updateSummary();
+ }catch(e){setText('vehicle-status-text','Fitment lookup unavailable · '+e.message);setText('fitment-empty','Could not retrieve vehicle specifications. You can continue with manual dimensions.');byId('fitment-empty').hidden=false;}
+}
 byId('make-select')?.addEventListener('change',onMakeChange);
 byId('vehicle-model')?.addEventListener('change',onModelChange);
-byId('vehicle-year')?.addEventListener('change',onYearChange);
-byId('vehicle-trim')?.addEventListener('change',()=>{vehicleLabel=[val('vehicle-year'),val('make-select'),val('vehicle-model'),val('vehicle-trim')].filter(Boolean).join(' ');setText('vehicle-status-text','Vehicle selected · Fitment not checked');updateSummary();});
+byId('vehicle-year')?.addEventListener('change',async()=>{await onYearChange();await searchVehicleFitment();});
+byId('vehicle-trim')?.addEventListener('change',async()=>{await searchVehicleFitment();vehicleLabel=[val('vehicle-year'),val('make-select'),val('vehicle-model'),val('vehicle-trim')].filter(Boolean).join(' ');setText('vehicle-status-text','Vehicle selected · Fitment not checked');updateSummary();});
 document.querySelectorAll('#front-diameter,#front-width,#front-offset,#front-pcd,#front-bore,#front-load,#rear-diameter,#rear-width,#rear-offset,#rear-pcd,#rear-bore,#rear-load').forEach(el=>el.addEventListener('change',updateSummary));
 byId('same-spec')?.addEventListener('change',event=>{
  const rear=byId('rear-axle-block');rear?.classList.toggle('is-disabled',event.target.checked);
@@ -247,12 +298,21 @@ document.querySelectorAll('.colour-swatch').forEach(swatch=>swatch.addEventListe
 }));
 ['surface-select','centre-cap'].forEach(id=>byId(id)?.addEventListener('change',updateSummary));
 byId('engraving')?.addEventListener('input',updateSummary);
+byId('model-search')?.addEventListener('input',()=>{modelPage=0;renderModels();});
+byId('model-sort')?.addEventListener('change',()=>{modelPage=0;renderModels();});
+byId('model-prev')?.addEventListener('click',()=>{modelPage=Math.max(0,modelPage-1);renderModels();});
+byId('model-next')?.addEventListener('click',()=>{modelPage++;renderModels();});
 document.querySelectorAll('[data-edit-step]').forEach(button=>button.addEventListener('click',()=>showStep(Number(button.dataset.editStep))));
 document.querySelectorAll('[data-skip-vehicle]').forEach(button=>button.addEventListener('click',()=>{vehicleLabel='Not selected · Fitment not checked';setText('vehicle-status-text','Vehicle skipped · Fitment not checked');showStep(2);}));
 byId('back-button')?.addEventListener('click',()=>showStep(currentStep-1));
 byId('next-button')?.addEventListener('click',()=>{
+ if(currentStep===1 && val('make-select') && val('vehicle-model') && val('vehicle-year') && !selectedFitment) searchVehicleFitment();
  if(currentStep===0&&!selectedModel){setText('action-detail','Select a wheel model before continuing.');return;}
- if(currentStep<4)showStep(currentStep+1);else setText('action-detail','Configuration reviewed · Fitment and engineering approval remain unverified.');
+ if(currentStep<4)showStep(currentStep+1);else {
+ const payload={wheel_model:selectedModel?.name||'',model_asset:selectedModel?.key||'',vehicle:vehicleLabel,fitment_type:selectedFitment?.type||null,front:Object.fromEntries(['diameter','width','offset','pcd','bore','load'].map(k=>[k,val('front-'+k)||null])),rear:Object.fromEntries(['diameter','width','offset','pcd','bore','load'].map(k=>[k,val('rear-'+k)||null])),finish:{colour:selectedColour,surface:val('surface-select'),centre_cap:val('centre-cap'),engraving:val('engraving'),special_request:val('finish-notes')},vehicle_modifications:val('vehicle-mods'),bespoke_requirements:val('special-requests'),customer:{name:val('customer-name'),email:val('customer-email')},fitment_status:'Pending engineering review'};
+ const box=byId('submission-message');if(box){box.hidden=false;box.replaceChildren();const msg=document.createElement('p');msg.textContent='Configuration prepared. It has not been transmitted. Copy or download this file for engineering review.';const copy=document.createElement('p-button');copy.textContent='Copy configuration';copy.setAttribute('variant','primary');copy.addEventListener('click',()=>navigator.clipboard.writeText(JSON.stringify(payload,null,2)).then(()=>copy.textContent='Copied'));const download=document.createElement('p-button');download.textContent='Download JSON';download.setAttribute('variant','secondary');download.addEventListener('click',()=>{const url=URL.createObjectURL(new Blob([JSON.stringify(payload,null,2)],{type:'application/json'}));const a=document.createElement('a');a.href=url;a.download='ouranos-wheel-configuration.json';a.click();URL.revokeObjectURL(url);});box.append(msg,copy,download);}
+ setText('action-detail','Configuration prepared · Pending engineering review.');
+ }
 });
 document.querySelector('[data-viewer="reset"]')?.addEventListener('click',()=>{if(selectedModel)loadWheel(selectedModel);});
 showStep(0);
