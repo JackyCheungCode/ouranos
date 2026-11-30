@@ -1,0 +1,59 @@
+name: BMW M Series Wheel Trends Preview
+
+on:
+  push:
+    branches: [feat/bmw-m-series-wheel-trends]
+  pull_request:
+    branches: [homepage-porsche-website-rebuild]
+    paths:
+      - 'wheel-trends/**'
+      - 'src/pages/wheel-trends/**'
+      - 'src/components/layout/**'
+      - 'src/design-system/**'
+      - 'vite.config.ts'
+      - 'src/index.ts'
+      - 'wrangler.preview.jsonc'
+      - '.github/workflows/wheel-trends-preview.yml'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: wheel-trends-preview
+  cancel-in-progress: true
+
+jobs:
+  preview:
+    name: Build and deploy isolated preview
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v5
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v5
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci --legacy-peer-deps --no-audit --no-fund
+
+      - name: Build website
+        run: npm run build
+
+      - name: Deploy isolated preview Worker
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+        run: npx wrangler deploy --config wrangler.preview.jsonc
+
+      - name: Verify preview route
+        run: |
+          for attempt in $(seq 1 12); do
+            if curl --fail --silent --show-error https://ouranos-wheel-trends-preview.xg-y.workers.dev/wheel-trends/ > /tmp/wheel-trends-preview.html; then
+              grep -q "BMW M Series" /tmp/wheel-trends-preview.html
+              exit 0
+            fi
+            sleep 5
+          done
+          exit 1
