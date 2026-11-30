@@ -130,3 +130,32 @@ test('reduced motion disables hero autoplay and leaves page content visible', as
   await expect(page.locator('#home-chapter-title')).toBeVisible();
   await expect(page.locator('.home-explore-card')).toHaveCount(3);
 });
+
+
+test('homepage follows the PDS video-template section order', async ({ page }) => {
+  await page.goto('/', { waitUntil: 'domcontentloaded' });
+  const order = await page.evaluate(() => {
+    const hero = document.querySelector('#pm-hero');
+    const search = document.querySelector('#home-super-search');
+    const chapter = document.querySelector('#pm-chapter');
+    return Boolean(
+      hero && search && chapter &&
+      (hero.compareDocumentPosition(search) & Node.DOCUMENT_POSITION_FOLLOWING) &&
+      (search.compareDocumentPosition(chapter) & Node.DOCUMENT_POSITION_FOLLOWING)
+    );
+  });
+  expect(order).toBe(true);
+  await expect(page.locator('.home-hero__copy')).toHaveCSS('position', 'absolute');
+});
+
+test('specialist contact bar appears after the hero and steps aside at contact and footer', async ({ page }) => {
+  await page.goto('/', { waitUntil: 'domcontentloaded' });
+  const bar = page.locator('#home-contact-bar');
+  await expect(bar).not.toHaveAttribute('data-shown');
+  await page.evaluate(() => window.scrollTo(0, window.innerHeight * 1.1));
+  await expect(bar).toHaveAttribute('data-shown');
+  await page.locator('#pm-contact').scrollIntoViewIfNeeded();
+  await expect(bar).not.toHaveAttribute('data-shown');
+  await page.locator('footer').scrollIntoViewIfNeeded();
+  await expect(bar).not.toHaveAttribute('data-shown');
+});
