@@ -69,7 +69,9 @@ function setHomeSearchMode(mode) {
   searchHint.textContent = searchModeCopy[mode].hint;
 
   if (usesInput) {
-    searchInput.type = mode === 'url' ? 'url' : 'search';
+    const inputType = mode === 'url' ? 'url' : 'search';
+    searchInput.setAttribute('type', inputType);
+    searchInput.type = inputType;
     searchInput.placeholder = searchModeCopy[mode].placeholder;
     searchSubmit.textContent = searchModeCopy[mode].button;
     searchSubmit.icon = searchModeCopy[mode].icon;
