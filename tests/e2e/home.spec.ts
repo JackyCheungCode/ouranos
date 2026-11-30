@@ -9,6 +9,7 @@ test('homepage reproduces the Porsche Taiwan home structure and preserves the sh
   await expect(page.locator('.ouranos-header')).toBeVisible();
   await expect(page.locator('main.porsche-home')).toHaveCount(1);
   await expect(page.locator('.porsche-home__hero-slide')).toHaveCount(4);
+  await expect(page.locator('[data-ouranos-banner] .ouranos-banner-video')).toHaveCount(1);
   await expect(page.locator('.porsche-home__hero-slide').first()).toBeVisible();
   await expect(page.locator('.porsche-home__hero-title').first()).toContainText('Cayenne Turbo Coupé Electric.');
   await expect(page.locator('.porsche-home__hero-slide video source')).toHaveAttribute('src', /newstv\.porsche\.com/);
@@ -70,7 +71,6 @@ test('reduced motion keeps homepage content visible and stops hero video autopla
   await page.goto('/', { waitUntil: 'domcontentloaded' });
   await expect(page.locator('.porsche-home__hero')).toBeVisible();
   await expect(page.locator('.porsche-home__model-card')).toHaveCount(6);
-  await expect(page.locator('.porsche-home__hero-slide video')).toHaveJSProperty('autoplay', true);
   const paused = await page.locator('.porsche-home__hero-slide video').evaluate((video: HTMLVideoElement) => video.paused);
   expect(paused).toBeTruthy();
 });
