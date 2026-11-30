@@ -1918,6 +1918,138 @@
       "notes": "Element Wheels individual build detail identifies Element Forged SF-3 Satin Black Full Forged on 2024-2025 Ford Mustang. Model counted once despite two finishes appearing in gallery.",
       "evidenceStatus": "individual-build-detail-and-image-verified",
       "productionCountable": true
+    },
+    {
+      "id": "bmw-m3-enkei-ame",
+      "vehicle": "2018 BMW M3",
+      "sourceBrand": "Enkei",
+      "wheelModel": "AME",
+      "sourceUrl": "https://www.threepiece.us/gallery/make/bmw/m3",
+      "evidenceType": "owner-build-gallery-index-entry",
+      "notes": "ThreePiece M3 owner-build gallery explicitly lists a 2018 BMW M3 with Enkei AME 20x9.5 and 255/30R20.",
+      "evidenceStatus": "gallery-indexed; individual-build-deep-link-and-image-pending",
+      "productionCountable": false
+    },
+    {
+      "id": "bmw-m3-apex-sm10",
+      "vehicle": "2021 BMW M3",
+      "sourceBrand": "APEX",
+      "wheelModel": "SM-10",
+      "sourceUrl": "https://www.threepiece.us/gallery/make/bmw/m3",
+      "evidenceType": "owner-build-gallery-index-entry",
+      "notes": "ThreePiece M3 owner-build gallery explicitly lists a 2021 BMW M3 with APEX SM-10 19x9 / 19x10 and 255/35R19.",
+      "evidenceStatus": "gallery-indexed; individual-build-deep-link-and-image-pending",
+      "productionCountable": false
+    },
+    {
+      "id": "bmw-m3-breyton-race-gts",
+      "vehicle": "2023 BMW M3",
+      "sourceBrand": "Breyton",
+      "wheelModel": "Race GTS",
+      "sourceUrl": "https://www.threepiece.us/gallery/make/bmw/m3",
+      "evidenceType": "owner-build-gallery-index-entry",
+      "notes": "ThreePiece M3 owner-build gallery explicitly lists a 2023 BMW M3 with Breyton Race GTS 21x9 / 21x10 and 245/30R21.",
+      "evidenceStatus": "gallery-indexed; individual-build-deep-link-and-image-pending",
+      "productionCountable": false
+    },
+    {
+      "id": "bmw-m3-work-meister-s1-3p",
+      "vehicle": "2002 BMW M3",
+      "sourceBrand": "Work Wheels",
+      "wheelModel": "Meister S1 3P",
+      "sourceUrl": "https://www.threepiece.us/gallery/make/bmw/m3",
+      "evidenceType": "owner-build-gallery-index-entry",
+      "notes": "ThreePiece M3 owner-build gallery explicitly lists a 2002 BMW M3 with Work Wheels Meister S1 3P 18x9.5 / 19x11.5 and 255/35R18.",
+      "evidenceStatus": "gallery-indexed; individual-build-deep-link-and-image-pending",
+      "productionCountable": false
+    },
+    {
+      "id": "bmw-m3-advan-gt-beyond-r",
+      "vehicle": "2004 BMW M3",
+      "sourceBrand": "Advan Racing",
+      "wheelModel": "GT BEYOND-R",
+      "sourceUrl": "https://visualizer.threepiece.us/cars/bmw/m3",
+      "evidenceType": "owner-build-gallery-index-entry",
+      "notes": "ThreePiece M3 visualizer build index lists a 2004 BMW M3 with Advan Racing GT BEYOND-R, 18x9.5 +45.",
+      "evidenceStatus": "gallery-indexed; individual-build-deep-link-and-image-pending",
+      "productionCountable": false
+    },
+    {
+      "id": "bmw-m3-work-t5r-2p",
+      "vehicle": "2004 BMW M3",
+      "sourceBrand": "Work Wheels",
+      "wheelModel": "T5R 2P",
+      "sourceUrl": "https://visualizer.threepiece.us/cars/bmw/m3",
+      "evidenceType": "owner-build-gallery-index-entry",
+      "notes": "ThreePiece M3 visualizer build index lists a 2004 BMW M3 with Work T5R 2P, 18x9.5 +45.",
+      "evidenceStatus": "gallery-indexed; individual-build-deep-link-and-image-pending",
+      "productionCountable": false
+    },
+    {
+      "id": "bmw-m3-volk-ze40",
+      "vehicle": "1995 BMW M3",
+      "sourceBrand": "Volk Racing",
+      "wheelModel": "ZE40",
+      "sourceUrl": "https://visualizer.threepiece.us/cars/bmw/m3",
+      "evidenceType": "owner-build-gallery-index-entry",
+      "notes": "ThreePiece M3 visualizer build index lists a 1995 BMW M3 with Volk Racing ZE40, 18x10.5 +24.",
+      "evidenceStatus": "gallery-indexed; individual-build-deep-link-and-image-pending",
+      "productionCountable": false
+    },
+    {
+      "id": "bmw-m3-ssr-professor-sp6",
+      "vehicle": "2017 BMW M3",
+      "sourceBrand": "SSR",
+      "wheelModel": "Professor SP6",
+      "sourceUrl": "https://visualizer.threepiece.us/cars/bmw/m3",
+      "evidenceType": "owner-build-gallery-index-entry",
+      "notes": "ThreePiece M3 visualizer build index lists a 2017 BMW M3 with SSR Professor SP6.",
+      "evidenceStatus": "gallery-indexed; individual-build-deep-link-and-image-pending",
+      "productionCountable": false
+    },
+    {
+      "id": "bmw-m3-work-emotion-t7r",
+      "vehicle": "2018 BMW M3",
+      "sourceBrand": "Work Wheels",
+      "wheelModel": "Emotion T7R",
+      "sourceUrl": "https://visualizer.threepiece.us/cars/bmw/m3",
+      "evidenceType": "owner-build-gallery-index-entry",
+      "notes": "ThreePiece M3 visualizer build index lists a 2018 BMW M3 with Work Emotion T7R.",
+      "evidenceStatus": "gallery-indexed; individual-build-deep-link-and-image-pending",
+      "productionCountable": false
+    },
+    {
+      "id": "bmw-m3-esr-cs18",
+      "vehicle": "2016 BMW M3",
+      "sourceBrand": "ESR",
+      "wheelModel": "CS18",
+      "sourceUrl": "https://visualizer.threepiece.us/cars/bmw/m3",
+      "evidenceType": "owner-build-gallery-index-entry",
+      "notes": "ThreePiece M3 visualizer build index lists a 2016 BMW M3 with ESR CS18, 19x9.5 +22.",
+      "evidenceStatus": "gallery-indexed; individual-build-deep-link-and-image-pending",
+      "productionCountable": false
+    },
+    {
+      "id": "bmw-m3-bbs-fi-r-evo",
+      "vehicle": "2023 BMW M3",
+      "sourceBrand": "BBS",
+      "wheelModel": "FI-R Evo",
+      "sourceUrl": "https://visualizer.threepiece.us/cars/bmw/m3",
+      "evidenceType": "owner-build-gallery-index-entry",
+      "notes": "ThreePiece M3 visualizer build index lists a 2023 BMW M3 with BBS FI-R Evo, 19x9.5 +15.",
+      "evidenceStatus": "gallery-indexed; individual-build-deep-link-and-image-pending",
+      "productionCountable": false
+    },
+    {
+      "id": "bmw-m3-rotiform-r122-spf",
+      "vehicle": "2023 BMW M3",
+      "sourceBrand": "Rotiform",
+      "wheelModel": "R122 SPF",
+      "sourceUrl": "https://visualizer.threepiece.us/cars/bmw/m3",
+      "evidenceType": "owner-build-gallery-index-entry",
+      "notes": "ThreePiece M3 visualizer build index lists a 2023 BMW M3 with Rotiform R122 SPF, 18x8.5 +35.",
+      "evidenceStatus": "gallery-indexed; individual-build-deep-link-and-image-pending",
+      "productionCountable": false
     }
   ],
   "status": "research-index-only",
@@ -2001,5 +2133,5 @@
     }
   ],
   "publicationRule": "No record may be counted toward the production 30-model threshold until its exact individual build detail URL and corresponding real installation image are captured and checked. Do not render third-party brand or model names publicly.",
-  "researchNote": "Latest audit: eight records are now production-countable with individual build detail pages and photos: Corvette MRR FS06; BMW M3 Ferrada F8-FR9, Rohana RFX11, Ferrada F8-FR11; 2024-2025 Mustang Rohana RFX17, Forgestar F14, RTR Tech Mesh Mustang, Element Forged SF-3. Mustang Element Wheels gallery: 17 entries / 10 explicitly named models, not 30. BMW M3 ThreePiece gallery: 9 builds / 8 distinct named models. 2024 BMW M3 Custom Offsets gallery: 322 builds, but distinct-model deduplication remains pending. No vehicle recommendation page is yet qualified at 30 models."
+  "researchNote": "Latest audit: eight records are now production-countable with individual build detail pages and photos: Corvette MRR FS06; BMW M3 Ferrada F8-FR9, Rohana RFX11, Ferrada F8-FR11; 2024-2025 Mustang Rohana RFX17, Forgestar F14, RTR Tech Mesh Mustang, Element Forged SF-3. Mustang Element Wheels gallery: 17 entries / 10 explicitly named models, not 30. BMW M3 ThreePiece gallery: 9 builds / 8 distinct named models. 2024 BMW M3 Custom Offsets gallery: 322 builds, but distinct-model deduplication remains pending. No vehicle recommendation page is yet qualified at 30 models. Additional BMW M3 candidates indexed this pass: AME, SM-10, Race GTS, Meister S1 3P, GT BEYOND-R, T5R 2P, ZE40, Professor SP6, Emotion T7R, CS18, FI-R Evo, R122 SPF. These remain non-countable until individual build detail URLs, photos and fitment records are captured and checked; visualizer entries require a further PCD/vehicle-year plausibility review."
 }
