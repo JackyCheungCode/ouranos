@@ -2202,16 +2202,17 @@
       "productionCountable": false
     },
     {
-      "id": "bmw-m3-variant-maxim-custom-offsets",
-      "vehicle": "2021 BMW M3 Base",
+      "id": "bmw-m3-variant-maxim-element",
+      "vehicle": "2018 BMW M3 Competition",
       "sourceBrand": "Variant",
       "wheelModel": "Maxim",
-      "sourceUrl": "https://www.customwheeloffset.com/wheel-offset-gallery?make=BMW&model=M3&year=2024",
-      "evidenceType": "owner-submitted-fitment-gallery-listing",
-      "fitment": "20x10 +12 / 20x11 +15",
-      "notes": "Custom Offsets owner-submitted BMW M3 gallery listing identifies this wheel model and fitment specification. This is listing-level evidence only; individual build detail URL and image still required before production counting.",
-      "evidenceStatus": "gallery-indexed; individual-build-deep-link-and-image-pending",
-      "productionCountable": false
+      "sourceUrl": "https://www.elementwheels.com/wheel-gallery/bmw/m3/2015-2018/19-inch-staggered-variant-maxim-in-gloss-raw-milled-on-a-2018-bmw-m3-competition",
+      "evidenceType": "verified-fitment-individual-build-detail-with-photo",
+      "fitment": "Front 19x10 +22, 265/35R19; rear 19x11 +35, 295/30R19; Toyo R888R; rubbing none; suspension not stated",
+      "notes": "Element Wheels individual build page labels this as Verified Fitment, identifies the exact wheel model and BMW M3 vehicle, provides build photography and fitment specifications. Counts as one distinct wheel model.",
+      "evidenceStatus": "individual-build-detail-and-image-verified",
+      "productionCountable": true,
+      "imageUrl": "https://media-lightning.elementwheels.com/media/gallery/fcd4b5b77eb64476.jpg"
     },
     {
       "id": "bmw-m3-variant-aure-custom-offsets",
@@ -2358,16 +2359,147 @@
       "productionCountable": false
     },
     {
-      "id": "bmw-m3-variant-krypton-custom-offsets",
-      "vehicle": "2017 BMW M3 Base",
+      "id": "bmw-m3-variant-krypton-element",
+      "vehicle": "2015 BMW M3",
       "sourceBrand": "Variant",
       "wheelModel": "Krypton",
-      "sourceUrl": "https://www.customwheeloffset.com/wheel-offset-gallery?make=BMW&model=M3&year=2024",
-      "evidenceType": "owner-submitted-fitment-gallery-listing",
-      "fitment": "20x10 +40 / 20x11 +35",
-      "notes": "Custom Offsets owner-submitted BMW M3 gallery listing identifies this wheel model and fitment specification. This is listing-level evidence only; individual build detail URL and image still required before production counting.",
-      "evidenceStatus": "gallery-indexed; individual-build-deep-link-and-image-pending",
-      "productionCountable": false
+      "sourceUrl": "https://www.elementwheels.com/wheel-gallery/bmw/m3/2015-2018/20-inch-staggered-variant-krypton-gloss-black-on-a-2015-bmw-m3",
+      "evidenceType": "verified-fitment-individual-build-detail-with-photo",
+      "fitment": "Front 20x9 +20, 265/30R20; rear 20x11 +35, 295/30R20; KW coilovers; no rubbing; no modifications",
+      "notes": "Element Wheels individual build page labels this as Verified Fitment, identifies the exact wheel model and BMW M3 vehicle, provides build photography and fitment specifications. Counts as one distinct wheel model.",
+      "evidenceStatus": "individual-build-detail-and-image-verified",
+      "productionCountable": true,
+      "imageUrl": "https://media-lightning.elementwheels.com/media/gallery/944d1a37e10a7b09.jpg"
+    },
+    {
+      "id": "bmw-m3-variant-rian-element",
+      "vehicle": "2018 BMW M3",
+      "sourceBrand": "Variant",
+      "wheelModel": "Rian",
+      "sourceUrl": "https://www.elementwheels.com/wheel-gallery/bmw/m3/2015-2018/20-staggered-variant-rian-chrome-powder-coated-on-a-2018-bmw-m3",
+      "imageUrl": "https://media-lightning.elementwheels.com/media/gallery/daccff17c192ea13.jpg",
+      "evidenceType": "verified-fitment-individual-build-detail-with-photo",
+      "fitment": "Front 20x10 +0? (page reports 20x10, 5x120; offset not stated); rear 20x11; 265/30R20 front and 305/25R20 rear; Lexani LX-Twenty; stock height; no rubbing; no modifications",
+      "notes": "Element Wheels individual build page labels this as Verified Fitment, identifies the exact wheel model and BMW M3 vehicle, provides build photography and fitment specifications. Counts as one distinct wheel model.",
+      "evidenceStatus": "individual-build-detail-and-image-verified",
+      "productionCountable": true
+    },
+    {
+      "id": "bmw-m3-ace-alloy-aff09-element",
+      "vehicle": "2004 BMW M3 E46",
+      "sourceBrand": "Ace Alloy",
+      "wheelModel": "AFF09",
+      "sourceUrl": "https://www.elementwheels.com/wheel-gallery/bmw/m3/2001-2006/19-inch-staggered-ace-alloy-aff09-black-chrome-on-a-2004-bmw-m3-e46",
+      "imageUrl": "https://media-lightning.elementwheels.com/media/gallery/83514.jpg",
+      "evidenceType": "verified-fitment-individual-build-detail-with-photo",
+      "fitment": "Front 19x8.5 +38, 225/40R19; rear 19x10 +20, 255/35R19; stock height; no rubbing; no modifications",
+      "notes": "Element Wheels individual build page labels this as Verified Fitment, identifies the exact wheel model and BMW M3 vehicle, provides build photography and fitment specifications. Counts as one distinct wheel model.",
+      "evidenceStatus": "individual-build-detail-and-image-verified",
+      "productionCountable": true
+    },
+    {
+      "id": "bmw-m3-rohana-rfx7-element",
+      "vehicle": "2017 BMW M3",
+      "sourceBrand": "Rohana",
+      "wheelModel": "RFX7",
+      "sourceUrl": "https://www.elementwheels.com/wheel-gallery/bmw/m3/2015-2018/staggered-20-inch-rohana-rfx7-in-gloss-black-on-a-2017-bmw-m3",
+      "imageUrl": "https://media-lightning.elementwheels.com/media/gallery/24e83a3345ccc97a.jpg",
+      "evidenceType": "verified-fitment-individual-build-detail-with-photo",
+      "fitment": "Front 20x10 +25; rear 20x11 +35; coilovers; no rubbing; no modifications",
+      "notes": "Element Wheels individual build page labels this as Verified Fitment, identifies the exact wheel model and BMW M3 vehicle, provides build photography and fitment specifications. Counts as one distinct wheel model.",
+      "evidenceStatus": "individual-build-detail-and-image-verified",
+      "productionCountable": true
+    },
+    {
+      "id": "bmw-m3-ferrada-fr4-element",
+      "vehicle": "2008 BMW M3 Convertible",
+      "sourceBrand": "Ferrada",
+      "wheelModel": "FR4",
+      "sourceUrl": "https://www.elementwheels.com/wheel-gallery/bmw/m3/2008-2013/staggered-19-inch-ferrada-fr4-in-machine-silver-w-chrome-lip-on-a-2008-bmw-m3-convertible",
+      "imageUrl": "https://media-lightning.elementwheels.com/media/gallery/IMG_9014.jpg",
+      "evidenceType": "verified-fitment-individual-build-detail-with-photo",
+      "fitment": "Front 19x8.5 +15, 245/35R19; rear 19x9.5 +20, 265/35R19 with 15mm spacer; stock suspension; no rubbing",
+      "notes": "Element Wheels individual build page labels this as Verified Fitment, identifies the exact wheel model and BMW M3 vehicle, provides build photography and fitment specifications. Counts as one distinct wheel model.",
+      "evidenceStatus": "individual-build-detail-and-image-verified",
+      "productionCountable": true
+    },
+    {
+      "id": "bmw-m3-savini-black-di-forza-bm-14-element",
+      "vehicle": "2011 BMW M3",
+      "sourceBrand": "Savini",
+      "wheelModel": "Black Di Forza BM-14",
+      "sourceUrl": "https://www.elementwheels.com/wheel-gallery/bmw/m3/2008-2013/19-inch-staggered-black-di-forza-bm-14-gloss-black-on-a-2011-bmw-m3-w-specs",
+      "imageUrl": "https://media-lightning.elementwheels.com/media/gallery/11BMWM3E901-47570.jpg",
+      "evidenceType": "verified-fitment-individual-build-detail-with-photo",
+      "fitment": "Front 19x9.5 +25, 275/30R19; rear 19x10.5 +25, 295/30R19; Michelin Pilot Sport 4S",
+      "notes": "Element Wheels individual build page labels this as Verified Fitment, identifies the exact wheel model and BMW M3 vehicle, provides build photography and fitment specifications. Counts as one distinct wheel model.",
+      "evidenceStatus": "individual-build-detail-and-image-verified",
+      "productionCountable": true
+    },
+    {
+      "id": "bmw-m3-stance-sf01-element",
+      "vehicle": "2013 BMW M3",
+      "sourceBrand": "Stance",
+      "wheelModel": "SF01",
+      "sourceUrl": "https://www.elementwheels.com/wheel-gallery/bmw/m3/2008-2013/19-inch-staggered-stance-sf01-brushed-silver-on-2013-bmw-m3-w-specs",
+      "imageUrl": "https://media-lightning.elementwheels.com/media/gallery/bmwm3sf01sil.jpg",
+      "evidenceType": "verified-fitment-individual-build-detail-with-photo",
+      "fitment": "Front 19x8.5 +15, 255/35R19; rear 19x9.5 +15, 285/30R19; H&R Race Springs, lowered 2.5 inches",
+      "notes": "Element Wheels individual build page labels this as Verified Fitment, identifies the exact wheel model and BMW M3 vehicle, provides build photography and fitment specifications. Counts as one distinct wheel model.",
+      "evidenceStatus": "individual-build-detail-and-image-verified",
+      "productionCountable": true
+    },
+    {
+      "id": "bmw-m3-stance-sc6-element",
+      "vehicle": "2013 BMW M3",
+      "sourceBrand": "Stance",
+      "wheelModel": "SC6",
+      "sourceUrl": "https://www.elementwheels.com/wheel-gallery/bmw/m3/2008-2013/20-inch-staggered-stance-sc6-slate-grey-on-2013-bmw-m3-w-specs",
+      "imageUrl": "https://media-lightning.elementwheels.com/media/gallery/bmwm3sc6gm.jpg",
+      "evidenceType": "verified-fitment-individual-build-detail-with-photo",
+      "fitment": "Front 20x9 +20, 255/30R20; rear 20x10.5 +27, 295/25R20; H&R Race Springs, lowered 2.5 inches; slight front inner plastic rubbing",
+      "notes": "Element Wheels individual build page labels this as Verified Fitment, identifies the exact wheel model and BMW M3 vehicle, provides build photography and fitment specifications. Counts as one distinct wheel model.",
+      "evidenceStatus": "individual-build-detail-and-image-verified",
+      "productionCountable": true
+    },
+    {
+      "id": "bmw-m3-tsw-portier-element",
+      "vehicle": "2016 BMW M3",
+      "sourceBrand": "TSW",
+      "wheelModel": "Portier",
+      "sourceUrl": "https://www.elementwheels.com/wheel-gallery/bmw/m3/2015-2018/19-inch-staggered-tsw-portier-matte-gunmetal-on-2016-bmw-m3-w-specs",
+      "imageUrl": "https://media-lightning.elementwheels.com/media/gallery/6a62863f0cf43de9.jpg",
+      "evidenceType": "verified-fitment-individual-build-detail-with-photo",
+      "fitment": "Front 19x9 +15, 255/35R19; rear 19x10 +27, 275/35R19; stock height; no rubbing; no modifications",
+      "notes": "Element Wheels individual build page labels this as Verified Fitment, identifies the exact wheel model and BMW M3 vehicle, provides build photography and fitment specifications. Counts as one distinct wheel model.",
+      "evidenceStatus": "individual-build-detail-and-image-verified",
+      "productionCountable": true
+    },
+    {
+      "id": "bmw-m3-ace-alloy-mesh-7-element",
+      "vehicle": "2009 BMW M3",
+      "sourceBrand": "Ace Alloy",
+      "wheelModel": "Mesh-7",
+      "sourceUrl": "https://www.elementwheels.com/wheel-gallery/bmw/m3/2008-2013/19-inch-staggered-ace-alloy-mesh-7-matte-mica-gray-on-2009-bmw-m3-w-specs",
+      "imageUrl": "https://media-lightning.elementwheels.com/media/gallery/f12fae72238487c6.jpg",
+      "evidenceType": "verified-fitment-individual-build-detail-with-photo",
+      "fitment": "Front 19x8.5 +20, 245/35R19; rear 19x10 +20, 275/30R19; stock height; no rubbing; no modifications",
+      "notes": "Element Wheels individual build page labels this as Verified Fitment, identifies the exact wheel model and BMW M3 vehicle, provides build photography and fitment specifications. Counts as one distinct wheel model.",
+      "evidenceStatus": "individual-build-detail-and-image-verified",
+      "productionCountable": true
+    },
+    {
+      "id": "bmw-m3-fifteen52-holeshot-rsr-element",
+      "vehicle": "2018 BMW M3",
+      "sourceBrand": "Fifteen52",
+      "wheelModel": "Holeshot RSR",
+      "sourceUrl": "https://www.elementwheels.com/wheel-gallery/bmw/m3/2015-2018/20-staggered-fifteen52-holeshot-rsr-in-radiant-silver-on-a-2018-bmw-m3",
+      "imageUrl": "https://media-lightning.elementwheels.com/media/gallery/056845cea7b4dfab.jpg",
+      "evidenceType": "verified-fitment-individual-build-detail-with-photo",
+      "fitment": "Front 20x9.5 +22, 265/30R20; rear 20x11 +43, 295/30R20; KW coilovers; no rubbing",
+      "notes": "Element Wheels individual build page labels this as Verified Fitment, identifies the exact wheel model and BMW M3 vehicle, provides build photography and fitment specifications. Counts as one distinct wheel model.",
+      "evidenceStatus": "individual-build-detail-and-image-verified",
+      "productionCountable": true
     }
   ],
   "status": "research-index-only",
@@ -2459,8 +2591,18 @@
       "distinctWheelModelsIdentifiedFromVisibleListing": 26,
       "evidenceType": "owner-submitted-real-build-gallery-with-wheel-model-and-fitment-specifications",
       "note": "First-page model audit identifies at least 26 distinct wheel models among the 30 visible build entries after deduplication, including Ferrada F8-FR10/F8-FR9/F8-FR11/F8-FR12; Rohana RFX11/RFX13; Vossen HF5/HF3; Variant Sena/Maxim/Aure/Krypton; HRE FlowForm FF21; Volk TE37/TE37 Ultra; Forgestar F14; Vorsteiner V-FF110; BBS LM/LMR; Aodhan LS007/AFF1; Sköl SK4; Katana HR06; MV Forged MVF5. This first page has enough model diversity to progress toward 30, but each model must be linked to a direct build detail page and photo before countability. Existing individual BMW M3 records (F8-FR9, RFX11, F8-FR11) already have direct build evidence."
+    },
+    {
+      "source": "Element Wheels — BMW M3 14-entry verified fitment gallery audit",
+      "url": "https://www.elementwheels.com/wheel-gallery/bmw/m3",
+      "reviewedAt": "2026-11-30",
+      "listedBuildCount": 14,
+      "individualBuildDetailsCaptured": 13,
+      "distinctNamedModelsCaptured": 13,
+      "evidenceType": "verified-fitment-individual-build-details-with-photographs",
+      "note": "Directly opened individual verified-build pages for Variant Sena, Variant Rian, Variant Maxim, Variant Krypton, Ace Alloy AFF09, Rohana RFX7, Ferrada FR4, Savini Black Di Forza BM-14, Stance SF01, Stance SC6, TSW Portier, Ace Alloy Mesh-7, and Fifteen52 Holeshot RSR. Exact vehicle generations, fitment dimensions, tyre sizes where shown, and original image asset paths captured. Variant Sena already existed as a candidate and was upgraded; Variant Maxim and Krypton candidates upgraded. 12 additional named model records are now production-countable. Some records represent older M3 generations and should be shown with explicit year/chassis labels, not treated as G80-only fitment."
     }
   ],
   "publicationRule": "No record may be counted toward the production 30-model threshold until its exact individual build detail URL and corresponding real installation image are captured and checked. Do not render third-party brand or model names publicly.",
-  "researchNote": "Latest audit: 14 production-countable records have individual owner-build detail pages and photos: Corvette MRR FS06; BMW M3 Ferrada F8-FR9, Rohana RFX11, Ferrada F8-FR11; Mustang Rohana RFX17, Forgestar F14, RTR Tech Mesh Mustang, Element Forged SF-3, Rohana RFC10, Element Forged SF-2, Velgen VF10, Ace Alloy AFF02, Ace Alloy AFF05, Variant Zeno. Mustang now has 10 unique countable models, still below 30. No vehicle recommendation page is qualified at 30 unique models. Latest 2024 BMW M3 Custom Offsets first-page audit identified 26 distinct models among 30 entries; 20 additional model candidates added to research records but remain non-countable pending direct build detail links and photos."
+  "researchNote": "Updated audit: 26 production-countable distinct wheel models across all vehicles. BMW M3 now has 15 countable distinct models with individual verified-build pages and photographs (prior 3 plus 12 newly documented; candidate records for Variant Sena/Maxim/Krypton upgraded). Mustang 10; Corvette 1. No recommendation page yet reaches 30. Older BMW M3 generations (E46/E9x/F80/G80) must remain year/chassis-specific in presentation."
 }
