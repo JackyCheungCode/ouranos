@@ -2807,6 +2807,58 @@
       "notes": "Velos Designwerks identifies a pair of F85 BMW X5M builds by IND: the black X5M is fitted with Velos Solo V one-piece forged wheels. The manufacturer publishes an actual photograph showing both vehicles and states the BMW-specific engineered fitment as 22x10.5 / 22x12. Offset and tyre details are not published; no universal fitment claim is made.",
       "evidenceStatus": "manufacturer-featured-build-and-image-verified-specs-incomplete",
       "productionCountable": true
+    },
+    {
+      "id": "bmw-x5-m-incurve-ifx1-xv10-flickr-2026",
+      "vehicle": "BMW F85 X5 M",
+      "sourceBrand": "Incurve Wheels",
+      "wheelModel": "IFX1-XV10",
+      "sourceUrl": "https://www.flickr.com/photos/incurve/55181803185/",
+      "imageUrl": "https://live.staticflickr.com/65535/55181803185_3e03b4478e.jpg",
+      "evidenceType": "wheel-manufacturer-published-real-vehicle-build",
+      "fitment": "22x10.5 front / 22x11.5 rear; Satin Brushed Onyx; offsets and tyre sizes not published",
+      "notes": "Incurve Wheels' official Flickr account publishes a dedicated build titled IFX1-XV10 | F85 BMW X5M, explicitly naming the model and vehicle chassis and showing the actual installed vehicle. The post specifies 22x10.5 / 22x11.5 and Satin Brushed Onyx. Offset and tyre details are not published; those fields remain unknown.",
+      "evidenceStatus": "manufacturer-build-photo-and-model-verified-specs-incomplete",
+      "productionCountable": true
+    },
+    {
+      "id": "bmw-x5-m-incurve-if2-y50-flickr-2025",
+      "vehicle": "BMW F85 X5 M",
+      "sourceBrand": "Incurve Wheels",
+      "wheelModel": "IF2-Y50",
+      "sourceUrl": "https://www.flickr.com/photos/incurve/54501314864/",
+      "imageUrl": "https://live.staticflickr.com/65535/54501314864_1b08a49c4e.jpg",
+      "evidenceType": "wheel-manufacturer-published-real-vehicle-build",
+      "fitment": "21x10.5 front / 21x12 rear; matte black centre; gloss black lip/barrel; exposed blue hardware; offsets and tyre sizes not published",
+      "notes": "Incurve Wheels' official Flickr account publishes a dedicated build titled IF2-Y50 | BMW X5M and identifies the F85 X5M chassis, exact wheel model, actual installed vehicle photo and staggered dimensions. Finish details are published; offsets and tyre sizes are not.",
+      "evidenceStatus": "manufacturer-build-photo-and-model-verified-specs-incomplete",
+      "productionCountable": true
+    },
+    {
+      "id": "bmw-x5-m-incurve-ifx1-ts50-at1-ts50-candidate",
+      "vehicle": "BMW F85 X5 M",
+      "sourceBrand": "Incurve Wheels",
+      "wheelModel": "IFX1-TS50 / AT1-TS50",
+      "sourceUrl": "https://incurvewheels.com/wheels/incurve-forged-wheels-ifx1-ts50-at1-ts50-bmw-x5m/",
+      "imageUrl": "",
+      "evidenceType": "manufacturer-featured-vehicle-build-page-image-pending",
+      "fitment": "IFX1-TS50 front 21x10; AT1-TS50 rear 21x11.5; Gloss Brushed Sunset Gold; offsets and tyre sizes not published",
+      "notes": "Incurve's indexed manufacturer build page identifies the F85 BMW X5M and a mixed two-model setup: IFX1-TS50 fronts and AT1-TS50 rears, 21x10 / 21x11.5. The page currently redirects to the manufacturer's home page and a directly usable vehicle image URL could not be confirmed in this audit, so this remains a non-countable candidate pending image/page restoration.",
+      "evidenceStatus": "manufacturer-model-and-vehicle-indexed-image-pending",
+      "productionCountable": false
+    },
+    {
+      "id": "bmw-x5-m-incurve-if2-1020-candidate",
+      "vehicle": "BMW X5 M",
+      "sourceBrand": "Incurve Wheels",
+      "wheelModel": "IF2-1020",
+      "sourceUrl": "https://incurvewheels.com/wheels/incurve-forged-wheels-if2-1020-bmw-x5m/",
+      "imageUrl": "",
+      "evidenceType": "manufacturer-featured-vehicle-build-page-image-pending",
+      "fitment": "21x10.5 / 22x11.5; 6061-T6 forged aluminium; satin black centre, gloss black barrel, exposed candy-red hardware; offsets and tyre sizes not published",
+      "notes": "Incurve's dedicated manufacturer page identifies IF2-1020 on a BMW X5M and publishes 21x10.5 / 22x11.5 dimensions and finish/construction details. The page's vehicle image could not be resolved to a directly usable image asset during this audit, so it remains a non-countable candidate pending image confirmation.",
+      "evidenceStatus": "manufacturer-model-and-vehicle-indexed-image-pending",
+      "productionCountable": false
     }
   ],
   "status": "research-index-only",
@@ -3008,6 +3060,16 @@
       "distinctNamedModelsCaptured": 3,
       "evidenceType": "manufacturer-customer-case-studies-and-featured-build-photographs",
       "note": "Added three distinct documented BMW F85 X5 M wheel models. LFI MF110 Case 3354 provides exact 20x10.5 ET15 / 20x12 ET20 specs, real customer images and a dedicated platform fitment guide. Velos Designwerks documents two separate F85 X5M customer vehicles by IND: blue car with D7 Directional Forged and black car with Solo V Forged, both one-piece forged and BMW-engineered for 22x10.5 / 22x12; the source's composite photo shows both vehicles. Offsets and tyre sizes are not published for the Velos builds and remain unknown."
+    },
+    {
+      "source": "Incurve Wheels — official F85 X5M manufacturer build photos",
+      "url": "https://www.flickr.com/photos/incurve/55181803185/",
+      "reviewedAt": "2026-11-30",
+      "listedBuildCount": 2,
+      "individualBuildDetailsCaptured": 2,
+      "distinctNamedModelsCaptured": 2,
+      "evidenceType": "manufacturer-published-individual-build-photographs",
+      "note": "Added two countable manufacturer-published F85 X5M builds: IFX1-XV10 (22x10.5 / 22x11.5) and IF2-Y50 (21x10.5 / 21x12). Both official Incurve Wheels Flickr posts explicitly identify the exact wheel model and F85 X5M and provide actual vehicle images. Offsets and tyre sizes are not published and remain unknown. Also recorded two non-countable candidates, IFX1-TS50 / AT1-TS50 and IF2-1020, because their indexed official build pages identify the car and model but a directly usable vehicle image could not be confirmed in this audit."
     }
   ],
   "publicationRule": "No record may be counted toward the production 30-model threshold until its exact individual build detail URL and corresponding real installation image are captured and checked. Do not render third-party brand or model names publicly.",
