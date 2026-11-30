@@ -41,6 +41,9 @@ test('homepage hero carousel advances, supports direct slide selection and pause
 });
 
 test('homepage finder submits the entered location to Porsche Finder', async ({ page }) => {
+  await page.route('https://finder.porsche.com/**', (route) =>
+    route.fulfill({ status: 200, contentType: 'text/html', body: '<title>Porsche Finder test</title>' }),
+  );
   await page.goto('/', { waitUntil: 'domcontentloaded' });
   await page.locator('#porsche-finder-location').fill('Taipei');
   await page.locator('#porsche-finder-form button[type="submit"]').click();
