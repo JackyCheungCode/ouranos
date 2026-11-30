@@ -283,6 +283,18 @@ main.ouranos-home .porsche-home__hero-copy > a.porsche-home__cta:not(.porsche-ho
 .home-vehicle-configurations tr.is-selected { background:#f1f1f1; }
 .home-vehicle-config-select { padding:5px 9px; border:1px solid #aaa; background:#fff; color:#222; cursor:pointer; }
 .porsche-home img.is-broken { visibility:hidden; }
+.porsche-home__image-fallback {
+  position:absolute;
+  inset:0;
+  display:grid;
+  place-items:center;
+  padding:20px;
+  background:#ececec;
+  color:#62666a;
+  font-size:12px;
+  letter-spacing:.04em;
+  text-align:center;
+}
 @media (max-width: 900px) {
   .porsche-home__section { width:min(100% - 48px,1440px); }
   .porsche-home__hero { height:min(720px,calc(100svh - 8px)); min-height:540px; }
