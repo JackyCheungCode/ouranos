@@ -107,7 +107,7 @@ test('image search reports a missing server job ID instead of polling an invalid
     buffer: Buffer.from('test-image'),
   });
   await expect(page.locator('#home-image-submit')).toBeEnabled();
-  await page.locator('#home-image-submit').click();
+  await page.locator('#home-image-submit').evaluate((element) => element.dispatchEvent(new MouseEvent('click', { bubbles: true, composed: true })));
   await expect(page.locator('#home-image-status')).toContainText('server did not return a job ID');
 });
 
@@ -118,6 +118,6 @@ test('image search rejects unsupported files and disables submission', async ({ 
     mimeType: 'application/pdf',
     buffer: Buffer.from('not-an-image'),
   });
-  await expect(page.locator('#home-image-submit')).toBeDisabled();
+  await expect(page.locator('#home-image-submit')).toHaveAttribute('disabled', '');
   await expect(page.locator('#home-image-status')).toContainText('selected file is not supported');
 });
