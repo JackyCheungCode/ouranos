@@ -4076,6 +4076,71 @@
       "notes": "Element Wheels' dedicated 2014 Porsche Cayenne Non-Turbo page identifies Niche Essen Black, with real vehicle photos and 21x10.5 +45 / 295/35R21 fitment. Tyre brand/model is not published; stock suspension, no rubbing and no modifications are stated.",
       "evidenceStatus": "individual-build-detail-and-image-verified",
       "productionCountable": true
+    },
+    {
+      "id": "porsche-cayenne-hreflowform-ff11",
+      "vehicle": "2021 Porsche Cayenne Coupe Turbo",
+      "sourceBrand": "HRE FlowForm",
+      "wheelModel": "FF11",
+      "sourceUrl": "https://www.elementwheels.com/wheel-gallery/porsche/cayenne/2020-2023-coupe/22-inch-staggered-hre-flowform-ff11-on-a-2021-porsche-cayenne-coupe-turbo-pscb-steel-brakes",
+      "imageUrl": "https://media-lightning.elementwheels.com/cdn-cgi/image/width%3D1200%2Cfit%3Dscale-down%2Cformat%3Dauto%2Cquality%3D92/media/gallery/bd7c2bc1380b719e.jpg",
+      "evidenceType": "dedicated-wheel-manufacturer-or-specialist-installation-gallery-with-real-vehicle-photo",
+      "fitment": "Front 22x10 +45, 285/35ZR22; rear 22x11.5 +50, 315/30ZR22; Michelin Pilot Sport 4S; stock suspension; no rubbing; no modifications",
+      "notes": "Element Wheels' dedicated verified-fitment page identifies HRE FlowForm FF11 Tarmac Hyper Black on a 2021 Porsche Cayenne Coupe Turbo with PSCB/steel brakes, four real photos and full staggered wheel/tire details. Stock height, no rubbing and no modifications are stated.",
+      "evidenceStatus": "individual-build-detail-and-image-verified",
+      "productionCountable": true
+    },
+    {
+      "id": "porsche-cayenne-vossen-hf5",
+      "vehicle": "2023 Porsche Cayenne",
+      "sourceBrand": "Vossen",
+      "wheelModel": "HF-5",
+      "sourceUrl": "https://www.wheelspecialists.com/gallery/detail/5207/1/porsche-cayenne-vossen-hf-5",
+      "imageUrl": "https://www.wheelspecialists.com/gallery/VehicleImage/5207/5207_xlarge.jpg",
+      "evidenceType": "dedicated-wheel-manufacturer-or-specialist-installation-gallery-with-real-vehicle-photo",
+      "fitment": "Front 22x9.5; rear 22x11; Vossen HF-5 Satin Black; tyre model and offsets not published on this page",
+      "notes": "Wheel Specialists' dedicated 2023 Porsche Cayenne gallery page identifies Vossen HF-5 Satin Black, includes a real vehicle photo and specifies 22x9.5 front / 22x11 rear. Tyre model and offsets are not published on this record.",
+      "evidenceStatus": "individual-build-detail-and-image-verified",
+      "productionCountable": true
+    },
+    {
+      "id": "porsche-cayenne-vossen-vfs1",
+      "vehicle": "Porsche Cayenne (year not stated)",
+      "sourceBrand": "Vossen",
+      "wheelModel": "VFS-1",
+      "sourceUrl": "https://www.wheelsperformance.com/porsche-cayenne-vossen-vfs1-satin-black-wheels.html",
+      "imageUrl": "https://s.turbifycdn.com/aah/wheelsperformancecom/porsche-cayenne-vossen-vfs1-satin-black-wheels-35.gif",
+      "evidenceType": "dedicated-wheel-manufacturer-or-specialist-installation-gallery-with-real-vehicle-photo",
+      "fitment": "Vossen Hybrid Forged VFS-1 Satin Black; 20x10.5; exact offset and tyre specification not published on this dealer installation page",
+      "notes": "WheelsPerformance's dedicated Porsche Cayenne Vossen VFS-1 page identifies the wheel model and displays a real installed Cayenne photo. The page does not specify vehicle year, offset or tyre size; those fields remain unknown.",
+      "evidenceStatus": "individual-build-detail-and-image-verified",
+      "productionCountable": true
+    },
+    {
+      "id": "porsche-cayenne-adv1-adv10dcsl",
+      "vehicle": "Porsche Cayenne (year not stated)",
+      "sourceBrand": "ADV.1",
+      "wheelModel": "ADV10 DC SL",
+      "sourceUrl": "https://www.adv1wheels.com/galleries/porsche-cayenne-adv10-dc-sl-wheels",
+      "imageUrl": "https://mw-core.transforms.svdcdn.com/production/galleryImages/ADV.1/porsche_cayenne_adv10dcsl_03.jpg?crop=focalpoint&dm=1752791945&fit=min&fm=webp&fp-x=0.5&fp-y=0.5&q=85&s=66a8df3a836721ef301ad9bfed3e38d7&w=480",
+      "evidenceType": "dedicated-wheel-manufacturer-or-specialist-installation-gallery-with-real-vehicle-photo",
+      "fitment": "ADV.1 ADV10 DC SL; wheel diameter, width, offset, PCD and tyre size not published in the official gallery",
+      "notes": "ADV.1's official Porsche Cayenne gallery identifies ADV10 DC SL and contains four real installation photographs. The manufacturer does not publish vehicle year or fitment dimensions on this gallery page; no technical specification is inferred.",
+      "evidenceStatus": "individual-build-detail-and-image-verified",
+      "productionCountable": true
+    },
+    {
+      "id": "porsche-cayenne-adv1-adv10trackspec",
+      "vehicle": "Porsche Cayenne Vantage GTR2 (year not stated)",
+      "sourceBrand": "ADV.1",
+      "wheelModel": "ADV10 Track Spec",
+      "sourceUrl": "https://www.adv1wheels.com/galleries/porsche-cayenne-vantage-gtr2-adv10-track-spec-wheels",
+      "imageUrl": "https://mw-core.transforms.svdcdn.com/production/galleryImages/ADV.1/2016/2.jpg?crop=focalpoint&dm=1752785018&fit=min&fm=webp&fp-x=0.5&fp-y=0.5&q=85&s=970d85105fdbfd18b116ae1e2802c028&w=480",
+      "evidenceType": "dedicated-wheel-manufacturer-or-specialist-installation-gallery-with-real-vehicle-photo",
+      "fitment": "ADV.1 ADV10 Track Spec; wheel diameter, width, offset, PCD and tyre size not published in the official gallery",
+      "notes": "ADV.1's official gallery documents a Porsche Cayenne Vantage GTR2 fitted with ADV10 Track Spec and provides a multi-image vehicle gallery. Year and fitment dimensions are not published; the record is retained as a documented installation without inferred specifications.",
+      "evidenceStatus": "individual-build-detail-and-image-verified",
+      "productionCountable": true
     }
   ],
   "status": "research-index-only",
@@ -4477,6 +4542,16 @@
       "distinctNamedModelsCaptured": 8,
       "evidenceType": "dedicated-wheel-installation-pages-with-real-vehicle-photographs-and-fitment",
       "note": "Added eight distinct Cayenne models from Element Wheels individual installation pages: Variant BLS-1P, Savini Black Di Forza BM16, Rohana RFX11, Savini Black Di Forza BM13, Rohana RC22, Giovanna Killis, Victor Equipment Zehn, and Niche Essen. Each page identifies a Porsche Cayenne year/trim, exact wheel model, real vehicle image and wheel/tyre data. Unknown tyre brands and suspension details remain explicitly unknown."
+    },
+    {
+      "source": "Element Wheels, Wheel Specialists, WheelsPerformance and ADV.1 — final Cayenne named-model build records",
+      "url": "https://www.elementwheels.com/wheel-gallery/porsche/cayenne?page=2",
+      "reviewedAt": "2026-11-30",
+      "listedBuildCount": 5,
+      "individualBuildDetailsCaptured": 5,
+      "distinctNamedModelsCaptured": 5,
+      "evidenceType": "dedicated-wheel-specialist-and-manufacturer-vehicle-installation-galleries-with-real-photos",
+      "note": "Added five unique models: HRE FlowForm FF11 (2021 Cayenne Coupe Turbo, 22x10 +45 / 22x11.5 +50, Michelin PS4S, stock/no rub/no mods); Vossen HF-5 (2023 Cayenne, 22x9.5 front / 22x11 rear); Vossen VFS-1 (dedicated Cayenne installation page/photo, 20x10.5, year/offset/tyres not stated); ADV.1 ADV10 DC SL (official Cayenne photo gallery, technical fitment not published); and ADV.1 ADV10 Track Spec (official Cayenne Vantage GTR2 photo gallery, technical fitment not published). Missing technical fields remain unknown."
     }
   ],
   "publicationRule": "No record may be counted toward the production 30-model threshold until its exact individual build detail URL and corresponding real installation image are captured and checked. Do not render third-party brand or model names publicly.",
