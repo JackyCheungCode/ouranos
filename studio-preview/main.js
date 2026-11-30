@@ -32,7 +32,7 @@ function setStepState(index) {
 }
 function showStep(next) {
   currentStep = Math.max(0, Math.min(4, next));
-  panels.forEach((panel, index) => panel.hidden = index !== currentStep);
+  panels.forEach((panel, index) => { const active = index === currentStep; panel.hidden = !active; panel.classList.toggle('is-active', active); });
   setStepState(currentStep);
   setText('process-title', titles[currentStep]);
   setText('step-count', String(currentStep + 1).padStart(2, '0') + ' / 05');
@@ -224,7 +224,7 @@ async function loadMarkets(){
   const preferred=rows.find(x=>String(optionValue(x)).toLowerCase()==='usdm')||rows.find(x=>/united states/i.test(optionName(x)));
   const value=preferred?optionValue(preferred):'usdm';
   select.value=String(value);select.setAttribute('value',String(value));select.disabled=false;
-  await loadMarkets();
+  await loadMakes();
  }catch(error){setText('vehicle-status-text','Market list unavailable · '+error.message);select.disabled=false;}
 }
 async function loadMakes(){
