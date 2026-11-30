@@ -1866,6 +1866,58 @@
       "notes": "2024 BMW M3 Competition owner build. Source reports flush stance, no rubbing and no modifications. One distinct model.",
       "evidenceStatus": "individual-build-detail-and-image-verified",
       "productionCountable": true
+    },
+    {
+      "id": "ford-mustang-rohana-rfx17-build-element",
+      "vehicle": "2024-2025 Ford Mustang",
+      "sourceBrand": "Rohana",
+      "wheelModel": "RFX17",
+      "sourceUrl": "https://www.elementwheels.com/wheel-gallery/ford/mustang/2024-2025/19x9-5-19x11-staggered-rohana-rfx17-brushed-titanium-cross-forged-on-2024-2025-ford-mustang",
+      "imageUrl": "https://media-lightning.elementwheels.com/media/gallery/2024-2025-ford-mustang-rohana-rfx17-brushed-titanium-b7ab0cc8.jpg",
+      "evidenceType": "individual-owner-build-detail-with-photo-and-fitment-specification",
+      "fitment": "Front 19x9.5 +30; rear 19x11 +50",
+      "notes": "Element Wheels individual build detail identifies 2024-2025 Ford Mustang, Rohana RFX17 Brushed Titanium (Cross Forged), exact staggered dimensions and no rubbing. Model counted once.",
+      "evidenceStatus": "individual-build-detail-and-image-verified",
+      "productionCountable": true
+    },
+    {
+      "id": "ford-mustang-forgestar-f14-build-element",
+      "vehicle": "2024-2025 Ford Mustang",
+      "sourceBrand": "Forgestar",
+      "wheelModel": "F14",
+      "sourceUrl": "https://www.elementwheels.com/wheel-gallery/ford/mustang/2024-2025/18x5-17x10-staggered-forgestar-f14-on-2024-2025-ford-mustang",
+      "imageUrl": "https://media-lightning.elementwheels.com/media/gallery/2024-2025-ford-mustang-forgestar-f14-621e94a3.jpg",
+      "evidenceType": "individual-owner-build-detail-with-photo-and-fitment-specification",
+      "fitment": "Front 18x5 -23; rear 17x10 +50",
+      "notes": "Element Wheels individual build detail identifies Forgestar F14 Black on 2024-2025 Ford Mustang with exact staggered dimensions. Rubbing and modifications are not stated. Model counted once.",
+      "evidenceStatus": "individual-build-detail-and-image-verified",
+      "productionCountable": true
+    },
+    {
+      "id": "ford-mustang-rtr-tech-mesh-build-element",
+      "vehicle": "2024-2025 Ford Mustang",
+      "sourceBrand": "RTR Wheels",
+      "wheelModel": "Tech Mesh Mustang",
+      "sourceUrl": "https://www.elementwheels.com/wheel-gallery/ford/mustang/2024-2025/19x9-5-19x10-5-staggered-rtr-tech-mesh-mustang-gloss-black-flow-formed-on-2024-2025-ford-mustang",
+      "imageUrl": "https://media-lightning.elementwheels.com/media/gallery/2024-2025-ford-mustang-rtr-tech-mesh-mustang-gloss-black-03c4e381.jpg",
+      "evidenceType": "individual-owner-build-detail-with-photo-and-full-fitment-specification",
+      "fitment": "Front 19x9.5 +33 with 275/35R19; rear 19x10.5 +45 with 305/35R19; Nitto NT-555 G2; stock height; no rubbing; no modifications",
+      "notes": "Element Wheels individual build detail identifies RTR Tech Mesh Mustang Gloss Black Flow Formed and complete fitment specifications. Model counted once.",
+      "evidenceStatus": "individual-build-detail-and-image-verified",
+      "productionCountable": true
+    },
+    {
+      "id": "ford-mustang-element-forged-sf3-build-element",
+      "vehicle": "2024-2025 Ford Mustang",
+      "sourceBrand": "Element Forged",
+      "wheelModel": "SF-3",
+      "sourceUrl": "https://www.elementwheels.com/wheel-gallery/ford/mustang/2024-2025/19x9-5-element-forged-sf-3-satin-black-full-forged-on-2024-2025-ford-mustang",
+      "imageUrl": "https://media-lightning.elementwheels.com/media/gallery/2024-2025-ford-mustang-element-forged-sf-3-satin-black-32609426.jpg",
+      "evidenceType": "individual-owner-build-detail-with-photo-and-full-fitment-specification",
+      "fitment": "19x9.5 +32 square; stock height; no rubbing; no modifications",
+      "notes": "Element Wheels individual build detail identifies Element Forged SF-3 Satin Black Full Forged on 2024-2025 Ford Mustang. Model counted once despite two finishes appearing in gallery.",
+      "evidenceStatus": "individual-build-detail-and-image-verified",
+      "productionCountable": true
     }
   ],
   "status": "research-index-only",
@@ -1920,8 +1972,34 @@
       "auditedListingEntries": 25,
       "distinctWheelModelsVerifiedFromVisibleListing": 24,
       "sourceUrl": "https://www.customwheeloffset.com/wheel-offset-gallery?make=Ford&model=Mustang&year=2024"
+    },
+    {
+      "source": "Element Wheels — 2024-2025 Ford Mustang individual fitment gallery",
+      "url": "https://www.elementwheels.com/wheel-gallery/ford/mustang/2024-2025",
+      "reviewedAt": "2026-11-30",
+      "listedBuildCount": 17,
+      "distinctNamedWheelModelsVisible": 10,
+      "evidenceType": "verified-fitment-gallery-with-individual-build-detail-pages-and-photographs",
+      "note": "The 2024-2025 Mustang gallery exposes 17 entries. At least 10 distinct model names are explicitly visible, but several entries are generic brand-only listings or duplicate Variant entries and cannot be treated as distinct named models. Four individual detail pages and their photographs/specifications have been captured in the records: Rohana RFX17, Forgestar F14, RTR Tech Mesh Mustang and Element Forged SF-3. These four are individually countable; gallery result volume itself is not a 30-model qualification."
+    },
+    {
+      "source": "ThreePiece.us — BMW M3 owner build gallery and wheel build index",
+      "url": "https://www.threepiece.us/gallery/make/bmw/m3",
+      "reviewedAt": "2026-11-30",
+      "listedBuildCount": 9,
+      "distinctWheelModels": 8,
+      "evidenceType": "owner-submitted-real-build-gallery-with-wheel-model-and-fitment-specifications",
+      "note": "The M3-specific ThreePiece gallery lists 9 real builds (2002-2023) and 8 distinct named wheel models: Velgen SL-9, RSR 801 Series, Vorsteiner VFF 103, Apex ARC-8, Enkei AME, APEX SM-10, Breyton Race GTS and Work Meister S1 3P. A separate ThreePiece visualizer M3 index exposes many more model/build combinations, but requires individual record-level links and vehicle-specific validation before production counting. This gallery is supplemental evidence, not sufficient by itself for a 30-model page."
+    },
+    {
+      "source": "Custom Offsets — 2024 BMW M3 owner-submitted fitment gallery",
+      "url": "https://www.customwheeloffset.com/wheel-offset-gallery?make=BMW&model=M3&year=2024",
+      "reviewedAt": "2026-11-30",
+      "listedBuildCount": 322,
+      "evidenceType": "owner-submitted-real-build-gallery-with-wheel-model-and-fitment-specifications",
+      "note": "The 2024 BMW M3 gallery reports 322 owner-submitted builds. Visible examples include Ferrada F8-FR10/F8-FR9/F8-FR11/F8-FR12, Rohana RFX11/RFX13, Vossen HF5/HF3, Variant Sena/Maxim/Aure, HRE FlowForm FF21, Volk TE37/TE37 Ultra, Forgestar F14, Work Meister S1 3P, Vorsteiner V-FF110, BBS LM/LMR, Aodhan LS007/AFF1, Sköl SK4, Katana HR06 and MRR FS06. The 322-build count does not equal 322 distinct models; pagination and deduplication are required. Direct build detail evidence has already been attached for three BMW M3 models (Ferrada F8-FR9, Rohana RFX11, Ferrada F8-FR11)."
     }
   ],
   "publicationRule": "No record may be counted toward the production 30-model threshold until its exact individual build detail URL and corresponding real installation image are captured and checked. Do not render third-party brand or model names publicly.",
-  "researchNote": "Latest audit: 4 production-countable distinct models now have individual owner-build detail URLs, photos and fitment specifications: Chevrolet Corvette Z06 / MRR FS06; BMW M3 / Ferrada F8-FR9, Rohana RFX11 and Ferrada F8-FR11. Vehicle gallery-level counts remain below 30 distinct models where audited (Mustang 24 distinct models across 25 visible rows; Tesla Model 3 8 distinct models in indexed examples). All other candidate records remain non-countable pending individual build evidence."
+  "researchNote": "Latest audit: eight records are now production-countable with individual build detail pages and photos: Corvette MRR FS06; BMW M3 Ferrada F8-FR9, Rohana RFX11, Ferrada F8-FR11; 2024-2025 Mustang Rohana RFX17, Forgestar F14, RTR Tech Mesh Mustang, Element Forged SF-3. Mustang Element Wheels gallery: 17 entries / 10 explicitly named models, not 30. BMW M3 ThreePiece gallery: 9 builds / 8 distinct named models. 2024 BMW M3 Custom Offsets gallery: 322 builds, but distinct-model deduplication remains pending. No vehicle recommendation page is yet qualified at 30 models."
 }
