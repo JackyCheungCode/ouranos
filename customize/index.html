@@ -10,21 +10,17 @@
   <body class="scheme-light customizer-page">
     <!-- OURANOS:HEADER -->
     <main class="customizer-shell">
-      <section class="customizer-hero" aria-label="Ouranos bespoke forged wheel programme">
-        <div class="hero-image" role="img" aria-label="Performance sports car in a dramatic studio setting"></div>
-        <div class="hero-shade"></div>
-        <div class="hero-content">
-          <p class="eyebrow">OURANOS BESPOKE PROGRAMME</p>
-          <p-heading tag="h1" size="2xl">Engineering<br>your expression.</p-heading>
-          <p class="intro-copy">A considered approach to forged wheels. Defined by proportion, material and precision.</p>
-          <a class="hero-link" href="#config-form">BEGIN YOUR CONFIGURATION <span aria-hidden="true">↗</span></a>
+      <section class="studio-intro" aria-label="Wheel Design Studio">
+        <div class="studio-intro-copy">
+          <p class="eyebrow">OURANOS / BESPOKE ENGINEERING</p>
+          <p-heading tag="h1" size="2xl">Wheel Design Studio</p-heading>
+          <p>Configure a wheel around your vehicle, dimensions and finish.</p>
         </div>
-        <div class="hero-index"><span>01</span><span>INDIVIDUAL FORGED WHEELS</span></div>
+        <div class="studio-intro-meta"><span>01 — 05</span><span>LIVE 3D CONFIGURATION</span></div>
       </section>
-
       <section class="studio-grid" aria-label="OURANOS Wheel Design Studio — live 3D wheel configuration">
         <div class="preview-panel">
-          <div class="preview-topline">
+          <div class="preview-topline"><span class="preview-product-label">YOUR WHEEL / LIVE VIEW</span>
             <span>LIVE CONFIGURATION</span>
             <span id="preview-status" role="status" aria-live="polite">LOADING GLB</span>
           </div>
@@ -52,7 +48,7 @@
             <p-stepper-horizontal-item><p-icon name="document" size="sm"></p-icon> Review</p-stepper-horizontal-item>
           </p-stepper-horizontal>
           <div class="config-heading">
-            <div><p class="eyebrow">THE CONFIGURATOR</p><p-heading tag="h2" size="xl">Create your specification</p-heading></div>
+            <div><p class="eyebrow">THE CONFIGURATOR</p><p-heading tag="h2" size="xl">Build your specification</p-heading></div>
             <span class="step-counter" id="step-counter">01 / 05</span>
           </div>
 
@@ -60,7 +56,7 @@
           <form id="config-form">
             <section class="config-step active model-step" data-panel="0">
               <p class="step-kicker">01 — WHEEL MODEL</p>
-              <p-heading tag="h3" size="md">Choose your wheel model.</p-heading>
+              <p-heading tag="h3" size="md">Select a wheel design</p-heading>
               <p class="step-description">Select a model from the Ouranos R2 library. Select a model to load its actual GLB geometry in the 3D preview.</p>
               <div class="model-selection" aria-label="Wheel model library">
                 <div class="fitment-heading model-library-heading"><div><span class="micro-label">OURANOS MODEL ARCHIVE</span><strong>Explore the wheel collection</strong><p class="library-intro">Select a model to inspect its geometry in the live studio.</p></div><span id="model-count" class="fitment-count">LOADING</span></div>
@@ -77,7 +73,7 @@
             <section class="config-step" data-panel="1">
               <div class="step-skip-row"><p-button-pure type="button" id="skip-vehicle" class="skip-vehicle-button" icon="arrow-right">Skip vehicle selection</p-button-pure></div>
               <p class="step-kicker">02 — VEHICLE & FACTORY FITMENT</p>
-              <p-heading tag="h3" size="md">Find your vehicle.</p-heading>
+              <p-heading tag="h3" size="md">Select your vehicle</p-heading>
               <p class="step-description">Select your vehicle to retrieve factory and alternative wheel specifications. Choose a vehicle market to load the manufacturers and fitment data available for that region.</p>
               <div class="market-row">
                 <div class="field-block market-select"><p-select id="market" name="market" label="Vehicle market" value="usdm" disabled><p-select-option value="usdm">United States</p-select-option></p-select></div>
@@ -108,7 +104,7 @@
 
             <section class="config-step" data-panel="2">
               <p class="step-kicker">03 — ENGINEERING PARAMETERS</p>
-              <p-heading tag="h3" size="md">Refine the dimensions.</p-heading>
+              <p-heading tag="h3" size="md">Set wheel dimensions</p-heading>
               <p class="step-description">Available vehicle specifications are prefilled below. Edit any field as required. Front and rear specifications are independent for staggered fitments.</p>
               <div class="axle-spec-grid">
                 <section class="axle-spec">
@@ -141,7 +137,7 @@
 
             <section class="config-step" data-panel="3">
               <p class="step-kicker">04 — MATERIAL EXPRESSION</p>
-              <p-heading tag="h3" size="md">Define the finish.</p-heading>
+              <p-heading tag="h3" size="md">Choose your finish</p-heading>
               <p class="step-description">Select a colour and surface treatment. The preview updates the GLB material; final production samples may vary.</p>
               <div class="field-grid">
                 <div class="field-block"><p-select id="wheel-color" name="wheel-color" label="Colour" value="black"><p-select-option value="black">Black</p-select-option><p-select-option value="silver">Silver</p-select-option><p-select-option value="bronze">Bronze</p-select-option></p-select></div>
@@ -152,7 +148,7 @@
 
             <section class="config-step" data-panel="4">
               <p class="step-kicker">05 — CONTACT & REVIEW</p>
-              <p-heading tag="h3" size="md">Complete your request.</p-heading>
+              <p-heading tag="h3" size="md">Review your specification</p-heading>
               <p class="step-description">Your selected vehicle and wheel parameters will be included in the specification for engineering review.</p>
               <div class="review-summary" id="review-summary"></div>
               <div class="field-block"><p-textarea id="vehicle-mods" name="vehicle-mods" label="Vehicle modifications" rows="3" placeholder="Brakes, suspension, bodywork or other modifications."></p-textarea></div>
