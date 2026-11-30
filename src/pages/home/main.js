@@ -417,6 +417,22 @@ imageSubmit?.addEventListener('click', async () => {
   }
 });
 
+// Keep the editorial layout intentional when a remote reference image is unavailable.
+document.querySelectorAll('.porsche-home img').forEach((img) => {
+  img.addEventListener('error', () => {
+    if (img.dataset.fallbackShown === 'true') return;
+    img.dataset.fallbackShown = 'true';
+    img.classList.add('is-broken');
+    const host = img.parentElement;
+    if (!host || host.querySelector('.porsche-home__image-fallback')) return;
+    const fallback = document.createElement('span');
+    fallback.className = 'porsche-home__image-fallback';
+    fallback.setAttribute('role', 'status');
+    fallback.textContent = 'Image temporarily unavailable';
+    host.append(fallback);
+  }, { once: true });
+});
+
 // Reveal editorial modules once they enter the viewport.
 const revealItems = document.querySelectorAll('.porsche-reveal');
 if ('IntersectionObserver' in window && !reducedMotionQuery.matches) {
