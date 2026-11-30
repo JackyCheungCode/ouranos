@@ -54,7 +54,7 @@ test('Home header retains the white OURANOS script brand over the homepage hero'
     await expect(headerButtons.nth(index)).toHaveCSS('color', 'rgb(255, 255, 255)');
   }
   await expect(header.locator('#ouranos-language-trigger')).toHaveCount(0);
-  await expect(page.locator('main.porsche-home')).toHaveCSS('color-scheme', 'light only');
+  await expect(page.locator('main.porsche-home')).toHaveCSS('color-scheme', 'light');
 });
 
 test('PDS font preload links are emitted into the Home document head', async ({ page }) => {
