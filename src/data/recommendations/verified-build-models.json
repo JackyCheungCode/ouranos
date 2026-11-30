@@ -1508,16 +1508,17 @@
     },
     {
       "id": "bmw-x5-m-ferrada-f8-fr10",
-      "vehicle": "BMW X5 M",
+      "vehicle": "2025 BMW X5 M Competition",
       "sourceBrand": "Ferrada",
       "wheelModel": "F8-FR10",
-      "sourceUrl": "https://www.customwheeloffset.com/wheel-offset-gallery?make=BMW&model=X5&sort=yno&year=2026",
-      "evidenceType": "real-owner-installation-gallery",
-      "fitment": "2025 X5 M Competition",
+      "sourceUrl": "https://www.customwheeloffset.com/wheel-offset-gallery/3510848/2025-bmw-x5-ferrada-f8-fr10-stock-suspension-nitto-nt420v",
+      "evidenceType": "owner-submitted-individual-build-detail-with-photo",
+      "fitment": "Front 22x10.5 +28, 285/40R22; rear 22x12 +25, 325/35R22; Nitto NT420V; stock suspension; no rubbing; no trimming; no spacers",
       "wheelSpecification": "22x10.5 +28 / 22x12 +25",
-      "notes": "Named wheel model and exact BMW M vehicle/fitment shown in source gallery; same model repeated in multiple builds counted once.",
-      "evidenceStatus": "gallery-indexed; individual-build-deep-link-and-image-pending",
-      "productionCountable": false
+      "notes": "Custom Offsets Build #3510848 identifies 2025 BMW X5 M Competition and Ferrada F8-FR10 Obsidian Black, with three real vehicle photos and exact staggered fitment. Owner reports no rubbing, no trimming and no spacers. This is distinct from the Ferrada Forge-8 FR9 model.",
+      "evidenceStatus": "individual-build-detail-and-image-verified",
+      "productionCountable": true,
+      "imageUrl": "https://images.customwheeloffset.com/web-compressed/3510848-1-2025-x5-bmw-m-competition-stock-stock-ferrada-f8-fr10-obsidian-black.jpg"
     },
     {
       "id": "bmw-x5-m-al13-wheels-fr80",
@@ -2741,6 +2742,19 @@
       "notes": "Element Wheels direct build page identifies Avant Garde M520R Dark Graphite Metallic on a 2017 BMW X6 M and labels Verified Fitment, with real vehicle photos and exact staggered fitment specifications.",
       "evidenceStatus": "individual-build-detail-and-image-verified",
       "productionCountable": true
+    },
+    {
+      "id": "bmw-x5-m-angle-a1-s450-custom-offsets-1386376",
+      "vehicle": "2020 BMW X5 M",
+      "sourceBrand": "ANGLE",
+      "wheelModel": "A1-S450",
+      "sourceUrl": "https://www.customwheeloffset.com/wheel-offset-gallery/1386376/2020-bmw-x5-angle-a1-s450-oem-stock-pirelli-scorpion-ice-zero-2",
+      "imageUrl": "https://images.customwheeloffset.com/web-compressed/1386376-1-2020-x5-bmw-m-stock-air-suspension-angle-a1-s450-custom.jpg",
+      "evidenceType": "owner-submitted-individual-build-detail-with-photo",
+      "fitment": "Front 21x9.5 +37, 275/40R21; rear 21x10.5 +43, 315/35R21; Pirelli Scorpion Ice Zero 2; stock suspension; no rubbing; no modifications; no spacers",
+      "notes": "Custom Offsets Build #1386376 explicitly identifies a 2020 BMW X5 M and ANGLE A1-S450, with eight actual vehicle photos, exact staggered dimensions/offsets, Pirelli tyre sizes and stock suspension. Owner reports no rubbing, no modifications and no spacers.",
+      "evidenceStatus": "individual-build-detail-and-image-verified",
+      "productionCountable": true
     }
   ],
   "status": "research-index-only",
@@ -2912,6 +2926,16 @@
       "distinctNamedModelsCaptured": 9,
       "evidenceType": "individual-build-detail-pages-with-photographs-and-fitment-data",
       "note": "Upgraded existing X5 M candidates Rohana RFX11, AL13 FR80 and MV Forged MVF5 with direct individual build details and image assets. Added six additional unique models across X5 M and X6 M: Ferrada Forge-8 FR9, Element Forged ME-6, Rohana RFX10, Ferrada Forge-8 FR8, HRE P101, and Avant Garde M520R. RFX11 is counted once across both vehicle lines. Ferrada FR9 records the required 15mm front spacer; ME-6 has incomplete offsets/tyres; Ferrada FR8 has a source-reported rear-width conflict; HRE P101 is explicitly not fitment-verified by Element. Those caveats are preserved."
+    },
+    {
+      "source": "Custom Offsets — 2020 BMW X5 M ANGLE A1-S450 and 2025 X5 M Competition Ferrada F8-FR10",
+      "url": "https://www.customwheeloffset.com/wheel-offset-gallery?make=BMW&model=X5&year=2025",
+      "reviewedAt": "2026-11-30",
+      "listedBuildCount": 27,
+      "individualBuildDetailsCaptured": 2,
+      "distinctNamedModelsCaptured": 2,
+      "evidenceType": "owner-submitted-individual-build-details-with-photographs",
+      "note": "Upgraded the Ferrada F8-FR10 candidate using direct Build #3510848 for a 2025 BMW X5 M Competition, with exact staggered wheel/tire data and stock suspension. Added ANGLE A1-S450 from Build #1386376 for a 2020 BMW X5 M, with eight photos, full fitment details and no-rub/no-modification owner report."
     }
   ],
   "publicationRule": "No record may be counted toward the production 30-model threshold until its exact individual build detail URL and corresponding real installation image are captured and checked. Do not render third-party brand or model names publicly.",
