@@ -5,14 +5,15 @@ test('Home page is served at the root with shared Ouranos layout', async ({ page
   page.on('pageerror', (error) => pageErrors.push(error.message));
 
   await page.goto('/', { waitUntil: 'domcontentloaded' });
-  await expect(page).toHaveTitle('Porsche | Official Website');
+  await expect(page).toHaveTitle('OURANOS | Performance Wheel Engineering & Manufacturing');
   await expect(page.locator('main.porsche-home')).toHaveCount(1);
   await expect(page.locator('header a[aria-label="Ouranos Home"] svg title').first()).toHaveText('Ouranos');
   await expect(page.locator('#nav-drilldown')).toHaveCount(1);
   await expect(page.locator('footer')).toContainText('Ouranos');
 
   const visibleText = await page.locator('body').innerText();
-  expect(visibleText).toMatch(/Porsche/i);
+  expect(visibleText).toContain('Performance Wheel Engineering & Manufacturing');
+  expect(visibleText).not.toMatch(/Porsche/i);
   await expect(page.locator('p-wordmark, p-crest')).toHaveCount(0);
 
   const stylesheets = page.locator('link[rel="stylesheet"]');
@@ -33,12 +34,13 @@ test('Home page is served at the root with shared Ouranos layout', async ({ page
   expect(pageErrors).toEqual([]);
 });
 
-test('Home presents the Porsche hero carousel, model range and editorial discovery tiles', async ({ page }) => {
+test('Home presents the OURANOS hero, discovery categories and editorial content', async ({ page }) => {
   await page.goto('/', { waitUntil: 'domcontentloaded' });
-  await expect(page.locator('.porsche-home__hero-slide')).toHaveCount(4);
-  await expect(page.locator('.porsche-home__model-card')).toHaveCount(6);
+  await expect(page.locator('.porsche-home__hero-slide')).toHaveCount(3);
+  await expect(page.locator('.porsche-home__category-card')).toHaveCount(3);
+  await expect(page.locator('.porsche-home__expertise-card')).toHaveCount(2);
   await expect(page.locator('.porsche-home__discover-card')).toHaveCount(3);
-  await expect(page.locator('main.porsche-home > section')).toHaveCount(4);
+  await expect(page.locator('main.porsche-home > section')).toHaveCount(7);
 });
 
 test('Home header retains the white OURANOS script brand over the homepage hero', async ({ page }) => {
