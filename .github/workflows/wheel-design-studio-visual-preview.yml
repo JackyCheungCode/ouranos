@@ -1,0 +1,99 @@
+name: OURANOS Wheel Design Studio Visual Preview
+
+on:
+  push:
+    branches:
+      - feat/wheel-design-studio-visual-preview
+    paths:
+      - 'studio-preview/**'
+      - 'src/components/layout/**'
+      - 'src/design-system/**'
+      - 'vite.config.ts'
+      - 'src/index.ts'
+      - 'wrangler.studio-preview.jsonc'
+      - '.github/workflows/wheel-design-studio-visual-preview.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: wheel-design-studio-visual-preview
+  cancel-in-progress: true
+
+jobs:
+  preview:
+    name: Build, deploy and verify isolated visual preview
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v5
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v5
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci --legacy-peer-deps --no-audit --no-fund
+
+      - name: Run quality checks
+        run: |
+          npm run typecheck
+          npm run lint
+          npm run test:unit
+          npm run build
+
+      - name: Deploy isolated preview Worker
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+        run: npx wrangler deploy --config wrangler.studio-preview.jsonc
+
+      - name: Install Playwright Chromium
+        run: npx playwright install --with-deps chromium
+
+      - name: Verify desktop and mobile layouts
+        run: |
+          mkdir -p artifacts
+          node --input-type=module <<'EOF'
+          import { chromium } from '@playwright/test';
+          const base = 'https://ouranos-wheel-studio-visual-preview.xg-y.workers.dev/studio-preview/';
+          const browser = await chromium.launch({ headless: true });
+          try {
+            const page = await browser.newPage({ viewport: { width: 1440, height: 1000 }, deviceScaleFactor: 1 });
+            await page.goto(base, { waitUntil: 'networkidle', timeout: 90000 });
+            await page.getByRole('heading', { name: 'Wheel Design Studio' }).waitFor();
+            await page.locator('.studio-workspace').waitFor();
+            if (await page.locator('.studio-step').count() !== 5) throw new Error('Expected five configuration steps.');
+            if (await page.locator('.model-option').count() < 4) throw new Error('Wheel model selector is missing options.');
+            await page.screenshot({ path: 'artifacts/studio-desktop.png', fullPage: true });
+            await page.locator('[data-skip-vehicle]').click();
+            await page.getByRole('heading', { name: 'Set your dimensions.' }).waitFor();
+            await page.locator('#next-button').click();
+            await page.getByRole('heading', { name: 'Define the finish.' }).waitFor();
+            await page.locator('[data-colour="Bronze"]').click();
+            await page.locator('#next-button').click();
+            await page.getByRole('heading', { name: 'Your specification.' }).waitFor();
+            const finish = await page.locator('#summary-finish').innerText();
+            if (!finish.includes('Bronze')) throw new Error('Finish selection did not update the summary.');
+            await page.screenshot({ path: 'artifacts/studio-summary.png', fullPage: true });
+            const mobile = await browser.newPage({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 1, isMobile: true, hasTouch: true });
+            await mobile.goto(base, { waitUntil: 'networkidle', timeout: 90000 });
+            await mobile.getByRole('heading', { name: 'Wheel Design Studio' }).waitFor();
+            const overflow = await mobile.evaluate(() => document.documentElement.scrollWidth > document.documentElement.clientWidth);
+            if (overflow) throw new Error('Mobile layout has horizontal overflow.');
+            await mobile.screenshot({ path: 'artifacts/studio-mobile.png', fullPage: true });
+            console.log('Verified five-step navigation, vehicle skip, finish state, summary and mobile viewport.');
+          } finally {
+            await browser.close();
+          }
+          EOF
+
+      - name: Upload visual QA screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: wheel-design-studio-visual-preview
+          path: artifacts/
+          if-no-files-found: warn
