@@ -2,6 +2,7 @@ import { forgedReferenceProducts } from './products.js';
 let catalogueProducts = forgedReferenceProducts;
 let liveCatalogue = false;
 import { attachProductPagination } from '../../components/product-pagination.js';
+import { attachFilterDrawer } from '../../components/filter-drawer.js';
 import './style.css';
 import { subscribeToVehicleChanges } from '../../features/vehicle-fitment/vehicle-context.js';
 
@@ -72,15 +73,15 @@ function render() {
   pagination.refresh({ resetPage: true });
 }
 
-[constructionFilter, designFilter, sortSelect].forEach((control) => {
-  control?.addEventListener('change', render);
+document.querySelector('#clear-filters')?.remove();
+const filterDrawer = attachFilterDrawer({
+  content: document.querySelector('.forged-collection-filters'),
+  controls: [constructionFilter, designFilter],
+  mount: document.querySelector('.forged-collection-toolbar__meta'),
+  defaults: { 'filter-construction': '', 'filter-design': '' },
+  onApply: render,
 });
-document.querySelector('#clear-filters')?.addEventListener('click', () => {
-  constructionFilter.value = '';
-  designFilter.value = '';
-  sortSelect.value = 'featured';
-  render();
-});
+sortSelect.addEventListener('change', render);
 
 async function loadPublishedCatalogue() {
   try {
@@ -115,6 +116,7 @@ async function loadPublishedCatalogue() {
     };
     fillOptions(constructionFilter, constructions, 'All constructions');
     fillOptions(designFilter, designs, 'All designs');
+    filterDrawer.refresh();
     render();
   } catch {
     // Keep the existing reference catalogue visible if the public catalogue API is unavailable.

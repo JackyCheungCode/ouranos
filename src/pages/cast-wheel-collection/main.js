@@ -1,6 +1,7 @@
 import { castProducts } from './demo-products.js';
 let catalogueProducts = castProducts;
 import { attachProductPagination } from '../../components/product-pagination.js';
+import { attachFilterDrawer } from '../../components/filter-drawer.js';
 import './style.css';
 import { getActiveVehicle, productMatchesVehicle, subscribeToVehicleChanges } from '../../features/vehicle-fitment/vehicle-context.js';
 
@@ -46,7 +47,14 @@ function render(){
   grid.hidden=items.length===0;
   pagination.refresh({ resetPage: true });
 }
-[modelFilter,diameterFilter,sortSelect].forEach(control=>control.addEventListener('change',render));
+const filterDrawer = attachFilterDrawer({
+  content: document.querySelector('.wheels-filters'),
+  controls: [modelFilter, diameterFilter],
+  mount: document.querySelector('.wheels-catalogue__meta'),
+  defaults: { 'filter-model': 'all', 'filter-diameter': 'all' },
+  onApply: render,
+});
+sortSelect.addEventListener('change', render);
 async function loadPublishedCatalogue(){
   try{
     const response=await fetch('/api/products?type=cast&limit=100',{cache:'no-store'});
@@ -86,6 +94,7 @@ async function loadPublishedCatalogue(){
     };
     fillOptions(modelFilter,models,'All models');
     fillOptions(diameterFilter,diameters, 'All sizes');
+    filterDrawer.refresh();
     render();
   }catch{
     // Keep the existing reference catalogue visible if the public catalogue API is unavailable.
