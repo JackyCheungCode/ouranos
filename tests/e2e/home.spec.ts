@@ -126,7 +126,7 @@ test('collection cards expand one category at a time', async ({ page }) => {
 test('reduced motion disables hero autoplay and leaves page content visible', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.goto('/', { waitUntil: 'domcontentloaded' });
-  await expect(page.locator('#hero-video')).toHaveJSProperty('autoplay', false);
+  await expect(page.locator('.home-hero__video')).toHaveJSProperty('autoplay', false);
   await expect(page.locator('#home-chapter-title')).toBeVisible();
   await expect(page.locator('.home-explore-card')).toHaveCount(3);
 });
