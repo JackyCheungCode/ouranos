@@ -23,10 +23,17 @@ const searchModeButtons = [...document.querySelectorAll('[data-home-search-mode]
 const searchInput = document.querySelector('#home-search-query');
 const searchInputRow = document.querySelector('#home-search-input-row');
 const searchPrompt = document.querySelector('#home-search-prompt');
-const searchPromptText = document.querySelector('#home-search-prompt-text');
+const imagePanel = document.querySelector('#home-image-panel');
+const vehiclePanel = document.querySelector('#home-vehicle-panel');
+const imageInput = document.querySelector('#home-image-file');
+const imageChoose = document.querySelector('#home-image-choose');
+const imageName = document.querySelector('#home-image-name');
+const imageSelected = document.querySelector('#home-image-selected');
+let selectedHomeImage = null;
+let homeVehicleState = { market: 'usdm', makes: [], models: [], years: [], modifications: [] };
 const searchHint = document.querySelector('#home-search-hint');
 const searchSubmit = document.querySelector('#home-search-submit');
-const searchContinue = document.querySelector('#home-search-continue');
+
 let activeSearchMode = 'keyword';
 
 const searchModeCopy = {
@@ -43,14 +50,10 @@ const searchModeCopy = {
     icon: 'arrow-right',
   },
   image: {
-    prompt: 'Continue to Discover Wheels to upload a JPG, PNG or WEBP reference image.',
-    hint: 'Search from a reference wheel image.',
-    button: 'Choose image',
+    hint: 'Choose a reference image to begin visual discovery.',
   },
   vehicle: {
-    prompt: 'Continue to select your manufacturer, model, year and modification using Wheel-Size vehicle data.',
-    hint: 'Retrieve factory front and rear wheel configurations for your exact vehicle.',
-    button: 'Select vehicle',
+    hint: 'Select your vehicle and review factory wheel specifications without leaving this page.',
   },
 };
 
@@ -65,7 +68,9 @@ function setHomeSearchMode(mode) {
 
   const usesInput = mode === 'keyword' || mode === 'url';
   searchInputRow.hidden = !usesInput;
-  searchPrompt.hidden = usesInput;
+  if (searchPrompt) searchPrompt.hidden = true;
+  if (imagePanel) imagePanel.hidden = mode !== 'image';
+  if (vehiclePanel) vehiclePanel.hidden = mode !== 'vehicle';
   searchHint.textContent = searchModeCopy[mode].hint;
 
   if (usesInput) {
@@ -76,9 +81,6 @@ function setHomeSearchMode(mode) {
     searchInput.placeholder = searchModeCopy[mode].placeholder;
     searchSubmit.textContent = searchModeCopy[mode].button;
     searchSubmit.icon = searchModeCopy[mode].icon;
-  } else {
-    searchPromptText.textContent = searchModeCopy[mode].prompt;
-    searchContinue.textContent = searchModeCopy[mode].button;
   }
 }
 
@@ -99,7 +101,7 @@ searchModeButtons.forEach((button) => {
   button.addEventListener('click', () => setHomeSearchMode(button.dataset.homeSearchMode));
 });
 searchSubmit?.addEventListener('click', openDiscover);
-searchContinue?.addEventListener('click', openDiscover);
+
 searchInput?.addEventListener('keydown', (event) => {
   if (event.key === 'Enter') {
     event.preventDefault();
@@ -107,6 +109,124 @@ searchInput?.addEventListener('keydown', (event) => {
   }
 });
 setHomeSearchMode('keyword');
+
+function setHomeSelectOptions(select, items, placeholder) {
+  const options = [new Option(placeholder, ''), ...items.map((item) => {
+    const label = typeof item === 'string' ? item : item?.name || item?.title || item?.label || item?.slug || item?.code || '';
+    const value = typeof item === 'string' ? item.toLowerCase().replace(/\\s+/g, '-') : item?.slug || item?.id || item?.code || String(label).toLowerCase().replace(/\\s+/g, '-');
+    return new Option(label, String(value));
+  })];
+  select.replaceChildren(...options);
+  select.value = '';
+}
+async function homeVehicleApi(path, params = {}) {
+  const query = new URLSearchParams({ region: homeVehicleState.market, ...params });
+  const response = await fetch('/api/wheel-size/' + path + '?' + query, { headers: { accept: 'application/json' } });
+  const data = await response.json().catch(() => ({}));
+  if (!response.ok) throw new Error(data.message || data.error || 'Vehicle data is unavailable.');
+  return Array.isArray(data) ? data : data.data || data.results || [];
+}
+function homeVehicleStatus(message) {
+  const status = document.querySelector('#home-vehicle-status');
+  if (status) status.textContent = message;
+}
+async function loadHomeVehicleMakes() {
+  const make = document.querySelector('#home-vehicle-make');
+  try {
+    homeVehicleState.makes = await homeVehicleApi('makes');
+    setHomeSelectOptions(make, homeVehicleState.makes, 'Select manufacturer');
+    make.disabled = false;
+    homeVehicleStatus('Select a manufacturer to continue.');
+  } catch (error) { homeVehicleStatus(error.message); }
+}
+const homeMarket = document.querySelector('#home-vehicle-market');
+const homeMake = document.querySelector('#home-vehicle-make');
+const homeModel = document.querySelector('#home-vehicle-model');
+const homeYear = document.querySelector('#home-vehicle-year');
+const homeModification = document.querySelector('#home-vehicle-modification');
+const homeConfigurations = document.querySelector('#home-vehicle-configurations');
+const homeVehicleLabel = (item) => typeof item === 'string' ? item : item?.name || item?.title || item?.label || item?.slug || item?.code || '';
+async function loadHomeVehicleSelect(path, params, target, placeholder) {
+  target.disabled = true;
+  setHomeSelectOptions(target, [], placeholder);
+  const items = await homeVehicleApi(path, params);
+  setHomeSelectOptions(target, items, placeholder);
+  target.disabled = false;
+}
+homeMarket?.addEventListener('change', async () => {
+  homeVehicleState.market = homeMarket.value;
+  homeConfigurations.hidden = true;
+  await loadHomeVehicleMakes();
+});
+homeMake?.addEventListener('change', async () => {
+  homeConfigurations.hidden = true;
+  homeModel.disabled = homeYear.disabled = homeModification.disabled = true;
+  if (!homeMake.value) return;
+  try { await loadHomeVehicleSelect('models', { make: homeMake.value }, homeModel, 'Select model'); homeVehicleStatus('Select a model.'); }
+  catch (error) { homeVehicleStatus(error.message); }
+});
+homeModel?.addEventListener('change', async () => {
+  homeConfigurations.hidden = true;
+  homeYear.disabled = homeModification.disabled = true;
+  if (!homeModel.value) return;
+  try { await loadHomeVehicleSelect('years', { make: homeMake.value, model: homeModel.value }, homeYear, 'Select year'); homeVehicleStatus('Select a model year.'); }
+  catch (error) { homeVehicleStatus(error.message); }
+});
+homeYear?.addEventListener('change', async () => {
+  homeConfigurations.hidden = true;
+  homeModification.disabled = true;
+  if (!homeYear.value) return;
+  try { await loadHomeVehicleSelect('modifications', { make: homeMake.value, model: homeModel.value, year: homeYear.value }, homeModification, 'Select modification'); homeVehicleStatus('Select the exact vehicle modification.'); }
+  catch (error) { homeVehicleStatus(error.message); }
+});
+homeModification?.addEventListener('change', async () => {
+  homeConfigurations.hidden = true;
+  if (!homeModification.value) return;
+  homeVehicleStatus('Retrieving factory wheel data…');
+  try {
+    const data = await homeVehicleApi('search/by_model', { make: homeMake.value, model: homeModel.value, year: homeYear.value, modification: homeModification.value });
+    const records = Array.isArray(data) ? data : [];
+    const rows = records.flatMap((record) => {
+      const packages = Array.isArray(record.wheels) && record.wheels.length ? record.wheels : [record];
+      return packages.map((item) => {
+        const front = item.front || item.front_wheel || item.frontWheel || {};
+        const rear = item.rear || item.rear_wheel || item.rearWheel || front;
+        const size = (wheel) => wheel.size || wheel.title || [wheel.width || wheel.rim_width, wheel.diameter || wheel.rim_diameter].filter(Boolean).join(' × ') || '—';
+        const pcd = front.bolt_pattern || front.pcd || item.pcd || record.pcd || '—';
+        const bore = front.centre_bore || front.center_bore || front.cb || item.centre_bore || record.centre_bore || '—';
+        return { type: record.is_oe ? 'Factory' : 'Alternative', front: size(front), rear: size(rear), pcd, bore };
+      });
+    });
+    homeConfigurations.replaceChildren();
+    if (!rows.length) {
+      homeConfigurations.textContent = 'No factory wheel specifications were returned for this vehicle.';
+    } else {
+      const heading = document.createElement('strong'); heading.textContent = 'Factory wheel configurations';
+      const table = document.createElement('table');
+      table.innerHTML = '<thead><tr><th>Type</th><th>Front</th><th>Rear</th><th>PCD</th><th>Centre bore</th></tr></thead>';
+      const body = document.createElement('tbody');
+      rows.forEach((item) => { const tr = document.createElement('tr'); [item.type,item.front,item.rear,item.pcd,item.bore].forEach((value) => { const td=document.createElement('td'); td.textContent=String(value); tr.append(td); }); body.append(tr); });
+      table.append(body); homeConfigurations.append(heading, table);
+    }
+    homeConfigurations.hidden = false;
+    homeVehicleStatus(rows.length + ' factory configuration(s) retrieved from Wheel-Size. Review the data before selecting a wheel.');
+  } catch (error) { homeVehicleStatus('Factory wheel data unavailable: ' + error.message); }
+});
+loadHomeVehicleMakes();
+imageChoose?.addEventListener('click', () => imageInput?.click());
+imageInput?.addEventListener('change', () => {
+  const file = imageInput.files?.[0];
+  if (!file) return;
+  if (!['image/jpeg','image/png','image/webp'].includes(file.type) || file.size > 10 * 1024 * 1024) {
+    imageName.textContent = 'Choose a JPG, PNG or WEBP image up to 10 MB.';
+    selectedHomeImage = null; return;
+  }
+  selectedHomeImage = file;
+  imageName.textContent = file.name;
+  imageSelected.hidden = false;
+  imageSelected.textContent = (file.size / 1024 / 1024).toFixed(2) + ' MB · Ready to search';
+});
+
 
 // Keep the three PDS accordions mutually exclusive.
 const exploreAccordions = [...document.querySelectorAll('.home-explore-card')];
@@ -123,7 +243,7 @@ exploreAccordions.forEach((accordion) => {
 });
 
 const pauseButton = document.getElementById('pause-button');
-const video = document.querySelector('.ouranos-banner-video');
+const video = document.querySelector('.home-hero__video');
 
 if (pauseButton && video instanceof HTMLVideoElement) {
   pauseButton.addEventListener('click', () => {
