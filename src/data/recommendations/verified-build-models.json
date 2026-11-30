@@ -1831,7 +1831,8 @@
       "evidenceType": "individual-owner-build-detail-with-photo-and-full-fitment-specification",
       "notes": "Owner-submitted 2024 Chevrolet Corvette Z06 build with MRR FS06 Matte Bronze. Front 20x9 +45, rear 21x12 +50; Michelin Pilot Sport S 5, front 245/30 and rear 325/25; stock suspension; no rubbing and no modifications reported. Source page explicitly states owner-submitted information and cautions that fitment should be cross-checked against multiple vehicles.",
       "evidenceStatus": "individual-build-detail-and-image-verified",
-      "productionCountable": true
+      "productionCountable": true,
+      "fitment": "Front 20x9 +45, 245/30R20; rear 21x12 +50, 325/25R21; Michelin Pilot Sport S 5; stock suspension; owner reports no rubbing and no modifications"
     },
     {
       "id": "bmw-m3-ferrada-f8-fr9-build-3283314",
@@ -3279,6 +3280,16 @@
       "distinctNamedModelsCaptured": 4,
       "evidenceType": "dedicated-wheel-specialist-customer-installation-pages-with-real-vehicle-photographs",
       "note": "Added HRE P200 (F85 X5M, Megawheel customer gallery), HRE S204H (WheelsPerformance BMW X5M installation page), BC Forged HCA162S (WheelsPerformance page with 22x10.5 / 22x12 and Pirelli Scorpion Zero tyre specs), and HRE P201 (Hodoor BMW X5 M gallery page with real installation photos). Missing offsets and other specs are explicitly left unknown."
+    },
+    {
+      "source": "Custom Offsets — 2024 Chevrolet Corvette Z06 MRR FS06 field normalization",
+      "url": "https://www.customwheeloffset.com/wheel-offset-gallery/3459915/2024-chevrolet-corvette-mrr-fs06-stock-stock-michelin-pilot-sport-s-5",
+      "reviewedAt": "2026-11-30",
+      "listedBuildCount": 1,
+      "individualBuildDetailsCaptured": 1,
+      "distinctNamedModelsCaptured": 1,
+      "evidenceType": "owner-submitted-individual-build-detail-with-photo-and-fitment",
+      "note": "Moved the existing MRR FS06 wheel dimensions, offsets, tyre sizes, suspension and owner-reported rubbing/modification details from notes into the dedicated fitment field so the verified-record renderer can display them consistently. Source caveat remains in notes."
     }
   ],
   "publicationRule": "No record may be counted toward the production 30-model threshold until its exact individual build detail URL and corresponding real installation image are captured and checked. Do not render third-party brand or model names publicly.",
