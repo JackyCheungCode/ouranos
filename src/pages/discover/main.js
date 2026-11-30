@@ -625,7 +625,7 @@ function renderVehicleConfigurations(records) {
       row.append(cell);
     });
     const actionCell = document.createElement('td');
-    const select = document.createElement('button');
+    const select = document.createElement('p-button-pure');
     select.type = 'button';
     select.className = 'discover-vehicle-select-row';
     select.textContent = 'Select';
