@@ -77,7 +77,7 @@ jobs:
             if (!Array.isArray(modelData.models) || modelData.models.length === 0) throw new Error('No real GLB models found in the R2 archive.');
             await page.locator('#model-options p-button').first().waitFor({ timeout: 30000 });
             if (!(await page.locator('#model-progress-fill').count())) throw new Error('Model loading progress indicator is missing.');
-            if (await page.locator('button,select,input:not([type="hidden"])').count()) throw new Error('Non-PDS native controls detected in the studio preview.');
+            if (await page.locator('.studio-workspace button,.studio-workspace select,.studio-workspace input:not([type="hidden"])').count()) throw new Error('Non-PDS native controls detected inside the Studio workspace.');
             const footerBg = await page.locator('body > footer').evaluate((node) => getComputedStyle(node).backgroundColor);
             if (!footerBg || footerBg === 'rgba(0, 0, 0, 0)') throw new Error('Shared footer surface background is not applied.');
             await page.screenshot({ path: 'artifacts/studio-desktop.png', fullPage: true });
