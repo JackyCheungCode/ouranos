@@ -112,6 +112,15 @@
 .porsche-home__cta:hover { background: #d5001c; color: #fff !important; -webkit-text-fill-color: #fff; }
 .porsche-home__cta--dark { border-color: #171717; background: #171717; color: #fff !important; -webkit-text-fill-color: #fff; }
 .porsche-home__cta--dark:hover { border-color: #3a3a3a; background: #3a3a3a; color: #fff !important; -webkit-text-fill-color: #fff; }
+/* Keep the light hero CTA readable against PDS inherited link colours. */
+main.ouranos-home .porsche-home__hero-copy > a.porsche-home__cta:not(.porsche-home__cta--dark) {
+  color: #171717 !important;
+  -webkit-text-fill-color: #171717 !important;
+}
+main.ouranos-home .porsche-home__hero-copy > a.porsche-home__cta:not(.porsche-home__cta--dark):hover {
+  color: #fff !important;
+  -webkit-text-fill-color: #fff !important;
+}
 .porsche-home__hero-controls {
   position: absolute;
   z-index: 3;
