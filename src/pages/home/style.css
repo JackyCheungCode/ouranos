@@ -917,3 +917,8 @@
  .home-explore-card__copy { min-height:0; padding:22px 20px; }
  .home-explore-card__links { padding:0 20px 16px; }
 }
+
+.home-vehicle-configurations tr.is-selected { background:#eef1ed; }
+.home-vehicle-config-select { min-width:78px; padding:8px 12px; border:1px solid #303632; background:transparent; color:#242925; font:inherit; font-size:12px; cursor:pointer; }
+.home-vehicle-configurations tr.is-selected .home-vehicle-config-select { background:#242925; color:#fff; }
+.home-vehicle-config-select:focus-visible { outline:2px solid #0070d1; outline-offset:3px; }
