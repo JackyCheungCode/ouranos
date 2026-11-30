@@ -852,3 +852,35 @@ if (navDrilldown && navButton) {
     event.target.activeIdentifier = event.detail.activeIdentifier;
   });
 }
+
+
+// Deep links from the Home hero and category cards initialise the same Discover controls.
+const discoverParams = new URLSearchParams(window.location.search);
+const requestedMode = discoverParams.get('mode');
+if (requestedMode && ['keyword', 'url', 'image', 'vehicle'].includes(requestedMode)) {
+  setSearchMode(requestedMode);
+}
+const requestedKeyword = discoverParams.get('q');
+if (requestedKeyword && finderKeyword) {
+  finderKeyword.value = requestedKeyword;
+  finderKeyword.dispatchEvent(new Event('input', { bubbles: true }));
+  document.querySelector('#finder-results')?.scrollIntoView({ block: 'start' });
+}
+for (const [parameter, selector] of [
+  ['type', '#finder-type'],
+  ['construction', '#finder-construction'],
+  ['design', '#finder-design'],
+  ['diameter', '#finder-diameter'],
+]) {
+  const value = discoverParams.get(parameter);
+  const control = document.querySelector(selector);
+  if (value && control) {
+    control.value = value;
+    control.dispatchEvent(new Event('change', { bubbles: true }));
+  }
+}
+const requestedProductUrl = discoverParams.get('url');
+if (requestedMode === 'url' && requestedProductUrl && urlInput && urlSubmit) {
+  urlInput.value = requestedProductUrl;
+  urlSubmit.click();
+}
