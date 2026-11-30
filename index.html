@@ -142,7 +142,7 @@
         <div class="home-process" id="process-switcher">
           <div class="home-process__header">
             <div><p-text size="xs" color="contrast-medium">01 / PRODUCTION ARCHITECTURES</p-text><p-heading tag="h3" size="large">Two routes. One engineering standard.</p-heading></div>
-            <p-segmented-control id="home-process-switch" value="forging" aria-label="Select manufacturing process">
+            <p-segmented-control id="home-process-switch" value="forging" aria="{'aria-label':'Select manufacturing process'}">
               <p-segmented-control-item value="forging">Forging Line</p-segmented-control-item>
               <p-segmented-control-item value="casting">Casting &amp; Flow Forming</p-segmented-control-item>
             </p-segmented-control>
@@ -176,7 +176,7 @@
           <p-button id="home-open-dossier" type="button" variant="secondary" icon="arrow-right">Request Technical Dossier &amp; Factory Audit</p-button>
         </div>
       </section>
-      <p-flyout id="home-dossier-flyout" position="end" aria-label="Request technical dossier and factory audit">
+      <p-flyout id="home-dossier-flyout" position="end" aria="{'aria-label':'Request technical dossier and factory audit'}">
         <p-heading slot="header" tag="h2" size="large">Technical dossier &amp; factory audit</p-heading>
         <div class="home-dossier-flyout__content">
           <p-text color="contrast-medium">Share your business email and partner profile. Choose the information you need and we will record the request for the OURANOS team.</p-text>
@@ -191,9 +191,7 @@
             </form>
         </div>
         <div slot="footer" class="home-dossier-flyout__actions"><p-button id="home-dossier-submit" type="submit" form="home-dossier-form" variant="primary">Submit request</p-button><p-button id="home-dossier-close" type="button" variant="secondary">Close</p-button></div>
-        <div class="home-dossier-flyout__content">
-          <p-text size="xs" color="contrast-medium">Submitted details are used to respond to this business enquiry. See our <a href="/privacy-policy/">Privacy Policy</a>.</p-text>
-        </div>
+        <p-text slot="sub-footer" size="xs" color="contrast-medium">Submitted details are used to respond to this business enquiry. See our <a href="/privacy-policy/">Privacy Policy</a>.</p-text>
       </p-flyout>
     </main>
 
