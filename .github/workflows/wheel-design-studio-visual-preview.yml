@@ -6,6 +6,8 @@ on:
       - feat/wheel-design-studio-visual-preview
     paths:
       - 'studio-preview/**'
+      - 'index.html'
+      - 'discover/**'
       - 'src/components/layout/**'
       - 'src/design-system/**'
       - 'vite.config.ts'
