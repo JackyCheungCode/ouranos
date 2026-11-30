@@ -11,9 +11,11 @@ test('homepage presents the OURANOS brand, hero search and three discovery journ
   await expect(page.locator('#home-title')).toContainText('Precision in Every Form.');
   const homeDocument = await request.get('/');
   const homeHtml = await homeDocument.text();
-  expect(homeHtml).toContain('class="home-hero__video');
+  expect(homeHtml).toContain('class="ouranos-banner-video');
   expect(homeHtml).toContain('<source src="/videos/mood-porsche-gts.mp4"');
   await expect(page.locator('.ouranos-header__video')).toHaveCount(0);
+  await expect(page.locator('.ouranos-banner-video')).toHaveCount(1);
+  await expect(page.locator('.ouranos-banner-video source')).toHaveAttribute('src', '/videos/mood-porsche-gts.mp4');
 
   const sharedHeroLayer = await page.evaluate(() => ({
     headerTop: document.querySelector('.ouranos-header')!.getBoundingClientRect().top,
