@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en" class="scheme-light bg-canvas">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Explore real-world BMW M Series wheel inspiration curated by design direction, finish and stance.">
+  <meta name="theme-color" content="#ffffff">
+  <title>OURANOS | BMW M Series Wheel Trends</title>
+</head>
+<body class="scheme-light wheel-trends-page">
+  <!-- OURANOS:HEADER -->
+  <main class="wheel-trends">
+    <section class="wheel-trends-hero" aria-labelledby="trends-title">
+      <div class="wheel-trends-hero__copy">
+        <p-text size="xs" color="inherit">OURANOS / WHEEL TRENDS</p-text>
+        <p-heading id="trends-title" tag="h1" size="2xl" color="inherit">BMW M Series.<br>Find your direction.</p-heading>
+        <p-text size="lg" color="inherit">A curated view of real-world wheel setups across the M range. Explore the details, compare design languages and discover a direction for your build.</p-text>
+        <a class="wheel-trends-hero__link" href="#wheel-inspirations">Explore 30 wheel inspirations <span aria-hidden="true">↓</span></a>
+      </div>
+      <div class="wheel-trends-hero__visual" role="img" aria-label="BMW M performance car with aftermarket wheels"></div>
+      <span class="wheel-trends-hero__index">BMW M SERIES / 30 REFERENCES</span>
+    </section>
+
+    <section class="wheel-trends-intro wheel-trends-width" aria-labelledby="inspirations-title">
+      <div>
+        <p-text size="xs" color="contrast-medium">01 / THE COLLECTION</p-text>
+        <p-heading id="inspirations-title" tag="h2" size="xl">30 wheel inspirations.</p-heading>
+      </div>
+      <p-text color="contrast-medium">Real-world wheel references selected from publicly documented BMW M builds. Browse by visual character, then take your preferred direction into the OURANOS collection.</p-text>
+    </section>
+
+    <section id="wheel-inspirations" class="wheel-trends-width">
+      <nav class="wheel-trends-filters" aria-label="Filter wheel styles">
+        <button class="is-active" type="button" data-filter="all" aria-pressed="true">All styles <span>30</span></button>
+        <button type="button" data-filter="split" aria-pressed="false">Split-Spoke</button>
+        <button type="button" data-filter="multi" aria-pressed="false">Multi-Spoke</button>
+        <button type="button" data-filter="y" aria-pressed="false">Y-Spoke</button>
+        <button type="button" data-filter="mesh" aria-pressed="false">Mesh</button>
+        <button type="button" data-filter="concave" aria-pressed="false">Deep Concave</button>
+        <button type="button" data-filter="multi-piece" aria-pressed="false">Multi-Piece</button>
+      </nav>
+      <div class="wheel-trends-grid" id="wheel-trends-grid" aria-live="polite"></div>
+      <p class="wheel-trends-disclaimer">These images document real-world wheel installations and are presented as visual references only. They do not indicate OURANOS product availability or approved fitment. Final wheel specifications require vehicle, brake, tyre and clearance verification.</p>
+    </section>
+
+    <section class="wheel-trends-next">
+      <div class="wheel-trends-width wheel-trends-next__inner">
+        <div>
+          <p-text size="xs" color="inherit">02 / FROM INSPIRATION TO ENGINEERING</p-text>
+          <p-heading tag="h2" size="xl" color="inherit">Your style. Our engineering.</p-heading>
+          <p-text color="inherit">Found a direction you like? Explore original OURANOS designs, then verify the specification for your exact vehicle.</p-text>
+        </div>
+        <div class="wheel-trends-next__actions">
+          <p-button href="/discover/" variant="primary">Discover OURANOS Wheels</p-button>
+          <p-button href="/fitment-guide/" variant="secondary">Explore Fitment</p-button>
+        </div>
+      </div>
+    </section>
+  </main>
+  <!-- OURANOS:FOOTER -->
+  <script type="module" src="/src/pages/wheel-trends/main.js"></script>
+</body>
+</html>
