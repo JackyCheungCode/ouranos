@@ -1,8 +1,8 @@
 name: Quality checks
 
 concurrency:
-  group: ouranos-ci-${{ github.ref }}
-  cancel-in-progress: true
+  group: ouranos-ci-${{ github.run_id }}
+  cancel-in-progress: false
 
 on:
   push:
