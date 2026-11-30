@@ -1155,8 +1155,8 @@
 }
 .home-explore-card__visual img.home-explore-card__cutout--wheel,
 .home-explore-card__visual img.home-explore-card__cutout--design {
-  mix-blend-mode: screen;
-  filter: grayscale(1) contrast(1.12);
+  mix-blend-mode: normal;
+  filter: grayscale(1) contrast(1.04);
 }
 .home-explore-card__visual img.home-explore-card__cutout--vehicle {
   width: 94%;
