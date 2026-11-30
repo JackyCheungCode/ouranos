@@ -388,7 +388,11 @@ imageSubmit?.addEventListener('click', async () => {
     const data = await response.json().catch(() => ({}));
     if (!response.ok) throw new Error(data.message || data.error || 'Image upload failed.');
     const jobId = data.jobId;
+    if (typeof jobId !== 'string' || !jobId.trim()) {
+      throw new Error('Image search could not be started because the server did not return a job ID.');
+    }
     const started = Date.now();
+    let completed = false;
     while (Date.now() - started < 120000) {
       await new Promise((resolve) => setTimeout(resolve, 1800));
       const statusResponse = await fetch('/api/discover/jobs/' + encodeURIComponent(jobId), { headers: { accept: 'application/json' } });
@@ -396,6 +400,7 @@ imageSubmit?.addEventListener('click', async () => {
       if (!statusResponse.ok) throw new Error(statusData.error || 'Unable to retrieve image search status.');
       if (statusData.job?.status === 'failed') throw new Error(statusData.job.error_message || 'Image analysis failed.');
       if (statusData.job?.status === 'completed') {
+        completed = true;
         const matches = statusData.matches || [];
         if (imageResults) {
           imageResults.replaceChildren();
@@ -423,6 +428,7 @@ imageSubmit?.addEventListener('click', async () => {
       }
       if (imageStatus) imageStatus.textContent = 'Analysing the wheel image and searching the OURANOS catalogue…';
     }
+    if (!completed) throw new Error('Image search timed out after 2 minutes. Please try again.');
   } catch (error) {
     if (imageStatus) imageStatus.textContent = error instanceof Error ? error.message : 'Image search failed.';
   } finally {
