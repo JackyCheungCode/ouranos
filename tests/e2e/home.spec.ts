@@ -1,6 +1,6 @@
 import { expect, test } from '@playwright/test';
 
-test('homepage presents the OURANOS brand and primary product journeys', async ({ page }) => {
+test('homepage presents the OURANOS brand, hero search and three discovery journeys', async ({ page }) => {
   const pageErrors: string[] = [];
   page.on('pageerror', (error) => pageErrors.push(error.message));
 
@@ -9,51 +9,96 @@ test('homepage presents the OURANOS brand and primary product journeys', async (
   await expect(page).toHaveTitle('Ouranos | Precision in Every Form');
   await expect(page.locator('main.ouranos-home')).toHaveCount(1);
   await expect(page.locator('#home-title')).toContainText('Precision in Every Form.');
-  await expect(page.locator('.ouranos-banner-video source')).toHaveAttribute(
+  await expect(page.locator('.home-hero__video source')).toHaveAttribute(
     'src',
     '/videos/mood-porsche-gts.mp4',
   );
   await expect(page.locator('.ouranos-header__video')).toHaveCount(0);
-  await expect(page.locator('.ouranos-banner-video')).toHaveCount(1);
+  await expect(page.locator('.home-hero__video')).toHaveCount(1);
+
   const sharedHeroLayer = await page.evaluate(() => ({
     headerTop: document.querySelector('.ouranos-header')!.getBoundingClientRect().top,
-    videoTop: document.querySelector('.ouranos-banner-video')!.getBoundingClientRect().top,
+    videoTop: document.querySelector('.home-hero__video')!.getBoundingClientRect().top,
     headerZ: Number(getComputedStyle(document.querySelector('.ouranos-header')!).zIndex),
     heroZ: Number(getComputedStyle(document.querySelector('.home-hero')!).zIndex) || 0,
   }));
   expect(sharedHeroLayer.videoTop).toBe(sharedHeroLayer.headerTop);
   expect(sharedHeroLayer.headerZ).toBeGreaterThan(sharedHeroLayer.heroZ);
-  await expect(page.locator('.home-hero p-button[href="/discover/"]')).toContainText(
-    'Discover Wheels',
-  );
-  await expect(page.locator('.home-category--forged p-button')).toHaveAttribute(
-    'href',
-    '/forged-wheels/collection/',
-  );
-  await expect(page.locator('.home-category--cast p-button')).toHaveAttribute(
-    'href',
-    '/cast-wheel-collection/',
-  );
+
+  await expect(page.locator('.home-super-search')).toBeVisible();
+  await expect(page.locator('.home-super-search__mode')).toHaveCount(4);
+  await expect(page.locator('.home-explore-card')).toHaveCount(3);
+  await expect(page.locator('.home-explore-card')).toContainText([
+    'By Construction',
+    'By Vehicle & Scenario',
+    'By Design Style',
+  ]);
 
   for (const href of [
-    '/discover/',
-    '/forged-wheels/collection/',
-    '/cast-wheel-collection/',
+    '/discover/?type=forged',
+    '/discover/?type=cast',
+    '/discover/?mode=vehicle',
     '/fitment-guide/',
     '/customize/',
     '/contact/',
   ]) {
-    await expect(
-      page.locator(`main a[href="${href}"], main p-button[href="${href}"]`).first(),
-    ).toBeAttached();
+    await expect(page.locator(`main a[href="${href}"]`).first()).toBeAttached();
   }
 
   await expect(page.locator('main a[href="/fitment"]')).toHaveCount(0);
   await expect(page.locator('.ouranos-header')).toHaveAttribute('data-header-variant', 'overlay');
   await expect(page.locator('#nav-drilldown')).toContainText('Ouranos Wheels');
   await expect(page.locator('footer')).toContainText('Products & Services');
-  await expect(page.locator('main.ouranos-home > section')).toHaveCount(8);
+  await expect(page.locator('main.ouranos-home > section')).toHaveCount(7);
   expect(pageErrors).toEqual([]);
+});
+
+test('hero search switches between keyword, product link, image and vehicle modes', async ({ page }) => {
+  await page.goto('/', { waitUntil: 'domcontentloaded' });
+
+  const inputRow = page.locator('#home-search-input-row');
+  const prompt = page.locator('#home-search-prompt');
+  const input = page.locator('#home-search-query');
+
+  await expect(inputRow).toBeVisible();
+  await expect(input).toHaveAttribute('type', 'search');
+
+  await page.locator('[data-home-search-mode="url"]').click();
+  await expect(input).toHaveAttribute('type', 'url');
+  await expect(input).toHaveAttribute('placeholder', 'Paste a public product page URL');
+
+  await page.locator('[data-home-search-mode="image"]').click();
+  await expect(inputRow).toBeHidden();
+  await expect(prompt).toBeVisible();
+  await expect(prompt).toContainText('upload a JPG, PNG or WEBP');
+
+  await page.locator('[data-home-search-mode="vehicle"]').click();
+  await expect(prompt).toContainText('Wheel-Size vehicle data');
+
+  await page.locator('[data-home-search-mode="keyword"]').click();
+  await expect(inputRow).toBeVisible();
+  await expect(input).toHaveAttribute('type', 'search');
+});
+
+test('category cards use exclusive PDS accordion expansion', async ({ page }) => {
+  await page.goto('/', { waitUntil: 'domcontentloaded' });
+  await page.evaluate(async () => {
+    await customElements.whenDefined('p-accordion');
+  });
+
+  const cards = page.locator('.home-explore-card');
+  await expect(cards).toHaveCount(3);
+
+  await cards.nth(0).locator('[slot="summary"]').click();
+  await expect.poll(() => cards.nth(0).evaluate((element: any) => element.open)).toBe(true);
+  await expect(cards.nth(0)).toContainText('Forged Wheels');
+  await expect(cards.nth(0)).toContainText('Cast Wheels');
+
+  await cards.nth(2).locator('[slot="summary"]').click();
+  await expect.poll(() => cards.nth(2).evaluate((element: any) => element.open)).toBe(true);
+  await expect.poll(() => cards.nth(0).evaluate((element: any) => element.open)).toBe(false);
+  await expect(cards.nth(2)).toContainText('Five-Spoke');
+  await expect(cards.nth(2)).toContainText('Mesh');
 });
 
 test('homepage remains responsive without horizontal overflow', async ({ page }) => {
@@ -68,8 +113,8 @@ test('homepage remains responsive without horizontal overflow', async ({ page })
 
   expect(dimensions.document).toBeLessThanOrEqual(dimensions.viewport);
   expect(dimensions.body).toBeLessThanOrEqual(dimensions.viewport);
-  await expect(page.locator('.home-category--forged')).toBeVisible();
-  await expect(page.locator('.home-category--cast')).toBeVisible();
+  await expect(page.locator('.home-super-search')).toBeVisible();
+  await expect(page.locator('.home-explore-card')).toHaveCount(3);
 });
 
 test('homepage uses readable hero contrast, bounded section widths and loaded photography', async ({
@@ -83,7 +128,7 @@ test('homepage uses readable hero contrast, bounded section widths and loaded ph
     .toBe('rgb(255, 255, 255)');
 
   const layout = await page.evaluate(() => {
-    const selectors = ['.home-discovery', '.home-engineering', '.home-studio'];
+    const selectors = ['.home-explore__grid', '.home-engineering', '.home-studio'];
     return selectors.map((selector) => {
       const rect = document.querySelector(selector)!.getBoundingClientRect();
       return { width: rect.width, left: rect.left, right: rect.right };
@@ -125,8 +170,8 @@ test('homepage feature sections stack cleanly on mobile', async ({ page }) => {
 
   const layout = await page.evaluate(() =>
     [
-      '.home-discovery__visual',
-      '.home-discovery__copy',
+      '.home-explore-card',
+      '.home-explore-card__visual',
       '.home-bespoke__visual',
       '.home-bespoke__copy',
     ].map((selector) => {
@@ -141,7 +186,7 @@ test('homepage feature sections stack cleanly on mobile', async ({ page }) => {
     expect(item.width).toBeGreaterThan(300);
   }
 
-  expect(layout[1].top).toBeGreaterThan(layout[0].top);
+  expect(layout[1].top).toBeGreaterThanOrEqual(layout[0].top);
   expect(layout[3].top).toBeGreaterThan(layout[2].top);
 });
 
@@ -161,7 +206,7 @@ test('primary homepage photography is requested eagerly', async ({ page }) => {
   await page.goto('/', { waitUntil: 'domcontentloaded' });
 
   const loadingModes = await page
-    .locator('.home-discovery__visual img, .home-category__image img')
+    .locator('.home-explore-card__visual img')
     .evaluateAll((images) => images.map((image) => (image as HTMLImageElement).loading));
 
   expect(loadingModes).toEqual(['eager', 'eager', 'eager']);
