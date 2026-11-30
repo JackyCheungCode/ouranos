@@ -67,10 +67,16 @@
         <aside class="studio-config" aria-live="polite">
           <section class="config-panel is-active" data-panel="0">
             <div class="panel-heading"><span class="studio-overline">01 / WHEEL MODEL</span><h3>Choose your wheel.</h3><p>Select a design from the OURANOS model archive.</p></div>
-            <div class="model-panel-meta"><strong>Available designs</strong><span>01—05 / 30+</span></div>
+            <div class="model-panel-meta"><strong>Available designs</strong><span id="model-count">LOADING</span></div>
+            <div class="model-library-toolbar">
+              <p-input-text id="model-search" label="Search models" placeholder="Search by model name or file"></p-input-text>
+              <p-select id="model-sort" label="Sort by" value="newest"><p-select-option value="newest">Recently added</p-select-option><p-select-option value="name">Name A–Z</p-select-option><p-select-option value="size">File size</p-select-option></p-select>
+            </div>
+            <div class="model-library-meta"><span id="model-results-label">Loading model library</span><span>5 MODELS PER PAGE</span></div>
             <div class="model-options" id="model-options" aria-live="polite">
               <p-text size="sm" color="contrast-medium">Loading models from OURANOS R2 archive…</p-text>
             </div>
+            <div class="model-pagination" id="model-pagination"><p-button type="button" id="model-prev" variant="secondary" disabled>Previous</p-button><span id="model-page-label">PAGE 1 / 1</span><p-button type="button" id="model-next" variant="secondary" disabled>Next</p-button></div>
             <div class="panel-footnote">Model structures are fixed. Dimensions and finishes can be configured in the following steps.</div>
           </section>
 
@@ -89,6 +95,10 @@
               <p-select id="vehicle-trim" disabled><p-select-option value="">All modifications / trims</p-select-option></p-select>
             </div>
             <div class="vehicle-status"><span class="status-dot"></span><span id="vehicle-status-text">No vehicle selected · Fitment not checked</span></div>
+            <div class="fitment-heading"><strong>Available wheel specifications</strong><span id="fitment-count">0 RESULTS</span></div>
+            <div id="fitment-empty" class="fitment-empty">Select manufacturer, model and year to retrieve OE and alternative fitment data.</div>
+            <div id="fitment-table-wrap" class="fitment-table-wrap" hidden><table class="fitment-table"><thead><tr><th>TYPE</th><th>FRONT</th><th>REAR</th><th></th></tr></thead><tbody id="fitment-rows"></tbody></table></div>
+            <div id="fitment-selection" class="fitment-selection" hidden><span id="fitment-selection-text"></span></div>
             <p class="panel-footnote">Vehicle specifications are retrieved from the connected Wheel Size API. Fitment is not approved until verified.</p>
             <p-button variant="secondary" class="text-action" type="button" data-skip-vehicle>Continue without vehicle <span>→</span></p-button>
           </section>
@@ -143,6 +153,7 @@
               <label class="field-label" for="engraving">CUSTOM ENGRAVING <span>OPTIONAL</span></label>
               <p-input-text id="engraving" maxlength="24" placeholder="Enter text (max. 24 characters)"></p-input-text>
             </div>
+            <div class="field-stack"><label class="field-label" for="finish-notes">SPECIAL FINISH REQUEST</label><p-textarea id="finish-notes" rows="3" placeholder="Custom colour reference, gloss level, machining details…"></p-textarea></div>
             <p class="panel-footnote">Finish availability is subject to model and manufacturing capability. Final colour is confirmed against an approved sample.</p>
           </section>
 
@@ -156,7 +167,12 @@
               <div><span>FINISH</span><strong id="summary-finish">Satin black · Painted</strong><p-button variant="secondary" type="button" data-edit-step="3">EDIT</p-button></div>
               <div><span>ENGRAVING</span><strong id="summary-engraving">Not specified</strong><p-button variant="secondary" type="button" data-edit-step="3">EDIT</p-button></div>
             </div>
-            <p class="panel-footnote">This is a visual prototype. Quotation, saved configurations and engineering approval will be connected in a later phase.</p>
+            <div class="field-stack"><label class="field-label" for="vehicle-mods">VEHICLE MODIFICATIONS</label><p-textarea id="vehicle-mods" rows="2" placeholder="Brakes, suspension, bodywork or other modifications."></p-textarea></div>
+            <div class="field-stack"><label class="field-label" for="special-requests">BESPOKE REQUIREMENTS</label><p-textarea id="special-requests" rows="2" placeholder="Custom dimensions, detailing or design direction."></p-textarea></div>
+            <div class="field-stack"><label class="field-label" for="customer-name">YOUR NAME</label><p-input-text id="customer-name" autocomplete="name" required placeholder="Full name"></p-input-text></div>
+            <div class="field-stack"><label class="field-label" for="customer-email">EMAIL ADDRESS</label><p-input-email id="customer-email" autocomplete="email" required placeholder="name@example.com"></p-input-email></div>
+            <div id="submission-message" class="submission-message" hidden role="status"></div>
+            <p class="panel-footnote">Your configuration is prepared locally for engineering review. It is not automatically transmitted.</p>
           </section>
         </aside>
       </div>
