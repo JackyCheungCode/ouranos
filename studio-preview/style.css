@@ -193,3 +193,5 @@
 .studio-config p-select,.studio-config p-input-text,.studio-config p-input-email,.studio-config p-input-number,.studio-config p-textarea{width:100%;max-width:100%}
 .studio-config p-select:not(:defined),.studio-config p-input-text:not(:defined),.studio-config p-input-email:not(:defined),.studio-config p-input-number:not(:defined),.studio-config p-textarea:not(:defined){display:block;min-height:44px}
 @media(max-width:760px){.model-library-toolbar{grid-template-columns:1fr}.model-option-content{grid-template-columns:64px minmax(0,1fr)}.model-option-thumb{width:64px;height:64px}.fitment-table-wrap{margin-left:-2px;margin-right:-2px}}
+
+.manufacturer-option-mark{display:inline-block;width:18px;height:18px;object-fit:contain;vertical-align:middle;margin-right:9px}
