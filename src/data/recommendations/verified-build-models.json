@@ -1829,6 +1829,15 @@
       "source": "Custom Offsets owner build galleries",
       "url": "https://www.customwheeloffset.com/wheel-offset-gallery?make=Chevrolet&model=Corvette&year=2025",
       "note": "Specific Corvette owner builds with named wheel models and fitment data."
+    },
+    {
+      "source": "Custom Offsets — Porsche 911 owner-submitted fitment gallery",
+      "url": "https://www.customwheeloffset.com/wheel-offset-gallery?make=Porsche&model=911&newresults=mm",
+      "reviewedAt": "2026-11-30",
+      "listedBuildCount": 31,
+      "distinctWheelModelsVerifiedFromVisibleListing": 28,
+      "evidenceType": "owner-submitted-real-build-gallery-with-wheel-model-and-fitment-specifications",
+      "note": "The listing explicitly states that entries are actual owner-submitted builds and displays vehicle year, wheel brand/model, wheel dimensions, offset, tyre specification and suspension. The 31 visible build entries normalize to 28 distinct wheel models because repeat models appear on multiple builds. This is useful primary gallery-level evidence but does not meet the 30-distinct-model threshold and individual build-detail URLs/images remain to be captured. Do not count as a qualified 30-model recommendation page."
     }
   ],
   "publicationRule": "No record may be counted toward the production 30-model threshold until its exact individual build detail URL and corresponding real installation image are captured and checked. Do not render third-party brand or model names publicly.",
