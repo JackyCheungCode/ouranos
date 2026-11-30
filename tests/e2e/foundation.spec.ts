@@ -5,18 +5,14 @@ test('Home page is served at the root with shared Ouranos layout', async ({ page
   page.on('pageerror', (error) => pageErrors.push(error.message));
 
   await page.goto('/', { waitUntil: 'domcontentloaded' });
-  await expect(page).toHaveTitle('Ouranos | Precision in Every Form');
-  await expect(page.locator('p-heading#home-title')).toContainText('Made for your vehicle. Defined by you.');
-  await expect(page.locator('.home-hero__lead')).toContainText(
-    'A considered wheel programme shaped around vehicle-specific engineering, individual design and exacting detail.',
-  );
-  await expect(page.locator('header a[aria-label="Ouranos Home"] svg title').first()).toHaveText(
-    'Ouranos',
-  );
+  await expect(page).toHaveTitle('OURANOS | Performance Wheel Engineering & Manufacturing');
+  await expect(page.locator('main.porsche-home')).toHaveCount(1);
+  await expect(page.locator('header a[aria-label="Ouranos Home"] svg title').first()).toHaveText('Ouranos');
   await expect(page.locator('#nav-drilldown')).toHaveCount(1);
   await expect(page.locator('footer')).toContainText('Ouranos');
 
   const visibleText = await page.locator('body').innerText();
+  expect(visibleText).toContain('Performance Wheel Engineering & Manufacturing');
   expect(visibleText).not.toMatch(/Porsche/i);
   await expect(page.locator('p-wordmark, p-crest')).toHaveCount(0);
 
@@ -33,53 +29,34 @@ test('Home page is served at the root with shared Ouranos layout', async ({ page
     stylesheetUrls.map((href) => request.get(new URL(href, page.url()).toString())),
   );
   expect(stylesheetResponses.every((response) => response.ok())).toBeTruthy();
-  const stylesheetContents = await Promise.all(
-    stylesheetResponses.map((response) => response.text()),
-  );
+  const stylesheetContents = await Promise.all(stylesheetResponses.map((response) => response.text()));
   expect(stylesheetContents.some((css) => css.includes('--pds-'))).toBeTruthy();
   expect(pageErrors).toEqual([]);
 });
 
-test('Home presents the hero search and three expandable discovery categories', async ({
-  page,
-}) => {
+test('Home presents the OURANOS hero, discovery categories and editorial content', async ({ page }) => {
   await page.goto('/', { waitUntil: 'domcontentloaded' });
-
-  await expect(page.locator('.home-super-search')).toBeVisible();
-  await expect(page.locator('.home-super-search__mode')).toHaveCount(4);
-  await expect(page.locator('.home-explore-card')).toHaveCount(3);
-  await expect(page.locator('.home-explore-card')).toContainText([
-    'By Construction',
-    'By Vehicle & Scenario',
-    'By Design Style',
-  ]);
-  await expect(page.locator('main a[href="/discover/?type=forged"]')).toBeAttached();
-  await expect(page.locator('main a[href="/discover/?type=cast"]')).toBeAttached();
-  await expect(page.locator('main a[href="/discover/?mode=vehicle"]').first()).toBeAttached();
-  await expect(page.locator('main.ouranos-home > section')).toHaveCount(6);
+  await expect(page.locator('.porsche-home__hero-slide')).toHaveCount(3);
+  await expect(page.locator('.porsche-home__category-card')).toHaveCount(3);
+  await expect(page.locator('.porsche-home__expertise-card')).toHaveCount(2);
+  await expect(page.locator('.porsche-home__discover-card')).toHaveCount(3);
+  await expect(page.locator('main.porsche-home > section')).toHaveCount(7);
 });
 
-test('Home header retains the white OURANOS script brand over the PDS video theme', async ({
-  page,
-}) => {
+test('Home header retains the white OURANOS script brand over the homepage hero', async ({ page }) => {
   await page.goto('/', { waitUntil: 'domcontentloaded' });
   const header = page.locator('.ouranos-header');
   await expect(page.locator('html')).toHaveClass(/scheme-light/);
   await expect(header).toHaveAttribute('data-header-variant', 'overlay');
-  await expect(header.locator('a[aria-label="Ouranos Home"] svg text')).toHaveCSS(
-    'fill',
-    'rgb(255, 255, 255)',
-  );
+  await expect(header.locator('a[aria-label="Ouranos Home"] svg text')).toHaveCSS('fill', 'rgb(255, 255, 255)');
 
-  const headerButtons = header.locator(
-    'p-button-pure#nav-button, p-button-pure#ouranos-ai-open, p-button-pure#ouranos-account',
-  );
+  const headerButtons = header.locator('p-button-pure#nav-button, p-button-pure#ouranos-ai-open, p-button-pure#ouranos-account');
   await expect(headerButtons).toHaveCount(3);
   for (let index = 0; index < (await headerButtons.count()); index += 1) {
     await expect(headerButtons.nth(index)).toHaveCSS('color', 'rgb(255, 255, 255)');
   }
   await expect(header.locator('#ouranos-language-trigger')).toHaveCount(0);
-  await expect(page.locator('main.ouranos-home')).toHaveCSS('color-scheme', 'dark only');
+  await expect(page.locator('main.porsche-home')).toHaveCSS('color-scheme', 'light');
 });
 
 test('PDS font preload links are emitted into the Home document head', async ({ page }) => {
@@ -90,5 +67,5 @@ test('PDS font preload links are emitted into the Home document head', async ({ 
 test('Worker applies SPA fallback to the Home page for unknown paths', async ({ request }) => {
   const response = await request.get('/__ouranos_infrastructure_smoke_test__');
   expect(response.ok()).toBeTruthy();
-  expect(await response.text()).toContain('<title>Ouranos | Precision in Every Form</title>');
+  expect(await response.text()).toContain('<title>OURANOS | Performance Wheel Engineering &amp; Manufacturing</title>');
 });

@@ -3,228 +3,245 @@
   <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Discover OURANOS forged and cast wheels. Explore considered design, bespoke specifications and vehicle-led fitment.">
-    <title>Ouranos | Precision in Every Form</title>
+    <meta name="description" content="OURANOS develops and manufactures high-performance forged and cast wheels through precision engineering, considered design and vehicle-specific fitment.">
+    <meta name="theme-color" content="#ffffff">
+    <title>OURANOS | Performance Wheel Engineering &amp; Manufacturing</title>
   </head>
   <body>
     <!-- OURANOS:HEADER -->
 
-    <main class="ouranos-home scheme-only-dark grid-template gap-y-0 pb-fluid-2xl" style="--pm-config-color:#343b41">
-      <section id="pm-hero" class="home-hero scheme-dark col-full grid grid-cols-subgrid relative" aria-labelledby="home-title">
-        <div id="pm-hero-frame" class="home-hero__frame col-span-full row-span-full">
-          <video id="hero-video" class="home-hero__video col-span-full row-span-full" loop muted autoplay playsinline aria-label="OURANOS automotive film" poster="https://cdn.sanity.io/images/c8ihu5xk/production/590d943606b38e22443193de2bfc803dced2ff64-7008x4672.jpg">
-            <source src="/videos/mood-porsche-gts.mp4" type="video/mp4">
-          </video>
-          <div class="home-hero__shade col-span-full row-span-full" aria-hidden="true"></div>
-          <div class="home-hero__copy col-extended row-span-full">
-            <p-text class="home-eyebrow" color="inherit" size="xs">OURANOS / WHEEL DESIGN &amp; ENGINEERING</p-text>
-            <p-heading id="home-title" tag="h1" size="2xl" color="inherit">Made for your vehicle. Defined by you.</p-heading>
-            <p-text class="home-hero__lead" color="inherit" size="lg">A considered wheel programme shaped around vehicle-specific engineering, individual design and exacting detail.</p-text>
-            <p-button href="#home-super-search" class="home-hero__cta" icon="arrow-down" variant="secondary">Find your wheel</p-button>
+    <main class="porsche-home ouranos-home scheme-only-light">
+      <section class="porsche-home__hero home-hero" id="porsche-home-hero" aria-label="OURANOS brand highlights" aria-roledescription="carousel">
+        <article class="porsche-home__hero-slide is-active" data-home-slide="0" aria-hidden="false">
+          <img class="porsche-home__hero-media" src="https://www.bmw-m.com/content/dam/bmw/marketBMW_M/www_bmw-m_com/topics/magazine-article-pool/2025/m-wheels/bmw-m3-touring-g81-style-1063m-01-3x4.jpg" alt="BMW M3 Touring with M Performance 1063M forged wheels" fetchpriority="high">
+          <div class="porsche-home__hero-shade"></div>
+          <div class="porsche-home__hero-copy">
+            <p-text class="porsche-home__hero-kicker" color="inherit" size="xs">OURANOS / PERFORMANCE WHEEL ENGINEERING</p-text>
+            <p-heading tag="h1" class="porsche-home__hero-title" color="inherit">Performance Wheel Engineering &amp; Manufacturing.</p-heading>
+            <p-text class="porsche-home__hero-lead" color="inherit" size="lg">Engineered for performance. Designed without compromise.</p-text>
+            <a class="porsche-home__cta" href="/discover/">Explore our wheels <span aria-hidden="true">↗</span></a>
           </div>
+        </article>
+
+        <article class="porsche-home__hero-slide" data-home-slide="1" aria-hidden="true" hidden>
+          <img class="porsche-home__hero-media" src="https://bbs-japan.co.jp/en/wp-content/uploads/sites/2/2021/06/newRE-V7.jpg" alt="BBS RE-V7 forged wheel and sports coupe" loading="lazy">
+          <div class="porsche-home__hero-shade"></div>
+          <div class="porsche-home__hero-copy">
+            <p-text class="porsche-home__hero-kicker" color="inherit" size="xs">BESPOKE FORGED PROGRAMMES</p-text>
+            <p-heading tag="h2" class="porsche-home__hero-title" color="inherit">Forged to perform. Made to be yours.</p-heading>
+            <a class="porsche-home__cta" href="/forged-wheels/">Discover forged wheels <span aria-hidden="true">↗</span></a>
+          </div>
+        </article>
+
+        <article class="porsche-home__hero-slide" data-home-slide="2" aria-hidden="true" hidden>
+          <img class="porsche-home__hero-media" src="https://www.bmw-m.com/content/dam/bmw/marketBMW_M/www_bmw-m_com/topics/magazine-article-pool/2025/m-wheels/bmw-m3-touring-g81-style-826m-01-3x4.jpg" alt="BMW M3 Touring with M forged wheel 826M">
+          <div class="porsche-home__hero-shade"></div>
+          <div class="porsche-home__hero-copy">
+            <p-text class="porsche-home__hero-kicker" color="inherit" size="xs">ENGINEERED FOR EVERY APPLICATION</p-text>
+            <p-heading tag="h2" class="porsche-home__hero-title" color="inherit">Precision in every fitment.</p-heading>
+            <a class="porsche-home__cta" href="/fitment-guide/">Explore fitment <span aria-hidden="true">↗</span></a>
+          </div>
+        </article>
+
+        <div class="porsche-home__hero-controls" aria-label="Hero carousel controls">
+          <button class="porsche-home__hero-control" type="button" data-home-prev aria-label="Previous highlight">‹</button>
+          <div class="porsche-home__hero-dots" role="group" aria-label="Choose highlight">
+            <button type="button" data-home-dot="0" class="is-active" aria-label="Show OURANOS brand introduction" aria-current="true"></button>
+            <button type="button" data-home-dot="1" aria-label="Show forged wheel programme"></button>
+            <button type="button" data-home-dot="2" aria-label="Show vehicle fitment"></button>
+          </div>
+          <button class="porsche-home__hero-control" type="button" data-home-next aria-label="Next highlight">›</button>
+          <button class="porsche-home__hero-pause" type="button" data-home-toggle aria-label="Pause slideshow">Ⅱ</button>
         </div>
-        <p-button class="home-hero__pause" variant="secondary" compact="true" hide-label="true" icon="pause" id="pause-button">Pause Video</p-button>
-        <p-button id="pm-scroll-next" class="home-hero__scroll" variant="secondary" compact="true" hide-label="true" icon="arrow-down">Scroll down</p-button>
-        <span class="home-hero__index">DESIGN / ENGINEERING / FITMENT</span>
+        <div class="porsche-home__hero-progress" aria-hidden="true"><span data-home-progress></span></div>
       </section>
 
-      <section class="home-super-search" id="home-super-search" aria-label="Find your wheel" data-reveal>
-            <p-text class="home-super-search__eyebrow" size="xs">01 / FIND YOUR WHEEL</p-text>
-            <nav class="home-super-search__modes" aria-label="Search type">
-              <button class="home-super-search__mode is-active" type="button" data-home-search-mode="keyword" aria-pressed="true"><p-icon name="search" size="small"></p-icon><span>Keyword</span></button>
-              <button class="home-super-search__mode" type="button" data-home-search-mode="url" aria-pressed="false"><p-icon name="link" size="small"></p-icon><span>Product link</span></button>
-              <button class="home-super-search__mode" type="button" data-home-search-mode="image" aria-pressed="false"><p-icon name="camera" size="small"></p-icon><span>Image</span></button>
-              <button class="home-super-search__mode" type="button" data-home-search-mode="vehicle" aria-pressed="false"><p-icon name="car" size="small"></p-icon><span>By vehicle</span></button>
-            </nav>
-            <div class="home-super-search__input-row" id="home-search-input-row">
-              <label class="home-super-search__input">
-                <span class="sr-only">Search OURANOS wheels</span>
-                <p-input-text id="home-search-query" type="search" placeholder="Search by model, design, diameter or specification" aria-label="Search OURANOS wheels"></p-input-text>
-              </label>
-              <p-button id="home-search-submit" type="button" variant="primary" icon="search">Search</p-button>
-            </div>
-            <div class="home-super-search__image-panel" id="home-image-panel" hidden>
-              <input id="home-image-file" type="file" accept="image/jpeg,image/png,image/webp" hidden>
-              <div class="home-image-drop">
-                <p-icon name="image" size="large"></p-icon>
-                <div><strong id="home-image-name">Choose a wheel reference image</strong><span>JPG, PNG or WEBP · Up to 10 MB</span></div>
-                <p-button id="home-image-choose" type="button" variant="secondary" icon="camera">Choose image</p-button>
-              </div>
-              <div class="home-image-selected" id="home-image-selected" hidden></div>
-              <div class="home-image-actions"><p-text id="home-image-status" size="xs" color="contrast-medium" aria-live="polite">Your reference image remains in this browser until you submit it.</p-text><p-button id="home-image-submit" type="button" variant="primary" disabled>Find matching wheels</p-button></div>
-              <div id="home-image-results" class="home-image-results" hidden></div>
-            </div>
-            <div class="home-super-search__vehicle-panel" id="home-vehicle-panel" hidden>
-              <div class="home-vehicle-fields">
-                <label>Market<p-select id="home-vehicle-market" value="usdm"><p-select-option value="usdm">United States</p-select-option><p-select-option value="eudm">Europe</p-select-option><p-select-option value="jdm">Japan</p-select-option><p-select-option value="cdm">Canada</p-select-option><p-select-option value="chdm">China</p-select-option></p-select></label>
-                <label>Manufacturer<p-select id="home-vehicle-make" disabled><p-select-option value="">Select manufacturer</p-select-option></p-select></label>
-                <label>Model<p-select id="home-vehicle-model" disabled><p-select-option value="">Select model</p-select-option></p-select></label>
-                <label>Year<p-select id="home-vehicle-year" disabled><p-select-option value="">Select year</p-select-option></p-select></label>
-                <label>Modification<p-select id="home-vehicle-modification" disabled><p-select-option value="">Select modification</p-select-option></p-select></label>
-              </div>
-              <p-text id="home-vehicle-status" size="xs" color="contrast-medium" aria-live="polite">Loading vehicle manufacturers…</p-text>
-              <div id="home-vehicle-configurations" class="home-vehicle-configurations" hidden></div>
-            </div>
-            <p-text class="home-super-search__hint" size="xs" color="contrast-medium" id="home-search-hint">Search model names, design language, diameter and available specifications.</p-text>
-          </section>
-
-      <section id="pm-chapter" class="home-chapter col-full grid grid-cols-subgrid" aria-labelledby="home-chapter-title">
-        <div class="home-chapter__lead" data-reveal>
-          <p-text size="xs" color="inherit">02 / THE OURANOS APPROACH</p-text>
-          <p-text size="lg" color="inherit">A wheel is more than a component. It is the point where vehicle dynamics, engineering and personal expression meet.</p-text>
+      <section class="porsche-home__models porsche-home__section" id="explore-ouranos" aria-labelledby="explore-ouranos-title">
+        <div class="porsche-home__section-heading porsche-reveal">
+          <p-text class="porsche-home__section-kicker" size="xs" color="contrast-medium">01 / EXPLORE OURANOS</p-text>
+          <p-heading tag="h2" size="x-large" id="explore-ouranos-title">Discover our wheels from every perspective.</p-heading>
+          <p-text color="contrast-medium">Explore construction, design and vehicle application. Three ways to find the right direction.</p-text>
         </div>
-        <div class="home-chapter__visual" data-reveal>
-          <span class="home-chapter__ghost" aria-hidden="true">OURANOS</span>
-          <img src="https://cimg2.ibsrv.net/gimg/rennlist.com-vbulletin/1280x1280/6d191821_111b_4f9d_8fb1_f02248a4d4b1_5b961c842d3e333a7481f3262be2e9ca0a8d6d1a.jpeg" alt="Detailed view of a multi-spoke performance wheel fitted to a sports car" width="1280" height="1280" loading="eager" decoding="async">
-        </div>
-        <div class="home-chapter__copy" data-reveal>
-          <p-heading id="home-chapter-title" tag="h2" size="xl" color="inherit">Precision in every fitment.</p-heading>
-          <p-text color="inherit">From the first vehicle data point to the final surface finish, every decision is considered as part of one complete wheel programme.</p-text>
-          <p-link href="/fitment-guide/" variant="secondary" icon="arrow-right">Explore fitment engineering</p-link>
-        </div>
-        <dl class="home-chapter__metrics" id="home-kpis">
-          <div><dd><strong data-countup="6061">6061</strong><span>T6</span></dd><dt>Forged aluminium alloy</dt></div>
-          <div><dd><strong data-countup="10000">10,000</strong><span>tonne-class</span></dd><dt>Forging press class</dt></div>
-          <div><dd><strong>JWL / VIA</strong></dd><dt>Wheel certification standards</dt></div>
-        </dl>
-      </section>
-
-      <section class="home-explore col-full" aria-labelledby="explore-title">
-        <div class="home-section-intro" data-reveal>
-          <p-text size="xs" color="contrast-medium">03 / EXPLORE THE COLLECTION</p-text>
-          <p-heading id="explore-title" tag="h2" size="xl">Three ways into the OURANOS collection.</p-heading>
-          <p-text color="contrast-medium">Choose the engineering, vehicle or design perspective that best describes what you are looking for.</p-text>
-        </div>
-        <div class="home-explore__grid">
-          <article class="home-explore-card" data-home-category-card>
-            <button class="home-explore-card__trigger" type="button" data-home-category-trigger="construction" aria-expanded="false" aria-controls="home-category-construction">
-              <img src="https://vesserforged.com/upload/gallery_phpGNGLTQ1765455282.jpg" alt="" loading="lazy">
-              <span class="home-explore-card__shade" aria-hidden="true"></span>
-              <span class="home-explore-card__eyebrow">01 / ENGINEERING</span>
-              <span class="home-explore-card__copy"><strong>By Construction</strong><small>Forged and cast architectures, each with a distinct production logic.</small></span>
-              <p-icon name="plus" size="large" color="inherit"></p-icon>
-            </button>
-            <div class="home-explore-card__links" id="home-category-construction" hidden>
-              <a href="/discover/?type=forged"><span><strong>Forged Wheels</strong><small>Made-to-order. Vehicle-specific specification.</small></span><p-icon name="arrow-right" size="small"></p-icon></a>
-              <a href="/discover/?type=cast"><span><strong>Cast Wheels</strong><small>Defined designs and published specifications.</small></span><p-icon name="arrow-right" size="small"></p-icon></a>
-              <a href="/discover/?construction=One-Piece"><span><strong>One-Piece Construction</strong><small>Single-piece wheel architecture.</small></span><p-icon name="arrow-right" size="small"></p-icon></a>
+        <div class="porsche-home__category-grid">
+          <article class="porsche-home__category-card porsche-reveal">
+            <a href="/discover/?type=forged" class="porsche-home__category-image" aria-label="Explore forged and cast wheel construction">
+              <img src="https://bbs-japan.co.jp/en/wp-content/uploads/sites/2/2025/03/fortega_main-1.jpg" alt="BBS FORTEGA forged wheel shown with a performance sedan" loading="lazy">
+            </a>
+            <div class="porsche-home__category-copy">
+              <p-text size="xs" color="contrast-medium">01 / BY CONSTRUCTION</p-text>
+              <h3>Forged &amp; Cast Wheels</h3>
+              <p>Explore two distinct manufacturing approaches, engineered for different performance, application and production requirements.</p>
+              <a class="porsche-home__text-link" href="/discover/">Explore construction <span>→</span></a>
             </div>
           </article>
-          <article class="home-explore-card" data-home-category-card>
-            <button class="home-explore-card__trigger" type="button" data-home-category-trigger="vehicle" aria-expanded="false" aria-controls="home-category-vehicle">
-              <img src="https://cimg2.ibsrv.net/gimg/rennlist.com-vbulletin/1280x1280/6d191821_111b_4f9d_8fb1_f02248a4d4b1_5b961c842d3e333a7481f3262be2e9ca0a8d6d1a.jpeg" alt="" loading="lazy">
-              <span class="home-explore-card__shade" aria-hidden="true"></span>
-              <span class="home-explore-card__eyebrow">02 / APPLICATION</span>
-              <span class="home-explore-card__copy"><strong>By Vehicle &amp; Scenario</strong><small>Start with your vehicle, its factory data and the way you drive.</small></span>
-              <p-icon name="plus" size="large" color="inherit"></p-icon>
-            </button>
-            <div class="home-explore-card__links" id="home-category-vehicle" hidden>
-              <a href="/discover/?mode=vehicle"><span><strong>Find by Vehicle</strong><small>Identify your exact make, model, year and modification.</small></span><p-icon name="arrow-right" size="small"></p-icon></a>
-              <a href="/my-garage/"><span><strong>My Garage</strong><small>Keep more than one vehicle configuration.</small></span><p-icon name="arrow-right" size="small"></p-icon></a>
-              <a href="/fitment-guide/"><span><strong>Fitment Guidance</strong><small>Understand the critical wheel and vehicle parameters.</small></span><p-icon name="arrow-right" size="small"></p-icon></a>
+          <article class="porsche-home__category-card porsche-reveal">
+            <a href="/discover/?design=Five-Spoke" class="porsche-home__category-image" aria-label="Explore wheel design and finishes">
+              <img src="https://www.bmw-m.com/content/dam/bmw/marketBMW_M/www_bmw-m_com/topics/magazine-article-pool/2025/m-wheels/bmw-m3-touring-g81-style-826m-01-3x4.jpg" alt="BMW M3 Touring with M forged wheel 826M" loading="lazy">
+            </a>
+            <div class="porsche-home__category-copy">
+              <p-text size="xs" color="contrast-medium">02 / BY DESIGN</p-text>
+              <h3>Design &amp; Finishes</h3>
+              <p>Discover spoke architecture, wheel proportions, surface treatments, colours and individual finishing details.</p>
+              <a class="porsche-home__text-link" href="/discover/?design=Five-Spoke">Discover designs <span>→</span></a>
             </div>
           </article>
-          <article class="home-explore-card" data-home-category-card>
-            <button class="home-explore-card__trigger" type="button" data-home-category-trigger="design" aria-expanded="false" aria-controls="home-category-design">
-              <img src="https://forzaaa.com/cdn/shop/products/20-inch-forged-wheels-rims-for-ferrari-488-spider-2016-2020-custom-fit-p107sc.jpg?v=1751976922" alt="" loading="lazy">
-              <span class="home-explore-card__shade" aria-hidden="true"></span>
-              <span class="home-explore-card__eyebrow">03 / DESIGN LANGUAGE</span>
-              <span class="home-explore-card__copy"><strong>By Design Style</strong><small>Spoke architecture, proportion, finish and visual character.</small></span>
-              <p-icon name="plus" size="large" color="inherit"></p-icon>
-            </button>
-            <div class="home-explore-card__links" id="home-category-design" hidden>
-              <a href="/discover/?design=Five-Spoke"><span><strong>Five-Spoke</strong><small>Clean geometry and a focused silhouette.</small></span><p-icon name="arrow-right" size="small"></p-icon></a>
-              <a href="/discover/?design=Multi-Spoke"><span><strong>Multi-Spoke</strong><small>Fine detailing and visual complexity.</small></span><p-icon name="arrow-right" size="small"></p-icon></a>
-              <a href="/discover/?design=Split-Spoke"><span><strong>Y-Spoke &amp; Split-Spoke</strong><small>Directional spoke architecture.</small></span><p-icon name="arrow-right" size="small"></p-icon></a>
-              <a href="/discover/?design=Mesh"><span><strong>Mesh &amp; Cross-Spoke</strong><small>Interlaced structures and motorsport influence.</small></span><p-icon name="arrow-right" size="small"></p-icon></a>
+          <article class="porsche-home__category-card porsche-reveal">
+            <a href="/discover/?mode=vehicle" class="porsche-home__category-image" aria-label="Explore vehicle-specific wheel fitment">
+              <img src="https://cdn.sanity.io/images/c8ihu5xk/production/7273035d4cf97178765b1d73e7a4f5f0bb8857ab-860x412.jpg?auto=format&q=80" alt="APEX Wheels vehicle fitment gallery image" loading="lazy">
+            </a>
+            <div class="porsche-home__category-copy">
+              <p-text size="xs" color="contrast-medium">03 / BY APPLICATION</p-text>
+              <h3>Vehicle &amp; Fitment</h3>
+              <p>Find wheel solutions around vehicle specifications, brake clearance, wheel dimensions and intended applications.</p>
+              <a class="porsche-home__text-link" href="/fitment-guide/">Find your fit <span>→</span></a>
             </div>
           </article>
         </div>
       </section>
 
-
-      <section class="home-manufacturing" id="manufacturing" aria-labelledby="manufacturing-title" data-reveal>
-        <div class="home-manufacturing__intro">
-          <p-text class="home-manufacturing__eyebrow" size="xs" color="contrast-medium">04 / ENGINEERING &amp; MANUFACTURING</p-text>
-          <p-heading id="manufacturing-title" tag="h2" size="x-large">Precision is not inspected in. It is engineered from the billet.</p-heading>
-          <p-text color="contrast-medium" size="medium">Two dedicated production architectures. Strict dimensional tolerances, closed-loop testing, and full batch traceability for OEM and performance partners.</p-text>
-        </div>
-        <div class="home-process" id="process-switcher">
-          <div class="home-process__header">
-            <div><p-text size="xs" color="contrast-medium">01 / PRODUCTION ARCHITECTURES</p-text><p-heading tag="h3" size="large">Two routes. One engineering standard.</p-heading></div>
-            <p-segmented-control id="home-process-switch" value="forging" aria="{'aria-label':'Select manufacturing process'}">
-              <p-segmented-control-item value="forging">Forging Line</p-segmented-control-item>
-              <p-segmented-control-item value="casting">Casting &amp; Flow Forming</p-segmented-control-item>
-            </p-segmented-control>
+      <section class="porsche-home__finder porsche-home__section" id="home-super-search" aria-labelledby="home-search-title">
+        <div class="porsche-home__search-panel porsche-reveal">
+          <div class="porsche-home__search-intro">
+            <p-text class="porsche-home__section-kicker" size="xs" color="contrast-medium">02 / FIND YOUR WHEEL</p-text>
+            <p-heading tag="h2" size="x-large" id="home-search-title">Find your wheel.</p-heading>
+            <p-text color="contrast-medium">Search the OURANOS collection by keyword, product link, reference image or vehicle.</p-text>
           </div>
-          <div class="home-process__grid">
-            <figure class="home-process__visual">
-              <img id="home-process-image" src="https://a0.pickpik.com/images/740/122/close-up-of-cnc-milling-machine-cutting-metal-with-coolant-spray.jpg" alt="CNC milling cutter machining a metal workpiece, with metal chips visible" loading="lazy" decoding="async">
-              <figcaption><span id="home-process-caption">FORGING LINE / PRECISION MACHINING DETAIL</span><a id="home-process-credit" href="https://www.pickpik.com/en/free-stock-photo-y4bwd" target="_blank" rel="noopener noreferrer">Image source · Pickpik · Commercial use free</a></figcaption>
-            </figure>
-            <div class="home-process__specs" aria-live="polite">
-              <div class="home-process__specs-heading"><p-text size="xs" color="contrast-medium">PROCESS PARAMETERS</p-text><p-heading id="home-process-title" tag="h3" size="large">Forging Line</p-heading></div>
-              <div id="home-process-parameters" class="home-process__parameters">
-                <div class="home-process__parameter"><p-text size="xs" color="contrast-medium">RAW MATERIAL</p-text><strong>Aerospace-Grade 6061-T6 Billet</strong></div><p-divider color="contrast-low"></p-divider>
-                <div class="home-process__parameter"><p-text size="xs" color="contrast-medium">FORGING PRESS</p-text><strong>10,000-Ton Closed-Die Multi-Directional</strong></div><p-divider color="contrast-low"></p-divider>
-                <div class="home-process__parameter"><p-text size="xs" color="contrast-medium">MACHINING TOLERANCE</p-text><strong>±0.02 mm (5-Axis CNC)</strong></div><p-divider color="contrast-low"></p-divider>
-                <div class="home-process__parameter"><p-text size="xs" color="contrast-medium">HEAT TREATMENT</p-text><strong>Continuous T6 Solution &amp; Aging</strong></div>
-              </div>
+          <nav class="home-super-search__modes" aria-label="Search type">
+            <button class="home-super-search__mode is-active" type="button" data-home-search-mode="keyword" aria-pressed="true"><p-icon name="search" size="small"></p-icon><span>Keyword</span></button>
+            <button class="home-super-search__mode" type="button" data-home-search-mode="url" aria-pressed="false"><p-icon name="link" size="small"></p-icon><span>Product link</span></button>
+            <button class="home-super-search__mode" type="button" data-home-search-mode="image" aria-pressed="false"><p-icon name="camera" size="small"></p-icon><span>Image</span></button>
+            <button class="home-super-search__mode" type="button" data-home-search-mode="vehicle" aria-pressed="false"><p-icon name="car" size="small"></p-icon><span>By vehicle</span></button>
+          </nav>
+          <div class="home-super-search__input-row" id="home-search-input-row">
+            <label class="home-super-search__input">
+              <span class="sr-only">Search OURANOS wheels</span>
+              <p-input-text id="home-search-query" type="search" placeholder="Search by model, design, diameter or specification" aria-label="Search OURANOS wheels"></p-input-text>
+            </label>
+            <p-button id="home-search-submit" type="button" variant="primary" icon="search">Search</p-button>
+          </div>
+          <div class="home-super-search__image-panel" id="home-image-panel" hidden>
+            <input id="home-image-file" type="file" accept="image/jpeg,image/png,image/webp" hidden>
+            <div class="home-image-drop">
+              <p-icon name="image" size="large"></p-icon>
+              <div><strong id="home-image-name">Choose a wheel reference image</strong><span>JPG, PNG or WEBP · Up to 10 MB</span></div>
+              <p-button id="home-image-choose" type="button" variant="secondary" icon="camera">Choose image</p-button>
             </div>
+            <div class="home-image-selected" id="home-image-selected" hidden></div>
+            <div class="home-image-actions"><p-text id="home-image-status" size="xs" color="contrast-medium" aria-live="polite">Your reference image remains in this browser until you submit it.</p-text><p-button id="home-image-submit" type="button" variant="primary" disabled>Find matching wheels</p-button></div>
+            <div id="home-image-results" class="home-image-results" hidden></div>
           </div>
-        </div>
-        <div class="home-validation">
-          <div class="home-validation__intro"><p-text size="xs" color="contrast-medium">02 / ENGINEERING &amp; VALIDATION PILLARS</p-text><p-heading tag="h3" size="large">Evidence through every stage.</p-heading></div>
-          <div class="home-validation__grid">
-            <article class="home-validation-card"><p-tag variant="secondary">01</p-tag><p-heading tag="h4" size="large">FEA &amp; 3D Fitment Verification</p-heading><p-text color="contrast-medium">Every model is evaluated through radial, bending and impact finite-element simulation. A 3D scan library of major performance brake calipers supports clearance review while the engineering drawing is being defined.</p-text><div class="home-validation-card__metric">48h <span>Engineering Drawing</span></div><p-link-pure href="/fitment-report/" icon="arrow-right">Explore fitment verification</p-link-pure></article>
-            <article class="home-validation-card"><p-tag variant="secondary">02</p-tag><p-heading tag="h4" size="large">Destructive &amp; Non-Destructive Lab</p-heading><p-text color="contrast-medium">The stated validation programme includes 100% helium leak testing and coordinate measurement of runout (≤ 0.15 mm), JWL / VIA / TÜV standards and a 1,000h salt-spray test.</p-text><div class="home-validation-card__metric">IATF 16949 <span>Laser Serial Traceability</span></div><p-link-pure href="/technical-support/" icon="arrow-right">Review quality principles</p-link-pure></article>
-            <article class="home-validation-card"><p-tag variant="secondary">03</p-tag><p-heading tag="h4" size="large">OEM / ODM &amp; Flexible Production</p-heading><p-text color="contrast-medium">Private mould development, custom centre caps and laser engraving. Forged programmes support single-set demand; cast and flow-formed programmes can be planned around consolidated-container delivery.</p-text><div class="home-validation-card__metric">15–20d <span>Prototype · 30–45d Batch</span></div><p-link-pure href="/contact/" icon="arrow-right">Discuss a production programme</p-link-pure></article>
+          <div class="home-super-search__vehicle-panel" id="home-vehicle-panel" hidden>
+            <div class="home-vehicle-fields">
+              <label>Market<p-select id="home-vehicle-market" value="usdm"><p-select-option value="usdm">United States</p-select-option><p-select-option value="eudm">Europe</p-select-option><p-select-option value="jdm">Japan</p-select-option><p-select-option value="cdm">Canada</p-select-option><p-select-option value="chdm">China</p-select-option></p-select></label>
+              <label>Manufacturer<p-select id="home-vehicle-make" disabled><p-select-option value="">Select manufacturer</p-select-option></p-select></label>
+              <label>Model<p-select id="home-vehicle-model" disabled><p-select-option value="">Select model</p-select-option></p-select></label>
+              <label>Year<p-select id="home-vehicle-year" disabled><p-select-option value="">Select year</p-select-option></p-select></label>
+              <label>Modification<p-select id="home-vehicle-modification" disabled><p-select-option value="">Select modification</p-select-option></p-select></label>
+            </div>
+            <p-text id="home-vehicle-status" size="xs" color="contrast-medium" aria-live="polite">Loading vehicle manufacturers…</p-text>
+            <div id="home-vehicle-configurations" class="home-vehicle-configurations" hidden></div>
           </div>
+          <p-text class="home-super-search__hint" size="xs" color="contrast-medium" id="home-search-hint">Search model names, design language, diameter and available specifications.</p-text>
         </div>
-        <div class="home-dossier">
-          <div class="home-dossier__copy"><p-text size="xs" color="contrast-medium">03 / B2B TECHNICAL ACCESS</p-text><p-heading tag="h3" size="large">A closer look at the process.</p-heading><p-text color="contrast-medium">Request the manufacturing and quality whitepaper or arrange a video factory audit with the OURANOS team.</p-text></div>
-          <p-button id="home-open-dossier" type="button" variant="secondary" icon="arrow-right">Request Technical Dossier &amp; Factory Audit</p-button>
+        <div class="porsche-home__search-aside porsche-reveal">
+          <img src="https://bbs-japan.co.jp/en/wp-content/themes/bbs/images/craftsmanship_img_04.jpg" alt="BBS wheel design and engineering detail" loading="lazy">
+          <div>
+            <p-text size="xs" color="contrast-medium">VEHICLE-LED DISCOVERY</p-text>
+            <p-heading tag="h3" size="large">The right wheel begins with the right data.</p-heading>
+            <p-text color="contrast-medium">Explore specifications and fitment information before selecting a wheel programme.</p-text>
+            <a class="porsche-home__text-link" href="/my-garage/">Open My Garage <span>→</span></a>
+          </div>
         </div>
       </section>
-      <p-flyout id="home-dossier-flyout" position="end" aria="{'aria-label':'Request technical dossier and factory audit'}">
-        <p-heading slot="header" tag="h2" size="large">Technical dossier &amp; factory audit</p-heading>
-        <div class="home-dossier-flyout__content">
-          <p-text color="contrast-medium">Share your business email and partner profile. Choose the information you need and we will record the request for the OURANOS team.</p-text>
-          <form id="home-dossier-form">
-            <label class="home-dossier-flyout__field">Company email<p-input-email id="home-dossier-email" name="company_email" required autocomplete="email" placeholder="name@company.com"></p-input-email></label>
-            <label class="home-dossier-flyout__field">Company name <span>(optional)</span><p-input-text id="home-dossier-company" name="company_name" autocomplete="organization" placeholder="Company / organisation"></p-input-text></label>
-            <label class="home-dossier-flyout__field">Cooperation type<p-select id="home-dossier-partner" name="partner_type" value="" required><p-select-option value="">Select cooperation type</p-select-option><p-select-option value="oem">OEM / Private Label</p-select-option><p-select-option value="distributor">Distributor</p-select-option><p-select-option value="workshop">Performance Workshop</p-select-option></p-select></label>
-            <label class="home-dossier-flyout__field">Request<p-select id="home-dossier-request" name="request_type" value="dossier" required><p-select-option value="dossier">Download manufacturing whitepaper (PDF)</p-select-option><p-select-option value="audit">Arrange a video factory audit</p-select-option></p-select></label>
-            <div class="home-dossier-flyout__honeypot" aria-hidden="true"><label>Website <input name="website" tabindex="-1" autocomplete="off"></label></div>
-            <p-text id="home-dossier-status" size="xs" color="contrast-medium" role="status" aria-live="polite"></p-text>
-            <div id="home-dossier-download" hidden><p-inline-notification state="success" dismiss-button="false">Your request has been recorded. The whitepaper is ready.</p-inline-notification><p-link-pure href="/documents/ouranos-manufacturing-and-quality-whitepaper.pdf" target="_blank" icon="download">Download Manufacturing &amp; Quality Whitepaper</p-link-pure></div>
-            </form>
-        </div>
-        <div slot="footer" class="home-dossier-flyout__actions"><p-button id="home-dossier-submit" type="submit" form="home-dossier-form" variant="primary">Submit request</p-button><p-button id="home-dossier-close" type="button" variant="secondary">Close</p-button></div>
-        <p-text slot="sub-footer" size="xs" color="contrast-medium">Submitted details are used to respond to this business enquiry. See our <a href="/privacy-policy/">Privacy Policy</a>.</p-text>
-      </p-flyout>
 
-      <section id="pm-contact" class="home-contact-section col-full" aria-labelledby="home-contact-title" data-reveal>
-        <div class="home-contact-section__mark" aria-hidden="true">O</div>
-        <p-text size="xs" color="contrast-medium">05 / YOUR OURANOS CONTACT</p-text>
-        <p-heading id="home-contact-title" tag="h2" size="xl">The right wheel starts with the right conversation.</p-heading>
-        <p-text color="contrast-medium">Share your vehicle, preferred design and intended use. Our team can help you take the next step with the right technical information.</p-text>
-        <div class="home-contact-section__actions">
-          <p-link href="/contact/" variant="primary" icon="arrow-right">Contact OURANOS</p-link>
-          <p-link href="/fitment-guide/" variant="secondary" icon="arrow-right">Review fitment guidance</p-link>
+      <section class="porsche-home__engineering porsche-home__section" aria-labelledby="engineering-title">
+        <div class="porsche-home__engineering-visual porsche-reveal">
+          <img src="https://bbs-japan.co.jp/en/wp-content/themes/bbs/images/craftsmanship_img_03.jpg" alt="BBS wheel forging and manufacturing process" loading="lazy">
+        </div>
+        <div class="porsche-home__engineering-copy porsche-reveal">
+          <p-text class="porsche-home__section-kicker" size="xs" color="contrast-medium">03 / ENGINEERING &amp; MANUFACTURING</p-text>
+          <p-heading tag="h2" size="x-large" id="engineering-title">Performance is engineered, not assumed.</p-heading>
+          <p-text color="contrast-medium">From material selection and structural development to precision machining and quality verification, every stage contributes to the performance, consistency and reliability of a wheel.</p-text>
+          <ul class="porsche-home__engineering-list">
+            <li><strong>Material engineering</strong><span>Material selection and process control.</span></li>
+            <li><strong>Structural engineering</strong><span>Wheel architecture, load paths and design validation.</span></li>
+            <li><strong>Precision manufacturing</strong><span>Forging, casting, CNC machining and finishing.</span></li>
+            <li><strong>Quality verification</strong><span>Dimensional inspection and product verification.</span></li>
+          </ul>
+          <a class="porsche-home__text-link" href="/forged-wheels/">Discover our capabilities <span>→</span></a>
+        </div>
+      </section>
+
+      <section class="porsche-home__expertise porsche-home__section" aria-labelledby="expertise-title">
+        <div class="porsche-home__section-heading porsche-reveal">
+          <p-text class="porsche-home__section-kicker" size="xs" color="contrast-medium">04 / OUR EXPERTISE</p-text>
+          <p-heading tag="h2" size="x-large" id="expertise-title">Two manufacturing approaches. One engineering standard.</p-heading>
+          <p-text color="contrast-medium">From bespoke forged solutions to scalable cast wheel programmes, OURANOS supports different requirements through engineering-led manufacturing.</p-text>
+        </div>
+        <div class="porsche-home__expertise-grid">
+          <article class="porsche-home__expertise-card porsche-reveal">
+            <a class="porsche-home__expertise-image" href="/forged-wheels/" aria-label="Explore forged wheel engineering">
+              <img src="https://bbs-japan.co.jp/en/wp-content/uploads/sites/2/2025/03/fortega_main-1.jpg" alt="BBS FORTEGA forged wheel shown with a performance sedan" loading="lazy">
+            </a>
+            <div class="porsche-home__expertise-copy">
+              <p-text size="xs" color="contrast-medium">BESPOKE / MADE TO ORDER</p-text>
+              <h3>Forged Wheels</h3>
+              <p>Custom wheel programmes developed around individual design, vehicle fitment and specification requirements.</p>
+              <a class="porsche-home__text-link" href="/forged-wheels/">Explore forged wheels <span>→</span></a>
+            </div>
+          </article>
+          <article class="porsche-home__expertise-card porsche-reveal">
+            <a class="porsche-home__expertise-image" href="/cast-wheels/" aria-label="Explore cast wheel manufacturing">
+              <img src="https://cdn.sanity.io/images/c8ihu5xk/production/7273035d4cf97178765b1d73e7a4f5f0bb8857ab-860x412.jpg?auto=format&q=80" alt="APEX Wheels vehicle and wheel fitment photography" loading="lazy">
+            </a>
+            <div class="porsche-home__expertise-copy">
+              <p-text size="xs" color="contrast-medium">PRODUCT PROGRAMMES / OEM &amp; ODM</p-text>
+              <h3>Cast Wheels</h3>
+              <p>Practical and scalable wheel solutions for product brands, distributors and vehicle applications.</p>
+              <a class="porsche-home__text-link" href="/cast-wheels/">Explore cast wheels <span>→</span></a>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="porsche-home__partnership porsche-home__section" aria-labelledby="partnership-title">
+        <div class="porsche-home__partnership-visual porsche-reveal">
+          <img src="https://bbs-japan.co.jp/en/wp-content/themes/bbs/images/craftsmanship_img_02.jpg" alt="BBS forged wheel manufacturing at the factory" loading="lazy">
+        </div>
+        <div class="porsche-home__partnership-copy porsche-reveal">
+          <p-text class="porsche-home__section-kicker" size="xs" color="contrast-medium">05 / BUSINESS &amp; PARTNERSHIP</p-text>
+          <p-heading tag="h2" size="x-large" id="partnership-title">Built for business. Designed for partnership.</p-heading>
+          <p-text color="contrast-medium">We work with automotive brands, distributors, retailers and industry partners to develop wheel programmes tailored to their market and application requirements.</p-text>
+          <p-text color="contrast-medium">From product development and OEM / ODM manufacturing to ongoing supply partnerships, OURANOS provides a structured approach to wheel manufacturing.</p-text>
+          <div class="porsche-home__partnership-actions">
+            <a class="porsche-home__cta porsche-home__cta--dark" href="/contact/">Explore business solutions <span aria-hidden="true">↗</span></a>
+            <a class="porsche-home__text-link" href="/contact/">Contact our team <span>→</span></a>
+          </div>
+        </div>
+      </section>
+
+      <section class="porsche-home__discover porsche-home__section" aria-labelledby="stories-title">
+        <div class="porsche-home__section-heading porsche-reveal">
+          <p-text class="porsche-home__section-kicker" size="xs" color="contrast-medium">06 / BRAND STORIES</p-text>
+          <p-heading tag="h2" size="x-large" id="stories-title">The details behind performance.</p-heading>
+          <p-text color="contrast-medium">Explore the thinking, engineering and craftsmanship behind OURANOS.</p-text>
+        </div>
+        <div class="porsche-home__discover-grid">
+          <a class="porsche-home__discover-card porsche-reveal" href="/about/">
+            <img src="https://bbs-japan.co.jp/en/wp-content/themes/bbs/images/craftsmanship_img_13.jpg" alt="BBS wheel quality inspection and hand finishing" loading="lazy">
+            <span class="porsche-home__discover-copy"><strong>Design Philosophy</strong><small>Form, proportion and purposeful detail.</small><span>Discover <b>→</b></span></span>
+          </a>
+          <a class="porsche-home__discover-card porsche-reveal" href="/fitment-guide/">
+            <img src="https://bbs-japan.co.jp/en/wp-content/uploads/sites/2/2021/06/GR-YARIS_01A.jpg" alt="BBS GR Yaris and forged wheel fitment" loading="lazy">
+            <span class="porsche-home__discover-copy"><strong>Fitment Engineering</strong><small>Understanding the relationship between wheel and vehicle.</small><span>Discover <b>→</b></span></span>
+          </a>
+          <a class="porsche-home__discover-card porsche-reveal" href="/forged-wheels/">
+            <img src="https://bbs-japan.co.jp/en/wp-content/uploads/sites/2/2021/06/newRE-V7.jpg" alt="BBS RE-V7 forged wheel product photography" loading="lazy">
+            <span class="porsche-home__discover-copy"><strong>Manufacturing Stories</strong><small>Precision through every stage of production.</small><span>Discover <b>→</b></span></span>
+          </a>
         </div>
       </section>
     </main>
-
-    <aside id="home-contact-bar" class="home-contact-bar" aria-label="OURANOS specialist contact" inert>
-      <div class="home-contact-bar__inner">
-        <div class="home-contact-bar__brand"><span class="home-contact-bar__mark">O</span><span><strong>OURANOS</strong><small>Wheel design &amp; fitment specialists</small></span></div>
-        <div class="home-contact-bar__actions">
-          <p-link href="/contact/" variant="secondary" icon="email">Contact our team</p-link>
-          <p-button type="button" variant="primary" id="home-contact-discover" icon="arrow-right">Find your wheel</p-button>
-        </div>
-      </div>
-    </aside>
 
     <!-- OURANOS:FOOTER -->
 
