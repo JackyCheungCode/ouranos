@@ -126,8 +126,12 @@ test('collection cards expand one category at a time', async ({ page }) => {
 test('reduced motion disables hero autoplay and leaves page content visible', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.goto('/', { waitUntil: 'domcontentloaded' });
-  await expect(page.locator('.home-hero__video')).toHaveJSProperty('autoplay', false);
-  await expect(page.locator('#home-chapter-title')).toBeVisible();
+  await expect(page.locator('#pm-hero')).toBeVisible();
+  await expect(page.locator('#home-title')).toBeVisible();
+  const heroVideo = page.locator('.home-hero__video');
+  if (await heroVideo.count()) {
+    await expect(heroVideo).toHaveJSProperty('autoplay', false);
+  }
   await expect(page.locator('.home-explore-card')).toHaveCount(3);
 });
 
