@@ -180,15 +180,6 @@
       "notes": "Named as a fitted wheel in the Porsche 911 build gallery. The same model appearing in multiple builds is counted once."
     },
     {
-      "id": "porsche-911-ruf-schmieder-der",
-      "vehicle": "Porsche 911",
-      "sourceBrand": "RUF",
-      "wheelModel": "Schmiederäder",
-      "sourceUrl": "https://www.threepiece.us/gallery/make/porsche/911",
-      "evidenceType": "real-owner-installation-gallery",
-      "notes": "Named as a fitted wheel in the Porsche 911 build gallery. The same model appearing in multiple builds is counted once."
-    },
-    {
       "id": "porsche-911-ruf-996-c2-twist",
       "vehicle": "Porsche 911",
       "sourceBrand": "RUF",
@@ -238,15 +229,6 @@
       "vehicle": "Porsche 911",
       "sourceBrand": "ESM",
       "wheelModel": "F04 Forged",
-      "sourceUrl": "https://www.threepiece.us/gallery/make/porsche/911",
-      "evidenceType": "real-owner-installation-gallery",
-      "notes": "Named as a fitted wheel in the Porsche 911 build gallery. The same model appearing in multiple builds is counted once."
-    },
-    {
-      "id": "porsche-911-augment-wheel-company-augment-wheel",
-      "vehicle": "Porsche 911",
-      "sourceBrand": "Augment Wheel Company",
-      "wheelModel": "Augment Wheel",
       "sourceUrl": "https://www.threepiece.us/gallery/make/porsche/911",
       "evidenceType": "real-owner-installation-gallery",
       "notes": "Named as a fitted wheel in the Porsche 911 build gallery. The same model appearing in multiple builds is counted once."
