@@ -203,8 +203,9 @@ test('Discover vehicle mode retrieves Wheel-Size configurations and searches OUR
   await page.locator('.discover-vehicle-select-row').click();
   await expect(page.locator('#vehicle-search-products')).toBeEnabled();
   await page.locator('#vehicle-search-products').click();
+  await expect(page.locator('#vehicle-catalog-results')).toBeVisible();
+  await expect(page.locator('#vehicle-catalog-count')).toHaveText('1 matching product');
   await expect(page.locator('#vehicle-catalog-grid')).toContainText('OURANOS 911 Forged');
-  await expect(page.locator('#vehicle-catalog-count')).toContainText('1 matching product');
 });
 
 test('Discover Wheels filters forged and cast references across multiple dimensions', async ({
