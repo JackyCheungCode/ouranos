@@ -1,3 +1,5 @@
+import './filter-drawer.css';
+
 const DEFAULTS = {};
 export function attachFilterDrawer({
   content,
@@ -11,8 +13,6 @@ export function attachFilterDrawer({
 }) {
   if (!content || !controls?.length) return { isOpen: () => false, refresh: () => {} };
 
-  const originalParent = content.parentElement;
-  const originalDisplay = content.style.display;
   content.hidden = true;
   content.setAttribute('aria-hidden', 'true');
 
@@ -52,8 +52,10 @@ export function attachFilterDrawer({
     const draft = fields.querySelector('#' + control.id);
     if (!draft) return;
     draft.dataset.filterSourceId = control.id;
-    draft.id = control.id + '--draft';
     draftControls[control.id] = draft;
+  });
+  fields.querySelectorAll('[id]').forEach((element) => {
+    element.id = element.id + '--draft';
   });
   body.append(fields);
 
@@ -181,6 +183,5 @@ export function attachFilterDrawer({
   });
 
   updateCount();
-  if (originalParent && originalDisplay) content.style.display = originalDisplay;
   return { isOpen: () => isOpen, refresh };
 }
