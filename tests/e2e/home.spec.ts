@@ -25,6 +25,8 @@ test('OURANOS homepage preserves the shared shell and presents the official bran
   await expect(page.locator('#engineering-title')).toContainText('Performance is engineered, not assumed.');
   await expect(page.locator('.porsche-home__expertise-card')).toHaveCount(2);
   await expect(page.locator('.porsche-home__discover-card')).toHaveCount(3);
+  await expect(page.locator('.porsche-home__media-credits')).toHaveCount(0);
+  await expect(page.getByText('Image credits & usage', { exact: true })).toHaveCount(0);
   await expect(page.locator('footer')).toBeVisible();
   await expect(page.locator('#nav-drilldown')).toContainText('Ouranos Wheels');
   expect(pageErrors).toEqual([]);
