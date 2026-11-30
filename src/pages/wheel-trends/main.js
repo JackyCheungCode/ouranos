@@ -34,6 +34,9 @@ const references = [
 ];
 
 const grid = document.querySelector('#wheel-trends-grid');
+const hero = document.querySelector('.wheel-trends-hero');
+const heroImage = document.body.dataset.heroImage;
+if (hero && heroImage) hero.style.backgroundImage = 'linear-gradient(90deg,rgba(0,0,0,.56),rgba(0,0,0,.08)),url(\"' + heroImage + '\")';
 const filters = [...document.querySelectorAll('[data-filter]')];
 
 function render(filter = 'all') {
