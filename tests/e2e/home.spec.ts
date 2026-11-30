@@ -8,6 +8,10 @@ test('homepage keeps the shared brand shell, hero, super search and three discov
   await expect(page.locator('.ouranos-header')).toBeVisible();
   await expect(page.locator('main.ouranos-home')).toHaveCount(1);
   await expect(page.locator('#home-title')).toContainText('Made for your vehicle. Defined by you.');
+  const heroCta = page.locator('.home-hero__cta');
+  await expect(heroCta).toBeVisible();
+  await expect(heroCta).toContainText('Find your wheel');
+  await expect(heroCta).toHaveAttribute('href', '#home-super-search');
   const response = await request.get('/');
   const source = await response.text();
   expect(source).toContain('class="ouranos-banner-video');
