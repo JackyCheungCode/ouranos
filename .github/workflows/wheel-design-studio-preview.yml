@@ -1,0 +1,103 @@
+name: OURANOS Wheel Design Studio Preview
+
+on:
+  push:
+    branches:
+      - feat/wheel-design-studio-preview
+    paths:
+      - 'customize/**'
+      - 'src/pages/customize/**'
+      - 'src/index.ts'
+      - 'src/components/layout/**'
+      - 'src/design-system/**'
+      - 'wrangler.wheel-design-studio-preview.jsonc'
+      - '.github/workflows/wheel-design-studio-preview.yml'
+      - 'vite.config.ts'
+      - 'package.json'
+      - 'package-lock.json'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: wheel-design-studio-preview
+  cancel-in-progress: true
+
+jobs:
+  preview:
+    name: Build, deploy and verify isolated configurator preview
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v5
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v5
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci --legacy-peer-deps --no-audit --no-fund
+
+      - name: Lint and typecheck
+        run: |
+          npm run lint
+          npm run typecheck
+
+      - name: Unit tests
+        run: npm run test:unit
+
+      - name: Build website
+        run: npm run build
+
+      - name: Deploy isolated preview Worker
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+        run: npx wrangler deploy --config wrangler.wheel-design-studio-preview.jsonc
+
+      - name: Install Playwright Chromium
+        run: npx playwright install --with-deps chromium
+
+      - name: Verify Wheel Design Studio preview
+        run: |
+          node --input-type=module <<'EOF'
+          import { chromium } from '@playwright/test';
+          const base = 'https://ouranos-wheel-design-studio-preview.xg-y.workers.dev';
+          const browser = await chromium.launch({ headless: true });
+          const page = await browser.newPage({ viewport: { width: 1440, height: 1000 }, deviceScaleFactor: 1 });
+          try {
+            await page.goto(base + '/customize/', { waitUntil: 'networkidle', timeout: 90000 });
+            if (!(await page.title()).includes('Wheel Design Studio')) throw new Error('Unexpected page title.');
+            if (await page.locator('.customizer-hero').isVisible()) throw new Error('Legacy marketing hero must not appear in the configurator.');
+            await page.locator('.preview-panel').waitFor({ state: 'visible' });
+            await page.locator('.configuration-panel').waitFor({ state: 'visible' });
+            await page.locator('#model-list .model-card').first().waitFor({ timeout: 30000 });
+            const modelCards = await page.locator('#model-list .model-card').count();
+            if (modelCards < 1 || modelCards > 5) throw new Error('Model library must render between 1 and 5 models per page; found ' + modelCards);
+            await page.locator('#preview-status').filter({ hasText: 'GLB LOADED' }).waitFor({ timeout: 60000 });
+            const canvas = await page.locator('#wheel-canvas').boundingBox();
+            if (!canvas || canvas.width < 300 || canvas.height < 300) throw new Error('3D wheel canvas has invalid dimensions.');
+            const columns = await page.locator('.studio-grid').evaluate(el => getComputedStyle(el).gridTemplateColumns);
+            if (columns.split(' ').length < 2) throw new Error('Desktop configurator is not using a split layout: ' + columns);
+            const bg = await page.locator('body').evaluate(el => getComputedStyle(el).backgroundColor);
+            if (bg === 'rgb(0, 0, 0)' || bg === 'rgb(17, 17, 17)') throw new Error('Dark theme detected.');
+            await page.screenshot({ path: 'wheel-design-studio-preview.png', fullPage: true });
+            await page.setViewportSize({ width: 390, height: 844 });
+            await page.reload({ waitUntil: 'networkidle', timeout: 90000 });
+            await page.locator('#model-list .model-card').first().waitFor({ timeout: 30000 });
+            const mobileColumns = await page.locator('.studio-grid').evaluate(el => getComputedStyle(el).gridTemplateColumns);
+            if (mobileColumns.split(' ').length !== 1) throw new Error('Mobile layout did not collapse to one column: ' + mobileColumns);
+            console.log('Verified split light desktop layout, live GLB rendering, model library pagination bounds and mobile stacking.');
+          } finally {
+            await browser.close();
+          }
+          EOF
+
+      - name: Upload preview screenshot
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: wheel-design-studio-preview
+          path: wheel-design-studio-preview.png
+          if-no-files-found: ignore
