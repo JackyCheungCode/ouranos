@@ -109,8 +109,8 @@
             <div class="axle-block">
               <div class="axle-title"><b>01</b><strong>FRONT AXLE</strong><span>FRONT</span></div>
               <div class="dimension-grid">
-                <label>DIAMETER<p-select id="front-diameter"><p-select-option>19 in</p-select-option><p-select-option>20 in</p-select-option><p-select-option>21 in</p-select-option></p-select></label>
-                <label>WIDTH<p-select id="front-width"><p-select-option>9.0 J</p-select-option><p-select-option>8.5 J</p-select-option><p-select-option>10.0 J</p-select-option></p-select></label>
+                <label>DIAMETER<p-select id="front-diameter"><p-select-option value="19">19 in</p-select-option><p-select-option value="20">20 in</p-select-option><p-select-option value="21">21 in</p-select-option></p-select></label>
+                <label>WIDTH<p-select id="front-width"><p-select-option value="9.0">9.0 J</p-select-option><p-select-option value="8.5">8.5 J</p-select-option><p-select-option value="10.0">10.0 J</p-select-option></p-select></label>
                 <label>OFFSET (ET)<p-input-text id="front-offset" value="25" inputmode="numeric"></p-input-text></label>
                 <label>PCD<p-input-text id="front-pcd" value=""></p-input-text></label>
                 <label>CENTRE BORE<p-input-text id="front-bore" value=""></p-input-text></label>
@@ -120,8 +120,8 @@
             <div class="axle-block" id="rear-axle-block">
               <div class="axle-title"><b>02</b><strong>REAR AXLE</strong><span>REAR</span></div>
               <div class="dimension-grid">
-                <label>DIAMETER<p-select id="rear-diameter"><p-select-option>19 in</p-select-option><p-select-option>20 in</p-select-option><p-select-option>21 in</p-select-option></p-select></label>
-                <label>WIDTH<p-select id="rear-width"><p-select-option>10.0 J</p-select-option><p-select-option>9.5 J</p-select-option><p-select-option>10.5 J</p-select-option></p-select></label>
+                <label>DIAMETER<p-select id="rear-diameter"><p-select-option value="19">19 in</p-select-option><p-select-option value="20">20 in</p-select-option><p-select-option value="21">21 in</p-select-option></p-select></label>
+                <label>WIDTH<p-select id="rear-width"><p-select-option value="10.0">10.0 J</p-select-option><p-select-option value="9.5">9.5 J</p-select-option><p-select-option value="10.5">10.5 J</p-select-option></p-select></label>
                 <label>OFFSET (ET)<p-input-text id="rear-offset" value="35" inputmode="numeric"></p-input-text></label>
                 <label>PCD<p-input-text id="rear-pcd" value=""></p-input-text></label>
                 <label>CENTRE BORE<p-input-text id="rear-bore" value=""></p-input-text></label>
@@ -145,9 +145,9 @@
             </div>
             <div class="field-stack finish-selects">
               <label class="field-label" for="surface-select">SURFACE TREATMENT</label>
-              <p-select id="surface-select"><p-select-option>Painted</p-select-option><p-select-option>Machined</p-select-option><p-select-option>Brushed</p-select-option><p-select-option>Polished</p-select-option></p-select>
+              <p-select id="surface-select"><p-select-option value="Painted">Painted</p-select-option><p-select-option value="Machined">Machined</p-select-option><p-select-option value="Brushed">Brushed</p-select-option><p-select-option value="Polished">Polished</p-select-option></p-select>
               <label class="field-label" for="centre-cap">CENTRE CAP</label>
-              <p-select id="centre-cap"><p-select-option>OURANOS standard</p-select-option><p-select-option>Custom centre cap</p-select-option></p-select>
+              <p-select id="centre-cap"><p-select-option value="OURANOS standard">OURANOS standard</p-select-option><p-select-option value="Custom centre cap">Custom centre cap</p-select-option></p-select>
             </div>
             <div class="field-stack">
               <label class="field-label" for="engraving">CUSTOM ENGRAVING <span>OPTIONAL</span></label>
