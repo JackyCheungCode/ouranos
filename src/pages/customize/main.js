@@ -58,7 +58,7 @@ if(S.designReference?.style){
   const vehicle=document.createElement('p');vehicle.textContent=[S.designReference.vehicleMake,S.designReference.vehicleModel].filter(Boolean).join(' ')+' · visual reference only';
   copy.append(eyebrow,heading,vehicle);banner.append(copy);
   if(S.designReference.image){const image=document.createElement('img');image.src=S.designReference.image;image.alt='Selected wheel design reference';image.loading='lazy';image.referrerPolicy='no-referrer';image.addEventListener('error',()=>image.remove());banner.append(image);}
-  $('#config-heading')?.after(banner);
+  $('.config-heading')?.after(banner);
 }
 const navDrilldown=$('#nav-drilldown'),navButton=$('#nav-button');if(navDrilldown&&navButton){navButton.addEventListener('click',()=>{navDrilldown.open=true;});navDrilldown.addEventListener('dismiss',e=>{e.target.open=false;});navDrilldown.addEventListener('update',e=>{e.target.activeIdentifier=e.detail.activeIdentifier;});}$('#skip-vehicle').addEventListener('click',()=>{S.vehicle=null;S.selected=null;S.selectedData=null;$('#front-source').textContent='MANUAL ENTRY · NO VEHICLE SELECTED';$('#rear-source').textContent='MANUAL ENTRY · NO VEHICLE SELECTED';step(2);sync();});$('#config-stepper').addEventListener('update',e=>step(e.detail.activeStepIndex));
 const modelPagination=$('#model-pagination');
