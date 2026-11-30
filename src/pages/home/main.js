@@ -331,6 +331,7 @@ const dossierForm=document.querySelector('#home-dossier-form');
 const dossierStatus=document.querySelector('#home-dossier-status');
 const dossierSubmit=document.querySelector('#home-dossier-submit');
 const dossierDownload=document.querySelector('#home-dossier-download');
+dossierSubmit?.addEventListener('click',()=>dossierForm?.requestSubmit());
 dossierOpen?.addEventListener('click',async()=>{await customElements.whenDefined('p-flyout');dossierFlyout.open=true;});
 dossierClose?.addEventListener('click',()=>{dossierFlyout.open=false;});
 dossierFlyout?.addEventListener('dismiss',()=>{dossierFlyout.open=false;});
