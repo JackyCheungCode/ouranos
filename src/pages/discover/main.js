@@ -6,6 +6,7 @@ import { getActiveVehicle, productMatchesVehicle, subscribeToVehicleChanges } fr
 
 const finderGrid = document.querySelector('#finder-results');
 const finderKeyword = document.querySelector('#finder-keyword');
+const escapeVehicle = (value) => String(value ?? '').replace(/[&<>\"']/g, (char) => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '\"':'&quot;', "'":'&#39;' })[char]);
 if (finderGrid) {
   const finderType = document.querySelector('#finder-type');
   const finderConstruction = document.querySelector('#finder-construction');
@@ -828,7 +829,7 @@ vehicleSearchButton.addEventListener('click', async () => {
       const route = '/wheel-product/?type=' + encodeURIComponent(type) + '&id=' + encodeURIComponent(product.id);
       const image = product.image_url || '/images/wheel-placeholder.svg';
       const specs = (product.specs || []).map((spec) => [spec.width_in ? spec.width_in + 'J' : '', spec.diameter_in ? '×' + spec.diameter_in : '', spec.offset_mm !== null && spec.offset_mm !== undefined ? 'ET' + spec.offset_mm : '', productSpecPcd(spec)].filter(Boolean).join(' · ')).filter(Boolean);
-      return '<article class="discover-finder-card"><a class="discover-finder-card__visual" href="' + route + '" aria-label="View ' + escapeFinder(product.product_name) + ' details"><img src="' + escapeFinder(image) + '" alt="' + escapeFinder(product.product_name) + ' wheel" loading="lazy" decoding="async"></a><div class="discover-finder-card__body"><span class="discover-finder-card__eyebrow">' + escapeFinder(String(type).toUpperCase()) + ' / OURANOS</span><h3>' + escapeFinder(product.product_name || product.model || 'OURANOS wheel') + '</h3><p class="discover-finder-card__meta">' + escapeFinder(specs.slice(0, 2).join(' | ')) + '</p><div class="discover-finder-card__actions"><p-button href="' + route + '" variant="primary">Discover</p-button></div></div></article>';
+      return '<article class="discover-finder-card"><a class="discover-finder-card__visual" href="' + route + '" aria-label="View ' + escapeVehicle(product.product_name) + ' details"><img src="' + escapeVehicle(image) + '" alt="' + escapeVehicle(product.product_name) + ' wheel" loading="lazy" decoding="async"></a><div class="discover-finder-card__body"><span class="discover-finder-card__eyebrow">' + escapeVehicle(String(type).toUpperCase()) + ' / OURANOS</span><h3>' + escapeVehicle(product.product_name || product.model || 'OURANOS wheel') + '</h3><p class="discover-finder-card__meta">' + escapeVehicle(specs.slice(0, 2).join(' | ')) + '</p><div class="discover-finder-card__actions"><p-button href="' + route + '" variant="primary">Discover</p-button></div></div></article>';
     }).join('');
     vehicleCatalogGrid.querySelectorAll('img').forEach((img) => img.addEventListener('error', () => { img.src = '/images/wheel-placeholder.svg'; }, { once: true }));
     vehiclePagination.refresh({ resetPage: true });
