@@ -363,7 +363,11 @@ imageInput?.addEventListener('change', () => {
   const file = imageInput.files?.[0];
   if (!file) return;
   if (!['image/jpeg', 'image/png', 'image/webp'].includes(file.type) || file.size > 10 * 1024 * 1024) {
+    imageInput.value = '';
+    if (imageSubmit) imageSubmit.disabled = true;
+    if (imageSelected) imageSelected.hidden = true;
     if (imageName) imageName.textContent = 'Choose a JPG, PNG or WEBP image up to 10 MB.';
+    if (imageStatus) imageStatus.textContent = 'The selected file is not supported. Choose a JPG, PNG or WEBP image up to 10 MB.';
     return;
   }
   if (imageName) imageName.textContent = file.name;
