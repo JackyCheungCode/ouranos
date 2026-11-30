@@ -78,6 +78,7 @@ export interface Env {
   DISCOVERY_QUEUE: DiscoveryQueue;
   /** Server-side Wheel Size API credential. Never expose this to browser code. */
   WHEEL_SIZE_API_KEY?: string;
+  PREVIEW_USE_PRODUCTION_WHEEL_SIZE?: string;
   MODELS_BUCKET: ModelsBucket;
   INQUIRY_UPLOADS: ModelsBucket;
   AI: AiBinding;
@@ -1419,7 +1420,14 @@ const handler = {
       return confirmUrlDiscovery(request, env);
     if (url.pathname === '/api/discover/index') return indexRequest(request, env);
     if (url.pathname.startsWith('/api/discover/jobs/')) return getDiscoveryJob(request, env);
-    if (url.pathname.startsWith('/api/wheel-size/')) return wheelSizeRequest(request, env);
+    if (url.pathname.startsWith('/api/wheel-size/')) {
+      if (env.PREVIEW_USE_PRODUCTION_WHEEL_SIZE === 'true') {
+        const upstream = new URL(request.url);
+        upstream.hostname = 'ouranos.xg-y.workers.dev';
+        return fetch(new Request(upstream, request));
+      }
+      return wheelSizeRequest(request, env);
+    }
     if (url.pathname.startsWith('/api/models')) return modelRequest(request, env);
     return env.ASSETS.fetch(request);
   },
