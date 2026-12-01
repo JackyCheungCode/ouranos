@@ -1,3 +1,5 @@
+@import '../wheel-catalogue-shared.css';
+
 :root{--vf-ink:#17191b;--vf-muted:#686d70;--vf-line:#dedfdd;--vf-paper:#f4f4f2;--vf-panel:#fff;--vf-accent:#b49a70}
 .vehicle-finder-page{margin:0;background:var(--vf-paper);color:var(--vf-ink);overflow-x:clip}
 .vf-shell{width:100%;max-width:100%;padding-bottom:clamp(64px,8vw,112px)}
