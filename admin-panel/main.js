@@ -93,6 +93,54 @@ function renderProductRow(product) {
   row.append(actionCell);
   return row;
 }
+async function loadFitmentRequests() {
+  const body = $('#fitment-requests-body');
+  if (!body) return;
+  body.replaceChildren();
+  const loading = document.createElement('p-table-row');
+  const loadingCell = document.createElement('p-table-cell');
+  loadingCell.setAttribute('colspan', '7');
+  loadingCell.textContent = 'Loading enquiries…';
+  loading.append(loadingCell);
+  body.append(loading);
+  try {
+    const data = await api('/api/admin/fitment-requests?limit=50');
+    body.replaceChildren();
+    if (!data.requests?.length) {
+      const row = document.createElement('p-table-row');
+      const cell = document.createElement('p-table-cell');
+      cell.setAttribute('colspan', '7');
+      cell.textContent = 'No vehicle fitment enquiries have been submitted.';
+      row.append(cell); body.append(row); return;
+    }
+    data.requests.forEach((item) => {
+      const row = document.createElement('p-table-row');
+      const values = [
+        item.reference,
+        [item.customer_name, item.customer_email, item.customer_phone].filter(Boolean).join(' · '),
+        item.vehicle?.title || '—',
+        item.product_name || '—',
+        item.assessment?.label || '—',
+        String(item.market_code || '—').toUpperCase(),
+        formatDate(item.created_at),
+      ];
+      values.forEach((value) => {
+        const cell = document.createElement('p-table-cell');
+        cell.textContent = String(value);
+        row.append(cell);
+      });
+      body.append(row);
+    });
+  } catch (error) {
+    body.replaceChildren();
+    const row = document.createElement('p-table-row');
+    const cell = document.createElement('p-table-cell');
+    cell.setAttribute('colspan', '7');
+    cell.textContent = error.message || 'Could not load fitment enquiries.';
+    row.append(cell); body.append(row);
+  }
+}
+
 async function loadProducts() {
   const body = $('#products-body');
   body.replaceChildren();
@@ -350,6 +398,7 @@ productForm.querySelector('[name="stock_status"]').addEventListener('change', (e
   }
 });
 $('#refresh-products').addEventListener('click', loadProducts);
+$('#refresh-fitment-requests')?.addEventListener('click', loadFitmentRequests);
 $('#reindex-discovery').addEventListener('click', async () => {
   if (!confirm('Rebuild the visual discovery index from up to 500 published product images? This uses Workers AI and Vectorize resources.')) return;
   const button = $('#reindex-discovery');
@@ -549,3 +598,4 @@ if (window.matchMedia('(min-width: 760px)').matches) {
   if (canvas) canvas.sidebarStartOpen = true;
 }
 loadProducts();
+loadFitmentRequests();

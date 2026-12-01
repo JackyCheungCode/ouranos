@@ -13,7 +13,7 @@
         <p-heading tag="h2" size="2xs" color="contrast-medium">WORKSPACE</p-heading>
         <nav aria-label="Admin navigation">
           <p-link-pure class="admin-nav-link" icon="dashboard"><a href="#overview">Overview</a></p-link-pure>
-          <p-link-pure class="admin-nav-link" icon="table"><a href="#products">All Products</a></p-link-pure>
+          <p-link-pure class="admin-nav-link" icon="table"><a href="#products">All Products</a></p-link-pure>\n          <p-link-pure class="admin-nav-link" icon="table"><a href="#fitment-requests">Fitment enquiries</a></p-link-pure>
           <p-link-pure class="admin-nav-link" icon="add"><a href="#add-product" id="nav-add-product">Add Product</a></p-link-pure>
           <p-link-pure class="admin-nav-link" icon="image"><a href="#media">Product Media</a></p-link-pure>
           <p-link-pure class="admin-nav-link" icon="upload"><a href="#import">Import Products</a></p-link-pure>
@@ -84,6 +84,20 @@
             </p-table>
           </div>
           <div class="admin-pagination"><p-text size="xs" color="contrast-medium" id="pagination-copy">—</p-text><div><p-button id="page-prev" type="button" variant="secondary" compact="true" disabled="true">Previous</p-button><p-button id="page-next" type="button" variant="secondary" compact="true" disabled="true">Next</p-button></div></div>
+        </section>
+        <section id="fitment-requests" class="admin-panel-section">
+          <div class="section-heading">
+            <div><p-heading tag="h2" size="lg">Vehicle fitment enquiries</p-heading><p-text color="contrast-medium" size="sm">Customer requests submitted through Vehicle Fitment Finder.</p-text></div>
+            <p-button id="refresh-fitment-requests" type="button" variant="tertiary" icon="refresh" compact="true">Refresh</p-button>
+          </div>
+          <div class="admin-table-wrap">
+            <p-table caption="Vehicle fitment enquiries" class="admin-table">
+              <p-table-head><p-table-head-row>
+                <p-table-head-cell>Reference</p-table-head-cell><p-table-head-cell>Customer</p-table-head-cell><p-table-head-cell>Vehicle</p-table-head-cell><p-table-head-cell>OURANOS product</p-table-head-cell><p-table-head-cell>Assessment</p-table-head-cell><p-table-head-cell>Market</p-table-head-cell><p-table-head-cell>Submitted</p-table-head-cell>
+              </p-table-head-row></p-table-head>
+              <p-table-body id="fitment-requests-body"><p-table-row><p-table-cell colspan="7">Loading enquiries…</p-table-cell></p-table-row></p-table-body>
+            </p-table>
+          </div>
         </section>
         <section id="media" class="admin-note">
           <p-icon name="image" aria-hidden="true"></p-icon>
