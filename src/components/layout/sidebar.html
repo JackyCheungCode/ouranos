@@ -1,9 +1,23 @@
 <p-drilldown id="nav-drilldown">
   <p-drilldown-item identifier="ouranos-wheels" label="Ouranos Wheels">
-    <p-drilldown-link><a href="/cast-wheel-collection/">Cast wheel Collection</a></p-drilldown-link>
-    <p-drilldown-link><a href="/forged-wheels/collection/">Forged Wheel Collection</a></p-drilldown-link>
-    <p-drilldown-link><a href="/cast-wheel-collection/#catalogue">Find your wheels</a></p-drilldown-link>
-    <p-drilldown-link><a href="/discover/">Discover Wheels</a></p-drilldown-link>
+    <div class="nav-wheel-grid">
+      <a class="nav-wheel-card" href="/forged-wheels/collection/" aria-label="Explore Forged Collection" data-category="FORGED">
+        <img src="https://bbs-japan.co.jp/en/wp-content/uploads/sites/2/2025/03/fortega_main-1.jpg" alt="" loading="eager">
+        <span>Forged Collection</span>
+      </a>
+      <a class="nav-wheel-card" href="/cast-wheel-collection/" aria-label="Explore Cast Collection" data-category="CAST">
+        <img src="https://bbs-japan.co.jp/en/wp-content/uploads/sites/2/2016/10/newRZ-D.jpg" alt="" loading="eager">
+        <span>Cast Collection</span>
+      </a>
+      <a class="nav-wheel-card" href="/discover/" aria-label="Discover OURANOS Wheels" data-category="DISCOVER">
+        <img src="https://bbs-japan.co.jp/en/wp-content/uploads/sites/2/2016/10/newRI-D.jpg" alt="" loading="eager">
+        <span>Discover Wheels</span>
+      </a>
+      <a class="nav-wheel-card" href="/cast-wheel-collection/#catalogue" aria-label="Find Your Wheels" data-category="FITMENT">
+        <img src="https://bbs-japan.co.jp/en/wp-content/uploads/sites/2/2017/07/newFI-R.jpg" alt="" loading="eager">
+        <span>Find Your Wheels</span>
+      </a>
+    </div>
     <p-drilldown-link><a href="/fitment-guide/">Wheel Fitment Guide</a></p-drilldown-link>
   </p-drilldown-item>
   <p-drilldown-item identifier="ouranos-recommendations" label="Ouranos Recommendations">
@@ -39,4 +53,96 @@
 #nav-drilldown .nav-utility-link--first{display:block;margin-top:20px;padding-top:18px;border-top:1px solid var(--pds-theme-light-border-subtle,#d8d8d8)}
 #nav-drilldown .nav-utility-link a{display:inline-flex;align-items:center;gap:12px;text-decoration:none}
 #nav-drilldown .nav-utility-link p-icon{flex:0 0 18px}
+
+/* Porsche-inspired product tiles: pale surface, clear title, centered image and category pill. */
+#nav-drilldown .nav-wheel-grid{
+  display:grid;
+  grid-template-columns:minmax(0,1fr);
+  gap:16px;
+  width:100%;
+  margin:12px 0 18px;
+}
+#nav-drilldown a.nav-wheel-card{
+  position:relative;
+  display:block;
+  width:100%;
+  aspect-ratio:1.78 / 1;
+  min-height:190px;
+  max-height:310px;
+  overflow:hidden;
+  padding:0;
+  color:#111;
+  background:#f0f0f2;
+  border-radius:24px;
+  text-decoration:none;
+  isolation:isolate;
+}
+#nav-drilldown a.nav-wheel-card img{
+  position:absolute;
+  z-index:0;
+  inset:20% 5% 13%;
+  display:block;
+  width:90%;
+  height:67%;
+  max-width:none;
+  object-fit:contain;
+  object-position:center;
+  transition:transform .4s cubic-bezier(.2,.7,.2,1);
+}
+#nav-drilldown a.nav-wheel-card::after{display:none}
+#nav-drilldown a.nav-wheel-card span{
+  position:absolute;
+  z-index:2;
+  top:24px;
+  right:22px;
+  left:24px;
+  display:block;
+  margin:0;
+  color:#171717;
+  font-size:clamp(16px,4vw,22px);
+  font-weight:500;
+  line-height:1.25;
+  letter-spacing:-.02em;
+  overflow-wrap:break-word;
+}
+#nav-drilldown a.nav-wheel-card::before{
+  position:absolute;
+  z-index:2;
+  bottom:20px;
+  left:22px;
+  content:attr(data-category);
+  display:inline-flex;
+  align-items:center;
+  min-height:32px;
+  padding:5px 13px;
+  color:#171717;
+  background:#fff;
+  border-radius:999px;
+  font-size:13px;
+  font-weight:500;
+  line-height:1.2;
+}
+#nav-drilldown a.nav-wheel-card:hover img,
+#nav-drilldown a.nav-wheel-card:focus-visible img{transform:scale(1.035)}
+#nav-drilldown a.nav-wheel-card:focus-visible{outline:2px solid #222;outline-offset:3px}
+@media(max-width:380px){
+  #nav-drilldown a.nav-wheel-card{min-height:174px;border-radius:20px}
+  #nav-drilldown a.nav-wheel-card span{top:18px;left:18px}
+  #nav-drilldown a.nav-wheel-card::before{bottom:15px;left:17px}
+}
+/* Mobile submenu uses a grey panel with white product cards. */
+@media(max-width:767px){
+  #nav-drilldown p-drilldown-item[identifier="ouranos-wheels"]{
+    background:#f0f0f2 !important;
+  }
+  #nav-drilldown p-drilldown-item[identifier="ouranos-wheels"] .nav-wheel-grid{
+    background:#f0f0f2;
+  }
+  #nav-drilldown a.nav-wheel-card{
+    background:#fff;
+  }
+}
+@media(prefers-reduced-motion:reduce){
+  #nav-drilldown a.nav-wheel-card img{transition:none}
+}
 </style>
