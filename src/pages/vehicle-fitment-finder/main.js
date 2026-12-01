@@ -234,19 +234,19 @@ async function loadModels() {
   const make=$('#vf-make').value;setSelect($('#vf-model'),[],'Select model');setSelect($('#vf-year'),[],'Select year');setSelect($('#vf-variant'),[],'Select exact modification');resetVehicleResults();if(!make)return;
   status('LOADING MODELS');
   try{state.models=list(await api('models',{make}));setSelect($('#vf-model'),state.models,'Select model');enable($('#vf-model'),true);status('SELECT A MODEL','success');}
-  catch(error){status('MODEL LOOKUP UNAVAILABLE','error');$('#vf-message').textContent=error.message;}
+  catch(error){status('MODEL LOOKUP UNAVAILABLE','error');$('#vf-message').textContent=error.message+' You can continue by entering verified OEM specifications manually.';$('#vf-manual-entry').open=true;}
 }
 async function loadYears() {
   const make=$('#vf-make').value,model=$('#vf-model').value;setSelect($('#vf-year'),[],'Select year');setSelect($('#vf-variant'),[],'Select exact modification');resetVehicleResults();if(!make||!model)return;
   status('LOADING YEARS');
   try{state.years=list(await api('years',{make,model}));setSelect($('#vf-year'),state.years,'Select year');enable($('#vf-year'),true);status('SELECT A MODEL YEAR','success');}
-  catch(error){status('YEAR LOOKUP UNAVAILABLE','error');$('#vf-message').textContent=error.message;}
+  catch(error){status('YEAR LOOKUP UNAVAILABLE','error');$('#vf-message').textContent=error.message+' You can continue by entering verified OEM specifications manually.';$('#vf-manual-entry').open=true;}
 }
 async function loadVariants() {
   const make=$('#vf-make').value,model=$('#vf-model').value,year=$('#vf-year').value;setSelect($('#vf-variant'),[],'Select exact modification');resetVehicleResults();if(!make||!model||!year)return;
   status('LOADING GENERATIONS & MODIFICATIONS');
   try{state.variants=list(await api('modifications',{make,model,year}));setSelect($('#vf-variant'),state.variants,'Select exact modification');enable($('#vf-variant'),true);status('SELECT EXACT MODIFICATION','success');}
-  catch(error){status('MODIFICATION LOOKUP UNAVAILABLE','error');$('#vf-message').textContent=error.message;}
+  catch(error){status('MODIFICATION LOOKUP UNAVAILABLE','error');$('#vf-message').textContent=error.message+' You can continue by entering verified OEM specifications manually.';$('#vf-manual-entry').open=true;}
 }
 async function loadVehicle() {
   const make=$('#vf-make').value,model=$('#vf-model').value,year=$('#vf-year').value,variant=$('#vf-variant').value;
@@ -265,7 +265,7 @@ async function loadVehicle() {
     $('#vf-message').textContent='Vehicle data retrieved. Checking the published OURANOS wheel catalogue…';$('#vf-message').dataset.state='success';
     if(!state.products.length)await loadProducts();
     renderProducts();
-  }catch(error){status('FACTORY DATA UNAVAILABLE','error');$('#vf-message').textContent=error.message;$('#vf-message').dataset.state='error';$('#vf-oem').hidden=true;}
+  }catch(error){status('FACTORY DATA UNAVAILABLE','error');$('#vf-message').textContent=error.message+' You can continue by entering verified OEM specifications manually.';$('#vf-message').dataset.state='error';$('#vf-oem').hidden=true;$('#vf-manual-entry').open=true;}
 }
 async function decodeVin() {
   const vin=$('#vf-vin').value.trim().toUpperCase();
