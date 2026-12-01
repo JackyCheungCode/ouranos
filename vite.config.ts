@@ -197,6 +197,24 @@ function sharedLayoutPartials() {
         );
       }
 
+      // Fail-safe shared shell mounting: legacy pages are inconsistent about
+      // retaining the marker comments. Every public page must still receive
+      // exactly one React header root and one React footer root.
+      if (isReactShell) {
+        if (!transformed.includes('id="ouranos-react-header-root"')) {
+          transformed = transformed.replace(
+            /<body\b[^>]*>/i,
+            (openingTag) => `${openingTag}\n<div id="ouranos-react-header-root"></div>`,
+          );
+        }
+        if (!transformed.includes('id="ouranos-react-footer-root"')) {
+          transformed = transformed.replace(
+            /<\/body>/i,
+            '<div id="ouranos-react-footer-root"></div>\n</body>',
+          );
+        }
+      }
+
       if (context.filename.includes(`${sep}terms-of-use${sep}`) || context.filename.includes(`${sep}cookie-policy${sep}`) || context.filename.includes(`${sep}privacy-policy${sep}`) || context.filename.includes(`${sep}privacy-request${sep}`) || context.filename.includes(`${sep}news-updates${sep}`) || context.filename.includes(`${sep}contact${sep}`) || context.filename.includes(`${sep}about-us${sep}`) || context.filename.includes(`${sep}engineering-tools${sep}`) || context.filename.includes(`${sep}vehicle-fitment-finder${sep}`)) {
         const pageStart = transformed.indexOf(context.filename.includes(`${sep}news-updates${sep}`) ? '<main class="news-shell">' : context.filename.includes(`${sep}contact${sep}`) ? '<main class="contact-shell">' : context.filename.includes(`${sep}about-us${sep}`) ? '<main class="about-shell">' : context.filename.includes(`${sep}engineering-tools${sep}`) ? '<main class="engineering-shell">' : context.filename.includes(`${sep}vehicle-fitment-finder${sep}`) ? '<main class="vf-shell">' : '<main class="legal-shell">');
         const pageEnd = transformed.indexOf('</main>', pageStart);
