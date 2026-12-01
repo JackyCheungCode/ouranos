@@ -85,7 +85,7 @@ test('VIN decoding is optional and restricted to the US market', async ({ page }
   await page.locator('.vf-vin summary').click();
   await page.locator('#vf-vin').fill('WP0AB2A99SS123456');
   await page.locator('#vf-vin-decode').click();
-  await expect(page.locator('#vf-vin-status')).toContainText('intended for supported US-market vehicles');
+  await expect(page.locator('#vf-vin-status')).toContainText('available for supported US-market vehicles');
 });
 
 
