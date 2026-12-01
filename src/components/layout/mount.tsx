@@ -3,7 +3,7 @@ import { createRoot } from 'react-dom/client';
 import { ouranosTheme } from '../../design-system/theme';
 import { SiteFooter } from './SiteFooter';
 import { SiteHeader } from './SiteHeader';
-import '../../design-system/styles/index.css';
+import '../../design-system/styles/fluent-compat.css';
 
 const headerMount = document.getElementById('ouranos-react-header-root');
 const footerMount = document.getElementById('ouranos-react-footer-root');
