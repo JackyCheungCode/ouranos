@@ -1,0 +1,38 @@
+name: OURANOS Mobile Mega Menu Preview
+
+on:
+  push:
+    branches:
+      - fix/mobile-mega-menu-full-bleed-cards
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ouranos-mobile-mega-menu-preview
+  cancel-in-progress: true
+
+jobs:
+  preview:
+    name: Build and deploy mobile menu preview
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v5
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v5
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci --legacy-peer-deps --no-audit --no-fund
+
+      - name: Build website
+        run: npm run build
+
+      - name: Deploy isolated preview Worker
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+        run: npx wrangler deploy --config wrangler.preview.jsonc
