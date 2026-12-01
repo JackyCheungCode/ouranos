@@ -660,3 +660,9 @@ body.forged-collection-page {
   .forged-customisation-item { padding: 22px 14px; }
   .forged-product-card__body { padding: 20px; }
 }
+/* Keep the narrow-phone single-column layout after the editorial tablet override. */
+@media (max-width: 420px) {
+  .forged-products-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
