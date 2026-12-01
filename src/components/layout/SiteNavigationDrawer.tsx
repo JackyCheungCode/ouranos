@@ -12,7 +12,6 @@ import {
   makeStyles,
   tokens,
 } from '@fluentui/react-components';
-import { Dismiss24Regular } from '@fluentui/react-icons';
 
 type NavigationCard = {
   label: string;
@@ -148,7 +147,7 @@ export function SiteNavigationDrawer({ open, onOpenChange }: SiteNavigationDrawe
     >
       <DrawerHeader>
         <DrawerHeaderTitle
-          action={<Button appearance="subtle" aria-label="Close navigation" icon={<Dismiss24Regular />} onClick={() => onOpenChange(false)} />}
+          action={<Button appearance="subtle" aria-label="Close navigation">Close</Button_PLACEHOLDER>onClick={() => onOpenChange(false)} />}
         >
           OURANOS
         </DrawerHeaderTitle>
