@@ -6,6 +6,7 @@ import { SiteHeader } from './SiteHeader';
 import { TermsOfUsePage } from '../../pages/legal/TermsOfUsePage';
 import { CookiePolicyPage } from '../../pages/legal/CookiePolicyPage';
 import { PrivacyPolicyPage } from '../../pages/legal/PrivacyPolicyPage';
+import { PrivacyRequestPage } from '../../pages/legal/PrivacyRequestPage';
 import '../../design-system/styles/fluent-compat.css';
 
 const headerMount = document.getElementById('ouranos-react-header-root');
@@ -26,6 +27,8 @@ if (pageMount) {
       ? <CookiePolicyPage />
       : currentPath === '/privacy-policy'
         ? <PrivacyPolicyPage />
-        : null;
+        : currentPath === '/privacy-request'
+          ? <PrivacyRequestPage />
+          : null;
   if (page) createRoot(pageMount).render(<FluentProvider theme={ouranosTheme}>{page}</FluentProvider>);
 }
