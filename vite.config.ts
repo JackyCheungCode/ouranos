@@ -263,6 +263,8 @@ function templatePartials() {
   return {
     name: 'pds-template-partials',
     transformIndexHtml(html: string, context: { filename: string }) {
+      const isTermsOfUse = context.filename.includes(`${sep}terms-of-use${sep}`);
+      if (isTermsOfUse) return html;
       const isHome = context.filename === resolve(rootDir, 'index.html');
       const isAdmin = context.filename.includes('/admin-panel/');
       const isCustomizer = context.filename.includes('/customize/');
