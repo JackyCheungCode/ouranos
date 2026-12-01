@@ -650,3 +650,59 @@ body.forged-taxonomy-page {
     font-size: 10px;
   }
 }
+
+
+/* Rounded premium card surfaces with restrained depth. */
+.taxonomy-card {
+  border: 0 !important;
+  border-radius: 18px;
+  overflow: hidden;
+  background: #fff;
+  box-shadow: 0 8px 26px rgb(22 28 34 / 5%), 0 1px 3px rgb(22 28 34 / 4%);
+  transform: translateY(0);
+  transition: transform 360ms cubic-bezier(.2,.7,.2,1), box-shadow 360ms cubic-bezier(.2,.7,.2,1);
+}
+.taxonomy-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 18px 42px rgb(22 28 34 / 11%), 0 4px 10px rgb(22 28 34 / 5%);
+}
+.taxonomy-card__image {
+  border-radius: 0;
+  overflow: hidden;
+  aspect-ratio: 1.28 / 1;
+  background: #e7e8e9;
+}
+.taxonomy-card__image img {
+  transition: transform 850ms cubic-bezier(.2,.7,.2,1);
+}
+.taxonomy-card__body {
+  background: #fff;
+  padding: 25px 26px 28px;
+}
+.taxonomy-card__link {
+  border: 0 !important;
+}
+.taxonomy-related__card {
+  border: 0 !important;
+  border-radius: 16px;
+  box-shadow: 0 6px 22px rgb(22 28 34 / 4%);
+  transition: transform 300ms ease, box-shadow 300ms ease, background 300ms ease;
+}
+.taxonomy-related__card:hover {
+  border: 0 !important;
+  background: #fff;
+  transform: translateY(-4px);
+  box-shadow: 0 14px 32px rgb(22 28 34 / 9%);
+}
+.taxonomy-principle {
+  border-radius: 16px;
+  box-shadow: 0 5px 20px rgb(22 28 34 / 3%);
+}
+.taxonomy-subcategory-nav {
+  display: none !important;
+}
+@media (max-width: 700px) {
+  .taxonomy-card { border-radius: 15px; }
+  .taxonomy-card__body { padding: 21px 20px 24px; }
+  .taxonomy-related__card { border-radius: 14px; }
+}
