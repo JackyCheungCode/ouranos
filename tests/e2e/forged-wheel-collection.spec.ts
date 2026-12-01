@@ -1,5 +1,15 @@
 import { expect, test } from '@playwright/test';
 
+async function applyDrawerFilter(page: import('@playwright/test').Page, id: string, value: string) {
+  await page.locator('.ouranos-filter-trigger').click();
+  await page.locator('#' + id + '--draft').evaluate((element, nextValue) => {
+    const control = element as HTMLElement & { value: string };
+    control.value = nextValue;
+    control.dispatchEvent(new Event('change', { bubbles: true, composed: true }));
+  }, value);
+  await page.locator('.ouranos-filter-drawer__apply').click();
+}
+
 test('forged wheel collection renders 20 BBS visual references with one shared customisation programme', async ({
   page,
 }) => {
@@ -52,20 +62,16 @@ test('forged wheel collection renders 20 BBS visual references with one shared c
 test('forged collection filters and sorts the reference models', async ({ page }) => {
   await page.goto('/forged-wheels/collection/', { waitUntil: 'domcontentloaded' });
 
-  await page.locator('#filter-construction').evaluate((element) => {
-    (element as HTMLSelectElement).value = 'Two-Piece';
-    element.dispatchEvent(new Event('change', { bubbles: true }));
-  });
+  await applyDrawerFilter(page, 'filter-construction', 'Two-Piece');
   await expect(page.locator('.forged-product-card')).toHaveCount(6);
   await expect(page.locator('#product-count')).toHaveText('6 models');
 
-  await page.locator('#filter-design').evaluate((element) => {
-    (element as HTMLSelectElement).value = 'Cross-Spoke';
-    element.dispatchEvent(new Event('change', { bubbles: true }));
-  });
+  await applyDrawerFilter(page, 'filter-design', 'Cross-Spoke');
   await expect(page.locator('.forged-product-card')).toHaveCount(2);
 
-  await page.locator('#clear-filters').click();
+  await page.locator('.ouranos-filter-trigger').click();
+  await page.locator('.ouranos-filter-drawer__clear').click();
+  await page.locator('.ouranos-filter-drawer__apply').click();
   await expect(page.locator('.forged-product-card')).toHaveCount(20);
 
   await page.locator('#sort-products').evaluate((element) => {

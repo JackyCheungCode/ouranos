@@ -1,5 +1,15 @@
 import { expect, test } from '@playwright/test';
 
+async function applyDrawerFilter(page: import('@playwright/test').Page, id: string, value: string) {
+  await page.locator('.ouranos-filter-trigger').click();
+  await page.locator('#' + id + '--draft').evaluate((element, nextValue) => {
+    const control = element as HTMLElement & { value: string };
+    control.value = nextValue;
+    control.dispatchEvent(new Event('change', { bubbles: true, composed: true }));
+  }, value);
+  await page.locator('.ouranos-filter-drawer__apply').click();
+}
+
 test('Discover Wheels is served as a standalone PDS page', async ({ page }) => {
   await page.goto('/discover/', { waitUntil: 'domcontentloaded' });
   await expect(page).toHaveTitle('OURANOS | Discover Wheels');
@@ -242,37 +252,39 @@ test('Discover vehicle mode retrieves Wheel-Size configurations and searches OUR
   await expect(page.locator('#vehicle-catalog-grid')).toContainText('OURANOS 911 Forged');
 });
 
-test('Discover Wheels filters forged and cast references across multiple dimensions', async ({
+test('Discover Wheels applies forged and cast filters from the Porsche-style drawer', async ({
   page,
 }) => {
   await page.goto('/discover/', { waitUntil: 'domcontentloaded' });
   await expect(page.locator('#super-search-title')).toContainText('Find your wheel');
   await expect(page.locator('#finder-results .discover-finder-card')).toHaveCount(40);
-  await page.locator('#finder-type').evaluate((el: HTMLSelectElement) => {
-    el.value = 'forged';
-    el.dispatchEvent(new Event('change', { bubbles: true }));
+
+  await page.locator('.ouranos-filter-trigger').click();
+  await page.locator('#finder-type--draft').evaluate((el) => {
+    (el as HTMLElement & { value: string }).value = 'forged';
+    el.dispatchEvent(new Event('change', { bubbles: true, composed: true }));
   });
+  await expect(page.locator('#finder-diameter-filter--draft')).toBeHidden();
+  await page.locator('.ouranos-filter-drawer__apply').click();
   await expect(page.locator('#finder-results .discover-finder-card')).toHaveCount(20);
-  await expect(page.locator('#finder-diameter-filter')).toBeHidden();
   await expect(page.locator('#finder-forged-note')).toBeVisible();
-  await page.locator('#finder-design').evaluate((el: HTMLSelectElement) => {
-    el.value = 'Five-Spoke';
-    el.dispatchEvent(new Event('change', { bubbles: true }));
-  });
+
+  await applyDrawerFilter(page, 'finder-design', 'Five-Spoke');
   await expect(page.locator('#finder-results .discover-finder-card')).toHaveCount(5);
   await expect(page.locator('#finder-results')).toContainText('FORGED REFERENCE');
-  await page.locator('#finder-reset').evaluate((el: HTMLElement) => el.click());
+
+  await page.locator('.ouranos-filter-trigger').click();
+  await page.locator('.ouranos-filter-drawer__clear').click();
+  await page.locator('.ouranos-filter-drawer__apply').click();
   await expect(page.locator('#finder-results .discover-finder-card')).toHaveCount(40);
-  await page.locator('#finder-type').evaluate((el: HTMLSelectElement) => {
-    el.value = 'cast';
-    el.dispatchEvent(new Event('change', { bubbles: true }));
-  });
-  await expect(page.locator('#finder-diameter-filter')).toBeVisible();
+
+  await applyDrawerFilter(page, 'finder-type', 'cast');
   await expect(page.locator('#finder-forged-note')).toBeHidden();
-  await page.locator('#finder-diameter').evaluate((el: HTMLSelectElement) => {
-    el.value = '20';
-    el.dispatchEvent(new Event('change', { bubbles: true }));
-  });
+  await page.locator('.ouranos-filter-trigger').click();
+  await expect(page.locator('#finder-diameter-filter--draft')).toBeVisible();
+  await page.locator('.ouranos-filter-drawer__close').click();
+
+  await applyDrawerFilter(page, 'finder-diameter', '20');
   await expect(page.locator('#finder-results .discover-finder-card')).toHaveCount(2);
   await expect(page.locator('#finder-results a').first()).toHaveAttribute('href', /type=cast/);
 });
@@ -281,10 +293,7 @@ test('Discover diameter filtering never excludes forged designs when all wheel t
   page,
 }) => {
   await page.goto('/discover/', { waitUntil: 'domcontentloaded' });
-  await page.locator('#finder-diameter').evaluate((el: HTMLSelectElement) => {
-    el.value = '20';
-    el.dispatchEvent(new Event('change', { bubbles: true }));
-  });
+  await applyDrawerFilter(page, 'finder-diameter', '20');
   await expect(page.locator('#finder-results .discover-finder-card')).toHaveCount(22);
   await expect(
     page.locator('#finder-results .discover-finder-card').filter({ hasText: 'FORGED REFERENCE' }),

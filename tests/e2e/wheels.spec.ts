@@ -1,5 +1,15 @@
 import { expect, test } from '@playwright/test';
 
+async function applyDrawerFilter(page: import('@playwright/test').Page, id: string, value: string) {
+  await page.locator('.ouranos-filter-trigger').click();
+  await page.locator('#' + id + '--draft').evaluate((element, nextValue) => {
+    const control = element as HTMLElement & { value: string };
+    control.value = nextValue;
+    control.dispatchEvent(new Event('change', { bubbles: true, composed: true }));
+  }, value);
+  await page.locator('.ouranos-filter-drawer__apply').click();
+}
+
 test('Cast wheel collection presents 20 cast references with product and enquiry actions', async ({
   page,
 }) => {
@@ -41,24 +51,15 @@ test('Cast wheel collection presents 20 cast references with product and enquiry
   await expect(page.locator('body')).not.toContainText('TEMPORARY');
 });
 
-test('Cast wheel catalogue filters by model and diameter and remains responsive', async ({
+test('Cast wheel catalogue filters by model and diameter in the drawer and remains responsive', async ({
   page,
 }) => {
   await page.goto('/cast-wheel-collection/', { waitUntil: 'domcontentloaded' });
-  await page.locator('#filter-model').evaluate((el) => {
-    el.value = 'SX';
-    el.dispatchEvent(new Event('change', { bubbles: true }));
-  });
+  await applyDrawerFilter(page, 'filter-model', 'SX');
   await expect(page.locator('#wheels-grid [data-product]')).toHaveCount(5);
-  await page.locator('#filter-diameter').evaluate((el) => {
-    el.value = '20';
-    el.dispatchEvent(new Event('change', { bubbles: true }));
-  });
+  await applyDrawerFilter(page, 'filter-diameter', '20');
   await expect(page.locator('#wheels-grid [data-product]')).toHaveCount(0);
-  await page.locator('#filter-diameter').evaluate((el) => {
-    el.value = '17';
-    el.dispatchEvent(new Event('change', { bubbles: true }));
-  });
+  await applyDrawerFilter(page, 'filter-diameter', '17');
   await expect(page.locator('#wheels-grid [data-product]')).toHaveCount(5);
   await page.setViewportSize({ width: 390, height: 844 });
   await expect(page.locator('#wheels-grid [data-product]')).toHaveCount(5);
