@@ -27,3 +27,22 @@ test('About Us presents OURANOS engineering story with the shared PDS layout', a
 
   expect(pageErrors).toEqual([]);
 });
+
+
+test('News & Updates has a responsive OURANOS editorial landing page', async ({ page }) => {
+  for (const width of [375, 768, 1440]) {
+    await page.setViewportSize({ width, height: 900 });
+    const response = await page.goto('/news-updates/', { waitUntil: 'domcontentloaded' });
+    expect(response?.status()).toBe(200);
+    await expect(page).toHaveTitle('OURANOS | News & Updates');
+    await expect(page.locator('main.news-shell')).toHaveCount(1);
+    await expect(page.locator('#news-title')).toContainText('The latest from OURANOS.');
+    await expect(page.locator('.news-empty')).toContainText('There are no published updates at this time.');
+    await expect(page.locator('.ouranos-header')).toHaveCount(1);
+    await expect(page.locator('footer')).toHaveCount(1);
+    const hasOverflow = await page.evaluate(
+      () => document.documentElement.scrollWidth > document.documentElement.clientWidth + 1,
+    );
+    expect(hasOverflow, 'News & Updates should not overflow at ' + width + 'px').toBeFalsy();
+  }
+});
