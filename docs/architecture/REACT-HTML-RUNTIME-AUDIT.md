@@ -148,3 +148,8 @@ The `/privacy-policy/` route now renders `PrivacyPolicyPage.tsx` with Fluent UI 
 The `/privacy-request/` route now renders `PrivacyRequestPage.tsx` using native Fluent UI v9 Field, Input, Select, Textarea, Checkbox, Button and MessageBar components. The React form preserves the existing `POST /api/privacy-requests` contract and field names (`full_name`, `email`, `country`, `request_type`, `details`, `acknowledgement`, `website` honeypot), request type values, validation requirements, success reference, error messaging and D1 persistence endpoint. The Worker handler and D1 schema are unchanged.
 
 Both routes retain their HTML URL, title, description and shared React header/footer. Their page body is mounted into the same React legal-page root, and Vite skips legacy PDS partial/loader injection. The legal-page E2E checks were updated to target the React shared shell and native Fluent UI privacy form. These migrations are implemented; final acceptance depends on CI/build/preview and browser E2E results.
+
+
+## News & Updates React migration — 2026-12-02
+
+The `/news-updates/` route now renders `src/pages/brand/NewsUpdatesPage.tsx` using Fluent UI v9 Text and Button components. The original editorial copy, empty-state message, CTA destinations, document title and description remain. The existing page-specific hero and editorial CSS is retained; the former PDS page markup is replaced by a React mount point, and the route bypasses PDS partial/runtime injection. Shared React Header/Footer are retained. The responsive News E2E assertion now targets the React shared header. Acceptance remains pending the latest preview build/deployment and browser E2E validation.
