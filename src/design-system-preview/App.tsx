@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { OuranosButton, OuranosTextField, OuranosSelectField, OuranosCheckbox, OuranosRadio, OuranosTabs } from '../components/primitives';
+import { OuranosButton, OuranosTextField, OuranosSelectField, OuranosCheckbox, OuranosRadio, OuranosTabs, OuranosDialog } from '../components/primitives';
 
 const sections = ['Foundations', 'Buttons', 'Form controls', 'Surfaces', 'Interaction'];
 
@@ -122,7 +122,11 @@ function App() {
 
       <footer className="ds-footer"><span>OURANOS / DESIGN SYSTEM</span><span>ENGINEERED WITH INTENT.</span><span>PREVIEW 0.1</span></footer>
 
-      {dialogOpen && <div className="ds-dialog-backdrop" onMouseDown={event => { if (event.target === event.currentTarget) setDialogOpen(false); }}><section className="ds-dialog" role="dialog" aria-modal="true" aria-labelledby="ds-dialog-title"><span className="ds-kicker">PRODUCT SPECIFICATION / OR-01</span><button className="ds-dialog-close" aria-label="Close dialog" onClick={() => setDialogOpen(false)}>×</button><h2 id="ds-dialog-title">Specification overview.</h2><p>Dialog content stays focused, dismissible and readable at all viewport sizes.</p><dl><div><dt>Construction</dt><dd>Forged monoblock</dd></div><div><dt>Material</dt><dd>6061-T6 aluminium</dd></div><div><dt>Finish</dt><dd>Custom finish available</dd></div></dl><button className="ds-button ds-button-primary" onClick={() => setDialogOpen(false)}>Close specification</button></section></div>}
+      <OuranosDialog open={dialogOpen} onOpenChange={setDialogOpen} eyebrow="PRODUCT SPECIFICATION / OR-01" title="Specification overview.">
+        <p>Dialog content stays focused, dismissible and readable at all viewport sizes.</p>
+        <dl className="ds-dialog-specs"><div><dt>Construction</dt><dd>Forged monoblock</dd></div><div><dt>Material</dt><dd>6061-T6 aluminium</dd></div><div><dt>Finish</dt><dd>Custom finish available</dd></div></dl>
+        <OuranosButton variant="secondary" onClick={() => setDialogOpen(false)}>Close specification</OuranosButton>
+      </OuranosDialog>
     </div>
   );
 }
