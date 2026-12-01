@@ -9,17 +9,13 @@ import '../../design-system/styles/fluent-compat.css';
 
 const headerMount = document.getElementById('ouranos-react-header-root');
 const footerMount = document.getElementById('ouranos-react-footer-root');
+const pageMount = document.getElementById('ouranos-react-page-root');
+const currentPath = window.location.pathname.replace(/\/+$/, '');
 
 if (headerMount) {
   createRoot(headerMount).render(
     <FluentProvider theme={ouranosTheme}>
       <SiteHeader />
-    </FluentProvider>,
-  );
-} else if (pageMount && currentPath === '/cookie-policy') {
-  createRoot(pageMount).render(
-    <FluentProvider theme={ouranosTheme}>
-      <CookiePolicyPage />
     </FluentProvider>,
   );
 }
@@ -32,11 +28,16 @@ if (footerMount) {
   );
 }
 
-const pageMount = document.getElementById('ouranos-react-page-root');
-if (pageMount && window.location.pathname.replace(/\/+$/, '') === '/terms-of-use') {
+if (pageMount && currentPath === '/terms-of-use') {
   createRoot(pageMount).render(
     <FluentProvider theme={ouranosTheme}>
       <TermsOfUsePage />
+    </FluentProvider>,
+  );
+} else if (pageMount && currentPath === '/cookie-policy') {
+  createRoot(pageMount).render(
+    <FluentProvider theme={ouranosTheme}>
+      <CookiePolicyPage />
     </FluentProvider>,
   );
 }
