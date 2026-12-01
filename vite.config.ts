@@ -197,8 +197,8 @@ function sharedLayoutPartials() {
         );
       }
 
-      if (context.filename.includes(`${sep}terms-of-use${sep}`) || context.filename.includes(`${sep}cookie-policy${sep}`) || context.filename.includes(`${sep}privacy-policy${sep}`) || context.filename.includes(`${sep}privacy-request${sep}`) || context.filename.includes(`${sep}news-updates${sep}`) || context.filename.includes(`${sep}contact${sep}`)) {
-        const pageStart = transformed.indexOf(context.filename.includes(`${sep}news-updates${sep}`) ? '<main class="news-shell">' : context.filename.includes(`${sep}contact${sep}`) ? '<main class="contact-shell">' : '<main class="legal-shell">');
+      if (context.filename.includes(`${sep}terms-of-use${sep}`) || context.filename.includes(`${sep}cookie-policy${sep}`) || context.filename.includes(`${sep}privacy-policy${sep}`) || context.filename.includes(`${sep}privacy-request${sep}`) || context.filename.includes(`${sep}news-updates${sep}`) || context.filename.includes(`${sep}contact${sep}`) || context.filename.includes(`${sep}about-us${sep}`)) {
+        const pageStart = transformed.indexOf(context.filename.includes(`${sep}news-updates${sep}`) ? '<main class="news-shell">' : context.filename.includes(`${sep}contact${sep}`) ? '<main class="contact-shell">' : context.filename.includes(`${sep}about-us${sep}`) ? '<main class="about-shell">' : '<main class="legal-shell">');
         const pageEnd = transformed.indexOf('</main>', pageStart);
         if (pageStart >= 0 && pageEnd >= 0) {
           transformed =
@@ -263,7 +263,7 @@ function templatePartials() {
   return {
     name: 'pds-template-partials',
     transformIndexHtml(html: string, context: { filename: string }) {
-      const isLegalReactPage = context.filename.includes(`${sep}terms-of-use${sep}`) || context.filename.includes(`${sep}cookie-policy${sep}`) || context.filename.includes(`${sep}privacy-policy${sep}`) || context.filename.includes(`${sep}privacy-request${sep}`) || context.filename.includes(`${sep}news-updates${sep}`) || context.filename.includes(`${sep}contact${sep}`);
+      const isLegalReactPage = context.filename.includes(`${sep}terms-of-use${sep}`) || context.filename.includes(`${sep}cookie-policy${sep}`) || context.filename.includes(`${sep}privacy-policy${sep}`) || context.filename.includes(`${sep}privacy-request${sep}`) || context.filename.includes(`${sep}news-updates${sep}`) || context.filename.includes(`${sep}contact${sep}`) || context.filename.includes(`${sep}about-us${sep}`);
       if (isLegalReactPage) return html;
       const isHome = context.filename === resolve(rootDir, 'index.html');
       const isAdmin = context.filename.includes('/admin-panel/');
