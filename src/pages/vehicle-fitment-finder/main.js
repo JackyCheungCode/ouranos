@@ -1,7 +1,7 @@
 import './style.css';
 
 const $ = (selector) => document.querySelector(selector);
-const state = { market: 'usdm', makes: [], models: [], years: [], variants: [], oem: [], vehicle: null, products: [], selected: null, report: null };
+const state = { market: 'usdm', makes: [], models: [], years: [], variants: [], oem: [], vehicle: null, vehicleSource: 'wheel-size-api', products: [], selected: null, report: null };
 const MARKETS = [
   ['USA+ (USDM)','usdm'],['Canada (CDM)','cdm'],['Mexico (MXNDM)','mxndm'],['Central & South America (LADM)','ladm'],
   ['Europe (EUDM)','eudm'],['Russia+ (RUS)','rus'],['Japan (JDM)','jdm'],['China (CHDM)','chdm'],
@@ -30,7 +30,7 @@ function setSelect(element, items, placeholder) {
 }
 function enable(element, enabled) { element.disabled=!enabled; }
 function resetVehicleResults() {
-  state.vehicle=null; state.oem=[]; state.selected=null; state.report=null;
+  state.vehicle=null; state.oem=[]; state.selected=null; state.report=null; state.vehicleSource='wheel-size-api';
   $('#vf-oem').hidden=true; $('#vf-products').replaceChildren(); $('#vf-report-section').hidden=true;
   $('#vf-products-state').textContent='Select your exact vehicle to check the published OURANOS catalogue.';
 }
@@ -65,7 +65,7 @@ function renderOem() {
     for(const position of ['front','rear']) {
       const spec=record[position]; if(!spec.diameter&&!spec.width&&!spec.pcd&&!spec.bore)continue;
       const card=document.createElement('article');card.className='vf-oem-card';
-      const title=document.createElement('h4');title.textContent=(record.type==='ORIGINAL'?'FACTORY':'ALTERNATIVE')+' / '+position.toUpperCase();
+      const title=document.createElement('h4');title.textContent=(record.sourceLabel || (record.type==='ORIGINAL'?'FACTORY':'ALTERNATIVE'))+' / '+position.toUpperCase();
       const size=document.createElement('strong');size.textContent=[spec.width?spec.width+'J':'',spec.diameter?'× '+spec.diameter+' in':'',spec.offset!==null?'ET '+spec.offset:''].filter(Boolean).join(' ')||'Dimensions not supplied';
       const details=document.createElement('p');details.textContent='PCD '+(spec.pcd||'—')+' · Centre bore '+(spec.bore??'—')+' mm';
       card.append(title,size,details);grid.append(card);
@@ -140,14 +140,14 @@ function renderProducts() {
   });
 }
 function selectProduct(product,result) {
-  state.selected={product,result}; state.report={createdAt:new Date().toISOString(),vehicle:state.vehicle,market:state.market,originalSpecifications:state.oem,product:{id:product.id,name:product.product_name,model:product.model,construction:product.product_type,specifications:product.specs},assessment:{status:result.status,label:result.label,reason:result.reason},limitations:['Brake caliper clearance is not verified.','Suspension and fender clearance are not verified.','Tyre compatibility and rolling circumference require confirmation.','Vehicle axle load and wheel load rating must be confirmed.','Fastener seat, thread engagement and torque must be confirmed.','A larger wheel centre bore may require an approved hub-centric centring ring.']};
+  state.selected={product,result}; state.report={createdAt:new Date().toISOString(),vehicle:state.vehicle,vehicleSource:state.vehicleSource,market:state.market,originalSpecifications:state.oem,product:{id:product.id,name:product.product_name,model:product.model,construction:product.product_type,specifications:product.specs},assessment:{status:result.status,label:result.label,reason:result.reason},limitations:['Brake caliper clearance is not verified.','Suspension and fender clearance are not verified.','Tyre compatibility and rolling circumference require confirmation.','Vehicle axle load and wheel load rating must be confirmed.','Fastener seat, thread engagement and torque must be confirmed.','A larger wheel centre bore may require an approved hub-centric centring ring.']};
   renderReport();
   $('#vf-report-section').hidden=false;
   $('#vf-report-section').scrollIntoView({behavior:'smooth',block:'start'});
 }
 function renderReport() {
   const report=state.report;const root=$('#vf-report-content');root.replaceChildren();
-  const rows=[['VEHICLE',report.vehicle.title],['MARKET',report.market.toUpperCase()],['OURANOS PRODUCT',report.product.name],['ASSESSMENT',report.assessment.label],['RESULT BASIS',report.assessment.reason],['REPORT DATE',new Date(report.createdAt).toLocaleString()]];
+  const rows=[['VEHICLE',report.vehicle.title],['MARKET',report.market.toUpperCase()],['VEHICLE DATA SOURCE',report.vehicleSource==='manual'?'CUSTOMER-SUPPLIED OEM SPECIFICATIONS':'WHEEL-SIZE API'],['OURANOS PRODUCT',report.product.name],['ASSESSMENT',report.assessment.label],['RESULT BASIS',report.assessment.reason],['REPORT DATE',new Date(report.createdAt).toLocaleString()]];
   const grid=document.createElement('div');grid.className='vf-report-grid';
   rows.forEach(([labelText,value])=>{const item=document.createElement('div');item.className='vf-report-item';const labelEl=document.createElement('span');labelEl.textContent=labelText;const strong=document.createElement('strong');strong.textContent=value||'—';item.append(labelEl,strong);grid.append(item);});
   const notes=document.createElement('p');notes.className='vf-disclaimer';notes.textContent=report.limitations.join(' ');
@@ -158,10 +158,68 @@ function downloadReport() {
   const blob=new Blob([JSON.stringify(state.report,null,2)],{type:'application/json'});
   const url=URL.createObjectURL(blob);const link=document.createElement('a');link.href=url;link.download='ouranos-vehicle-fitment-report.json';link.click();URL.revokeObjectURL(url);
 }
+function installManualEntry() {
+  if ($('#vf-manual-entry')) return;
+  const details=document.createElement('details');
+  details.id='vf-manual-entry';
+  details.className='vf-manual-entry';
+  details.innerHTML=`
+    <summary>Continue without Wheel-Size API — enter vehicle and OEM wheel data manually</summary>
+    <p class="vf-manual-intro">The live vehicle database is currently unavailable. Enter the exact vehicle and factory wheel specifications from the vehicle handbook, door label or a verified manufacturer source. OURANOS will label these as customer-supplied data; no database verification is implied.</p>
+    <form id="vf-manual-form" class="vf-fields">
+      <div class="vf-fields vf-fields--four">
+        <label>Manufacturer <input name="make" required maxlength="80" placeholder="e.g. Porsche"></label>
+        <label>Model <input name="model" required maxlength="80" placeholder="e.g. 911"></label>
+        <label>Model year <input name="year" required inputmode="numeric" maxlength="4" placeholder="e.g. 2025"></label>
+        <label>Generation / trim <input name="variant" maxlength="100" placeholder="e.g. 992.2 Carrera GTS"></label>
+      </div>
+      <div class="vf-manual-axles">
+        <section><h4>Front axle — factory wheel</h4><div class="vf-fields vf-fields--two">
+          <label>Diameter (inch) <input name="front_diameter" type="number" min="10" max="30" step="0.5" required></label>
+          <label>Width (inch) <input name="front_width" type="number" min="4" max="20" step="0.5" required></label>
+          <label>Offset ET (mm) <input name="front_offset" type="number" min="-100" max="150" step="1"></label>
+        </div></section>
+        <section><h4>Rear axle — factory wheel</h4><div class="vf-fields vf-fields--two">
+          <label>Diameter (inch) <input name="rear_diameter" type="number" min="10" max="30" step="0.5" required></label>
+          <label>Width (inch) <input name="rear_width" type="number" min="4" max="20" step="0.5" required></label>
+          <label>Offset ET (mm) <input name="rear_offset" type="number" min="-100" max="150" step="1"></label>
+        </div></section>
+      </div>
+      <div class="vf-fields vf-fields--two">
+        <label>PCD (bolt pattern) <input name="pcd" required pattern="[0-9]{1,2}\\s*[x×]\\s*[0-9.]{3,6}" placeholder="5x130"></label>
+        <label>Centre bore (mm) <input name="bore" type="number" min="30" max="150" step="0.1" required></label>
+      </div>
+      <p class="vf-manual-warning">Check both axles carefully. Incorrect input can produce misleading screening results. The final decision always requires OURANOS engineering review.</p>
+      <button class="vf-button vf-button--primary" type="submit">Use these specifications and compare OURANOS products</button>
+      <p id="vf-manual-status" role="status" aria-live="polite"></p>
+    </form>`;
+  $('#vf-message').insertAdjacentElement('afterend',details);
+  $('#vf-manual-form').addEventListener('submit',async(event)=>{
+    event.preventDefault();
+    const form=event.currentTarget, v=Object.fromEntries(new FormData(form).entries());
+    const pcd=String(v.pcd).replace(/\\s/g,'').replace('×','x');
+    if(!/^[0-9]{1,2}x[0-9.]{3,6}$/i.test(pcd)){ $('#vf-manual-status').textContent='Enter PCD in the format 5x130.'; return; }
+    const front={diameter:num(v.front_diameter),width:num(v.front_width),offset:num(v.front_offset),pcd,bore:num(v.bore)};
+    const rear={diameter:num(v.rear_diameter),width:num(v.rear_width),offset:num(v.rear_offset),pcd,bore:num(v.bore)};
+    if(!front.diameter||!front.width||!rear.diameter||!rear.width||!front.bore){ $('#vf-manual-status').textContent='Complete both axle dimensions, PCD and centre bore.'; return; }
+    state.vehicle={make:v.make.trim(),model:v.model.trim(),year:v.year.trim(),variant:v.variant.trim(),title:[v.year.trim(),v.make.trim(),v.model.trim(),v.variant.trim()].filter(Boolean).join(' ')};
+    state.vehicleSource='manual';
+    state.oem=[{type:'MANUAL',sourceLabel:'CUSTOMER-SUPPLIED',front,rear}];
+    state.selected=null;state.report=null;$('#vf-report-section').hidden=true;
+    $('#vf-vehicle-title').textContent=state.vehicle.title;
+    renderOem();status('MANUAL OEM DATA ENTERED','success');
+    $('#vf-message').textContent='Customer-supplied OEM data is ready. Product screening will compare PCD and centre bore against the published OURANOS catalogue; final engineering confirmation is required.';
+    $('#vf-message').dataset.state='success';
+    const button=form.querySelector('button[type=submit]');button.disabled=true;
+    try { if(!state.products.length) await loadProducts(); renderProducts(); $('#vf-products-state').scrollIntoView({behavior:'smooth',block:'center'}); }
+    catch(error){$('#vf-manual-status').textContent=error.message||'OURANOS product catalogue is unavailable.';}
+    finally{button.disabled=false;}
+  });
+}
 async function loadMakes() {
   status('LOADING MANUFACTURERS');enable($('#vf-make'),false);
   try{state.makes=list(await api('makes'));setSelect($('#vf-make'),state.makes,'Select manufacturer');enable($('#vf-make'),true);status('SELECT A MANUFACTURER','success');}
-  catch(error){status('VEHICLE DATA UNAVAILABLE','error');$('#vf-message').textContent=error.message;$('#vf-message').dataset.state='error';}
+  catch(error){status('LIVE VEHICLE DATA UNAVAILABLE','error');$('#vf-message').textContent=error.message+' You can still continue using verified OEM specifications entered manually below.';$('#vf-message').dataset.state='error';$('#vf-manual-entry').open=true;}
 }
 async function loadModels() {
   const make=$('#vf-make').value;setSelect($('#vf-model'),[],'Select model');setSelect($('#vf-year'),[],'Select year');setSelect($('#vf-variant'),[],'Select exact modification');resetVehicleResults();if(!make)return;
@@ -251,4 +309,5 @@ $('#vf-enquiry-form').addEventListener('submit',async(event)=>{
 });
 MARKETS.forEach(([name,code])=>$('#vf-market').add(new Option(name,code)));
 $('#vf-market').value=state.market;
+installManualEntry();
 loadMakes();
