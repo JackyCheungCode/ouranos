@@ -1,5 +1,6 @@
 import puppeteer from '@cloudflare/puppeteer';
 import { adminProductsRequest, publicProductsRequest, verifyAdminAccess } from './admin-products';
+import { bbsAdminRequest, bbsPublicRequest } from './bbs-catalog';
 
 interface ModelsBucketObject {
   key: string;
@@ -1397,8 +1398,10 @@ const handler = {
   },
   async fetch(request: Request, env: Env) {
     const url = new URL(request.url);
+    if (url.pathname.startsWith('/api/admin/bbs/')) return bbsAdminRequest(request, env);
     if (url.pathname.startsWith('/api/admin/'))
       return adminProductsRequest(request, env, () => indexPublishedProducts(env));
+    if (url.pathname === '/api/bbs/catalog') return bbsPublicRequest(request, env);
     if (url.pathname === '/api/products' || url.pathname.startsWith('/api/products/'))
       return publicProductsRequest(request, env);
     if (
