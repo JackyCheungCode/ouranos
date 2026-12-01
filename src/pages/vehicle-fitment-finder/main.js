@@ -197,7 +197,7 @@ function installManualEntry() {
   $('#vf-manual-form').addEventListener('submit',async(event)=>{
     event.preventDefault();
     const form=event.currentTarget, v=Object.fromEntries(new FormData(form).entries());
-    const pcd=String(v.pcd).replace(/\\s/g,'').replace('×','x');
+    const pcd=String(v.pcd).replace(/\s/g,'').replace('×','x');
     if(!/^[0-9]{1,2}x[0-9.]{3,6}$/i.test(pcd)){ $('#vf-manual-status').textContent='Enter PCD in the format 5x130.'; return; }
     const front={diameter:num(v.front_diameter),width:num(v.front_width),offset:num(v.front_offset),pcd,bore:num(v.bore)};
     const rear={diameter:num(v.rear_diameter),width:num(v.rear_width),offset:num(v.rear_offset),pcd,bore:num(v.bore)};
