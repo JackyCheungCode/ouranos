@@ -96,3 +96,17 @@ The most interaction-heavy confirmed routes are Configure, Customize, Discover, 
 ## Validation status
 
 This is a static source audit only. No npm install, typecheck, unit test, browser test, production build or Wrangler deployment was executed as part of this audit. Items above are findings, not claims of runtime verification.
+
+
+## React vertical slice status — 2026-12-02
+
+The Home HTML document now mounts two React islands: `SiteHeader` and `SiteFooter`. The main Home content, page scripts, AI assistant panel, and PDS custom elements remain on the legacy HTML runtime. This is a shared-shell migration slice, not a full Home page migration.
+
+- `src/components/layout/mount.tsx` mounts the two islands independently under `FluentProvider`.
+- `vite.config.ts` replaces the Home shared header/footer partials with React mount points only; other public routes retain legacy shared partials.
+- The legacy header controller is skipped on Home; the existing AI assistant controller remains active through its preserved DOM contract.
+- The Home template still receives PDS partials and loader because its body continues to contain PDS custom elements. Removing those injections now would break the remaining legacy content.
+- `fluent-compat.css` no longer imposes a global focus outline over Fluent UI controls; Fluent owns its native focus treatment.
+- The preview workflow for commit `6d0aceb` completed successfully. The follow-up Header sizing/alignment adjustment is commit `3078db9` and requires its own preview run before acceptance.
+
+Visual screenshot comparison and browser interaction testing have not yet been completed. Do not mark the shared shell visually accepted until desktop and mobile comparisons, keyboard navigation, Drawer dismissal, AI panel opening, and footer navigation are verified.
