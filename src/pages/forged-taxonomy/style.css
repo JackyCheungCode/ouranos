@@ -1,0 +1,781 @@
+@import '@porsche-design-system/components-js';
+@import 'tailwindcss';
+@import '@porsche-design-system/components-js/tailwindcss';
+@import '../../components/layout/header.css';
+@import '../../design-system/ouranos-foundation.css';
+
+:root { color-scheme: light; }
+body.forged-taxonomy-page {
+  color-scheme: light;
+  background: #fff;
+  color: #17191b;
+}
+.forged-taxonomy {
+  --taxonomy-gutter: max(22px, calc((100vw - 1440px) / 2));
+  display: grid;
+  gap: clamp(76px, 9vw, 136px);
+  padding-bottom: clamp(72px, 9vw, 128px);
+  overflow: clip;
+}
+.taxonomy-hero {
+  position: relative;
+  display: flex;
+  align-items: end;
+  min-height: min(790px, 88svh);
+  padding: clamp(132px, 17vh, 190px) var(--taxonomy-gutter) clamp(48px, 7vw, 92px);
+  isolation: isolate;
+  color: #fff;
+  background: #111;
+}
+.taxonomy-hero__image {
+  position: absolute;
+  z-index: -2;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 52%;
+}
+.taxonomy-hero::after {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  content: '';
+  background:
+    linear-gradient(90deg, rgb(0 0 0 / 68%) 0%, rgb(0 0 0 / 28%) 56%, rgb(0 0 0 / 8%) 100%),
+    linear-gradient(0deg, rgb(0 0 0 / 52%), transparent 62%);
+}
+.taxonomy-hero__content {
+  display: grid;
+  gap: 22px;
+  width: min(100%, 1440px);
+  margin-inline: auto;
+}
+.taxonomy-eyebrow {
+  margin: 0;
+  color: rgb(255 255 255 / 76%);
+  font-size: 10px;
+  letter-spacing: .2em;
+  text-transform: uppercase;
+}
+.taxonomy-hero h1 {
+  max-width: 980px;
+  margin: 0;
+  color: #fff;
+  font-size: clamp(3.7rem, 8.5vw, 8.6rem);
+  line-height: .91;
+  font-weight: 500;
+  letter-spacing: -.075em;
+  text-wrap: balance;
+}
+.taxonomy-hero__lead {
+  max-width: 610px;
+  margin: 0;
+  color: rgb(255 255 255 / 84%);
+  font-size: clamp(16px, 1.45vw, 20px);
+  line-height: 1.65;
+}
+.taxonomy-hero__bottom {
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+  width: min(100%, 1440px);
+  margin: 42px auto 0;
+  padding-top: 18px;
+  border-top: 1px solid rgb(255 255 255 / 42%);
+  color: rgb(255 255 255 / 78%);
+  font-size: 9px;
+  letter-spacing: .18em;
+}
+.taxonomy-section {
+  width: min(calc(100% - 44px), 1440px);
+  margin-inline: auto;
+}
+.taxonomy-section-heading {
+  display: grid;
+  grid-template-columns: minmax(170px, .58fr) minmax(0, 1.42fr);
+  gap: 24px 8vw;
+  align-items: start;
+  margin-bottom: clamp(34px, 5vw, 70px);
+}
+.taxonomy-section-heading__copy {
+  display: grid;
+  gap: 16px;
+  max-width: 850px;
+}
+.taxonomy-section-heading__copy h2 {
+  margin: 0;
+  color: #17191b;
+  font-size: clamp(2.55rem, 5.1vw, 5.2rem);
+  line-height: .99;
+  font-weight: 500;
+  letter-spacing: -.065em;
+  text-wrap: balance;
+}
+.taxonomy-section-heading__copy p {
+  max-width: 660px;
+  margin: 0;
+  color: #666a6d;
+  font-size: 15px;
+  line-height: 1.75;
+}
+.taxonomy-section-kicker {
+  padding-top: 9px;
+  color: #74787a;
+  font-size: 10px;
+  letter-spacing: .18em;
+}
+.taxonomy-card-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 34px 20px;
+}
+.taxonomy-card {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  overflow: hidden;
+  background: #fff;
+  border: 1px solid #e8e8e6;
+  border-radius: 10px;
+  color: inherit;
+  text-decoration: none;
+}
+.taxonomy-card__image {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  aspect-ratio: 1.32 / 1;
+  background: #f0f0ee;
+}
+.taxonomy-card__image img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  transition: transform 500ms cubic-bezier(.2,.7,.2,1);
+}
+.taxonomy-card:hover .taxonomy-card__image img { transform: scale(1.035); }
+.taxonomy-card__image::after {
+  position: absolute;
+  inset: 45% 0 0;
+  content: '';
+  pointer-events: none;
+  background: linear-gradient(0deg, rgb(0 0 0 / 25%), transparent);
+}
+.taxonomy-card__image.is-image-unavailable {
+  background: linear-gradient(135deg, #d8dad8, #aeb3b2);
+}
+.taxonomy-card__index {
+  position: absolute;
+  z-index: 1;
+  top: 17px;
+  left: 18px;
+  color: #fff;
+  font-size: 10px;
+  letter-spacing: .16em;
+}
+.taxonomy-card__body {
+  display: grid;
+  align-content: start;
+  gap: 11px;
+  min-height: 190px;
+  padding: 18px 18px 20px;
+}
+.taxonomy-card__tag {
+  margin: 0;
+  color: #888;
+  font-size: 9px;
+  letter-spacing: .13em;
+  text-transform: uppercase;
+}
+.taxonomy-card__body h3 {
+  margin: 0;
+  color: #17191b;
+  font-size: 17px;
+  line-height: 1.3;
+  font-weight: 600;
+  letter-spacing: -.025em;
+}
+.taxonomy-card__body > p:not(.taxonomy-card__tag) {
+  margin: 0;
+  color: #666;
+  font-size: 12px;
+  line-height: 1.7;
+}
+.taxonomy-card__link {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  width: fit-content;
+  margin-top: 5px;
+  padding-top: 13px;
+  border-top: 1px solid #e7e7e5;
+  color: #444;
+  font-size: 10px;
+  font-weight: 600;
+}
+.taxonomy-card__link span { transition: transform 220ms ease; }
+.taxonomy-card:hover .taxonomy-card__link span { transform: translateX(4px); }
+
+.taxonomy-feature {
+  display: grid;
+  grid-template-columns: 1.08fr .92fr;
+  min-height: 520px;
+  background: #17191b;
+  color: #fff;
+}
+.taxonomy-feature__visual {
+  position: relative;
+  min-height: 420px;
+  overflow: hidden;
+}
+.taxonomy-feature__visual img {
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  inset: 0;
+  object-fit: cover;
+}
+.taxonomy-feature__copy {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: start;
+  gap: 20px;
+  padding: clamp(36px, 6vw, 88px);
+}
+.taxonomy-feature__copy .taxonomy-eyebrow { color: #b6b8b8; }
+.taxonomy-feature__copy h2 {
+  max-width: 620px;
+  margin: 0;
+  color: #fff;
+  font-size: clamp(2.4rem, 4.6vw, 4.7rem);
+  line-height: .99;
+  font-weight: 500;
+  letter-spacing: -.06em;
+}
+.taxonomy-feature__copy p {
+  max-width: 540px;
+  margin: 0;
+  color: #c4c6c6;
+  font-size: 14px;
+  line-height: 1.8;
+}
+.taxonomy-feature__copy a {
+  display: inline-flex;
+  gap: 12px;
+  align-items: center;
+  margin-top: 8px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid rgb(255 255 255 / 65%);
+  color: #fff;
+  font-size: 12px;
+  font-weight: 600;
+  text-decoration: none;
+}
+.taxonomy-feature__copy a span { transition: transform 220ms ease; }
+.taxonomy-feature__copy a:hover span { transform: translateX(4px); }
+
+.taxonomy-principles {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  border-top: 1px solid #d9d9d6;
+  border-bottom: 1px solid #d9d9d6;
+}
+.taxonomy-principle {
+  display: grid;
+  align-content: start;
+  gap: 18px;
+  min-height: 190px;
+  padding: 26px 28px 30px 0;
+}
+.taxonomy-principle + .taxonomy-principle {
+  padding-left: 28px;
+  border-left: 1px solid #d9d9d6;
+}
+.taxonomy-principle span {
+  color: #777b7d;
+  font-size: 10px;
+  letter-spacing: .16em;
+}
+.taxonomy-principle h3 {
+  margin: 0;
+  color: #17191b;
+  font-size: 18px;
+  font-weight: 600;
+}
+.taxonomy-principle p {
+  max-width: 360px;
+  margin: 0;
+  color: #686c6e;
+  font-size: 13px;
+  line-height: 1.7;
+}
+.taxonomy-related {
+  padding: clamp(58px, 7vw, 96px) var(--taxonomy-gutter);
+  background: #f1f1ef;
+}
+.taxonomy-related__inner {
+  width: min(100%, 1440px);
+  margin-inline: auto;
+}
+.taxonomy-related__heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  gap: 24px;
+  margin-bottom: 28px;
+}
+.taxonomy-related__heading h2 {
+  margin: 0;
+  color: #17191b;
+  font-size: clamp(2rem, 3.8vw, 3.8rem);
+  font-weight: 500;
+  letter-spacing: -.055em;
+}
+.taxonomy-related__heading p {
+  max-width: 440px;
+  margin: 0;
+  color: #696d6e;
+  font-size: 13px;
+  line-height: 1.7;
+}
+.taxonomy-related__grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+.taxonomy-related__card {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 18px;
+  min-height: 112px;
+  padding: 22px 24px;
+  border: 1px solid #d7d8d5;
+  color: #17191b;
+  text-decoration: none;
+  transition: background 180ms ease, border-color 180ms ease;
+}
+.taxonomy-related__card:hover {
+  background: #fff;
+  border-color: #17191b;
+}
+.taxonomy-related__card span:first-child {
+  display: grid;
+  gap: 7px;
+}
+.taxonomy-related__card strong {
+  font-size: 15px;
+  font-weight: 600;
+}
+.taxonomy-related__card small {
+  color: #777b7d;
+  font-size: 10px;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+}
+.taxonomy-related__card > span:last-child {
+  font-size: 21px;
+  transition: transform 180ms ease;
+}
+.taxonomy-related__card:hover > span:last-child { transform: translateX(4px); }
+[data-reveal] {
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity 650ms ease, transform 650ms cubic-bezier(.2,.65,.3,1);
+}
+[data-reveal].is-visible { opacity: 1; transform: none; }
+@media (max-width: 1100px) {
+  .taxonomy-card-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .taxonomy-feature { grid-template-columns: 1fr 1fr; }
+  .taxonomy-related__grid { grid-template-columns: 1fr; }
+}
+@media (max-width: 700px) {
+  .forged-taxonomy { gap: 76px; }
+  .taxonomy-hero { min-height: min(700px, 86svh); padding-top: 130px; }
+  .taxonomy-hero h1 { font-size: clamp(3.35rem, 13vw, 5.6rem); }
+  .taxonomy-hero__bottom { flex-direction: column; gap: 8px; margin-top: 30px; }
+  .taxonomy-section-heading { grid-template-columns: 1fr; gap: 16px; }
+  .taxonomy-section-heading__copy h2 { font-size: clamp(2.5rem, 10vw, 4rem); }
+  .taxonomy-card-grid { grid-template-columns: 1fr; gap: 16px; }
+  .taxonomy-card__image { aspect-ratio: 1.4 / 1; }
+  .taxonomy-card__body { min-height: auto; padding: 22px; }
+  .taxonomy-feature { grid-template-columns: 1fr; }
+  .taxonomy-feature__visual { min-height: 320px; }
+  .taxonomy-feature__copy { padding: 36px 24px 42px; }
+  .taxonomy-principles { grid-template-columns: 1fr; }
+  .taxonomy-principle, .taxonomy-principle + .taxonomy-principle {
+    min-height: 0;
+    padding: 23px 0;
+    border-left: 0;
+  }
+  .taxonomy-principle + .taxonomy-principle { border-top: 1px solid #d9d9d6; }
+  .taxonomy-related { padding-inline: 22px; }
+  .taxonomy-related__heading { align-items: start; flex-direction: column; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition-duration: .01ms !important; scroll-behavior: auto !important; }
+  [data-reveal] { opacity: 1; transform: none; }
+}
+
+/* Premium model-card direction: image-led, spacious and deliberately unruled. */
+.taxonomy-hero__bottom { border: 0; padding-top: 0; }
+.taxonomy-card-grid {
+  gap: clamp(34px, 3.4vw, 54px) clamp(22px, 2.2vw, 34px);
+  align-items: stretch;
+}
+.taxonomy-card {
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  overflow: visible;
+  transition: transform 320ms cubic-bezier(.2,.7,.2,1);
+}
+.taxonomy-card:hover { transform: translateY(-4px); }
+.taxonomy-card__image {
+  aspect-ratio: 1.28 / 1;
+  background: #f1f1ef;
+}
+.taxonomy-card__image::after { display: none; }
+.taxonomy-card__image img {
+  object-fit: cover;
+  transition: transform 700ms cubic-bezier(.2,.7,.2,1);
+}
+.taxonomy-card__index {
+  top: 18px;
+  left: 20px;
+  color: #fff;
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: .18em;
+  text-shadow: 0 1px 12px rgb(0 0 0 / 35%);
+}
+.taxonomy-card__body {
+  gap: 13px;
+  min-height: 0;
+  padding: 24px 2px 4px;
+}
+.taxonomy-card__tag {
+  color: #777b7d;
+  font-size: 9px;
+  letter-spacing: .19em;
+}
+.taxonomy-card__body h3 {
+  font-size: clamp(21px, 1.7vw, 27px);
+  line-height: 1.15;
+  font-weight: 500;
+  letter-spacing: -.045em;
+}
+.taxonomy-card__body > p:not(.taxonomy-card__tag) {
+  max-width: 390px;
+  color: #666a6d;
+  font-size: 13px;
+  line-height: 1.75;
+}
+.taxonomy-card__link {
+  gap: 12px;
+  margin-top: 10px;
+  padding: 12px 19px;
+  border: 0;
+  border-radius: 999px;
+  background: #17191b;
+  color: #fff;
+  font-size: 11px;
+  font-weight: 600;
+  transition: background 180ms ease, color 180ms ease;
+}
+.taxonomy-card:hover .taxonomy-card__link { background: #45494b; }
+.taxonomy-card__link span { font-size: 15px; }
+.taxonomy-feature__copy a {
+  padding: 13px 20px;
+  border: 0;
+  border-radius: 999px;
+  background: #fff;
+  color: #17191b;
+}
+.taxonomy-principles {
+  gap: 18px;
+  border: 0;
+}
+.taxonomy-principle,
+.taxonomy-principle + .taxonomy-principle {
+  min-height: 205px;
+  padding: 28px;
+  border: 0;
+  background: #f3f3f1;
+}
+.taxonomy-related { background: #f3f3f1; }
+.taxonomy-related__grid { gap: 18px; }
+.taxonomy-related__card {
+  min-height: 132px;
+  padding: 26px 28px;
+  border: 0;
+  background: #fff;
+  transition: background 180ms ease, transform 180ms ease;
+}
+.taxonomy-related__card:hover {
+  border: 0;
+  background: #e8e8e5;
+  transform: translateY(-3px);
+}
+@media (max-width: 700px) {
+  .taxonomy-card-grid { gap: 34px; }
+  .taxonomy-card__image { aspect-ratio: 1.34 / 1; }
+  .taxonomy-card__body { padding: 20px 1px 0; }
+  .taxonomy-card__body h3 { font-size: 24px; }
+  .taxonomy-principles { gap: 12px; }
+  .taxonomy-principle,
+  .taxonomy-principle + .taxonomy-principle {
+    min-height: 0;
+    padding: 24px;
+    border: 0;
+  }
+  .taxonomy-related__card { min-height: 108px; }
+}
+
+
+/* Porsche-inspired neutral canvas, white model cards and zero-rule layout. */
+body.forged-taxonomy-page {
+  background: #eff0f2;
+}
+.forged-taxonomy {
+  background: #eff0f2;
+}
+.taxonomy-section {
+  background: transparent;
+}
+.taxonomy-section-heading {
+  margin-bottom: clamp(26px, 3.6vw, 48px);
+}
+.taxonomy-card-grid {
+  gap: clamp(22px, 2.2vw, 34px);
+}
+.taxonomy-card {
+  background: #fff;
+  border: 0 !important;
+  border-radius: 0;
+  box-shadow: none;
+  overflow: hidden;
+}
+.taxonomy-card__image {
+  background: #e7e8e9;
+}
+.taxonomy-card__body {
+  min-height: 190px;
+  padding: 25px 25px 28px;
+  background: #fff;
+}
+.taxonomy-card__link {
+  border: 0 !important;
+}
+.taxonomy-feature__copy a {
+  border: 0 !important;
+}
+.taxonomy-principles {
+  border: 0 !important;
+  gap: 18px;
+}
+.taxonomy-principle,
+.taxonomy-principle + .taxonomy-principle {
+  border: 0 !important;
+  background: #fff;
+}
+.taxonomy-related {
+  background: #eff0f2;
+}
+.taxonomy-related__card,
+.taxonomy-related__card:hover {
+  border: 0 !important;
+  background: #fff;
+}
+.taxonomy-related__card:hover {
+  transform: translateY(-3px);
+  background: #f8f8f8;
+}
+.taxonomy-subcategory-nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin: 0 0 clamp(28px, 3.5vw, 46px);
+}
+.taxonomy-subcategory-nav__label {
+  flex: 0 0 100%;
+  margin: 0 0 3px;
+  color: #777b7d;
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: .18em;
+  text-transform: uppercase;
+}
+.taxonomy-subcategory-nav a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 38px;
+  padding: 9px 17px;
+  border: 0 !important;
+  border-radius: 999px;
+  background: #fff;
+  color: #272a2c;
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1.2;
+  text-decoration: none;
+  transition: background 180ms ease, color 180ms ease, transform 180ms ease;
+}
+.taxonomy-subcategory-nav a:hover,
+.taxonomy-subcategory-nav a:focus-visible {
+  background: #17191b;
+  color: #fff;
+  transform: translateY(-2px);
+}
+.taxonomy-card {
+  scroll-margin-top: 110px;
+}
+@media (max-width: 700px) {
+  .taxonomy-card__body {
+    min-height: 0;
+    padding: 21px 20px 24px;
+  }
+  .taxonomy-subcategory-nav {
+    gap: 8px;
+    margin-bottom: 28px;
+  }
+  .taxonomy-subcategory-nav a {
+    min-height: 36px;
+    padding: 8px 14px;
+    font-size: 10px;
+  }
+}
+
+
+/* Rounded premium card surfaces with restrained depth. */
+.taxonomy-card {
+  border: 0 !important;
+  border-radius: 18px;
+  overflow: hidden;
+  background: #fff;
+  box-shadow: 0 8px 26px rgb(22 28 34 / 5%), 0 1px 3px rgb(22 28 34 / 4%);
+  transform: translateY(0);
+  transition: transform 360ms cubic-bezier(.2,.7,.2,1), box-shadow 360ms cubic-bezier(.2,.7,.2,1);
+}
+.taxonomy-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 18px 42px rgb(22 28 34 / 11%), 0 4px 10px rgb(22 28 34 / 5%);
+}
+.taxonomy-card__image {
+  border-radius: 0;
+  overflow: hidden;
+  aspect-ratio: 1.28 / 1;
+  background: #e7e8e9;
+}
+.taxonomy-card__image img {
+  transition: transform 850ms cubic-bezier(.2,.7,.2,1);
+}
+.taxonomy-card__body {
+  background: #fff;
+  padding: 25px 26px 28px;
+}
+.taxonomy-card__link {
+  border: 0 !important;
+}
+.taxonomy-related__card {
+  border: 0 !important;
+  border-radius: 16px;
+  box-shadow: 0 6px 22px rgb(22 28 34 / 4%);
+  transition: transform 300ms ease, box-shadow 300ms ease, background 300ms ease;
+}
+.taxonomy-related__card:hover {
+  border: 0 !important;
+  background: #fff;
+  transform: translateY(-4px);
+  box-shadow: 0 14px 32px rgb(22 28 34 / 9%);
+}
+.taxonomy-principle {
+  border-radius: 16px;
+  box-shadow: 0 5px 20px rgb(22 28 34 / 3%);
+}
+.taxonomy-subcategory-nav {
+  display: none !important;
+}
+@media (max-width: 700px) {
+  .taxonomy-card { border-radius: 15px; }
+  .taxonomy-card__body { padding: 21px 20px 24px; }
+  .taxonomy-related__card { border-radius: 14px; }
+}
+
+
+/* Fitment/engineering feature panel — white surface and dark, high-contrast type. */
+.taxonomy-section.taxonomy-feature {
+  overflow: hidden;
+  border: 1px solid #e3e5e1;
+  border-radius: 18px;
+  background: #fff;
+  color: #17191b;
+  box-shadow: 0 8px 24px rgb(28 34 31 / 6%), 0 1px 3px rgb(28 34 31 / 4%);
+}
+.taxonomy-feature__copy {
+  background: #fff;
+  color: #17191b;
+}
+.taxonomy-feature__copy .taxonomy-eyebrow {
+  color: #777b7d;
+}
+.taxonomy-feature__copy h2 {
+  color: #17191b;
+}
+.taxonomy-feature__copy p {
+  color: #62676a;
+}
+.taxonomy-feature__copy a {
+  background: #17191b;
+  color: #fff;
+}
+.taxonomy-feature__copy a:hover {
+  background: #414649;
+  color: #fff;
+}
+@media (max-width: 700px) {
+  .taxonomy-section.taxonomy-feature {
+    border-radius: 15px;
+  }
+}
+
+
+/* Dark feature panels distinguish engineering guidance from white category cards. */
+.taxonomy-section.taxonomy-feature {
+  border: 1px solid #292d30;
+  border-radius: 18px;
+  background: #17191b;
+  color: #fff;
+  box-shadow: 0 10px 28px rgb(0 0 0 / 12%), 0 1px 3px rgb(0 0 0 / 8%);
+}
+.taxonomy-feature__copy {
+  background: #17191b;
+  color: #fff;
+}
+.taxonomy-feature__copy .taxonomy-eyebrow {
+  color: #b6b8b8;
+}
+.taxonomy-feature__copy h2 {
+  color: #fff;
+}
+.taxonomy-feature__copy p {
+  color: #c4c6c6;
+}
+.taxonomy-feature__copy a {
+  background: #fff;
+  color: #17191b;
+}
+.taxonomy-feature__copy a:hover {
+  background: #e7e9e9;
+  color: #17191b;
+}
+@media (max-width: 700px) {
+  .taxonomy-section.taxonomy-feature {
+    border-radius: 15px;
+  }
+}
