@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en" class="scheme-light bg-canvas">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Compare OEM and replacement tyre dimensions, wheel geometry and vehicle fitment references with the OURANOS Wheel & Tire Fitment Calculator.">
+  <title>OURANOS | Wheel &amp; Tire Fitment Calculator</title>
+  <link rel="stylesheet" href="/src/pages/wheel-tire-fitment-calculator/style.css">
+</head>
+<body class="scheme-light experience-page wheel-tire-page">
+  <!-- OURANOS:HEADER -->
+  <main class="wt-shell">
+    <section class="wt-hero" aria-labelledby="wt-title">
+      <div class="wt-hero__copy">
+        <p class="wt-eyebrow">OURANOS / ENGINEERING TOOLS</p>
+        <p-heading id="wt-title" tag="h1" size="2xl">Wheel &amp; Tire Fitment Calculator</p-heading>
+        <p class="wt-hero__lead">Understand the geometry behind every tyre change. Compare factory and replacement dimensions, wheel position and speedometer impact.</p>
+        <div class="wt-hero__actions"><p-button href="#wt-calculator" variant="primary">Start comparison</p-button><p-button href="/vehicle-fitment-finder/" variant="secondary">Vehicle fitment finder</p-button></div>
+      </div>
+      <div class="wt-hero__image" role="img" aria-label="Close-up of a performance wheel and tyre"></div>
+      <div class="wt-hero__index">ENGINEERING SERIES <span>03 / 10</span></div>
+    </section>
+
+    <section class="wt-section wt-vehicle" id="vehicle-setup" aria-labelledby="wt-vehicle-title">
+      <div class="wt-section__heading"><div><p-text size="xs" color="contrast-medium">01 / VEHICLE REFERENCE</p-text><p-heading id="wt-vehicle-title" tag="h2" size="xl">Start with your vehicle.</p-heading></div><p-text color="contrast-medium">Select the exact market and modification to retrieve available factory wheel and tyre specifications.</p-text></div>
+      <div class="wt-panel">
+        <div class="wt-panel__header"><div><p-text size="xs" color="contrast-medium">FACTORY DATA</p-text><p-heading tag="h3" size="md">Vehicle identification</p-heading></div><p-text id="wt-vehicle-status" size="xs" color="contrast-medium" role="status" aria-live="polite">Loading vehicle catalogue…</p-text></div>
+        <div class="wt-vehicle-grid">
+          <p-select id="wt-market" label="Market" value="usdm"><p-select-option value="usdm">USA (USDM)</p-select-option><p-select-option value="cdm">Canada (CDM)</p-select-option><p-select-option value="eudm">Europe (EUDM)</p-select-option><p-select-option value="jdm">Japan (JDM)</p-select-option><p-select-option value="chdm">China (CHDM)</p-select-option><p-select-option value="sam">Southeast Asia (SAM)</p-select-option><p-select-option value="audm">Oceania (AUDM)</p-select-option><p-select-option value="medm">Middle East (MEDM)</p-select-option><p-select-option value="mxndm">Mexico (MXNDM)</p-select-option><p-select-option value="ladm">Central &amp; South America (LADM)</p-select-option><p-select-option value="rus">Russia+ (RUS)</p-select-option><p-select-option value="skdm">South Korea (SKDM)</p-select-option><p-select-option value="nadm">North Africa (NADM)</p-select-option><p-select-option value="sadm">South Africa (SADM)</p-select>
+          <p-select id="wt-make" label="Manufacturer" disabled><p-select-option value="">Select manufacturer</p-select-option></p-select>
+          <p-select id="wt-model" label="Model" disabled><p-select-option value="">Select model</p-select-option></p-select>
+          <p-select id="wt-year" label="Model year" disabled><p-select-option value="">Select year</p-select-option></p-select>
+          <p-select id="wt-modification" label="Generation / modification" disabled><p-select-option value="">Select exact modification</p-select-option></p-select>
+        </div>
+        <div class="wt-vehicle-actions">
+          <div id="wt-garage-card" class="wt-garage-card" hidden><p-text id="wt-garage-label" size="sm" color="contrast-medium">Saved vehicle available</p-text><p-button id="wt-use-garage" variant="tertiary" compact="true">Use active vehicle</p-button></div>
+          <p-select id="wt-oem-configuration" label="Factory wheel / tyre configuration" disabled><p-select-option value="">Select a factory configuration</p-select-option></p-select>
+        </div>
+        <p-inline-notification id="wt-vehicle-message" state="info" description="Vehicle data is a reference. Confirm the exact trim, market and factory option before relying on it."></p-inline-notification>
+      </div>
+    </section>
+
+    <section class="wt-section" id="wt-calculator" aria-labelledby="wt-calculator-title">
+      <div class="wt-section__heading"><div><p-text size="xs" color="contrast-medium">02 / TYRE CONFIGURATION</p-text><p-heading id="wt-calculator-title" tag="h2" size="xl">Compare factory and replacement.</p-heading></div><p-text color="contrast-medium">Enter each axle independently. Factory values can be loaded from the vehicle reference or edited manually.</p-text></div>
+      <div class="wt-toolbar"><div><p-text size="sm">Movement display</p-text><p-text size="xs" color="contrast-medium">Tyre and wheel position changes</p-text></div><p-select id="wt-units" label="Display units" value="metric"><p-select-option value="metric">Millimetres (mm)</p-select-option><p-select-option value="imperial">Inches (in)</p-select-option></p-select></div>
+
+      <div class="wt-axles">
+        <article class="wt-axle" data-axle="front">
+          <div class="wt-axle__heading"><div><p-text size="xs" color="contrast-medium">AXLE 01</p-text><p-heading tag="h3" size="lg">Front axle</p-heading></div><p-text id="wt-front-state" size="xs" color="contrast-medium">Awaiting dimensions</p-text></div>
+          <div class="wt-setups">
+            <section class="wt-setup wt-setup--oem"><div class="wt-setup__title"><span>01</span><div><p-heading tag="h4" size="md">OEM / Factory</p-heading><p-text size="xs" color="contrast-medium">Original tyre specification</p-text></div></div>
+              <div class="wt-input-grid">
+                <p-input-text class="wt-size-shortcut" id="wt-front-oem-size" label="Quick size" placeholder="245/40R19" value="245/40R19"></p-input-text>
+                <p-input-number id="wt-front-oem-width" label="Section width (mm)" value="245" min="100" max="450" step="1"></p-input-number><p-input-number id="wt-front-oem-aspect" label="Aspect ratio (%)" value="40" min="20" max="100" step="1"></p-input-number><p-input-number id="wt-front-oem-rim" label="Rim diameter (in)" value="19" min="10" max="30" step="0.5"></p-input-number><p-input-number id="wt-front-oem-wheel-width" label="Wheel width (in)" value="8.5" min="4" max="16" step="0.5"></p-input-number><p-input-number id="wt-front-oem-et" label="Wheel offset (ET / mm)" value="50" min="-100" max="150" step="1"></p-input-number>
+              </div>
+            </section>
+            <section class="wt-setup wt-setup--new"><div class="wt-setup__title"><span>02</span><div><p-heading tag="h4" size="md">NEW / Replacement</p-heading><p-text size="xs" color="contrast-medium">Proposed tyre and wheel</p-text></div></div>
+              <div class="wt-input-grid">
+                <p-input-text class="wt-size-shortcut" id="wt-front-new-size" label="Quick size" placeholder="275/35R20" value="275/35R20"></p-input-text>
+                <p-input-number id="wt-front-new-width" label="Section width (mm)" value="275" min="100" max="450" step="1"></p-input-number><p-input-number id="wt-front-new-aspect" label="Aspect ratio (%)" value="35" min="20" max="100" step="1"></p-input-number><p-input-number id="wt-front-new-rim" label="Rim diameter (in)" value="20" min="10" max="30" step="0.5"></p-input-number><p-input-number id="wt-front-new-wheel-width" label="Wheel width (in)" value="9.5" min="4" max="16" step="0.5"></p-input-number><p-input-number id="wt-front-new-et" label="Wheel offset (ET / mm)" value="35" min="-100" max="150" step="1"></p-input-number>
+              </div>
+            </section>
+          </div>
+          <div class="wt-axle__results" id="wt-front-results" aria-live="polite"><p-text color="contrast-medium">Enter valid OEM and replacement dimensions to calculate the comparison.</p-text></div>
+          <div class="wt-visual"><div class="wt-visual__heading"><p-heading tag="h4" size="md">Tyre diameter comparison</p-heading><p-text size="xs" color="contrast-medium">Proportional side-profile illustration</p-text></div><div id="wt-front-diagram" class="wt-diagram"></div></div>
+          <div class="wt-advanced"><p-heading tag="h4" size="md">Compatibility &amp; measured clearance</p-heading><p-text size="xs" color="contrast-medium">Enter the exact tyre manufacturer's approved rim-width range when available. Without it, tyre-to-wheel compatibility remains unverified.</p-text>
+            <div class="wt-rim-illustration" role="img" aria-label="Technical cross-section showing a tyre bead mounted on a wheel rim">
+              <svg viewBox="0 0 560 170" aria-hidden="true">
+                <path d="M84 20 C58 28 52 54 64 79 C76 104 79 130 96 145 L156 145 C172 126 173 106 180 84 C188 58 178 33 156 20" class="wt-rim-tyre"/>
+                <path d="M156 20 L198 20 L198 145 L156 145 L142 122 L142 44 Z" class="wt-rim-metal"/>
+                <path d="M198 20 L226 20 L226 145 L198 145" class="wt-rim-flange"/>
+                <path d="M226 34 L256 34 L256 130 L226 130" class="wt-rim-bead"/>
+                <path d="M280 84 L356 84" class="wt-rim-leader"/>
+                <text x="365" y="79" class="wt-rim-label">Rim width</text>
+                <text x="365" y="95" class="wt-rim-caption">Measured between bead seats</text>
+                <path d="M120 34 L120 10 L48 10" class="wt-rim-leader"/>
+                <text x="12" y="8" class="wt-rim-label">Tyre sidewall</text>
+                <path d="M211 148 L211 160 L305 160" class="wt-rim-leader"/>
+                <text x="314" y="164" class="wt-rim-label">Bead seat / flange</text>
+              </svg>
+              <p-text size="xs" color="contrast-medium">Illustrative cross-section only. Use the tyre manufacturer's measuring-rim and approved rim-width data for the exact tyre model.</p-text>
+            </div>
+            <div class="wt-input-grid wt-input-grid--advanced"><p-input-number id="wt-front-min-rim" label="Manufacturer min. rim width (in)" min="4" max="16" step="0.5"></p-input-number><p-input-number id="wt-front-max-rim" label="Manufacturer max. rim width (in)" min="4" max="16" step="0.5"></p-input-number><p-input-number id="wt-front-inner-clearance" label="Current inner clearance (mm)" min="0" max="300" step="1"></p-input-number><p-input-number id="wt-front-outer-clearance" label="Current outer clearance (mm)" min="0" max="300" step="1"></p-input-number></div>
+            <div id="wt-front-compatibility" class="wt-compatibility" role="status" aria-live="polite">Tyre / wheel compatibility: not assessed — manufacturer data required.</div>
+          </div>
+        </article>
+
+        <article class="wt-axle" data-axle="rear">
+          <div class="wt-axle__heading"><div><p-text size="xs" color="contrast-medium">AXLE 02</p-text><p-heading tag="h3" size="lg">Rear axle</p-heading></div><p-text id="wt-rear-state" size="xs" color="contrast-medium">Awaiting dimensions</p-text></div>
+          <div class="wt-setups">
+            <section class="wt-setup wt-setup--oem"><div class="wt-setup__title"><span>01</span><div><p-heading tag="h4" size="md">OEM / Factory</p-heading><p-text size="xs" color="contrast-medium">Original tyre specification</p-text></div></div>
+              <div class="wt-input-grid">
+                <p-input-text class="wt-size-shortcut" id="wt-rear-oem-size" label="Quick size" placeholder="305/30R21" value="305/30R21"></p-input-text>
+                <p-input-number id="wt-rear-oem-width" label="Section width (mm)" value="305" min="100" max="450" step="1"></p-input-number><p-input-number id="wt-rear-oem-aspect" label="Aspect ratio (%)" value="30" min="20" max="100" step="1"></p-input-number><p-input-number id="wt-rear-oem-rim" label="Rim diameter (in)" value="21" min="10" max="30" step="0.5"></p-input-number><p-input-number id="wt-rear-oem-wheel-width" label="Wheel width (in)" value="11.5" min="4" max="16" step="0.5"></p-input-number><p-input-number id="wt-rear-oem-et" label="Wheel offset (ET / mm)" value="45" min="-100" max="150" step="1"></p-input-number>
+              </div>
+            </section>
+            <section class="wt-setup wt-setup--new"><div class="wt-setup__title"><span>02</span><div><p-heading tag="h4" size="md">NEW / Replacement</p-heading><p-text size="xs" color="contrast-medium">Proposed tyre and wheel</p-text></div></div>
+              <div class="wt-input-grid">
+                <p-input-text class="wt-size-shortcut" id="wt-rear-new-size" label="Quick size" placeholder="315/30R21" value="315/30R21"></p-input-text>
+                <p-input-number id="wt-rear-new-width" label="Section width (mm)" value="315" min="100" max="450" step="1"></p-input-number><p-input-number id="wt-rear-new-aspect" label="Aspect ratio (%)" value="30" min="20" max="100" step="1"></p-input-number><p-input-number id="wt-rear-new-rim" label="Rim diameter (in)" value="21" min="10" max="30" step="0.5"></p-input-number><p-input-number id="wt-rear-new-wheel-width" label="Wheel width (in)" value="11.5" min="4" max="16" step="0.5"></p-input-number><p-input-number id="wt-rear-new-et" label="Wheel offset (ET / mm)" value="45" min="-100" max="150" step="1"></p-input-number>
+              </div>
+            </section>
+          </div>
+          <div class="wt-axle__results" id="wt-rear-results" aria-live="polite"><p-text color="contrast-medium">Enter valid OEM and replacement dimensions to calculate the comparison.</p-text></div>
+          <div class="wt-visual"><div class="wt-visual__heading"><p-heading tag="h4" size="md">Tyre diameter comparison</p-heading><p-text size="xs" color="contrast-medium">Proportional side-profile illustration</p-text></div><div id="wt-rear-diagram" class="wt-diagram"></div></div>
+          <div class="wt-advanced"><p-heading tag="h4" size="md">Compatibility &amp; measured clearance</p-heading><p-text size="xs" color="contrast-medium">Use published manufacturer limits and measured vehicle clearances. Nominal dimensions alone cannot confirm physical fitment.</p-text>
+            <div class="wt-input-grid wt-input-grid--advanced"><p-input-number id="wt-rear-min-rim" label="Manufacturer min. rim width (in)" min="4" max="16" step="0.5"></p-input-number><p-input-number id="wt-rear-max-rim" label="Manufacturer max. rim width (in)" min="4" max="16" step="0.5"></p-input-number><p-input-number id="wt-rear-inner-clearance" label="Current inner clearance (mm)" min="0" max="300" step="1"></p-input-number><p-input-number id="wt-rear-outer-clearance" label="Current outer clearance (mm)" min="0" max="300" step="1"></p-input-number></div>
+            <div id="wt-rear-compatibility" class="wt-compatibility" role="status" aria-live="polite">Tyre / wheel compatibility: not assessed — manufacturer data required.</div>
+          </div>
+        </article>
+      </div>
+      <div class="wt-toolbar wt-toolbar--bottom"><div><p-text size="sm" weight="semibold">Speedometer reference</p-text><p-text size="xs" color="contrast-medium">Assumes the OEM speedometer is accurate at the selected reference speed.</p-text></div><p-input-number id="wt-indicated-speed" label="Indicated speed (km/h)" value="100" min="1" max="400" step="1"></p-input-number></div>
+      <div class="wt-actions"><p-button id="wt-reset" variant="tertiary">Reset calculator</p-button><div><p-button id="wt-copy" variant="secondary">Copy comparison</p-button><p-button id="wt-print" variant="primary">Print report</p-button></div></div>
+    </section>
+
+    <section class="wt-section wt-formulas" aria-labelledby="wt-formula-title">
+      <div class="wt-section__heading"><div><p-text size="xs" color="contrast-medium">03 / ENGINEERING METHOD</p-text><p-heading id="wt-formula-title" tag="h2" size="xl">The mathematics behind the fit.</p-heading></div><p-text color="contrast-medium">All calculations use millimetres internally. Display units do not change the underlying calculation precision.</p-text></div>
+      <div class="wt-formula-grid">
+        <article><p-text size="xs" color="contrast-medium">01 / SIDEWALL HEIGHT</p-text><p-heading tag="h3" size="md">Tyre sidewall</p-heading><code>H = W × (AR ÷ 100)</code><p-text size="xs" color="contrast-medium">W = nominal section width in mm; AR = aspect ratio.</p-text></article>
+        <article><p-text size="xs" color="contrast-medium">02 / OVERALL DIAMETER</p-text><p-heading tag="h3" size="md">Tyre diameter</p-heading><code>D = 2H + (R × 25.4)</code><p-text size="xs" color="contrast-medium">R = nominal rim diameter in inches; 25.4 mm per inch.</p-text></article>
+        <article><p-text size="xs" color="contrast-medium">03 / CIRCUMFERENCE</p-text><p-heading tag="h3" size="md">Rolling circumference</p-heading><code>C = π × D<br>Revs/km = 1,000,000 ÷ C</code><p-text size="xs" color="contrast-medium">Theoretical circumference, not a measured loaded rolling radius.</p-text></article>
+        <article><p-text size="xs" color="contrast-medium">04 / SPEEDOMETER</p-text><p-heading tag="h3" size="md">Theoretical actual speed</p-heading><code>V<sub>actual</sub> = V<sub>indicated</sub> × (D<sub>new</sub> ÷ D<sub>OEM</sub>)</code><p-text size="xs" color="contrast-medium">Assumes the OEM speedometer is accurate and ignores tyre growth, wear and slip.</p-text></article>
+        <article><p-text size="xs" color="contrast-medium">05 / GROUND CLEARANCE</p-text><p-heading tag="h3" size="md">Ride-height change</p-heading><code>ΔG = (Dnew − DOEM) ÷ 2</code><p-text size="xs" color="contrast-medium">Geometric radius change; suspension and loaded tyre deflection are excluded.</p-text></article>
+        <article><p-text size="xs" color="contrast-medium">06 / WHEEL POSITION</p-text><p-heading tag="h3" size="md">Wheel inner / outer movement</p-heading><code>Outer = (ΔWwheel ÷ 2) − ΔET<br>Inner = −[(ΔWwheel ÷ 2) + ΔET]</code><p-text size="xs" color="contrast-medium">Wheel width is converted to mm. Positive outer means further outward; positive inner means more inner clearance.</p-text></article>
+        <article><p-text size="xs" color="contrast-medium">07 / TYRE SECTION POSITION</p-text><p-heading tag="h3" size="md">Nominal tyre movement</p-heading><code>Outer ≈ (ΔWtyre ÷ 2) − ΔET<br>Inner ≈ −[(ΔWtyre ÷ 2) + ΔET]</code><p-text size="xs" color="contrast-medium">Approximation from nominal section width and offset. Actual section width depends on tyre model and measuring rim.</p-text></article>
+      </div>
+      <div class="wt-method-note"><div><p-heading tag="h3" size="md">Calculation is not physical approval.</p-heading><p-text color="contrast-medium">Nominal tyre width varies by manufacturer, model, measuring rim and construction. Brake, spoke, barrel, suspension, steering, fender, load, speed rating and local road legality require separate verification. Four-wheel-drive vehicles may require tight rolling-circumference tolerances.</p-text></div><p-inline-notification state="warning" description="A result marked within a published rim-width range only confirms that entered tyre manufacturer limits include the selected wheel width. It does not confirm vehicle clearance or overall fitment."></p-inline-notification></div>
+    </section>
+  </main>
+  <!-- OURANOS:FOOTER -->
+  <script type="module" src="/src/pages/wheel-tire-fitment-calculator/main.js"></script>
+</body>
+</html>
