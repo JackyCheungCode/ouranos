@@ -176,12 +176,20 @@ function renderAxle(axle, data) {
   if (measured.length) compatibility.textContent += ' ' + measured.join(' · ') + '.';
   renderDiagram(axle, data);
 }
-function recalculate() { renderAxle('front', axleData('front')); renderAxle('rear', axleData('rear')); }
+function syncQuickSize(axle, side) {
+  const prefix = 'wt-' + axle + '-' + side + '-';
+  const width = number(prefix + 'width'), aspect = number(prefix + 'aspect'), rim = number(prefix + 'rim');
+  if (width != null && aspect != null && rim != null) setValue(prefix + 'size', width + '/' + aspect + 'R' + rim);
+}
+function recalculate() {
+  for (const axle of ['front', 'rear']) for (const side of ['oem', 'new']) syncQuickSize(axle, side);
+  renderAxle('front', axleData('front')); renderAxle('rear', axleData('rear'));
+}
 function reportText() {
   const lines = ['OURANOS — WHEEL & TIRE FITMENT COMPARISON', state.vehicle?.title || 'Manual comparison', ''];
   for (const axle of ['front', 'rear']) {
     const data = axleData(axle); if (!data) continue;
-    lines.push(axle.toUpperCase() + ' AXLE', 'OEM: ' + data.oem.width + '/' + data.oem.aspect + ' R' + data.oem.rim, 'NEW: ' + data.replacement.width + '/' + data.replacement.aspect + ' R' + data.replacement.rim, 'OEM diameter: ' + format(data.oem.diameter) + ' mm', 'New diameter: ' + format(data.replacement.diameter) + ' mm', 'Diameter change: ' + signed(data.comparison.diameterDelta) + ' mm (' + signed(data.comparison.diameterDeltaPercent, 2) + '%)', 'Theoretical speed at reference: ' + format(data.comparison.actualSpeed) + ' km/h', 'Tyre / wheel range: ' + data.compatibility, '');
+    lines.push(axle.toUpperCase() + ' AXLE', 'OEM: ' + data.oem.width + '/' + data.oem.aspect + ' R' + data.oem.rim, 'NEW: ' + data.replacement.width + '/' + data.replacement.aspect + ' R' + data.replacement.rim, 'OEM diameter: ' + format(data.oem.diameter) + ' mm', 'New diameter: ' + format(data.replacement.diameter) + ' mm', 'Diameter change: ' + signed(data.comparison.diameterDelta) + ' mm (' + signed(data.comparison.diameterDeltaPercent, 2) + '%)', 'Theoretical speed at reference: ' + format(data.comparison.actualSpeed) + ' km/h', 'Speed difference: ' + signed(data.comparison.actualSpeed - (number('wt-indicated-speed') || 100)) + ' km/h', 'Replacement revolutions / km: ' + format(data.replacement.revolutionsPerKm, 0), 'Tyre / wheel range: ' + data.compatibility, '');
   }
   lines.push('Geometric estimates only. Confirm manufacturer limits and physical vehicle clearance before installation.');
   return lines.join('\n');
