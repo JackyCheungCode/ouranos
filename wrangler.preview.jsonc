@@ -1,6 +1,7 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
-  "name": "ouranos-wheel-trends-preview",
+  "name": "ouranos-editorial-review-preview",
+  "account_id": "ea4e98dce9c478d7dd5c07f10e5c722d",
   "main": "src/index.ts",
   "compatibility_date": "2026-11-26",
   "compatibility_flags": ["nodejs_compat"],
