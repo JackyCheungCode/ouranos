@@ -8,3 +8,6 @@ export { OuranosCheckbox, OuranosRadio } from './choice';
 export type { OuranosCheckboxProps, OuranosRadioProps } from './choice';
 export { OuranosTabs } from './tabs';
 export type { OuranosTabsProps, OuranosTabItem } from './tabs';
+
+export { OuranosDialog } from './dialog';
+export type { OuranosDialogProps } from './dialog';
