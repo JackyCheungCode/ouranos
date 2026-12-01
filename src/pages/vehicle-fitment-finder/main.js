@@ -141,7 +141,7 @@ function renderProducts() {
   });
 }
 function selectProduct(product,result) {
-  state.selected={product,result}; state.report={createdAt:new Date().toISOString(),vehicle:state.vehicle,market:state.market,originalSpecifications:state.oem,product:{id:product.id,name:product.product_name,model:product.model,construction:product.product_type,specifications:product.specs},assessment:{status:result.status,label:result.label,reason:result.reason},limitations:['Brake caliper clearance is not verified.','Suspension and fender clearance are not verified.','Tyre compatibility and rolling circumference require confirmation.','Vehicle axle load and wheel load rating must be confirmed.','Fastener seat, thread engagement and torque must be confirmed.']};
+  state.selected={product,result}; state.report={createdAt:new Date().toISOString(),vehicle:state.vehicle,market:state.market,originalSpecifications:state.oem,product:{id:product.id,name:product.product_name,model:product.model,construction:product.product_type,specifications:product.specs},assessment:{status:result.status,label:result.label,reason:result.reason},limitations:['Brake caliper clearance is not verified.','Suspension and fender clearance are not verified.','Tyre compatibility and rolling circumference require confirmation.','Vehicle axle load and wheel load rating must be confirmed.','Fastener seat, thread engagement and torque must be confirmed.','A larger wheel centre bore may require an approved hub-centric centring ring.']};
   renderReport();
   $('#vf-report-section').hidden=false;
   $('#vf-report-section').scrollIntoView({behavior:'smooth',block:'start'});
