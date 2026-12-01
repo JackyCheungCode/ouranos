@@ -106,7 +106,9 @@ test('sidebar exposes About Ouranos and Support links as first-level destination
   await expect(drilldown.locator('p-drilldown-item[identifier="ouranos-wheels"] .nav-wheel-grid > a.nav-wheel-card')).toHaveCount(4);
   const wheelCards = drilldown.locator('p-drilldown-item[identifier="ouranos-wheels"] .nav-wheel-grid > a.nav-wheel-card');
   await expect(wheelCards.locator('img')).toHaveCount(4);
-  await expect(drilldown.locator('p-drilldown-item[identifier="ouranos-wheels"] .nav-wheel-grid')).toHaveCSS('display', 'grid');
+  const wheelGrid = drilldown.locator('p-drilldown-item[identifier="ouranos-wheels"] .nav-wheel-grid');
+  await expect(wheelGrid).toHaveCSS('display', 'grid');
+  await expect(wheelGrid).toHaveCSS('grid-template-columns', /^(\\d+px)$/);
   for (let index = 0; index < 4; index += 1) {
     await expect(wheelCards.nth(index)).toHaveCSS('height', '164px');
     await expect(wheelCards.nth(index).locator('img')).toHaveCSS('z-index', '0');
