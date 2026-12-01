@@ -535,3 +535,118 @@ body.forged-taxonomy-page {
   }
   .taxonomy-related__card { min-height: 108px; }
 }
+
+
+/* Porsche-inspired neutral canvas, white model cards and zero-rule layout. */
+body.forged-taxonomy-page {
+  background: #eff0f2;
+}
+.forged-taxonomy {
+  background: #eff0f2;
+}
+.taxonomy-section {
+  background: transparent;
+}
+.taxonomy-section-heading {
+  margin-bottom: clamp(26px, 3.6vw, 48px);
+}
+.taxonomy-card-grid {
+  gap: clamp(22px, 2.2vw, 34px);
+}
+.taxonomy-card {
+  background: #fff;
+  border: 0 !important;
+  border-radius: 0;
+  box-shadow: none;
+  overflow: hidden;
+}
+.taxonomy-card__image {
+  background: #e7e8e9;
+}
+.taxonomy-card__body {
+  min-height: 190px;
+  padding: 25px 25px 28px;
+  background: #fff;
+}
+.taxonomy-card__link {
+  border: 0 !important;
+}
+.taxonomy-feature__copy a {
+  border: 0 !important;
+}
+.taxonomy-principles {
+  border: 0 !important;
+  gap: 18px;
+}
+.taxonomy-principle,
+.taxonomy-principle + .taxonomy-principle {
+  border: 0 !important;
+  background: #fff;
+}
+.taxonomy-related {
+  background: #eff0f2;
+}
+.taxonomy-related__card,
+.taxonomy-related__card:hover {
+  border: 0 !important;
+  background: #fff;
+}
+.taxonomy-related__card:hover {
+  transform: translateY(-3px);
+  background: #f8f8f8;
+}
+.taxonomy-subcategory-nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin: 0 0 clamp(28px, 3.5vw, 46px);
+}
+.taxonomy-subcategory-nav__label {
+  flex: 0 0 100%;
+  margin: 0 0 3px;
+  color: #777b7d;
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: .18em;
+  text-transform: uppercase;
+}
+.taxonomy-subcategory-nav a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 38px;
+  padding: 9px 17px;
+  border: 0 !important;
+  border-radius: 999px;
+  background: #fff;
+  color: #272a2c;
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1.2;
+  text-decoration: none;
+  transition: background 180ms ease, color 180ms ease, transform 180ms ease;
+}
+.taxonomy-subcategory-nav a:hover,
+.taxonomy-subcategory-nav a:focus-visible {
+  background: #17191b;
+  color: #fff;
+  transform: translateY(-2px);
+}
+.taxonomy-card {
+  scroll-margin-top: 110px;
+}
+@media (max-width: 700px) {
+  .taxonomy-card__body {
+    min-height: 0;
+    padding: 21px 20px 24px;
+  }
+  .taxonomy-subcategory-nav {
+    gap: 8px;
+    margin-bottom: 28px;
+  }
+  .taxonomy-subcategory-nav a {
+    min-height: 36px;
+    padding: 8px 14px;
+    font-size: 10px;
+  }
+}
