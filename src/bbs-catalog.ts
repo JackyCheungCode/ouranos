@@ -52,7 +52,7 @@ export async function bbsAdminRequest(request: Request, env: BbsEnv): Promise<Re
       const rows = await env.DB.prepare("SELECT p.*, (SELECT COUNT(*) FROM bbs_catalog_variants v WHERE v.product_id=p.id) AS variant_count, (SELECT COUNT(*) FROM bbs_catalog_images i WHERE i.product_id=p.id) AS image_count, (SELECT COUNT(*) FROM bbs_catalog_fitments f WHERE f.product_id=p.id) AS fitment_count FROM bbs_catalog_products p ORDER BY p.updated_at DESC LIMIT 200").all();
       return json({ products: rows.results || [] });
     }
-    const detail = path.match(/^\\/api\\/admin\\/bbs\\/products\\/([a-f0-9-]+)$/i);
+    const detail = path.match(/^\/api\/admin\/bbs\/products\/([a-f0-9-]+)$/i);
     if (detail && request.method === 'GET') {
       const [product, variants, images, fitments] = await Promise.all([
         env.DB.prepare("SELECT * FROM bbs_catalog_products WHERE id=?").bind(detail[1]).first(),
