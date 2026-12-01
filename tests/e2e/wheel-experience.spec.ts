@@ -30,14 +30,13 @@ test('wheel enquiry form submits through the existing inquiry endpoint contract'
   await expect(page.locator('.ouranos-header')).toBeVisible();
 });
 
-test('fitment engineering report and technical support pages render shared site layout', async ({
+test('Fitment Engineering Report page is removed while technical support remains available', async ({
   page,
 }) => {
   await page.goto('/fitment-report/', { waitUntil: 'domcontentloaded' });
-  await expect(page.locator('p-heading[tag="h1"]')).toContainText('Fitment is a system');
-  await expect(page.locator('.report-access__levels article')).toHaveCount(2);
-  await expect(page.locator('.experience-page-hero')).toHaveCSS('display', 'grid');
-  await expect(page.locator('body > footer')).toBeVisible();
+  await expect(page).toHaveTitle('OURANOS | Performance Wheel Engineering & Manufacturing');
+  await expect(page.locator('.report-access__levels')).toHaveCount(0);
+  await expect(page.locator('#nav-drilldown a[href="/fitment-report/"]')).toHaveCount(0);
   await page.goto('/technical-support/?utm_source=chatgpt.com', { waitUntil: 'domcontentloaded' });
   await expect(page.locator('.experience-page-hero')).toHaveCSS('display', 'grid');
   await expect(page.locator('.faq-list')).toHaveCSS('border-top-width', '1px');

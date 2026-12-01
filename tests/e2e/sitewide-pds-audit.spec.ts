@@ -12,7 +12,6 @@ const publicRoutes = [
   '/my-garage/',
   '/account/',
   '/fitment-guide/',
-  '/fitment-report/',
   '/contact/',
   '/about-us/',
   '/technical-support/',

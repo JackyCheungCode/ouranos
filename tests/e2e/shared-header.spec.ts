@@ -63,7 +63,6 @@ test('all public banners use one shared Home video behind the page content', asy
     '/my-garage/',
     '/account/',
     '/fitment-guide/',
-    '/fitment-report/',
     '/contact/',
     '/about-us/',
     '/technical-support/',
@@ -124,6 +123,25 @@ test('sidebar exposes About Ouranos and Support links as first-level destination
   await expect(forgedCollection.locator('a[href="/forged-wheels/by-construction/"]')).toContainText('By Construction');
   await expect(forgedCollection.locator('a[href="/forged-wheels/by-style/"]')).toContainText('By Style');
   await expect(drilldown.locator('p-drilldown-item[identifier="ouranos-wheels"] a[href="/cast-wheel-collection/"]')).toContainText('Cast Collection');
+
+  const recommendations = drilldown.locator(':scope > p-drilldown-item[identifier="ouranos-recommendations"]');
+  await expect(recommendations).toHaveCount(1);
+  await expect(recommendations.locator('p-drilldown-item')).toHaveCount(0);
+  await expect(recommendations.locator('.nav-recommendation-group')).toHaveText([
+    'European Performance',
+    'American Performance',
+    'Japanese Performance',
+    'Performance SUV & EV',
+  ]);
+  const recommendationCards = recommendations.locator('.nav-wheel-grid > a.nav-wheel-card');
+  await expect(recommendationCards).toHaveCount(10);
+  await expect(recommendations.locator('a[href="/wheel-trends/"]')).toContainText('BMW M Series');
+  await expect(recommendations.locator('a[href="/wheel-trends/porsche-911/"]')).toContainText('Porsche 911');
+  await expect(recommendations.locator('a[href="/wheel-trends/ford-mustang/"]')).toContainText('Ford Mustang');
+  await expect(recommendations.locator('a[href="/wheel-trends/toyota-gr-supra/"]')).toContainText('Toyota GR Supra');
+  await expect(recommendations.locator('a[href="/wheel-trends/tesla-model-3-model-y/"]')).toContainText('Tesla Model 3 / Model Y');
+  await expect(drilldown.locator('a[href="/fitment-report/"]')).toHaveCount(0);
+  await expect(drilldown).not.toContainText('Fitment Engineering Report');
 
 
   const myVehicles = drilldown.locator(':scope > p-drilldown-link a[href="/my-garage/"]');
