@@ -197,6 +197,17 @@ function sharedLayoutPartials() {
         );
       }
 
+      if (context.filename.includes(`${sep}terms-of-use${sep}`)) {
+        const pageStart = transformed.indexOf('<main class="legal-shell">');
+        const pageEnd = transformed.indexOf('</main>', pageStart);
+        if (pageStart >= 0 && pageEnd >= 0) {
+          transformed =
+            transformed.slice(0, pageStart) +
+            '<div id="ouranos-react-page-root"></div>' +
+            transformed.slice(pageEnd + '</main>'.length);
+        }
+      }
+
       if (isReactShell && !transformed.includes('/src/components/layout/mount.tsx')) {
         transformed = transformed.replace(
           '</body>',
