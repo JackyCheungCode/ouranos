@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { OuranosButton, OuranosTextField } from '../components/primitives';
 
 const sections = ['Foundations', 'Buttons', 'Form controls', 'Surfaces', 'Interaction'];
 
@@ -75,7 +76,7 @@ function App() {
         <div className="ds-form-grid">
           <div className="ds-panel ds-form-panel">
             <div className="ds-panel-title">TEXT INPUT <span>DEFAULT / FOCUS / ERROR</span></div>
-            <label className="ds-field"><span>Email address</span><input type="email" placeholder="name@example.com" value={email} onChange={event => setEmail(event.target.value)} /><small>Used for product updates and enquiry responses.</small></label>
+            <OuranosTextField label="Email address" type="email" placeholder="name@example.com" value={email} onChange={event => setEmail(event.target.value)} hint="Used for product updates and enquiry responses." />
             <label className="ds-field"><span>Wheel construction</span><select value={selected} onChange={event => setSelected(event.target.value)}><option>Forged</option><option>Flow formed</option><option>Cast</option></select></label>
             <label className="ds-field"><span>Reference number</span><input aria-invalid="true" defaultValue="WR-??" /><small className="ds-error">Enter a valid product reference.</small></label>
           </div>
@@ -114,7 +115,7 @@ function App() {
           <div className="ds-tab-content" role="tabpanel"><strong>{activeTab}</strong><p>{activeTab === 'Overview' ? 'A component system designed for consistent use across the OURANOS digital experience.' : activeTab === 'Dimensions' ? 'Spacing, sizing and responsive breakpoints follow a shared token scale.' : 'Brand tokens define semantic colour, typography, geometry and interaction states.'}</p></div>
           <div className="ds-divider" />
           <div className="ds-panel-title">DIALOG <span>MODAL INTERACTION</span></div>
-          <button className="ds-button ds-button-primary" onClick={() => setDialogOpen(true)}>Open specification dialog <span>↗</span></button>
+          <OuranosButton onClick={() => setDialogOpen(true)}>Open specification dialog <span aria-hidden="true">↗</span></OuranosButton>
         </div>
       </section>
 
