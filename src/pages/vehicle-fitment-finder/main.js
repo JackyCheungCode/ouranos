@@ -33,7 +33,7 @@ async function setSelect(element, items, placeholder) {
       const option = document.createElement('p-select-option');
       option.value = String(slug(item));
       const logo = typeof item === 'object' ? first(item.logo, item.logo_url, item.image, item.image_url, item.icon) : '';
-      if (logo && /^https?:\\/\\//i.test(String(logo))) {
+      if (logo && /^https?:\/\//i.test(String(logo))) {
         const image = document.createElement('img');
         image.src = String(logo);
         image.alt = '';
@@ -204,19 +204,19 @@ async function loadMakes() {
 async function loadModels() {
   const make=$('#vf-make').value;await Promise.all([setSelect($('#vf-model'),[],'Select model'),setSelect($('#vf-year'),[],'Select year'),setSelect($('#vf-variant'),[],'Select exact modification')]);resetVehicleResults();if(!make)return;
   status('LOADING MODELS');
-  try{state.models=list(await api('models',{make}));setSelect($('#vf-model'),state.models,'Select model');enable($('#vf-model'),true);status('SELECT A MODEL','success');}
+  try{state.models=list(await api('models',{make}));await setSelect($('#vf-model'),state.models,'Select model');enable($('#vf-model'),true);status('SELECT A MODEL','success');}
   catch(error){status('MODEL DATA UNAVAILABLE','error');$('#vf-message').textContent='Vehicle models are temporarily unavailable. Please try again later.';$('#vf-message').dataset.state='error';}
 }
 async function loadYears() {
   const make=$('#vf-make').value,model=$('#vf-model').value;await Promise.all([setSelect($('#vf-year'),[],'Select year'),setSelect($('#vf-variant'),[],'Select exact modification')]);resetVehicleResults();if(!make||!model)return;
   status('LOADING YEARS');
-  try{state.years=list(await api('years',{make,model}));setSelect($('#vf-year'),state.years,'Select year');enable($('#vf-year'),true);status('SELECT A MODEL YEAR','success');}
+  try{state.years=list(await api('years',{make,model}));await setSelect($('#vf-year'),state.years,'Select year');enable($('#vf-year'),true);status('SELECT A MODEL YEAR','success');}
   catch(error){status('VEHICLE YEAR DATA UNAVAILABLE','error');$('#vf-message').textContent='Vehicle year information is temporarily unavailable. Please try again later.';$('#vf-message').dataset.state='error';}
 }
 async function loadVariants() {
   const make=$('#vf-make').value,model=$('#vf-model').value,year=$('#vf-year').value;await setSelect($('#vf-variant'),[],'Select exact modification');resetVehicleResults();if(!make||!model||!year)return;
   status('LOADING GENERATIONS & MODIFICATIONS');
-  try{state.variants=list(await api('modifications',{make,model,year}));setSelect($('#vf-variant'),state.variants,'Select exact modification');enable($('#vf-variant'),true);status('SELECT EXACT MODIFICATION','success');}
+  try{state.variants=list(await api('modifications',{make,model,year}));await setSelect($('#vf-variant'),state.variants,'Select exact modification');enable($('#vf-variant'),true);status('SELECT EXACT MODIFICATION','success');}
   catch(error){status('VEHICLE MODIFICATION DATA UNAVAILABLE','error');$('#vf-message').textContent='Vehicle modification details are temporarily unavailable. Please try again later.';$('#vf-message').dataset.state='error';}
 }
 async function loadVehicle() {
@@ -230,7 +230,7 @@ async function loadVehicle() {
     const modelName=label(state.models.find((item)=>String(slug(item))===model)||model);
     const yearName=label(state.years.find((item)=>String(slug(item))===year)||year);
     const variantName=label(state.variants.find((item)=>String(slug(item))===variant)||variant);
-    state.vehicle={make:makeName,model:modelName,year:yearName,variant:variantName,title:[yearName,makeName,modelName,variantName].filter(Boolean).join(' '),wheelSizeReference:variant};
+    state.vehicle={make:makeName,model:modelName,year:yearName,variant:variantName,title:[yearName,makeName,modelName,variantName].filter(Boolean).join(' ')};
     if(!state.oem.length)throw new Error('No factory wheel specifications were returned for this exact vehicle. No compatibility conclusion can be made.');
     $('#vf-vehicle-title').textContent=state.vehicle.title;renderOem();status('FACTORY DATA RETRIEVED','success');
     $('#vf-message').textContent='Vehicle data retrieved. Checking the published OURANOS wheel catalogue…';$('#vf-message').dataset.state='success';
