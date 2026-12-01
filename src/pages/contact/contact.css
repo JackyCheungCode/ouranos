@@ -9,7 +9,7 @@ body.contact-page {
   color-scheme: light;
   background: var(--pds-theme-light-background-base, var(--ouranos-surface, #fff));
 }
-.contact-page p-button {
+.contact-page .fui-Button {
   color-scheme: light;
 }
 .contact-shell {
@@ -51,7 +51,7 @@ body.contact-page {
   max-width: 780px;
   letter-spacing: -0.04em;
 }
-.contact-hero__content p-text {
+.contact-hero__content .fui-Text {
   max-width: 540px;
 }
 .contact-hero__index {
