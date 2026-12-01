@@ -15,6 +15,7 @@ const publicRoutes = [
   '/contact/',
   '/about-us/',
   '/technical-support/',
+  '/engineering-tools/',
   '/terms-of-use/',
   '/privacy-policy/',
   '/cookie-policy/',
