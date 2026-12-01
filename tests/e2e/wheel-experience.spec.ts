@@ -37,11 +37,24 @@ test('Fitment Engineering Report page is removed while technical support remains
   await expect(page).toHaveTitle('OURANOS | Performance Wheel Engineering & Manufacturing');
   await expect(page.locator('.report-access__levels')).toHaveCount(0);
   await expect(page.locator('#nav-drilldown a[href="/fitment-report/"]')).toHaveCount(0);
-  await page.goto('/technical-support/?utm_source=chatgpt.com', { waitUntil: 'domcontentloaded' });
-  await expect(page.locator('.experience-page-hero')).toHaveCSS('display', 'grid');
-  await expect(page.locator('.faq-list')).toHaveCSS('border-top-width', '1px');
-  await expect(page.locator('.faq-list details')).toHaveCount(9);
-  await expect(page.locator('#nav-drilldown')).toContainText('Technical Support / FAQ');
+  await page.goto('/technical-support/', { waitUntil: 'domcontentloaded' });
+  await expect(page).toHaveURL(/\/engineering-tools\//);
+  await page.goto('/engineering-tools/', { waitUntil: 'domcontentloaded' });
+  await expect(page).toHaveTitle('OURANOS | Engineering Tools');
+  await expect(page.locator('.engineering-hero')).toBeVisible();
+  await expect(page.locator('.engineering-tools-grid .engineering-tool-card')).toHaveCount(9);
+  await expect(page.locator('.engineering-tools-grid .engineering-tool-card img')).toHaveCount(9);
+  await expect(page.locator('.engineering-tools-grid .engineering-tool-card h3')).toHaveText([
+    'Wheel Design Studio',
+    'Vehicle Fitment Finder',
+    'Offset Calculator',
+    'Wheel Size Calculator',
+    'Tire Size Calculator',
+    'PCD & Center Bore Finder',
+    'Wheel Comparison',
+    'Brake Clearance Checker',
+    'Load Rating Reference',
+  ]);
   await expect(page.locator('body > footer')).toBeVisible();
 });
 

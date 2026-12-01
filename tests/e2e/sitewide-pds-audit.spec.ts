@@ -14,7 +14,8 @@ const publicRoutes = [
   '/fitment-guide/',
   '/contact/',
   '/about-us/',
-  '/technical-support/',
+  '/engineering-tools/',
+  '/news-updates/',
   '/terms-of-use/',
   '/privacy-policy/',
   '/cookie-policy/',
@@ -53,6 +54,14 @@ test('all public routes retain the shared PDS header and footer without horizont
   }
 
   expect(failures, failures.join('\n')).toEqual([]);
+});
+
+test('legacy Technical Support URL redirects to Engineering Tools', async ({ page }) => {
+  await page.goto('/technical-support/', { waitUntil: 'domcontentloaded' });
+  await expect(page).toHaveURL(/engineering-tools/);
+  await expect(page.locator('main')).toHaveCount(1);
+  await expect(page.locator('.ouranos-header')).toHaveCount(1);
+  await expect(page.locator('footer')).toHaveCount(1);
 });
 
 test('Admin Panel uses the same PDS foundation without public marketing navigation', async ({
