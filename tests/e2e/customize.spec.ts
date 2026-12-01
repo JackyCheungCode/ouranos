@@ -73,14 +73,14 @@ test('Configurator retrieves USDM fitment and maps staggered front/rear specific
   await mockWheelSize(page);
   await page.goto('/customize/', { waitUntil: 'domcontentloaded' });
 
-  await expect(page).toHaveTitle('Ouranos | Wheel Configurator');
-  await expect(page.getByRole('heading', { name: /Choose your wheel model/i })).toBeVisible();
+  await expect(page).toHaveTitle('Ouranos | Wheel Design Studio');
+  await expect(page.getByRole('heading', { name: /Choose your starting point/i })).toBeVisible();
   await expect(page.locator('#model-list .model-card')).toHaveCount(1);
   await expect(page.locator('#model-page-label')).toHaveText('PAGE 1 / 1');
   await page.locator('#model-list .model-card').click();
   await expect(page.locator('#model-list .model-card')).toHaveAttribute('aria-selected', 'true');
   await page.locator('#next-button').click();
-  await expect(page.getByRole('heading', { name: /Find your vehicle/i })).toBeVisible();
+  await expect(page.getByRole('heading', { name: /Select your vehicle/i })).toBeVisible();
   await expect(page.locator('#market')).toBeEnabled();
   await expect(page.locator('#market')).toHaveJSProperty('value', 'usdm');
   await chooseMarket(page);
@@ -249,13 +249,13 @@ test('Manufacturer uses the native PDS select without oversized option logos', a
     ).toHaveCount(1);
   }
   await expect(page.locator('.config-heading p-heading')).toHaveAttribute('size', 'xl');
-  await expect(page.locator('.config-step.active > p-heading')).toHaveAttribute('size', 'md');
+  await expect(page.locator('.config-step.active .step-heading > p-heading')).toHaveAttribute('size', 'lg');
   const stepLabels = await stepper
     .locator('p-stepper-horizontal-item')
     .evaluateAll((items) =>
       items.map((item) => (item.textContent || '').replace(/current:/gi, '').trim()),
     );
-  expect(stepLabels).toEqual(['Model', 'Vehicle', 'Dimensions', 'Finish', 'Review']);
+  expect(stepLabels).toEqual(['Model', 'Vehicle', 'Fitment', 'Finish', 'Review']);
   const zoomDirection = await page
     .locator('.zoom-controls')
     .evaluate((el) => getComputedStyle(el).flexDirection);
