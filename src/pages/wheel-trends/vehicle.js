@@ -57,7 +57,6 @@ if (grid) {
   countValue.textContent = String(verifiedModels.length);
   const countLabel = document.createElement('span');
   countLabel.textContent = ' verified wheel models';
-  const target = document.createElement('span');
   count.append(countValue, countLabel);
   if (verifiedCount) verifiedCount.textContent = String(verifiedModels.length).padStart(2, '0');
   grid.before(count);
@@ -90,6 +89,13 @@ if (grid) {
     if (resultLabel) resultLabel.textContent = filter === 'all' ? 'ALL VERIFIED BUILDS' : filter.toUpperCase() + ' BUILDS';
     if (resultCount) resultCount.textContent = String(visible.length).padStart(2, '0') + ' BUILDS';
     grid.replaceChildren();
+    if (visible.length === 0) {
+      const empty = document.createElement('p');
+      empty.className = 'wheel-trends-empty';
+      empty.textContent = 'No qualifying individual build records have been verified for this vehicle group yet. Research candidates are intentionally excluded from recommendations.';
+      grid.append(empty);
+      return;
+    }
     for (const record of visible) {
     const card = document.createElement('article');
     card.className = 'wheel-trends-card';
