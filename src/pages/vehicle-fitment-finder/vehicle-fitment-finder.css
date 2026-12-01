@@ -51,3 +51,19 @@
 .vf-oem-card__axle p{margin:0;color:#6b6f71;font-size:11px;line-height:1.5}
 .vf-oem-card__axle .vf-oem-card__geometry{padding-top:9px;border-top:1px solid #ececea;color:#45494b;font-size:10px}
 @media(max-width:600px){.vf-oem-grid{grid-template-columns:1fr}.vf-oem-card__axle{padding:15px 12px}.vf-oem-card__header{align-items:flex-start;flex-direction:column}}
+
+
+/* Fluent UI v9 native controls: layout-only adaptation, no custom control replacement. */
+.vf-fields .fui-Field{display:grid;gap:8px;min-width:0;color:#505458;font-size:12px}
+.vf-fields .fui-Field__label{font-size:12px;color:#505458}
+.vf-fields .fui-Select,.vf-fields .fui-Input,.vf-fields .fui-Textarea,.vf-vin .fui-Input{width:100%;min-width:0}
+.vf-fields .fui-Select__select,.vf-fields .fui-Input__input,.vf-fields .fui-Textarea__textarea,.vf-vin .fui-Input__input{min-height:48px;border-radius:9px}
+.vf-vin__row .fui-Field{flex:1;min-width:0}
+.vf-vin__row .fui-Button{align-self:end;min-height:48px}
+.vf-hero__copy>.fui-Button{justify-self:start;margin-top:8px;min-height:44px}
+.vf-enquiry form{display:grid;gap:18px}
+.vf-enquiry form>.fui-Checkbox{align-items:start}
+.vf-enquiry form>.fui-Button{justify-self:start;min-height:44px}
+.vf-enquiry form>.fui-Text{font-size:12px}
+.vf-honeypot{position:absolute!important;left:-10000px!important;width:1px!important;height:1px!important;overflow:hidden!important}
+@media(max-width:760px){.vf-fields--four,.vf-fields--two{grid-template-columns:1fr}.vf-fields__wide{grid-column:auto}}
