@@ -13,7 +13,6 @@ const label = (item) => typeof item === 'string' ? item : item?.name || item?.ti
 const slug = (item) => typeof item === 'string' ? item.toLowerCase().replace(/\s+/g, '-') : item?.slug || item?.id || item?.code || label(item).toLowerCase().replace(/\s+/g, '-');
 const first = (...values) => values.find((value) => value !== undefined && value !== null && value !== '') ?? '';
 const num = (...values) => { for (const value of values) { if (value === '' || value == null) continue; const n = Number(value); if (Number.isFinite(n)) return n; } return null; };
-const escapeHtml = (value) => String(value ?? '').replace(/[&<>"']/g, (char) => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
 function status(message, stateName='') { const el=$('#vf-api-status'); el.textContent=message; el.dataset.state=stateName; }
 async function api(path, params={}) {
   const query = new URLSearchParams({ region: state.market, ...params });
@@ -62,7 +61,7 @@ function parseOem(records) {
 }
 function renderOem() {
   const grid=$('#vf-oem-grid'); grid.replaceChildren();
-  state.oem.forEach((record,index)=>{
+  state.oem.forEach((record)=>{
     for(const position of ['front','rear']) {
       const spec=record[position]; if(!spec.diameter&&!spec.width&&!spec.pcd&&!spec.bore)continue;
       const card=document.createElement('article');card.className='vf-oem-card';
