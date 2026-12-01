@@ -43,7 +43,15 @@ test('Vehicle Fitment Finder retrieves global-market OEM data and matches OURANO
   await page.goto('/vehicle-fitment-finder/');
   await expect(page).toHaveTitle('OURANOS | Vehicle Fitment Finder');
   await expect(page.locator('header[aria-label="OURANOS site header"]')).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Menu' })).toBeVisible();
   await expect(page.locator('footer')).toContainText('About Ouranos');
+  await expect(page.locator('footer')).toContainText('Products & Services');
+  await expect(page.locator('footer')).toContainText('Legal');
+  await page.getByRole('button', { name: 'Menu' }).click();
+  await expect(page.getByRole('dialog')).toBeVisible();
+  await expect(page.getByRole('dialog')).toContainText('Engineering Tools');
+  await page.keyboard.press('Escape');
+
   await expect(page.locator('#vf-market')).toHaveValue('usdm');
   await choose(page, '#vf-market', 'eudm');
   await choose(page, '#vf-market', 'usdm');
