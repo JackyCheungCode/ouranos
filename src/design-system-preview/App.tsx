@@ -56,17 +56,17 @@ function App() {
         <div className="ds-panel">
           <div className="ds-panel-title">BUTTON VARIANTS <span>DEFAULT / DISABLED</span></div>
           <div className="ds-control-row">
-            <button className="ds-button ds-button-primary">Explore collection <span>↗</span></button>
-            <button className="ds-button ds-button-secondary">View specifications</button>
-            <button className="ds-button ds-button-quiet">Cancel</button>
-            <button className="ds-button ds-button-primary" disabled>Unavailable</button>
+            <OuranosButton>Explore collection <span>↗</span></OuranosButton>
+            <OuranosButton variant="secondary">View specifications</OuranosButton>
+            <OuranosButton variant="quiet">Cancel</OuranosButton>
+            <OuranosButton disabled>Unavailable</OuranosButton>
           </div>
           <div className="ds-divider" />
           <div className="ds-panel-title">BUTTON SIZES <span>SMALL / MEDIUM / LARGE</span></div>
           <div className="ds-control-row ds-align-center">
-            <button className="ds-button ds-button-primary ds-button-sm">Small</button>
-            <button className="ds-button ds-button-primary">Medium</button>
-            <button className="ds-button ds-button-primary ds-button-lg">Large action</button>
+            <OuranosButton size="sm">Small</OuranosButton>
+            <OuranosButton>Medium</OuranosButton>
+            <OuranosButton size="lg">Large action</OuranosButton>
           </div>
         </div>
       </section>
