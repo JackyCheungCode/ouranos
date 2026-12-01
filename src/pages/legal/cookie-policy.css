@@ -193,3 +193,21 @@ p-textarea {
     padding-right: 20px;
   }
 }
+
+.privacy-form .fui-Field,
+.privacy-form .fui-Input,
+.privacy-form .fui-Select,
+.privacy-form .fui-Textarea {
+  width: 100%;
+  min-width: 0;
+}
+.privacy-form .fui-Field {
+  display: grid;
+  align-content: start;
+}
+.privacy-form .fui-Checkbox {
+  align-items: flex-start;
+}
+.privacy-form .fui-MessageBar {
+  max-width: 100%;
+}
