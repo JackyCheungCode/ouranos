@@ -1,4 +1,4 @@
-.ouranos-design-system { --ds-bg: #f3f4f4; --ds-ink: #090b0d; --ds-muted: #70777d; --ds-line: #d9dcde; --ds-accent: #b51624; color: var(--ds-ink); background: var(--ds-bg); font-family: var(--ouranos-font-body); }
+.ouranos-design-system { --ouranos-font-display: "Arial Narrow", "Helvetica Neue", Arial, sans-serif; --ouranos-font-body: "Helvetica Neue", Arial, sans-serif; --ouranos-font-mono: "SFMono-Regular", Consolas, "Liberation Mono", monospace; --ds-bg: #f3f4f4; --ds-ink: #090b0d; --ds-muted: #70777d; --ds-line: #d9dcde; --ds-accent: #b51624; color: var(--ds-ink); background: var(--ds-bg); font-family: var(--ouranos-font-body); }
 .ouranos-design-system * { box-sizing: border-box; }
 .ouranos-design-system .ds-shell { width: min(100% - 48px, 1320px); margin: 0 auto; padding: 76px 0 28px; }
 .ouranos-design-system .ds-intro { padding: 28px 0 50px; border-bottom: 1px solid var(--ds-line); }
