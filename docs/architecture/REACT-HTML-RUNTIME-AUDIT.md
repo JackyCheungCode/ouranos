@@ -121,3 +121,10 @@ The legacy header controller is no longer injected on public pages. The shared `
 Spot checks confirmed that `about-us/index.html`, `terms-of-use/index.html`, and `vehicle-fitment-finder/index.html` contain both shared header/footer markers. Their page bodies remain legacy HTML (104, 6, and 2 PDS custom-element openings respectively in the sampled source). Admin Panel is intentionally unchanged.
 
 This change is an all-public-pages shared-shell migration, not full React page migration. It still requires successful preview build/deploy and desktop/mobile browser regression before acceptance.
+
+
+## First full React page migration — Terms of Use — 2026-12-02
+
+The `/terms-of-use/` page now has a dedicated React implementation at `src/pages/legal/TermsOfUsePage.tsx`. The Vite HTML transform replaces only the legacy `main.legal-shell` body region with a React mount point; document language, title, description, shared header/footer, route URL and legal stylesheet remain in the HTML entry. The React page uses Fluent UI v9 Text, Link and Button components, while preserving the existing legal page composition classes and page copy.
+
+This route no longer requires PDS custom elements in its page body. PDS template partial injection remains globally configured pending migration of the other public pages and a deliberate dependency-removal phase. This route still needs preview build verification, browser visual review, link checks and keyboard/accessibility regression before acceptance.
