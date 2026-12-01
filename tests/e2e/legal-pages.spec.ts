@@ -109,9 +109,9 @@ test('privacy request form submits its PDS form data and displays the receipt re
     ) as HTMLElement & { checked: boolean };
     acknowledgement.checked = true;
   });
-  await page.locator('form[data-privacy-request-form] p-button[type="submit"]').click();
-  await expect(page.locator('[data-form-status]')).toContainText('Your request has been received.');
-  await expect(page.locator('[data-form-status]')).toContainText('PR-TEST1234');
+  await page.getByRole('button', { name: 'Submit request' }).click();
+  await expect(page.getByText(/Your request has been received/)).toBeVisible();
+  await expect(page.getByText(/PR-TEST1234/)).toBeVisible();
 });
 
 test('privacy request endpoint rejects incomplete submissions', async ({ request }) => {
