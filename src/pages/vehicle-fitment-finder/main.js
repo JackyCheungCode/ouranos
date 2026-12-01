@@ -67,44 +67,90 @@ function resetVehicleResults() {
   $('#vf-products-state').textContent='Select your exact vehicle to check the published OURANOS catalogue.';
 }
 function parseRim(source={}) {
-  const rim=source?.rim || source?.wheel || source || {};
-  const raw=String(first(rim.size,rim.title,rim.oem_rim,''));
-  const match=raw.match(/([\d.]+)\s*J?\s*[x×]\s*([\d.]+)(?:\s*ET\s*(-?[\d.]+))?/i);
-  return { width:num(rim.width,rim.rim_width,match?.[1]), diameter:num(rim.diameter,rim.rim_diameter,match?.[2]), offset:num(rim.offset,rim.rim_offset,rim.et,match?.[3]) };
+  const nested = source?.rim && typeof source.rim === 'object' ? source.rim : {};
+  const rimText = typeof source?.rim === 'string' ? source.rim : '';
+  const raw = String(first(rimText, nested.size, nested.title, nested.oem_rim, source?.size, source?.title, source?.oem_rim, ''));
+  const match = raw.match(/([\d.]+)\s*J?\s*[x×]\s*([\d.]+)(?:\s*ET\s*(-?[\d.]+))?/i);
+  return {
+    width: num(source?.rim_width, source?.width, nested.width, nested.rim_width, match?.[1]),
+    diameter: num(source?.rim_diameter, source?.diameter, nested.diameter, nested.rim_diameter, match?.[2]),
+    offset: num(source?.rim_offset, source?.offset, source?.et, nested.offset, nested.rim_offset, nested.et, match?.[3]),
+  };
 }
 function axle(record, name) {
-  const wheel=record?.[name] || record?.[name+'_wheel'] || record?.[name+'Wheel'] || {};
-  const rim=parseRim(wheel); const tech=record?.technical || record?.specifications || {};
-  return { ...rim, pcd:first(wheel.bolt_pattern,wheel.pcd,tech.bolt_pattern,tech.pcd,record?.bolt_pattern,record?.pcd), bore:num(wheel.centre_bore,wheel.center_bore,wheel.cb,tech.centre_bore,tech.center_bore,tech.cb,record?.centre_bore,record?.center_bore,record?.cb) };
+  const wheel = record?.[name] || record?.[name + '_wheel'] || record?.[name + 'Wheel'] || {};
+  const rim = parseRim(wheel);
+  const technical = record?.technical || record?.specifications || {};
+  return {
+    ...rim,
+    pcd: first(wheel.bolt_pattern, wheel.pcd, technical.bolt_pattern, technical.pcd, record?.bolt_pattern, record?.pcd),
+    bore: num(wheel.centre_bore, wheel.center_bore, wheel.cb, technical.centre_bore, technical.center_bore, technical.cb, record?.centre_bore, record?.center_bore, record?.cb),
+    tire: first(wheel.tire_full, wheel.tire, ''),
+  };
+}
+function fitmentType(record, item) {
+  const source = String(first(item?.fitment_type, item?.type, item?.category, record?.fitment_type, record?.type, '')).toLowerCase();
+  if (item?.is_stock === true || record?.is_stock === true || item?.is_oe === true || record?.is_oe === true || /\b(oe|oem|original|factory|stock)\b/.test(source)) return 'FACTORY';
+  if (item?.is_upgrade === true || item?.is_plus_size === true || item?.is_recommended_for_winter === true || /upgrade|plus.?size|winter|optional/.test(source)) return 'UPGRADE';
+  return 'OTHER';
 }
 function parseOem(records) {
-  return records.flatMap((record)=>{
-    const wheels=record?.wheels || record?.fitments || record?.rims || [];
-    return (Array.isArray(wheels)&&wheels.length?wheels:[record]).map((item)=>{
-      const front=axle(item,'front');
-      const rearSource=item?.rear || item?.rear_wheel || item?.rearWheel || record?.rear || record?.rear_wheel;
-      const rear=rearSource?axle(item,'rear'):{...front};
-      const tech=record?.technical || item?.technical || {};
-      for(const spec of [front,rear]) { spec.pcd=first(spec.pcd,tech.bolt_pattern,tech.pcd,record?.bolt_pattern,record?.pcd); if(spec.bore===null)spec.bore=num(tech.centre_bore,tech.center_bore,tech.cb,record?.centre_bore,record?.center_bore,record?.cb); }
-      const type=record?.is_oe || /oe|oem|original|factory/i.test(String(first(item?.type,record?.type,'')))?'ORIGINAL':'ALTERNATIVE';
-      return {type,front,rear};
-    }).filter((item)=>item.front.diameter||item.front.width||item.rear.diameter||item.rear.width);
+  return records.flatMap((record) => {
+    const wheels = record?.wheels || record?.fitments || record?.rims || [];
+    const pairs = Array.isArray(wheels) && wheels.length ? wheels : [record];
+    return pairs.map((item) => {
+      const front = axle(item, 'front');
+      const rearSource = item?.rear || item?.rear_wheel || item?.rearWheel || record?.rear || record?.rear_wheel;
+      const rear = rearSource ? axle(item, 'rear') : { ...front };
+      const technical = record?.technical || item?.technical || {};
+      for (const spec of [front, rear]) {
+        spec.pcd = first(spec.pcd, technical.bolt_pattern, technical.pcd, record?.bolt_pattern, record?.pcd);
+        if (spec.bore === null) spec.bore = num(technical.centre_bore, technical.center_bore, technical.cb, record?.centre_bore, record?.center_bore, record?.cb);
+      }
+      return { type: fitmentType(record, item), front, rear, winter: item?.is_recommended_for_winter === true };
+    }).filter((item) => item.front.diameter || item.front.width || item.rear.diameter || item.rear.width || item.front.pcd || item.front.bore);
   });
 }
 function renderOem() {
-  const grid=$('#vf-oem-grid'); grid.replaceChildren();
-  state.oem.forEach((record)=>{
-    for(const position of ['front','rear']) {
-      const spec=record[position]; if(!spec.diameter&&!spec.width&&!spec.pcd&&!spec.bore)continue;
-      const card=document.createElement('article');card.className='vf-oem-card';
-      const title=document.createElement('h4');title.textContent=(record.sourceLabel || (record.type==='ORIGINAL'?'FACTORY':'ALTERNATIVE'))+' / '+position.toUpperCase();
-      const size=document.createElement('strong');size.textContent=[spec.width?spec.width+'J':'',spec.diameter?'× '+spec.diameter+' in':'',spec.offset!==null?'ET '+spec.offset:''].filter(Boolean).join(' ')||'Dimensions not supplied';
-      const details=document.createElement('p');details.textContent='PCD '+(spec.pcd||'—')+' · Centre bore '+(spec.bore??'—')+' mm';
-      card.append(title,size,details);grid.append(card);
+  const grid = $('#vf-oem-grid');
+  grid.replaceChildren();
+  const labels = { FACTORY: 'FACTORY / OEM', UPGRADE: 'UPGRADE', OTHER: 'OTHER / ALTERNATIVE' };
+  state.oem.forEach((record, index) => {
+    const card = document.createElement('article');
+    card.className = 'vf-oem-card';
+    card.dataset.type = record.type.toLowerCase();
+    const header = document.createElement('div');
+    header.className = 'vf-oem-card__header';
+    const badge = document.createElement('span');
+    badge.className = 'vf-oem-card__type';
+    badge.dataset.type = record.type.toLowerCase();
+    badge.textContent = labels[record.type] || labels.OTHER;
+    const title = document.createElement('h4');
+    title.textContent = 'Wheel configuration ' + String(index + 1).padStart(2, '0');
+    header.append(badge, title);
+    const axles = document.createElement('div');
+    axles.className = 'vf-oem-card__axles';
+    for (const position of ['front', 'rear']) {
+      const spec = record[position];
+      const panel = document.createElement('section');
+      panel.className = 'vf-oem-card__axle';
+      const axleTitle = document.createElement('span');
+      axleTitle.textContent = position.toUpperCase() + ' AXLE';
+      const size = document.createElement('strong');
+      size.textContent = [spec.width !== null ? spec.width + 'J' : '', spec.diameter !== null ? '× ' + spec.diameter + ' in' : '', spec.offset !== null ? 'ET ' + spec.offset : ''].filter(Boolean).join(' ') || 'Not specified';
+      const tire = document.createElement('p');
+      tire.textContent = spec.tire ? 'Tyre ' + spec.tire : 'Tyre specification not supplied';
+      const geometry = document.createElement('p');
+      geometry.className = 'vf-oem-card__geometry';
+      geometry.textContent = 'PCD ' + (spec.pcd || '—') + ' · Centre bore ' + (spec.bore ?? '—') + ' mm';
+      panel.append(axleTitle, size, tire, geometry);
+      axles.append(panel);
     }
+    card.append(header, axles);
+    grid.append(card);
   });
-  $('#vf-oem-count').textContent=state.oem.length+' CONFIGURATIONS';
-  $('#vf-oem').hidden=!grid.children.length;
+  $('#vf-oem-count').textContent = state.oem.length + ' CONFIGURATIONS';
+  $('#vf-oem').hidden = !grid.children.length;
 }
 async function loadProducts() {
   $('#vf-products-state').textContent='Loading published OURANOS wheel products…';
@@ -225,7 +271,7 @@ async function loadVehicle() {
   status('RETRIEVING FACTORY SPECIFICATIONS');$('#vf-message').textContent='Retrieving OEM wheel data…';
   try{
     const data=await api('search/by_model',{make,model,year,modification:variant});
-    state.oem=parseOem(list(data)).sort((a,b)=>(a.type==='ORIGINAL'?-1:0)-(b.type==='ORIGINAL'?-1:0));
+    state.oem=parseOem(list(data)).sort((a,b)=>(a.type==='FACTORY'?-1:0)-(b.type==='FACTORY'?-1:0));
     const makeName=label(state.makes.find((item)=>String(slug(item))===make)||make);
     const modelName=label(state.models.find((item)=>String(slug(item))===model)||model);
     const yearName=label(state.years.find((item)=>String(slug(item))===year)||year);

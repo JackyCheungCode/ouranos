@@ -8,7 +8,7 @@ async function mockFinder(page: Page) {
       '/api/wheel-size/models': { data: [{ name: '911', slug: '911' }] },
       '/api/wheel-size/years': { data: [{ name: '2025', slug: '2025' }] },
       '/api/wheel-size/modifications': { data: [{ name: 'Carrera GTS', slug: 'carrera-gts' }] },
-      '/api/wheel-size/search/by_model': { data: [{ type: 'oe', technical: { bolt_pattern: '5x130', centre_bore: 71.6 }, wheels: [{ front: { rim: { diameter: 20, width: 8.5, offset: 50 } }, rear: { rim: { diameter: 21, width: 11.5, offset: 45 } } }] }] },
+      '/api/wheel-size/search/by_model': { data: [{ technical: { bolt_pattern: '5x130', centre_bore: 71.6 }, wheels: [{ is_stock: true, front: { rim: '8.5Jx20 ET50', rim_width: '8.5', rim_diameter: '20', rim_offset: '50', tire_full: '245/35R20' }, rear: { rim: '11.5Jx21 ET45', rim_width: '11.5', rim_diameter: '21', rim_offset: '45', tire_full: '305/30R21' } }] }] },
     };
     await route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify(data[path] || { data: [] }) });
   });
@@ -53,6 +53,11 @@ test('Vehicle Fitment Finder retrieves global-market OEM data and matches OURANO
   await choose(page, '#vf-year', '2025');
   await choose(page, '#vf-variant', 'carrera-gts');
   await expect(page.locator('#vf-oem')).toBeVisible();
+  await expect(page.locator('.vf-oem-card__type')).toHaveText('FACTORY / OEM');
+  await expect(page.locator('.vf-oem-card')).toContainText('8.5J × 20 in ET 50');
+  await expect(page.locator('.vf-oem-card')).toContainText('11.5J × 21 in ET 45');
+  await expect(page.locator('.vf-oem-card')).toContainText('5x130');
+  await expect(page.locator('.vf-oem-card')).toContainText('71.6 mm');
   await expect(page.locator('#vf-vehicle-title')).toContainText('2025 Porsche 911 Carrera GTS');
   await expect(page.locator('#vf-products')).toContainText('OURANOS Forged One');
   await expect(page.locator('#vf-products')).toContainText('ENGINEERING REVIEW REQUIRED');
