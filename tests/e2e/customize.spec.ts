@@ -76,6 +76,9 @@ test('Configurator retrieves USDM fitment and maps staggered front/rear specific
   await expect(page).toHaveTitle('Ouranos | Wheel Design Studio');
   await expect(page.getByRole('heading', { name: /Choose your starting point/i })).toBeVisible();
   await expect(page.locator('#model-list .model-card')).toHaveCount(1);
+  await expect(page.locator('.preview-panel')).toHaveCSS('background-color', 'rgb(255, 255, 255)');
+  await expect(page.locator('.configuration-panel')).toHaveCSS('background-color', 'rgb(255, 255, 255)');
+  await expect(page.locator('.model-card')).toHaveCSS('background-color', 'rgb(255, 255, 255)');
   await expect(page.locator('#model-page-label')).toHaveText('PAGE 1 / 1');
   await page.locator('#model-list .model-card').click();
   await expect(page.locator('#model-list .model-card')).toHaveAttribute('aria-selected', 'true');
