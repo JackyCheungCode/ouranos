@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { OuranosButton, OuranosTextField } from '../components/primitives';
+import { OuranosButton, OuranosTextField, OuranosSelectField, OuranosCheckbox, OuranosRadio, OuranosTabs } from '../components/primitives';
 
 const sections = ['Foundations', 'Buttons', 'Form controls', 'Surfaces', 'Interaction'];
 
@@ -77,17 +77,17 @@ function App() {
           <div className="ds-panel ds-form-panel">
             <div className="ds-panel-title">TEXT INPUT <span>DEFAULT / FOCUS / ERROR</span></div>
             <OuranosTextField label="Email address" type="email" placeholder="name@example.com" value={email} onChange={event => setEmail(event.target.value)} hint="Used for product updates and enquiry responses." />
-            <label className="ds-field"><span>Wheel construction</span><select value={selected} onChange={event => setSelected(event.target.value)}><option>Forged</option><option>Flow formed</option><option>Cast</option></select></label>
+            <OuranosSelectField label="Wheel construction" value={selected} onChange={event => setSelected(event.target.value)} options={[{ label: "Forged", value: "Forged" }, { label: "Flow formed", value: "Flow formed" }, { label: "Cast", value: "Cast" }]} />
             <label className="ds-field"><span>Reference number</span><input aria-invalid="true" defaultValue="WR-??" /><small className="ds-error">Enter a valid product reference.</small></label>
           </div>
           <div className="ds-panel ds-form-panel">
             <div className="ds-panel-title">SELECTION <span>CHECKBOX / RADIO</span></div>
-            <label className="ds-choice"><input type="checkbox" defaultChecked /> <span>Include centre caps</span></label>
-            <label className="ds-choice"><input type="checkbox" /> <span>Include TPMS compatibility</span></label>
+            <OuranosCheckbox defaultChecked label="Include centre caps" />
+            <OuranosCheckbox label="Include TPMS compatibility" hint="Confirm sensor specification before ordering." />
             <div className="ds-divider" />
-            <label className="ds-choice"><input type="radio" name="finish" defaultChecked /> <span>Gloss black</span></label>
-            <label className="ds-choice"><input type="radio" name="finish" /> <span>Satin titanium</span></label>
-            <label className="ds-choice"><input type="radio" name="finish" /> <span>Brushed clear</span></label>
+            <OuranosRadio name="finish" value="Gloss black" defaultChecked label="Gloss black" />
+            <OuranosRadio name="finish" value="Satin titanium" label="Satin titanium" />
+            <OuranosRadio name="finish" value="Brushed clear" label="Brushed clear" />
             <div className="ds-inline-note"><span className="ds-dot" /> Current selection: {selected}</div>
           </div>
         </div>
@@ -109,10 +109,11 @@ function App() {
         <div className="ds-section-heading"><span>05 — INTERACTION</span><h2>Predictable behaviour.</h2><p>Keyboard-accessible controls with visible state and clear feedback.</p></div>
         <div className="ds-panel ds-interaction-panel">
           <div className="ds-panel-title">TABS <span>CONTROLLED STATE</span></div>
-          <div className="ds-tabs" role="tablist" aria-label="Example information tabs">
-            {['Overview', 'Dimensions', 'Materials'].map(tab => <button key={tab} role="tab" aria-selected={activeTab === tab} className={activeTab === tab ? 'is-active' : ''} onClick={() => setActiveTab(tab)}>{tab}</button>)}
-          </div>
-          <div className="ds-tab-content" role="tabpanel"><strong>{activeTab}</strong><p>{activeTab === 'Overview' ? 'A component system designed for consistent use across the OURANOS digital experience.' : activeTab === 'Dimensions' ? 'Spacing, sizing and responsive breakpoints follow a shared token scale.' : 'Brand tokens define semantic colour, typography, geometry and interaction states.'}</p></div>
+          <OuranosTabs label="Example information tabs" value={activeTab} onValueChange={setActiveTab} items={[
+            { id: 'Overview', label: 'Overview', content: <p>A component system designed for consistent use across the OURANOS digital experience.</p> },
+            { id: 'Dimensions', label: 'Dimensions', content: <p>Spacing, sizing and responsive breakpoints follow a shared token scale.</p> },
+            { id: 'Materials', label: 'Materials', content: <p>Brand tokens define semantic colour, typography, geometry and interaction states.</p> },
+          ]} />
           <div className="ds-divider" />
           <div className="ds-panel-title">DIALOG <span>MODAL INTERACTION</span></div>
           <OuranosButton onClick={() => setDialogOpen(true)}>Open specification dialog <span aria-hidden="true">↗</span></OuranosButton>
