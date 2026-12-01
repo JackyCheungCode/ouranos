@@ -21,7 +21,9 @@ if (header) {
     };
 
     wheelsTrigger.addEventListener('click', () => {
-      setWheelsMenuOpen(wheelsMenu.hidden);
+      // Pointer devices may already have opened the menu on pointerenter.
+      // A click should always leave it open; dismissal is handled by Escape/outside click.
+      setWheelsMenuOpen(true);
     });
     wheelsTrigger.addEventListener('pointerenter', () => setWheelsMenuOpen(true));
     wheelsMenu.addEventListener('pointerenter', () => window.clearTimeout(closeTimer));
