@@ -379,3 +379,120 @@
 .customizer-page .zoom-controls {
   flex-direction: column;
 }
+
+
+/* Porsche-inspired light Studio system: white surfaces, precise borders and restrained contrast. */
+.customizer-page {
+  color-scheme: light;
+  color: #17191b;
+  background: #f3f3f1;
+  --studio-ink: #17191b;
+  --studio-panel: #fff;
+  --studio-panel-raised: #f7f7f5;
+  --studio-line: #dededb;
+  --studio-muted: #6f7475;
+  --studio-copy: #252829;
+  --studio-accent: #8b806b;
+}
+.customizer-shell { background: #f3f3f1; }
+.preview-panel,
+.configuration-panel {
+  color: #252829;
+  background: #fff;
+  border: 1px solid #dededb;
+  box-shadow: 0 8px 28px rgb(0 0 0 / 3%);
+}
+.preview-topline { color: #5e6465; }
+#preview-status { color: #746a55; }
+.live-indicator { background: #697d68; box-shadow: 0 0 0 4px rgb(105 125 104 / 12%); }
+.wheel-stage {
+  background: radial-gradient(ellipse at 50% 43%, #fff 0%, #f5f5f3 48%, #e9e9e6 100%);
+  border: 1px solid #e5e5e2;
+}
+.wheel-stage::before { border-color: rgb(30 34 35 / 9%); box-shadow: 0 0 0 38px rgb(30 34 35 / 3%), 0 0 0 76px rgb(30 34 35 / 2%); }
+.wheel-stage::after { background: linear-gradient(90deg, transparent, rgb(30 34 35 / 12%), transparent); }
+.stage-coordinate { color: #777d7d; }
+.stage-model-label .micro-label { color: #747a7a; }
+.stage-model-label strong { color: #202425; }
+.stage-hint { color: #727879; }
+.preview-caption { border-color: #dededb; }
+.preview-caption .micro-label { color: #777d7d; }
+.preview-caption strong { color: #292e2f; }
+.preview-facts span { color: #8b806b; }
+.preview-facts p { color: #333839; }
+.preview-facts small { color: #777e7f; }
+.config-panel-head .eyebrow { color: #82765e; }
+.config-panel-head p-heading { color: #1d2223; }
+.step-counter { color: #82765e; }
+.step-navigation { border-color: #e1e1de; }
+.step-heading p-heading { color: #202526; }
+.step-kicker { color: #82765e; }
+.step-description { color: #6b7273; }
+.fitment-heading strong,
+.model-library-heading strong { color: #242a2b; }
+.model-library-heading .micro-label { color: #82765e; }
+.library-intro { color: #737a7b; }
+.fitment-count { color: #82765e; }
+.model-library-meta { color: #7b8282; }
+.model-card {
+  color: #262b2c;
+  background: #fff;
+  border-color: #dededb;
+  border-radius: 0;
+}
+.model-card:hover,
+.model-card:focus-visible { background: #f6f6f4; border-color: #8d826d; }
+.model-card[aria-selected="true"] { background: #f3f2ef; border-color: #81755e; box-shadow: inset 2px 0 #81755e; }
+.model-card-index,
+.model-card-state { color: #82765e; }
+.model-card-copy small { color: #777e7f; }
+.model-library-empty { color: #707777; }
+.model-pagination { color: #747b7c; }
+.model-selection-error { color: #a33b32; }
+.form-actions { border-color: #dededb; }
+.privacy-note { color: #777e7f; }
+.api-status { color: #82765e; }
+.api-status[data-state="error"] { color: #a33b32; }
+.api-status[data-state="success"] { color: #526d51; }
+.fitment-table-wrap { border-color: #dededb; }
+.fitment-table th,
+.fitment-table td { color: #343a3b; border-color: #e4e4e1; }
+.fitment-table th { color: #777e7f; }
+.fitment-table tr.selected { background: #f2f2ef; }
+.fitment-type { color: #82765e !important; }
+.fitment-select-button { color: #292e2f; border-color: #9a907d; background: #fff; }
+.fitment-select-button:hover { background: #f1f1ee; }
+.fitment-empty { color: #707777; border-color: #d5d6d2; background: #fafaf9; }
+.fitment-selection { color: #536b51; }
+.hint-dot { background: #6c8569; }
+.engineering-note { background: #f5f5f2; border-left-color: #9a8d72; }
+.engineering-note > span { color: #82765e; border-color: #9a8d72; }
+.engineering-note p { color: #646b6c; }
+.skip-vehicle-button { color: #625943; }
+.axle-spec { color-scheme: light; background: #fafaf9; border-color: #dededb; }
+.axle-heading { color: #303637; }
+.axle-heading > span { color: #82765e; }
+.axle-heading small,
+.axle-source { color: #777e7f; }
+.finish-preview-note { background: #f6f6f4; border-color: #dededb; }
+.finish-preview-note strong { color: #2c3233; }
+.finish-preview-note small { color: #747b7c; }
+.review-summary { border-color: #dededb; }
+.review-row { border-color: #e4e4e1; }
+.review-row span { color: #777e7f; }
+.review-row strong { color: #303637; }
+.summary-section { border-color: #d9d9d5; }
+.summary-grid span { color: #777e7f; }
+.summary-grid strong { color: #242a2b; }
+.submission-message { color: #252b2c; background: #fff; border-color: #c9c5ba; }
+.submission-message p { color: #687071; }
+.submission-message pre { color: #303637; background: #f3f3f1; border: 1px solid #dededb; }
+.preview-fallback p { color: #687071; }
+.customizer-reference-context { background: #fff; border-color: #dededb; }
+.customizer-reference-context .eyebrow { color: #82765e; }
+.customizer-reference-context strong { color: #252b2c; }
+.customizer-reference-context p { color: #687071; }
+@media (max-width: 640px) {
+  .preview-panel,
+  .configuration-panel { box-shadow: none; }
+}
