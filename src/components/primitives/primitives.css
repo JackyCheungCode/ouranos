@@ -1,0 +1,35 @@
+.ouranos-button {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  border: 1px solid transparent;
+  border-radius: var(--ouranos-radius-control, 2px);
+  padding: 0 20px;
+  font: 600 12px/1 var(--ouranos-font-body, Arial, sans-serif);
+  cursor: pointer;
+  transition: background-color 160ms ease, border-color 160ms ease, color 160ms ease;
+}
+.ouranos-button:focus-visible,
+.ouranos-field__control:focus-visible {
+  outline: 2px solid var(--ouranos-focus-ring, #090b0d);
+  outline-offset: 3px;
+}
+.ouranos-button:disabled { cursor: not-allowed; opacity: .42; }
+.ouranos-button--primary { color: #fff; background: var(--ouranos-brand-ink, #090b0d); }
+.ouranos-button--primary:hover:not(:disabled) { background: var(--ouranos-brand-accent, #b51624); }
+.ouranos-button--secondary { color: var(--ouranos-brand-ink, #090b0d); border-color: var(--ouranos-brand-steel, #737a80); background: transparent; }
+.ouranos-button--secondary:hover:not(:disabled) { border-color: var(--ouranos-brand-ink, #090b0d); background: var(--ouranos-brand-porcelain, #f5f6f6); }
+.ouranos-button--quiet { color: var(--ouranos-brand-ink, #090b0d); background: transparent; }
+.ouranos-button--quiet:hover:not(:disabled) { background: var(--ouranos-brand-porcelain, #f5f6f6); }
+.ouranos-button--sm { min-height: 34px; padding-inline: 14px; font-size: 11px; }
+.ouranos-button--lg { min-height: 52px; padding-inline: 26px; font-size: 13px; }
+.ouranos-field { display: grid; gap: 8px; min-width: 0; }
+.ouranos-field__label { color: var(--ouranos-text, #171a1d); font-size: 12px; font-weight: 600; }
+.ouranos-field__control { width: 100%; min-height: 46px; border: 1px solid var(--ouranos-border, #c8cdd0); border-radius: var(--ouranos-radius-control, 2px); padding: 0 13px; color: var(--ouranos-text, #090b0d); background: var(--ouranos-surface, #fff); font: 13px var(--ouranos-font-body, Arial, sans-serif); }
+.ouranos-field__control[aria-invalid="true"] { border-color: var(--ouranos-state-error, #b51624); }
+.ouranos-field__hint, .ouranos-field__error { margin: 0; font-size: 11px; line-height: 1.5; }
+.ouranos-field__hint { color: var(--ouranos-text-muted, #70777d); }
+.ouranos-field__error { color: var(--ouranos-state-error, #b51624); }
+@media (prefers-reduced-motion: reduce) { .ouranos-button { transition: none; } }
