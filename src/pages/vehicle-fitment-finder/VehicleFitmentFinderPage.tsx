@@ -32,9 +32,7 @@ export function VehicleFitmentFinderPage() {
           <span id="vf-data-status" className="vf-status" role="status" aria-live="polite">LOADING VEHICLE DATA</span>
         </div>
         <div className="vf-fields vf-fields--four">
-          <Field label="Market" required><Select id="vf-market" defaultValue="usdm">
-            <option value="usdm">USA+ (USDM)</option><option value="cdm">Canada (CDM)</option><option value="mxndm">Mexico (MXNDM)</option><option value="ladm">Central &amp; South America (LADM)</option><option value="eudm">Europe (EUDM)</option><option value="rus">Russia+ (RUS)</option><option value="jdm">Japan (JDM)</option><option value="chdm">China (CHDM)</option><option value="skdm">South Korea (SKDM)</option><option value="sam">Southeast Asia (SAM)</option><option value="medm">Middle East (MEDM)</option><option value="nadm">North Africa (NADM)</option><option value="sadm">South Africa (SADM)</option><option value="audm">Oceania (AUDM)</option>
-          </Select></Field>
+          <Field label="Market" required><Select id="vf-market" defaultValue="usdm"><option value="">Select market</option></Select></Field>
           <Field label="Manufacturer" required><Select id="vf-make" disabled defaultValue=""><option value="">Select manufacturer</option></Select></Field>
           <Field label="Model" required><Select id="vf-model" disabled defaultValue=""><option value="">Select model</option></Select></Field>
           <Field label="Model year" required><Select id="vf-year" disabled defaultValue=""><option value="">Select year</option></Select></Field>
