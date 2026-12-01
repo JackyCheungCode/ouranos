@@ -21,7 +21,7 @@ html { min-width: 320px; scroll-behavior: smooth; text-size-adjust: 100%; }
 body { min-width: 320px; margin: 0; color: var(--ouranos-text); background: var(--ouranos-surface); }
 img, video, canvas, svg { max-width: 100%; }
 a, button, input, select, textarea, [tabindex] { -webkit-tap-highlight-color: transparent; }
-:where(a, button, input, select, textarea, summary, [tabindex]):focus-visible { outline: 2px solid var(--ouranos-focus-ring); outline-offset: 3px; }
+/* Fluent UI v9 owns focus-visible rendering for its controls. */
 .ouranos-container { width: min(calc(100% - 2 * var(--ouranos-content-gutter)), var(--ouranos-content-max)); margin-inline: auto; }
 .ouranos-section { padding-block: var(--ouranos-section-space); }
 @media (prefers-reduced-motion: reduce) {
