@@ -294,3 +294,67 @@
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; }
 }
+
+
+/* Full-bleed shared banner for the rebuilt Studio. The Vite shared-layout
+   transform mounts the canonical Home video inside this hero. */
+.customizer-shell:has(> [data-ouranos-banner].customizer-hero) {
+  max-width: none;
+  padding-top: 0;
+}
+[data-ouranos-banner].customizer-hero {
+  display: flex;
+  align-items: center;
+  width: 100vw;
+  min-height: clamp(520px, 66svh, 760px);
+  margin: 0 0 clamp(34px, 4vw, 60px);
+  margin-left: calc(50% - 50vw);
+  padding: clamp(130px, 17vh, 190px) max(24px, calc((100vw - 1440px) / 2)) 72px;
+  border: 0;
+  background: transparent !important;
+}
+.customizer-hero .hero-content {
+  width: min(100%, 1440px);
+  margin-inline: auto;
+}
+.customizer-hero .studio-intro {
+  max-width: 760px;
+  align-items: end;
+  padding-bottom: 24px;
+  margin: 0;
+  border-bottom-color: rgb(255 255 255 / 28%);
+}
+.customizer-hero .studio-intro .eyebrow,
+.customizer-hero .studio-intro-meta,
+.customizer-hero .studio-index {
+  color: #e2d7c2;
+}
+.customizer-hero .studio-intro p-heading,
+.customizer-hero .studio-intro .intro-copy {
+  color: #fff !important;
+}
+.customizer-hero .studio-intro .intro-copy {
+  margin-inline: 0;
+}
+@media (max-width: 767px) {
+  [data-ouranos-banner].customizer-hero {
+    min-height: 560px;
+    align-items: end;
+    padding: 140px 20px 64px;
+    margin-bottom: 30px;
+  }
+  .customizer-hero .studio-intro {
+    align-items: start;
+    flex-direction: column;
+    gap: 14px;
+  }
+  .customizer-hero .studio-intro-meta {
+    display: flex;
+    justify-content: space-between;
+    width: 100%;
+    align-items: center;
+  }
+  .zoom-controls {
+    flex-direction: column;
+  }
+}
