@@ -197,7 +197,7 @@ function sharedLayoutPartials() {
         );
       }
 
-      if (context.filename.includes(`${sep}terms-of-use${sep}`)) {
+      if (context.filename.includes(`${sep}terms-of-use${sep}`) || context.filename.includes(`${sep}cookie-policy${sep}`)) {
         const pageStart = transformed.indexOf('<main class="legal-shell">');
         const pageEnd = transformed.indexOf('</main>', pageStart);
         if (pageStart >= 0 && pageEnd >= 0) {
@@ -263,8 +263,8 @@ function templatePartials() {
   return {
     name: 'pds-template-partials',
     transformIndexHtml(html: string, context: { filename: string }) {
-      const isTermsOfUse = context.filename.includes(`${sep}terms-of-use${sep}`);
-      if (isTermsOfUse) return html;
+      const isLegalReactPage = context.filename.includes(`${sep}terms-of-use${sep}`) || context.filename.includes(`${sep}cookie-policy${sep}`);
+      if (isLegalReactPage) return html;
       const isHome = context.filename === resolve(rootDir, 'index.html');
       const isAdmin = context.filename.includes('/admin-panel/');
       const isCustomizer = context.filename.includes('/customize/');
