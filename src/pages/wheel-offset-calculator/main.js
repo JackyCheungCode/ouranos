@@ -17,7 +17,15 @@ const signed = (value, digits = 1) => {
 const toDisplay = (millimetres) => displayUnit === 'in' ? millimetres / MM_PER_INCH : millimetres;
 const displayLength = (millimetres, digits = 1) => `${signed(toDisplay(millimetres), digits)} ${displayUnit === 'in' ? 'in' : 'mm'}`;
 const readAxle = (card) => Object.fromEntries($$('[data-field]', card).map((input) => [input.dataset.field, input.value.trim()]));
-const validSetup = (data) => ['currentWidth', 'currentEt', 'newWidth', 'newEt'].every((key) => finite(data[key]) && Number(data[key]) >= (key.includes('Width') ? 4 : -100) && Number(data[key]) <= (key.includes('Width') ? 16 : 150));
+const validSetup = (data) => ['currentWidth', 'currentEt', 'newWidth', 'newEt'].every((key) => {
+  if (!finite(data[key])) return false;
+  if (key.includes('Width')) {
+    const min = displayUnit === 'in' ? 4 : 101.6;
+    const max = displayUnit === 'in' ? 16 : 406.4;
+    return Number(data[key]) >= min && Number(data[key]) <= max;
+  }
+  return Number(data[key]) >= -100 && Number(data[key]) <= 150;
+});
 
 export function calculateOffset(data) {
   const currentWidthMm = Number(data.currentWidth) * MM_PER_INCH;
