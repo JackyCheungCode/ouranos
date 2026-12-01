@@ -706,3 +706,40 @@ body.forged-taxonomy-page {
   .taxonomy-card__body { padding: 21px 20px 24px; }
   .taxonomy-related__card { border-radius: 14px; }
 }
+
+
+/* Fitment/engineering feature panel — white surface and dark, high-contrast type. */
+.taxonomy-section.taxonomy-feature {
+  overflow: hidden;
+  border: 1px solid #e3e5e1;
+  border-radius: 18px;
+  background: #fff;
+  color: #17191b;
+  box-shadow: 0 8px 24px rgb(28 34 31 / 6%), 0 1px 3px rgb(28 34 31 / 4%);
+}
+.taxonomy-feature__copy {
+  background: #fff;
+  color: #17191b;
+}
+.taxonomy-feature__copy .taxonomy-eyebrow {
+  color: #777b7d;
+}
+.taxonomy-feature__copy h2 {
+  color: #17191b;
+}
+.taxonomy-feature__copy p {
+  color: #62676a;
+}
+.taxonomy-feature__copy a {
+  background: #17191b;
+  color: #fff;
+}
+.taxonomy-feature__copy a:hover {
+  background: #414649;
+  color: #fff;
+}
+@media (max-width: 700px) {
+  .taxonomy-section.taxonomy-feature {
+    border-radius: 15px;
+  }
+}
