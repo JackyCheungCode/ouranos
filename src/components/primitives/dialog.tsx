@@ -26,7 +26,7 @@ export function OuranosDialog({ open, onOpenChange, title, eyebrow, children }: 
       className="ouranos-dialog"
       aria-labelledby={titleId}
       onCancel={event => { event.preventDefault(); onOpenChange(false); }}
-      onClose={() => { if (open) onOpenChange(false); }}
+      onClose={() => onOpenChange(false)}
       onClick={event => { if (event.target === event.currentTarget) onOpenChange(false); }}
     >
       <div className="ouranos-dialog__content">
