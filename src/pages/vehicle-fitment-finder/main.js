@@ -205,8 +205,8 @@ function installManualEntry() {
   $('#vf-manual-form').addEventListener('submit',async(event)=>{
     event.preventDefault();
     const form=event.currentTarget, v=Object.fromEntries(new FormData(form).entries());
-    const frontPcd=String(v.front_pcd).replace(/\\s/g,'').replace('×','x');
-    const rearPcd=String(v.rear_pcd).replace(/\\s/g,'').replace('×','x');
+    const frontPcd=String(v.front_pcd).replace(/\s/g,'').replace('×','x');
+    const rearPcd=String(v.rear_pcd).replace(/\s/g,'').replace('×','x');
     if(!/^[0-9]{1,2}x[0-9.]{3,6}$/i.test(frontPcd)||!/^[0-9]{1,2}x[0-9.]{3,6}$/i.test(rearPcd)){ $('#vf-manual-status').textContent='Enter front and rear PCD in the format 5x130.'; return; }
     const front={diameter:num(v.front_diameter),width:num(v.front_width),offset:num(v.front_offset),pcd:frontPcd,bore:num(v.front_bore)};
     const rear={diameter:num(v.rear_diameter),width:num(v.rear_width),offset:num(v.rear_offset),pcd:rearPcd,bore:num(v.rear_bore)};
