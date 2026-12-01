@@ -1,6 +1,10 @@
 <p-drilldown id="nav-drilldown">
   <p-drilldown-item identifier="forged-collection" label="Forged Collection">
     <div class="nav-wheel-grid nav-recommendation-grid">
+      <a class="nav-wheel-card" href="/forged-wheels/collection/" aria-label="Browse all forged wheels" data-category="ALL FORGED">
+        <img src="https://bbs-japan.co.jp/en/wp-content/uploads/sites/2/2017/07/newFI-R.jpg" alt="" loading="eager" fetchpriority="high">
+        <span>All Forged Wheels</span>
+      </a>
       <a class="nav-wheel-card" href="/forged-wheels/by-application/" aria-label="Browse forged wheels by application" data-category="APPLICATION">
         <img src="https://d1uzk9o9cg136f.cloudfront.net/f/16783631/rc/2025/04/01/782bff872fb02966d3618cc0e0d8077c2bfa140c.jpg" alt="" loading="eager">
         <span>By Application</span>
@@ -16,23 +20,10 @@
     </div>
   </p-drilldown-item>
 
-  <p-drilldown-item identifier="ouranos-wheels" label="Ouranos Wheels">
-    <div class="nav-wheel-grid">
-      <a class="nav-wheel-card" href="/cast-wheel-collection/" aria-label="Explore Cast Collection" data-category="CAST">
-        <img src="https://bbs-japan.co.jp/en/wp-content/uploads/sites/2/2016/10/newRZ-D.jpg" alt="" loading="eager">
-        <span>Cast Collection</span>
-      </a>
-      <a class="nav-wheel-card" href="/discover/" aria-label="Discover OURANOS Wheels" data-category="DISCOVER">
-        <img src="https://bbs-japan.co.jp/en/wp-content/uploads/sites/2/2016/10/newRI-D.jpg" alt="" loading="eager">
-        <span>Discover Wheels</span>
-      </a>
-      <a class="nav-wheel-card" href="/cast-wheel-collection/#catalogue" aria-label="Find Your Wheels" data-category="FITMENT">
-        <img src="https://bbs-japan.co.jp/en/wp-content/uploads/sites/2/2017/07/newFI-R.jpg" alt="" loading="eager">
-        <span>Find Your Wheels</span>
-      </a>
-    </div>
-    <p-drilldown-link><a href="/fitment-guide/">Wheel Fitment Guide</a></p-drilldown-link>
-  </p-drilldown-item>
+  <p-drilldown-link><a href="/cast-wheel-collection/">Cast Collection</a></p-drilldown-link>
+  <p-drilldown-link><a href="/discover/">Discover Wheels</a></p-drilldown-link>
+  <p-drilldown-link><a href="/cast-wheel-collection/#catalogue">Find Your Wheels</a></p-drilldown-link>
+  <p-drilldown-link><a href="/fitment-guide/">Wheel Fitment Guide</a></p-drilldown-link>
   <p-drilldown-item identifier="ouranos-recommendations" label="Ouranos Recommendations">
     <p-drilldown-item identifier="rec-european" label="European Performance">
       <div class="nav-wheel-grid nav-recommendation-grid">
@@ -69,15 +60,27 @@
   <p-drilldown-link class="nav-utility-link nav-utility-link--first"><a href="/my-garage/" aria-label="Open My Vehicles"><p-icon name="car" size="small" aria-hidden="true"></p-icon><span>My Vehicles</span></a></p-drilldown-link>
   <p-drilldown-link class="nav-utility-link"><a href="/account/" aria-label="Sign in or create an OURANOS account"><p-icon name="user" size="small" aria-hidden="true"></p-icon><span>Sign in / My Account</span></a></p-drilldown-link>
 </p-drilldown>
+</p-drilldown>
 <style>
 /* Shared navigation visual standard across mobile, tablet and desktop. */
-#nav-drilldown,
-#nav-drilldown p-drilldown-item,
-#nav-drilldown .nav-wheel-grid,
-#nav-drilldown p-drilldown-link{
+#nav-drilldown{
+  display:flex;
+  flex-direction:column;
+  gap:10px;
   background:#f0f0f2 !important;
   --p-color-canvas:#f0f0f2;
   --p-color-surface:#f0f0f2;
+}
+#nav-drilldown p-drilldown-item,
+#nav-drilldown p-drilldown-link{
+  display:block;
+  box-sizing:border-box;
+  min-width:0;
+  margin:0 !important;
+  background:#f0f0f2 !important;
+}
+#nav-drilldown .nav-wheel-grid{
+  background:#f0f0f2 !important;
 }
 .nav-design-studio-label{display:inline-flex;align-items:center;gap:8px}
 #nav-drilldown .nav-utility-link--first{display:block;margin-top:20px;padding-top:18px;border-top:1px solid var(--pds-theme-light-border-subtle,#d8d8d8)}
@@ -161,7 +164,7 @@
   box-sizing:border-box;
   width:100%;
   margin:0;
-  padding:0 0 10px;
+  padding:0;
 }
 #nav-drilldown p-drilldown-link > a{
   display:flex;
