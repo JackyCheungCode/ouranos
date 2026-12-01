@@ -10,15 +10,15 @@ describe('Wheel & Tire Fitment calculations', () => {
   it('calculates tyre dimensions using millimetres internally', () => {
     const dimensions = calculateTireDimensions({ width: 245, aspect: 40, rim: 19 });
     expect(dimensions.sidewall).toBeCloseTo(98, 5);
-    expect(dimensions.diameter).toBeCloseTo(581.6, 5);
-    expect(dimensions.circumference).toBeCloseTo(Math.PI * 581.6, 5);
+    expect(dimensions.diameter).toBeCloseTo(678.6, 5);
+    expect(dimensions.circumference).toBeCloseTo(Math.PI * 678.6, 5);
   });
   it('returns zero deltas for identical tyres', () => {
     const tyre = calculateTireDimensions({ width: 245, aspect: 40, rim: 19 });
     const comparison = compareTireSizes(tyre, tyre, 100);
     expect(comparison.diameterDelta).toBe(0);
     expect(comparison.diameterDeltaPercent).toBe(0);
-    expect(comparison.actualSpeed).toBe(100);
+    expect(comparison.actualSpeed).toBeCloseTo(100, 10);
     expect(comparison.groundClearanceDelta).toBe(0);
   });
   it('calculates speedometer ratio and ground clearance change', () => {

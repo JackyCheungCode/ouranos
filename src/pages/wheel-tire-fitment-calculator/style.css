@@ -85,3 +85,12 @@
 @media(max-width:420px){.wt-vehicle-grid{grid-template-columns:1fr}.wt-vehicle-grid p-select:last-child{grid-column:auto}.wt-input-grid--advanced{grid-template-columns:1fr}.wt-axle__heading{padding:18px}.wt-setup,.wt-visual,.wt-advanced{padding:18px}.wt-metric{padding:14px 12px}.wt-metric strong{font-size:18px}.wt-actions>div{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){.wt-hero__image{transition:none}}
 @media print{.ouranos-header,footer,.wt-hero__actions,.wt-vehicle,.wt-actions,.wt-toolbar--bottom{display:none!important}.wt-shell{gap:24px;padding:0}.wt-hero{min-height:auto;padding:20px;background:#fff;color:#000}.wt-hero:after,.wt-hero__image,.wt-hero__index{display:none}.wt-hero h1,.wt-hero__lead{color:#000}.wt-section{width:100%;margin:0}.wt-axle,.wt-panel,.wt-formula-grid article{break-inside:avoid;box-shadow:none}}
+
+.wt-rim-illustration{display:grid;gap:8px;padding:12px 16px;border:1px solid var(--ouranos-border);background:var(--ouranos-surface)}
+.wt-rim-illustration svg{display:block;width:100%;max-height:180px}
+.wt-rim-tyre{fill:color-mix(in srgb,var(--ouranos-text-muted) 14%,transparent);stroke:var(--ouranos-text);stroke-width:2}
+.wt-rim-metal,.wt-rim-flange{fill:color-mix(in srgb,var(--ouranos-text-muted) 16%,transparent);stroke:var(--ouranos-text-muted);stroke-width:1.5}
+.wt-rim-bead{fill:color-mix(in srgb,var(--ouranos-text) 10%,transparent);stroke:var(--ouranos-text);stroke-width:1.5}
+.wt-rim-leader{fill:none;stroke:var(--ouranos-text-muted);stroke-width:1;stroke-dasharray:3 3}
+.wt-rim-label{fill:var(--ouranos-text);font-size:11px;font-weight:650}
+.wt-rim-caption{fill:var(--ouranos-text-muted);font-size:9px}

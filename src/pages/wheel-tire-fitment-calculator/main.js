@@ -168,7 +168,7 @@ function renderAxle(axle, data) {
   compatibility.textContent = 'Tyre / wheel compatibility: ' + labels[data.compatibility] + '.';
   compatibility.dataset.state = data.compatibility === 'within-range' ? 'success' : data.compatibility === 'outside-range' ? 'error' : 'pending';
   const measured = [];
-  if (data.measuredInner != null) measured.push('Estimated new inner clearance: ' + format(data.measuredInner + data.wheel.innerClearanceChange) + ' mm');
+  if (data.measuredInner != null) measured.push('Estimated new inner clearance: ' + format(data.measuredInner + data.tyrePosition.innerClearanceChange) + ' mm');
   if (data.measuredOuter != null) measured.push('Estimated new outer clearance: ' + format(data.measuredOuter - data.tyrePosition.outerChange) + ' mm');
   if (measured.length) compatibility.textContent += ' ' + measured.join(' · ') + '.';
   renderDiagram(axle, data);
