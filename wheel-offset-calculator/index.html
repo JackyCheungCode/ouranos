@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en" class="scheme-light bg-canvas">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Compare wheel offset, inner clearance and outer position changes with the OURANOS Wheel Offset Calculator.">
+  <meta name="theme-color" content="#f4f4f2">
+  <title>OURANOS | Wheel Offset Calculator</title>
+</head>
+<body class="scheme-light experience-page offset-page">
+  <!-- OURANOS:HEADER -->
+  <main class="offset-shell">
+    <section class="offset-hero" aria-labelledby="offset-title">
+      <div class="offset-hero__copy">
+        <p class="offset-eyebrow">OURANOS / ENGINEERING TOOLS / 02</p>
+        <h1 id="offset-title">Understand every millimetre.</h1>
+        <p>Compare wheel width and offset before you change your setup. See how the new wheel moves inboard and outboard — axle by axle.</p>
+        <a class="offset-hero__link" href="#offset-calculator">Calculate your setup <span aria-hidden="true">↘</span></a>
+      </div>
+      <div class="offset-hero__meta"><span>WHEEL GEOMETRY</span><span>PRECISION CALCULATOR / 01</span></div>
+    </section>
+
+    <section class="offset-section" id="offset-calculator" aria-labelledby="calculator-heading">
+      <div class="offset-section__heading">
+        <div><span class="offset-kicker">01 / YOUR CONFIGURATION</span><h2 id="calculator-heading">Compare your wheel setup.</h2></div>
+        <p>Enter the current wheel and the proposed replacement. Front and rear axles are calculated independently.</p>
+      </div>
+
+      <div class="offset-toolbar">
+        <div><span class="offset-toolbar__label">DISPLAY UNITS</span><p id="unit-description">Wheel width and calculated movement are shown in inches and millimetres.</p></div>
+        <div class="offset-unit-switch" role="group" aria-label="Result and width units">
+          <button type="button" class="is-active" data-unit="in" aria-pressed="true">IN / MM</button>
+          <button type="button" data-unit="mm" aria-pressed="false">MM</button>
+        </div>
+      </div>
+
+      <div class="offset-axles">
+        <article class="offset-axle" data-axle="front">
+          <div class="offset-axle__head"><div><span>AXLE 01</span><h3>Front wheel</h3></div><span class="offset-axle__tag">FRONT</span></div>
+          <div class="offset-setup-grid">
+            <section class="offset-setup">
+              <div class="offset-setup__title"><span>01</span><h4>Current setup</h4></div>
+              <label>Wheel width <div class="offset-input"><input type="number" min="4" max="16" step="0.5" value="8" data-field="currentWidth" inputmode="decimal"><span class="width-unit">in</span></div></label>
+              <label>Offset (ET) <div class="offset-input"><input type="number" min="-100" max="150" step="1" value="50" data-field="currentEt" inputmode="decimal"><span>mm</span></div></label>
+              <label class="offset-clearance">Measured inner clearance <div class="offset-input"><input type="number" min="0" max="100" step="0.5" placeholder="Optional" data-field="innerGap" inputmode="decimal"><span>mm</span></div></label>
+              <label class="offset-clearance">Measured outer clearance <div class="offset-input"><input type="number" min="0" max="100" step="0.5" placeholder="Optional" data-field="outerGap" inputmode="decimal"><span>mm</span></div></label>
+            </section>
+            <section class="offset-setup offset-setup--new">
+              <div class="offset-setup__title"><span>02</span><h4>New setup</h4></div>
+              <label>Wheel width <div class="offset-input"><input type="number" min="4" max="16" step="0.5" value="9" data-field="newWidth" inputmode="decimal"><span class="width-unit">in</span></div></label>
+              <label>Offset (ET) <div class="offset-input"><input type="number" min="-100" max="150" step="1" value="35" data-field="newEt" inputmode="decimal"><span>mm</span></div></label>
+              <div class="offset-setup__note"><span aria-hidden="true">↗</span><p>Positive ET moves the wheel mounting face toward the outer face of the wheel.</p></div>
+            </section>
+          </div>
+          <div class="offset-results" aria-live="polite">
+            <div class="offset-result"><span>OUTER POSITION</span><strong data-result="outer">+27.7 mm</strong><small data-result-note="outer">Moves further outboard</small></div>
+            <div class="offset-result"><span>INNER CLEARANCE</span><strong data-result="inner">+2.3 mm</strong><small data-result-note="inner">More room inboard</small></div>
+            <div class="offset-result"><span>WIDTH CHANGE</span><strong data-result="width">+1.0 in</strong><small>Nominal rim width</small></div>
+            <div class="offset-result"><span>OFFSET CHANGE</span><strong data-result="et">−15 mm</strong><small>New ET minus current ET</small></div>
+          </div>
+          <div class="offset-clearance-results" data-clearance-results hidden>
+            <div><span>ESTIMATED INNER GAP AFTER CHANGE</span><strong data-result="innerGap">—</strong><small data-result-note="innerGap"></small></div>
+            <div><span>ESTIMATED OUTER GAP AFTER CHANGE</span><strong data-result="outerGap">—</strong><small data-result-note="outerGap"></small></div>
+          </div>
+        </article>
+
+        <article class="offset-axle" data-axle="rear">
+          <div class="offset-axle__head"><div><span>AXLE 02</span><h3>Rear wheel</h3></div><span class="offset-axle__tag">REAR</span></div>
+          <div class="offset-setup-grid">
+            <section class="offset-setup">
+              <div class="offset-setup__title"><span>01</span><h4>Current setup</h4></div>
+              <label>Wheel width <div class="offset-input"><input type="number" min="4" max="16" step="0.5" value="10" data-field="currentWidth" inputmode="decimal"><span class="width-unit">in</span></div></label>
+              <label>Offset (ET) <div class="offset-input"><input type="number" min="-100" max="150" step="1" value="45" data-field="currentEt" inputmode="decimal"><span>mm</span></div></label>
+              <label class="offset-clearance">Measured inner clearance <div class="offset-input"><input type="number" min="0" max="100" step="0.5" placeholder="Optional" data-field="innerGap" inputmode="decimal"><span>mm</span></div></label>
+              <label class="offset-clearance">Measured outer clearance <div class="offset-input"><input type="number" min="0" max="100" step="0.5" placeholder="Optional" data-field="outerGap" inputmode="decimal"><span>mm</span></div></label>
+            </section>
+            <section class="offset-setup offset-setup--new">
+              <div class="offset-setup__title"><span>02</span><h4>New setup</h4></div>
+              <label>Wheel width <div class="offset-input"><input type="number" min="4" max="16" step="0.5" value="11" data-field="newWidth" inputmode="decimal"><span class="width-unit">in</span></div></label>
+              <label>Offset (ET) <div class="offset-input"><input type="number" min="-100" max="150" step="1" value="35" data-field="newEt" inputmode="decimal"><span>mm</span></div></label>
+              <div class="offset-setup__note"><span aria-hidden="true">↗</span><p>Compare front and rear independently for staggered wheel configurations.</p></div>
+            </section>
+          </div>
+          <div class="offset-results" aria-live="polite">
+            <div class="offset-result"><span>OUTER POSITION</span><strong data-result="outer">+22.7 mm</strong><small data-result-note="outer">Moves further outboard</small></div>
+            <div class="offset-result"><span>INNER CLEARANCE</span><strong data-result="inner">+7.3 mm</strong><small data-result-note="inner">More room inboard</small></div>
+            <div class="offset-result"><span>WIDTH CHANGE</span><strong data-result="width">+1.0 in</strong><small>Nominal rim width</small></div>
+            <div class="offset-result"><span>OFFSET CHANGE</span><strong data-result="et">−10 mm</strong><small>New ET minus current ET</small></div>
+          </div>
+          <div class="offset-clearance-results" data-clearance-results hidden>
+            <div><span>ESTIMATED INNER GAP AFTER CHANGE</span><strong data-result="innerGap">—</strong><small data-result-note="innerGap"></small></div>
+            <div><span>ESTIMATED OUTER GAP AFTER CHANGE</span><strong data-result="outerGap">—</strong><small data-result-note="outerGap"></small></div>
+          </div>
+        </article>
+      </div>
+      <div class="offset-actions"><button type="button" class="offset-reset" id="offset-reset">Reset example values</button><button type="button" class="offset-print" id="offset-print">Print calculation <span aria-hidden="true">↗</span></button></div>
+    </section>
+
+    <section class="offset-section offset-visual-section" aria-labelledby="visual-heading">
+      <div class="offset-section__heading"><div><span class="offset-kicker">02 / GEOMETRY VISUALISATION</span><h2 id="visual-heading">See where the wheel moves.</h2></div><p>Conceptual cross-section. The mounting face is the reference plane; wheel edges are positioned using nominal rim width and offset.</p></div>
+      <div class="offset-visual-panel">
+        <div class="offset-visual-panel__head"><span>WHEEL CROSS-SECTION / FRONT AXLE</span><span>SCHEMATIC · NOT TO SCALE</span></div>
+        <div class="offset-diagram" id="offset-diagram" role="img" aria-label="Cross-section comparison of current and new wheel positions">
+          <svg viewBox="0 0 760 270" aria-hidden="true">
+            <defs><pattern id="offset-grid" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M24 0H0V24" fill="none" stroke="#e9e9e6" stroke-width="1"/></pattern></defs>
+            <rect width="760" height="270" fill="url(#offset-grid)"/>
+            <line x1="380" y1="26" x2="380" y2="238" stroke="#8d918f" stroke-width="1.5" stroke-dasharray="5 5"/>
+            <text x="390" y="20" fill="#656a68" font-size="10" letter-spacing="1.2">HUB MOUNTING FACE</text>
+            <g id="diagram-current"></g><g id="diagram-new"></g>
+            <text x="28" y="252" fill="#656a68" font-size="10">INBOARD / SUSPENSION</text>
+            <text x="732" y="252" fill="#656a68" font-size="10" text-anchor="end">OUTBOARD / FENDER</text>
+          </svg>
+        </div>
+        <div class="offset-legend"><span><i class="offset-legend__current"></i>Current setup</span><span><i class="offset-legend__new"></i>New setup</span><span>Vertical line = hub mounting face</span></div>
+        <div class="offset-visual-summary"><span>FRONT AXLE OUTER POSITION CHANGE</span><strong id="diagram-summary">+27.7 mm</strong></div>
+      </div>
+    </section>
+
+    <section class="offset-section offset-method-section" aria-labelledby="method-heading">
+      <div class="offset-section__heading"><div><span class="offset-kicker">03 / THE ENGINEERING</span><h2 id="method-heading">The calculation, made clear.</h2></div><p>Every result is derived from the change in nominal rim width and offset. Width is converted to millimetres before calculating.</p></div>
+      <div class="offset-formula-grid">
+        <article><span>01 / OUTBOARD MOVEMENT</span><h3>Outer position change</h3><div class="offset-equation">((W₂ − W₁) × 25.4 ÷ 2) − (ET₂ − ET₁)</div><p>Positive values mean the outer rim edge moves further toward the fender.</p></article>
+        <article><span>02 / INBOARD CLEARANCE</span><h3>Inner clearance change</h3><div class="offset-equation">−[((W₂ − W₁) × 25.4 ÷ 2) + (ET₂ − ET₁)]</div><p>Positive values mean the inner rim edge moves away from suspension components, increasing geometric clearance.</p></article>
+      </div>
+      <div class="offset-variable-table">
+        <div><b>W₁</b><span>Current nominal rim width</span></div><div><b>W₂</b><span>New nominal rim width</span></div><div><b>ET₁</b><span>Current wheel offset (mm)</span></div><div><b>ET₂</b><span>New wheel offset (mm)</span></div><div><b>25.4</b><span>Millimetres per inch</span></div>
+      </div>
+      <div class="offset-note"><span aria-hidden="true">i</span><p><strong>Important:</strong> This is a geometric comparison of nominal wheel rim width and offset. It does not measure the actual tyre section, rim flange, spoke profile, brake caliper, suspension travel, steering lock or bodywork. A positive calculated clearance change is not proof of physical clearance. Always verify the exact wheel, tyre and vehicle in person before driving.</p></div>
+    </section>
+
+    <section class="offset-next">
+      <div><span class="offset-kicker">CONTINUE YOUR FITMENT JOURNEY</span><h2>From calculation to confirmation.</h2><p>Use the Vehicle Fitment Finder for factory references, then request an engineering review for a vehicle-specific assessment.</p></div>
+      <div class="offset-next__actions"><a href="/vehicle-fitment-finder/">Vehicle Fitment Finder <span>↗</span></a><a href="/contact/">Engineering enquiry <span>↗</span></a></div>
+    </section>
+  </main>
+  <!-- OURANOS:FOOTER -->
+  <script type="module" src="/src/pages/wheel-offset-calculator/main.js"></script>
+</body>
+</html>
