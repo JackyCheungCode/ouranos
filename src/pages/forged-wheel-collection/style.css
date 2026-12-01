@@ -605,7 +605,7 @@ body.forged-collection-page {
   letter-spacing: -.02em;
 }
 .forged-products-grid {
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 22px;
   padding-top: 32px;
 }
