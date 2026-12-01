@@ -70,7 +70,7 @@ function parseRim(source={}) {
   const nested = source?.rim && typeof source.rim === 'object' ? source.rim : {};
   const rimText = typeof source?.rim === 'string' ? source.rim : '';
   const raw = String(first(rimText, nested.size, nested.title, nested.oem_rim, source?.size, source?.title, source?.oem_rim, ''));
-  const match = raw.match(/([\\d.]+)\\s*J?\\s*[x×]\\s*([\\d.]+)(?:\\s*ET\\s*(-?[\\d.]+))?/i);
+  const match = raw.match(/([\d.]+)\s*J?\s*[x×]\s*([\d.]+)(?:\s*ET\s*(-?[\d.]+))?/i);
   return {
     width: num(source?.rim_width, source?.width, nested.width, nested.rim_width, match?.[1]),
     diameter: num(source?.rim_diameter, source?.diameter, nested.diameter, nested.rim_diameter, match?.[2]),
@@ -90,7 +90,7 @@ function axle(record, name) {
 }
 function fitmentType(record, item) {
   const source = String(first(item?.fitment_type, item?.type, item?.category, record?.fitment_type, record?.type, '')).toLowerCase();
-  if (item?.is_stock === true || record?.is_stock === true || item?.is_oe === true || record?.is_oe === true || /\\b(oe|oem|original|factory|stock)\\b/.test(source)) return 'FACTORY';
+  if (item?.is_stock === true || record?.is_stock === true || item?.is_oe === true || record?.is_oe === true || /\b(oe|oem|original|factory|stock)\b/.test(source)) return 'FACTORY';
   if (item?.is_upgrade === true || item?.is_plus_size === true || item?.is_recommended_for_winter === true || /upgrade|plus.?size|winter|optional/.test(source)) return 'UPGRADE';
   return 'OTHER';
 }
