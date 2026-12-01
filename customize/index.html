@@ -3,69 +3,70 @@
   <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Create a bespoke forged wheel configuration with Ouranos.">
-    <title>Ouranos | Wheel Configurator</title>
+    <meta name="description" content="Configure bespoke forged wheels in the Ouranos Wheel Design Studio.">
+    <title>Ouranos | Wheel Design Studio</title>
     <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js"}}</script>
   </head>
   <body class="scheme-light customizer-page">
     <!-- OURANOS:HEADER -->
     <main class="customizer-shell">
-      <section class="customizer-hero" aria-label="Ouranos bespoke forged wheel programme">
-        <div class="hero-image" role="img" aria-label="Performance sports car in a dramatic studio setting"></div>
-        <div class="hero-shade"></div>
-        <div class="hero-content">
-          <p class="eyebrow">OURANOS BESPOKE PROGRAMME</p>
-          <p-heading tag="h1" size="2xl">Engineering<br>your expression.</p-heading>
-          <p class="intro-copy">A considered approach to forged wheels. Defined by proportion, material and precision.</p>
-          <a class="hero-link" href="#config-form">BEGIN YOUR CONFIGURATION <span aria-hidden="true">↗</span></a>
+      <section class="customizer-hero" aria-label="Ouranos Wheel Design Studio"><div class="hero-content"><header class="studio-intro">
+        <div class="studio-intro-copy">
+          <p class="eyebrow">OURANOS · BESPOKE ENGINEERING</p>
+          <p-heading tag="h1" size="2xl">Wheel Design Studio</p-heading>
+          <p class="intro-copy">A wheel is more than a component. Define its form, fitment and finish with precision.</p>
         </div>
-        <div class="hero-index"><span>01</span><span>INDIVIDUAL FORGED WHEELS</span></div>
-      </section>
+        <div class="studio-intro-meta"><span>DESIGN YOUR SPECIFICATION</span><span class="studio-index">01 <i></i> 05</span></div>
+      </header></div></section>
 
-      <section class="studio-grid" aria-label="Bespoke wheel configurator">
-        <div class="preview-panel">
+      <section class="studio-workspace" aria-label="Wheel design workspace">
+        <section class="preview-panel" aria-label="Interactive wheel preview">
           <div class="preview-topline">
-            <span>LIVE CONFIGURATION</span>
-            <span id="preview-status" role="status" aria-live="polite">LOADING GLB</span>
+            <div><span class="live-indicator"></span><span>LIVE 3D CONFIGURATION</span></div>
+            <span id="preview-status" role="status" aria-live="polite">LOADING MODEL</span>
           </div>
           <div class="wheel-stage" id="wheel-stage">
+            <div class="stage-coordinate stage-coordinate-top">OURANOS / STUDIO 01</div>
             <canvas id="wheel-canvas" aria-label="Interactive three-dimensional forged wheel preview"></canvas>
-            <div class="stage-hint"><span class="hint-dot"></span> DRAG TO ROTATE · PINCH OR USE CONTROLS TO ZOOM</div>
+            <div class="stage-model-label"><span class="micro-label">CURRENT DESIGN</span><strong id="preview-design">SPORT ALLOY WHEEL RIM</strong></div>
+            <div class="stage-hint">DRAG TO ROTATE <i></i> SCROLL TO ZOOM</div>
             <div class="zoom-controls" aria-label="3D model zoom controls">
               <p-button type="button" id="zoom-in" variant="secondary" compact="true" aria-label="Zoom in">+</p-button>
               <p-button type="button" id="zoom-out" variant="secondary" compact="true" aria-label="Zoom out">−</p-button>
               <p-button-pure type="button" id="zoom-reset" icon="reset" aria-label="Reset view" title="Reset view"></p-button-pure>
             </div>
           </div>
-<div class="preview-caption">
-            <div><span class="micro-label">SELECTED MODEL</span><strong id="preview-design">SPORT ALLOY WHEEL RIM</strong></div>
-            <div><span class="micro-label">ASSET FORMAT</span><strong>GLB · R2 MODEL</strong></div>
+          <div class="preview-caption">
+            <div><span class="micro-label">MODEL LIBRARY</span><strong>OURANOS FORGED COLLECTION</strong></div>
+            <div><span class="micro-label">MODEL FORMAT</span><strong>INTERACTIVE · GLB</strong></div>
           </div>
-        </div>
+          <div class="preview-facts">
+            <div><span>01</span><p>FORM</p><small>Design language</small></div>
+            <div><span>02</span><p>FIT</p><small>Vehicle geometry</small></div>
+            <div><span>03</span><p>FINISH</p><small>Surface expression</small></div>
+          </div>
+        </section>
 
-        <div class="configuration-panel">
+        <section class="configuration-panel" aria-label="Wheel configuration controls">
+          <div class="config-panel-head config-heading">
+            <div><p class="eyebrow">CONFIGURATION WORKFLOW</p><p-heading tag="h2" size="xl">Build your wheel</p-heading></div>
+            <span class="step-counter" id="step-counter">01 / 05</span>
+          </div>
           <p-stepper-horizontal id="config-stepper" class="step-navigation" size="medium" aria-label="Configuration steps">
             <p-stepper-horizontal-item state="current"><p-icon name="tire" size="sm"></p-icon> Model</p-stepper-horizontal-item>
             <p-stepper-horizontal-item><p-icon name="car" size="sm"></p-icon> Vehicle</p-stepper-horizontal-item>
-            <p-stepper-horizontal-item><p-icon name="configurate" size="sm"></p-icon> Dimensions</p-stepper-horizontal-item>
+            <p-stepper-horizontal-item><p-icon name="configurate" size="sm"></p-icon> Fitment</p-stepper-horizontal-item>
             <p-stepper-horizontal-item><p-icon name="color-picker" size="sm"></p-icon> Finish</p-stepper-horizontal-item>
             <p-stepper-horizontal-item><p-icon name="document" size="sm"></p-icon> Review</p-stepper-horizontal-item>
           </p-stepper-horizontal>
-          <div class="config-heading">
-            <div><p class="eyebrow">THE CONFIGURATOR</p><p-heading tag="h2" size="xl">Create your specification</p-heading></div>
-            <span class="step-counter" id="step-counter">01 / 05</span>
-          </div>
-
 
           <form id="config-form">
             <section class="config-step active model-step" data-panel="0">
-              <p class="step-kicker">01 — WHEEL MODEL</p>
-              <p-heading tag="h3" size="md">Choose your wheel model.</p-heading>
-              <p class="step-description">Select a model from the Ouranos R2 library. Select a model to load its actual GLB geometry in the 3D preview.</p>
+              <div class="step-heading"><span class="step-kicker">01 / WHEEL DESIGN</span><p-heading tag="h3" size="lg">Choose your starting point.</p-heading><p class="step-description">Explore the Ouranos forged wheel library. Select a model to load its geometry into the live 3D studio.</p></div>
               <div class="model-selection" aria-label="Wheel model library">
-                <div class="fitment-heading model-library-heading"><div><span class="micro-label">OURANOS MODEL ARCHIVE</span><strong>Explore the wheel collection</strong><p class="library-intro">Select a model to inspect its geometry in the live studio.</p></div><span id="model-count" class="fitment-count">LOADING</span></div>
-                <div class="model-library-toolbar"><div class="model-search-wrap"><p-input-text id="model-search" name="model-search" label="Search model library" placeholder="Search by model name or file"></p-input-text></div><div class="model-sort-wrap"><p-select id="model-sort" name="model-sort" label="Sort by" value="newest"><p-select-option value="newest">Recently added</p-select-option><p-select-option value="name">Name A–Z</p-select-option><p-select-option value="size">File size</p-select-option></p-select></div></div>
-                <div class="model-library-meta"><span id="model-results-label">Loading model library</span><span>5 MODELS PER PAGE</span></div>
+                <div class="fitment-heading model-library-heading"><div><span class="micro-label">THE COLLECTION</span><strong>Wheel models</strong><p class="library-intro">Select a design to begin configuring.</p></div><span id="model-count" class="fitment-count">LOADING</span></div>
+                <div class="model-library-toolbar"><div class="model-search-wrap"><p-input-text id="model-search" name="model-search" label="Search collection" placeholder="Search model or file"></p-input-text></div><div class="model-sort-wrap"><p-select id="model-sort" name="model-sort" label="Sort by" value="newest"><p-select-option value="newest">Recently added</p-select-option><p-select-option value="name">Name A–Z</p-select-option><p-select-option value="size">File size</p-select-option></p-select></div></div>
+                <div class="model-library-meta"><span id="model-results-label">Loading model library</span><span>5 PER PAGE</span></div>
                 <div id="model-list" class="model-list" role="listbox" aria-label="Available wheel models"></div>
                 <div class="model-pagination" id="model-pagination" aria-label="Model pages">
                   <p-button type="button" id="model-prev" variant="secondary" compact="true" disabled aria-label="Previous model page">Previous</p-button>
@@ -74,108 +75,75 @@
                 </div>
               </div>
             </section>
+
             <section class="config-step" data-panel="1">
-              <div class="step-skip-row"><p-button-pure type="button" id="skip-vehicle" class="skip-vehicle-button" icon="arrow-right">Skip vehicle selection</p-button-pure></div>
-              <p class="step-kicker">02 — VEHICLE & FACTORY FITMENT</p>
-              <p-heading tag="h3" size="md">Find your vehicle.</p-heading>
-              <p class="step-description">Select your vehicle to retrieve factory and alternative wheel specifications. Choose a vehicle market to load the manufacturers and fitment data available for that region.</p>
-              <div class="market-row">
-                <div class="field-block market-select"><p-select id="market" name="market" label="Vehicle market" value="usdm" disabled><p-select-option value="usdm">United States</p-select-option></p-select></div>
-                <div class="api-status" id="api-status" role="status"></div>
-              </div>
+              <div class="step-heading"><span class="step-kicker">02 / VEHICLE APPLICATION</span><p-heading tag="h3" size="lg">Select your vehicle.</p-heading><p class="step-description">Retrieve factory and alternative wheel specifications using the vehicle fitment database. You can skip this step and enter dimensions manually.</p></div>
+              <div class="market-row"><div class="field-block market-select"><p-select id="market" name="market" label="Vehicle market" value="usdm" disabled><p-select-option value="usdm">United States</p-select-option></p-select></div><div class="api-status" id="api-status" role="status"></div></div>
               <div class="vehicle-fields">
-                <div class="field-block manufacturer-field"><p-select id="make" name="make" label="MANUFACTURER" value="" disabled><p-select-option value="">Select manufacturer</p-select-option></p-select></div>
-                <div class="field-block"><p-select id="model" name="model" label="MODEL" value="" disabled><p-select-option value="">Select model</p-select-option></p-select></div>
-                <div class="field-block"><p-select id="year" name="year" label="YEAR" value="" disabled><p-select-option value="">Select year</p-select-option></p-select></div>
-                <div class="field-block"><p-select id="variant" name="variant" label="TRIM / MODIFICATION" value="" disabled><p-select-option value="">Select trim</p-select-option></p-select></div>
+                <div class="field-block manufacturer-field"><p-select id="make" name="make" label="Manufacturer" value="" disabled><p-select-option value="">Select manufacturer</p-select-option></p-select></div>
+                <div class="field-block"><p-select id="model" name="model" label="Model" value="" disabled><p-select-option value="">Select model</p-select-option></p-select></div>
+                <div class="field-block"><p-select id="year" name="year" label="Year" value="" disabled><p-select-option value="">Select year</p-select-option></p-select></div>
+                <div class="field-block"><p-select id="variant" name="variant" label="Trim / modification" value="" disabled><p-select-option value="">Select trim</p-select-option></p-select></div>
               </div>
-              <div class="fitment-heading">
-                <div><span class="micro-label">VEHICLE FITMENT</span><strong>Available wheel specifications</strong></div>
-                <span id="fitment-count" class="fitment-count">0 RESULTS</span>
-              </div>
-              <div id="fitment-empty" class="fitment-empty">Select a manufacturer, model and year to search vehicle fitment data.</div>
-              <div class="fitment-table-wrap" id="fitment-table-wrap" hidden>
-                <table class="fitment-table">
-                  <thead><tr><th>TYPE</th><th>FRONT SPECIFICATION</th><th>REAR SPECIFICATION</th><th></th></tr></thead>
-                  <tbody id="fitment-rows"></tbody>
-                </table>
-              </div>
-              <div class="fitment-selection" id="fitment-selection" hidden>
-                <span class="hint-dot"></span><span id="fitment-selection-text">A fitment set is selected.</span>
-              </div>
-              <div class="engineering-note"><span>i</span><p>Vehicle specifications are a reference, not an engineering approval. Confirm brake clearance, load rating and vehicle modifications before production.</p></div>
+              <div class="fitment-heading"><div><span class="micro-label">FACTORY DATA</span><strong>Available specifications</strong></div><span id="fitment-count" class="fitment-count">0 RESULTS</span></div>
+              <div id="fitment-empty" class="fitment-empty">Select a manufacturer, model and year to retrieve fitment data.</div>
+              <div class="fitment-table-wrap" id="fitment-table-wrap" hidden><table class="fitment-table"><thead><tr><th>TYPE</th><th>FRONT</th><th>REAR</th><th></th></tr></thead><tbody id="fitment-rows"></tbody></table></div>
+              <div class="fitment-selection" id="fitment-selection" hidden><span class="hint-dot"></span><span id="fitment-selection-text">A fitment set is selected.</span></div>
+              <div class="engineering-note"><span>i</span><p>Vehicle specifications are reference data, not engineering approval. Confirm brake clearance, load rating and vehicle modifications before production.</p></div>
+              <div class="step-skip-row"><p-button-pure type="button" id="skip-vehicle" class="skip-vehicle-button" icon="arrow-right">Skip vehicle selection and enter dimensions</p-button-pure></div>
             </section>
 
             <section class="config-step" data-panel="2">
-              <p class="step-kicker">03 — ENGINEERING PARAMETERS</p>
-              <p-heading tag="h3" size="md">Refine the dimensions.</p-heading>
-              <p class="step-description">Available vehicle specifications are prefilled below. Edit any field as required. Front and rear specifications are independent for staggered fitments.</p>
+              <div class="step-heading"><span class="step-kicker">03 / WHEEL GEOMETRY</span><p-heading tag="h3" size="lg">Define the dimensions.</p-heading><p class="step-description">Set the engineering parameters for each axle. Front and rear values can be configured independently.</p></div>
               <div class="axle-spec-grid">
-                <section class="axle-spec">
-                  <div class="axle-heading"><span>01</span><strong>FRONT AXLE</strong><small>FRONT</small></div>
-                  <div class="field-grid">
-                    <div class="field-block"><p-input-number id="front-diameter" label="Diameter" step="0.5" placeholder="—"></p-input-number></div>
-                    <div class="field-block"><p-input-number id="front-width" label="Width (J)" step="0.5" placeholder="—"></p-input-number></div>
-                    <div class="field-block"><p-input-number id="front-offset" label="Offset (ET)" step="1" placeholder="—"></p-input-number></div>
-                    <div class="field-block"><p-input-text id="front-pcd" label="PCD" placeholder="—"></p-input-text></div>
-                    <div class="field-block"><p-input-number id="front-bore" label="Centre bore (CB)" step="0.1" placeholder="—"></p-input-number></div>
-                    <div class="field-block"><p-input-number id="front-load" label="Load (kg)" step="1" placeholder="—"></p-input-number></div>
-                  </div>
-                  <div class="axle-source" id="front-source">Awaiting vehicle specification</div>
-                </section>
-                <section class="axle-spec">
-                  <div class="axle-heading"><span>02</span><strong>REAR AXLE</strong><small>REAR</small></div>
-                  <div class="field-grid">
-                    <div class="field-block"><p-input-number id="rear-diameter" label="Diameter" step="0.5" placeholder="—"></p-input-number></div>
-                    <div class="field-block"><p-input-number id="rear-width" label="Width (J)" step="0.5" placeholder="—"></p-input-number></div>
-                    <div class="field-block"><p-input-number id="rear-offset" label="Offset (ET)" step="1" placeholder="—"></p-input-number></div>
-                    <div class="field-block"><p-input-text id="rear-pcd" label="PCD" placeholder="—"></p-input-text></div>
-                    <div class="field-block"><p-input-number id="rear-bore" label="Centre bore (CB)" step="0.1" placeholder="—"></p-input-number></div>
-                    <div class="field-block"><p-input-number id="rear-load" label="Load (kg)" step="1" placeholder="—"></p-input-number></div>
-                  </div>
-                  <div class="axle-source" id="rear-source">Awaiting vehicle specification</div>
-                </section>
+                <section class="axle-spec"><div class="axle-heading"><span>01</span><strong>FRONT AXLE</strong><small>FRONT</small></div><div class="field-grid">
+                  <div class="field-block"><p-input-number id="front-diameter" label="Diameter (in)" step="0.5" placeholder="—"></p-input-number></div>
+                  <div class="field-block"><p-input-number id="front-width" label="Width (J)" step="0.5" placeholder="—"></p-input-number></div>
+                  <div class="field-block"><p-input-number id="front-offset" label="Offset (ET)" step="1" placeholder="—"></p-input-number></div>
+                  <div class="field-block"><p-input-text id="front-pcd" label="PCD" placeholder="e.g. 5×112"></p-input-text></div>
+                  <div class="field-block"><p-input-number id="front-bore" label="Centre bore (mm)" step="0.1" placeholder="—"></p-input-number></div>
+                  <div class="field-block"><p-input-number id="front-load" label="Load (kg)" step="1" placeholder="—"></p-input-number></div>
+                </div><div class="axle-source" id="front-source">Awaiting vehicle specification</div></section>
+                <section class="axle-spec"><div class="axle-heading"><span>02</span><strong>REAR AXLE</strong><small>REAR</small></div><div class="field-grid">
+                  <div class="field-block"><p-input-number id="rear-diameter" label="Diameter (in)" step="0.5" placeholder="—"></p-input-number></div>
+                  <div class="field-block"><p-input-number id="rear-width" label="Width (J)" step="0.5" placeholder="—"></p-input-number></div>
+                  <div class="field-block"><p-input-number id="rear-offset" label="Offset (ET)" step="1" placeholder="—"></p-input-number></div>
+                  <div class="field-block"><p-input-text id="rear-pcd" label="PCD" placeholder="e.g. 5×112"></p-input-text></div>
+                  <div class="field-block"><p-input-number id="rear-bore" label="Centre bore (mm)" step="0.1" placeholder="—"></p-input-number></div>
+                  <div class="field-block"><p-input-number id="rear-load" label="Load (kg)" step="1" placeholder="—"></p-input-number></div>
+                </div><div class="axle-source" id="rear-source">Awaiting vehicle specification</div></section>
               </div>
-              <div class="engineering-note"><span>i</span><p>When the API does not provide a rear axle specification, the front axle values are used as the initial rear values. You can edit either axle independently.</p></div>
+              <div class="engineering-note"><span>i</span><p>Rear axle values are only prefilled from front axle data when the source does not provide a separate rear specification. Verify all dimensions before ordering.</p></div>
             </section>
 
             <section class="config-step" data-panel="3">
-              <p class="step-kicker">04 — MATERIAL EXPRESSION</p>
-              <p-heading tag="h3" size="md">Define the finish.</p-heading>
-              <p class="step-description">Select a colour and surface treatment. The preview updates the GLB material; final production samples may vary.</p>
-              <div class="field-grid">
-                <div class="field-block"><p-select id="wheel-color" name="wheel-color" label="Colour" value="black"><p-select-option value="black"><span class="colour-option-dot" style="--colour-dot:#242424"></span>Satin black</p-select-option><p-select-option value="titanium"><span class="colour-option-dot" style="--colour-dot:#777b7d"></span>Titanium grey</p-select-option><p-select-option value="silver"><span class="colour-option-dot" style="--colour-dot:#b9b9b5"></span>Silver</p-select-option><p-select-option value="bronze"><span class="colour-option-dot" style="--colour-dot:#80674e"></span>Bronze</p-select-option><p-select-option value="champagne"><span class="colour-option-dot" style="--colour-dot:#d0c7b8"></span>Champagne</p-select-option></p-select></div>
+              <div class="step-heading"><span class="step-kicker">04 / SURFACE & MATERIAL</span><p-heading tag="h3" size="lg">Choose your finish.</p-heading><p class="step-description">Explore the material expression of your wheel. The 3D model updates as you select colour and surface treatment.</p></div>
+              <div class="finish-preview-note"><span class="finish-preview-chip"></span><div><strong>Live material preview</strong><small>Displayed finish is a visual reference. Final production samples may vary.</small></div></div>
+              <div class="field-grid finish-fields">
+                <div class="field-block"><p-select id="wheel-color" name="wheel-color" label="Colour" value="black"><p-select-option value="black">Satin black</p-select-option><p-select-option value="titanium">Titanium grey</p-select-option><p-select-option value="silver">Silver</p-select-option><p-select-option value="bronze">Bronze</p-select-option><p-select-option value="champagne">Champagne</p-select-option></p-select></div>
                 <div class="field-block"><p-select id="wheel-surface" name="wheel-surface" label="Surface treatment" value="satin"><p-select-option value="satin">Satin</p-select-option><p-select-option value="gloss">Gloss</p-select-option><p-select-option value="brushed">Brushed</p-select-option></p-select></div>
               </div>
-              <div class="field-block"><p-textarea id="finish-notes" name="finish-notes" label="Special finish request" rows="3" placeholder="Custom colour reference, gloss level, machining details..."></p-textarea></div>
+              <div class="field-block"><p-textarea id="finish-notes" name="finish-notes" label="Special finish request" rows="3" placeholder="Colour reference, gloss level, machining details..."></p-textarea></div>
             </section>
 
             <section class="config-step" data-panel="4">
-              <p class="step-kicker">05 — CONTACT & REVIEW</p>
-              <p-heading tag="h3" size="md">Complete your request.</p-heading>
-              <p class="step-description">Your selected vehicle and wheel parameters will be included in the specification for engineering review.</p>
+              <div class="step-heading"><span class="step-kicker">05 / FINAL SPECIFICATION</span><p-heading tag="h3" size="lg">Review your design.</p-heading><p class="step-description">Check your selected model, vehicle application, axle dimensions and finish before preparing the specification.</p></div>
               <div class="review-summary" id="review-summary"></div>
               <div class="field-block"><p-textarea id="vehicle-mods" name="vehicle-mods" label="Vehicle modifications" rows="3" placeholder="Brakes, suspension, bodywork or other modifications."></p-textarea></div>
-              <div class="field-block"><p-textarea id="special-requests" name="special-requests" label="Bespoke requirements" rows="3" placeholder="Custom dimensions, unique detailing or design direction."></p-textarea></div>
-              <div class="field-grid contact-grid">
-                <div class="field-block"><p-input-text id="customer-name" name="customer-name" label="Your name" autocomplete="name" required placeholder="Full name"></p-input-text></div>
-                <div class="field-block"><p-input-email id="customer-email" name="customer-email" label="Email address" autocomplete="email" required placeholder="name@example.com"></p-input-email></div>
-              </div>
+              <div class="field-block"><p-textarea id="special-requests" name="special-requests" label="Bespoke requirements" rows="3" placeholder="Custom dimensions, detailing or design direction."></p-textarea></div>
+              <div class="field-grid contact-grid"><div class="field-block"><p-input-text id="customer-name" name="customer-name" label="Your name" autocomplete="name" required placeholder="Full name"></p-input-text></div><div class="field-block"><p-input-email id="customer-email" name="customer-email" label="Email address" autocomplete="email" required placeholder="name@example.com"></p-input-email></div></div>
             </section>
-            <div class="form-actions">
-              <p-button type="button" variant="secondary" class="back-button" id="back-button">Back</p-button>
-              <p-button type="button" variant="primary" class="next-button" id="next-button">Continue</p-button>
-              <p-button type="submit" variant="primary" class="next-button submit-button" id="submit-button" hidden>Prepare specification</p-button>
-            </div>
+            <div class="form-actions"><p-button type="button" variant="secondary" class="back-button" id="back-button">Back</p-button><p-button type="button" variant="primary" class="next-button" id="next-button">Continue</p-button><p-button type="submit" variant="primary" class="next-button submit-button" id="submit-button" hidden>Prepare specification</p-button></div>
           </form>
-          <p class="privacy-note">No payment. No commitment. Every bespoke specification is reviewed by our team.</p>
-        </div>
+          <p class="privacy-note">No payment. No commitment. Every bespoke specification is reviewed by our engineering team.</p>
+        </section>
       </section>
 
-      <section class="summary-section">
-        <div><p class="eyebrow">A PERSONAL SPECIFICATION</p><p-heading tag="h2" size="lg">Every detail, considered.</p-heading></div>
+      <section class="summary-section" aria-label="Configuration summary">
+        <div class="summary-heading"><p class="eyebrow">YOUR BUILD · AT A GLANCE</p><p-heading tag="h2" size="lg">A considered specification.</p-heading></div>
         <div class="summary-grid" id="summary-grid">
-          <div><span>SELECTED WHEEL</span><strong id="summary-wheel">Not selected</strong></div>\n          <div><span>VEHICLE</span><strong id="summary-vehicle">Not selected</strong></div>
+          <div><span>SELECTED WHEEL</span><strong id="summary-wheel">Not selected</strong></div>
+          <div><span>VEHICLE</span><strong id="summary-vehicle">Not selected</strong></div>
           <div><span>FRONT</span><strong id="summary-front">—</strong></div>
           <div><span>REAR</span><strong id="summary-rear">—</strong></div>
           <div><span>FINISH</span><strong id="summary-finish">Satin · Black</strong></div>

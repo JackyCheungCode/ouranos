@@ -4,12 +4,22 @@
   "account_id": "ea4e98dce9c478d7dd5c07f10e5c722d",
   "main": "src/index.ts",
   "compatibility_date": "2026-11-26",
-  "compatibility_flags": ["nodejs_compat"],
+  "compatibility_flags": [
+    "nodejs_compat"
+  ],
   "workers_dev": true,
   "assets": {
     "directory": "./dist",
     "binding": "ASSETS",
     "not_found_handling": "single-page-application"
   },
-  "observability": { "enabled": true }
+  "observability": {
+    "enabled": true
+  },
+  "r2_buckets": [
+    {
+      "binding": "MODELS_BUCKET",
+      "bucket_name": "ouranos-media"
+    }
+  ]
 }
