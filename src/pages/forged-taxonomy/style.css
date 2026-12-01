@@ -743,3 +743,39 @@ body.forged-taxonomy-page {
     border-radius: 15px;
   }
 }
+
+
+/* Dark feature panels distinguish engineering guidance from white category cards. */
+.taxonomy-section.taxonomy-feature {
+  border: 1px solid #292d30;
+  border-radius: 18px;
+  background: #17191b;
+  color: #fff;
+  box-shadow: 0 10px 28px rgb(0 0 0 / 12%), 0 1px 3px rgb(0 0 0 / 8%);
+}
+.taxonomy-feature__copy {
+  background: #17191b;
+  color: #fff;
+}
+.taxonomy-feature__copy .taxonomy-eyebrow {
+  color: #b6b8b8;
+}
+.taxonomy-feature__copy h2 {
+  color: #fff;
+}
+.taxonomy-feature__copy p {
+  color: #c4c6c6;
+}
+.taxonomy-feature__copy a {
+  background: #fff;
+  color: #17191b;
+}
+.taxonomy-feature__copy a:hover {
+  background: #e7e9e9;
+  color: #17191b;
+}
+@media (max-width: 700px) {
+  .taxonomy-section.taxonomy-feature {
+    border-radius: 15px;
+  }
+}
