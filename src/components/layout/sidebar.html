@@ -1,29 +1,23 @@
 <p-drilldown id="nav-drilldown">
   <p-drilldown-item identifier="ouranos-wheels" label="Ouranos Wheels">
-    <p-drilldown-link class="nav-wheel-card">
-      <a href="/forged-wheels/collection/" aria-label="Explore Forged Collection">
-        <img src="https://images.pexels.com/photos/32725802/pexels-photo-32725802.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=900" alt="" loading="lazy">
+    <div class="nav-wheel-grid">
+      <a class="nav-wheel-card" href="/forged-wheels/collection/" aria-label="Explore Forged Collection">
+        <img src="https://images.pexels.com/photos/32725802/pexels-photo-32725802.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=900" alt="" loading="eager">
         <span>Forged Collection</span>
       </a>
-    </p-drilldown-link>
-    <p-drilldown-link class="nav-wheel-card">
-      <a href="/cast-wheel-collection/" aria-label="Explore Cast Collection">
-        <img src="https://images.pexels.com/photos/10123980/pexels-photo-10123980.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=900" alt="" loading="lazy">
+      <a class="nav-wheel-card" href="/cast-wheel-collection/" aria-label="Explore Cast Collection">
+        <img src="https://images.pexels.com/photos/10123980/pexels-photo-10123980.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=900" alt="" loading="eager">
         <span>Cast Collection</span>
       </a>
-    </p-drilldown-link>
-    <p-drilldown-link class="nav-wheel-card">
-      <a href="/discover/" aria-label="Discover OURANOS Wheels">
-        <img src="https://images.pexels.com/photos/30286398/pexels-photo-30286398.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=900" alt="" loading="lazy">
+      <a class="nav-wheel-card" href="/discover/" aria-label="Discover OURANOS Wheels">
+        <img src="https://images.pexels.com/photos/30286398/pexels-photo-30286398.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=900" alt="" loading="eager">
         <span>Discover Wheels</span>
       </a>
-    </p-drilldown-link>
-    <p-drilldown-link class="nav-wheel-card">
-      <a href="/cast-wheel-collection/#catalogue" aria-label="Find Your Wheels">
-        <img src="https://images.pexels.com/photos/20792555/pexels-photo-20792555.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=900" alt="" loading="lazy">
+      <a class="nav-wheel-card" href="/cast-wheel-collection/#catalogue" aria-label="Find Your Wheels">
+        <img src="https://images.pexels.com/photos/20792555/pexels-photo-20792555.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=900" alt="" loading="eager">
         <span>Find Your Wheels</span>
       </a>
-    </p-drilldown-link>
+    </div>
     <p-drilldown-link><a href="/fitment-guide/">Wheel Fitment Guide</a></p-drilldown-link>
   </p-drilldown-item>
   <p-drilldown-item identifier="ouranos-recommendations" label="Ouranos Recommendations">
@@ -60,62 +54,71 @@
 #nav-drilldown .nav-utility-link a{display:inline-flex;align-items:center;gap:12px;text-decoration:none}
 #nav-drilldown .nav-utility-link p-icon{flex:0 0 18px}
 
-/* Image-led cards live inside the existing Ouranos Wheels second-level view. */
-#nav-drilldown p-drilldown-link.nav-wheel-card{
-  display:inline-block;
-  width:calc(50% - 8px);
-  margin:4px;
-  vertical-align:top;
+/* Porsche-inspired image cards: equal landscape tiles with a fixed 164px height. */
+#nav-drilldown .nav-wheel-grid{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:12px;
+  width:100%;
+  margin:8px 0 16px;
 }
-#nav-drilldown p-drilldown-link.nav-wheel-card a{
+#nav-drilldown a.nav-wheel-card{
   position:relative;
   display:block;
+  width:100%;
+  height:164px;
+  min-width:0;
   overflow:hidden;
   padding:0;
   color:#fff;
   background:#202326;
-  aspect-ratio:4/3;
   text-decoration:none;
   isolation:isolate;
 }
-#nav-drilldown p-drilldown-link.nav-wheel-card a::after{
+#nav-drilldown a.nav-wheel-card::after{
   position:absolute;
-  z-index:0;
+  z-index:1;
   inset:0;
   content:"";
-  background:linear-gradient(180deg,transparent 28%,rgb(0 0 0 / 76%) 100%);
+  background:linear-gradient(180deg,transparent 38%,rgb(0 0 0 / 72%) 100%);
+  pointer-events:none;
 }
-#nav-drilldown p-drilldown-link.nav-wheel-card img{
+#nav-drilldown a.nav-wheel-card img{
   position:absolute;
-  z-index:-1;
+  z-index:0;
   inset:0;
   display:block;
   width:100%;
   height:100%;
+  max-width:none;
   object-fit:cover;
-  transition:transform .5s cubic-bezier(.2,.7,.2,1);
+  object-position:center;
+  transition:transform .45s cubic-bezier(.2,.7,.2,1);
 }
-#nav-drilldown p-drilldown-link.nav-wheel-card a:hover img,
-#nav-drilldown p-drilldown-link.nav-wheel-card a:focus-visible img{
-  transform:scale(1.05);
-}
-#nav-drilldown p-drilldown-link.nav-wheel-card span{
+#nav-drilldown a.nav-wheel-card span{
   position:absolute;
-  z-index:1;
-  inset:auto 12px 12px;
+  z-index:2;
+  right:12px;
+  bottom:12px;
+  left:12px;
+  display:block;
+  margin:0;
   color:#fff;
-  font-size:14px;
+  font-size:13px;
   font-weight:600;
-  line-height:1.2;
+  line-height:1.25;
+  letter-spacing:.01em;
+  overflow-wrap:break-word;
 }
-#nav-drilldown p-drilldown-link.nav-wheel-card a:focus-visible{
-  outline:2px solid #fff;
-  outline-offset:-4px;
-}
+#nav-drilldown a.nav-wheel-card:hover img,
+#nav-drilldown a.nav-wheel-card:focus-visible img{transform:scale(1.045)}
+#nav-drilldown a.nav-wheel-card:focus-visible{outline:2px solid #fff;outline-offset:-4px}
 @media(max-width:360px){
-  #nav-drilldown p-drilldown-link.nav-wheel-card{width:calc(100% - 8px)}
+  #nav-drilldown .nav-wheel-grid{gap:8px}
+  #nav-drilldown a.nav-wheel-card{height:148px}
+  #nav-drilldown a.nav-wheel-card span{right:9px;bottom:10px;left:9px;font-size:12px}
 }
 @media(prefers-reduced-motion:reduce){
-  #nav-drilldown p-drilldown-link.nav-wheel-card img{transition:none}
+  #nav-drilldown a.nav-wheel-card img{transition:none}
 }
 </style>
