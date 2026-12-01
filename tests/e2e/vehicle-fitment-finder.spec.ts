@@ -108,8 +108,10 @@ test('manual OEM fallback remains usable when Wheel-Size credentials are not con
   await page.locator('[name="rear_diameter"]').fill('21');
   await page.locator('[name="rear_width"]').fill('11.5');
   await page.locator('[name="rear_offset"]').fill('45');
-  await page.locator('[name="pcd"]').fill('5x130');
-  await page.locator('[name="bore"]').fill('71.6');
+  await page.locator('[name="front_pcd"]').fill('5x130');
+  await page.locator('[name="front_bore"]').fill('71.6');
+  await page.locator('[name="rear_pcd"]').fill('5x130');
+  await page.locator('[name="rear_bore"]').fill('71.6');
   await page.getByRole('button', { name: 'Use these specifications and compare OURANOS products' }).click();
   await expect(page.locator('#vf-products')).toContainText('OURANOS Forged One');
   await page.getByRole('button', { name: 'Select for fitment report' }).click();
