@@ -8,6 +8,7 @@ import { CookiePolicyPage } from '../../pages/legal/CookiePolicyPage';
 import { PrivacyPolicyPage } from '../../pages/legal/PrivacyPolicyPage';
 import { PrivacyRequestPage } from '../../pages/legal/PrivacyRequestPage';
 import { NewsUpdatesPage } from '../../pages/brand/NewsUpdatesPage';
+import { ContactPage } from '../../pages/contact/ContactPage';
 import '../../design-system/styles/fluent-compat.css';
 
 const headerMount = document.getElementById('ouranos-react-header-root');
@@ -22,7 +23,9 @@ if (footerMount) {
   createRoot(footerMount).render(<FluentProvider theme={ouranosTheme}><SiteFooter /></FluentProvider>);
 }
 if (pageMount) {
-  const page = currentPath === '/news-updates'
+  const page = currentPath === '/contact'
+    ? <ContactPage />
+    : currentPath === '/news-updates'
     ? <NewsUpdatesPage />
     : currentPath === '/terms-of-use'
     ? <TermsOfUsePage />
