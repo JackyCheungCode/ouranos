@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en" class="scheme-light bg-canvas">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="OURANOS Engineering Tools — professional wheel fitment, sizing, offset, tyre and clearance tools.">
+  <title>OURANOS | Engineering Tools</title>
+  <link rel="stylesheet" href="/src/pages/wheel-catalogue-shared.css">
+  <style>
+    .engineering-page{background:#f4f4f2;color:#17191b}
+    .engineering-shell{display:grid;gap:clamp(64px,8vw,112px);padding-bottom:clamp(64px,9vw,120px)}
+    .engineering-hero{position:relative;isolation:isolate;display:flex;align-items:end;min-height:clamp(480px,58vw,720px);overflow:hidden;padding:clamp(112px,14vw,184px) max(24px,calc((100vw - 1320px)/2)) clamp(56px,8vw,104px);background:#111;color:#fff}
+    .engineering-hero::before{position:absolute;z-index:-2;inset:0;content:"";background-image:url("https://images.unsplash.com/photo-1654832172411-3ef359b2c108?auto=format&fit=crop&w=2400&q=90");background-position:center 58%;background-size:cover;transform:scale(1.015)}
+    .engineering-hero::after{position:absolute;z-index:-1;inset:0;content:"";background:linear-gradient(90deg,rgba(8,10,12,.88) 0%,rgba(8,10,12,.58) 48%,rgba(8,10,12,.08) 100%),linear-gradient(0deg,rgba(8,10,12,.45),transparent 45%)}
+    .engineering-hero__copy{display:grid;justify-items:start;gap:22px;max-width:760px}
+    .engineering-hero__eyebrow{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:rgba(255,255,255,.76)}
+    .engineering-hero h1{max-width:720px;margin:0;font-size:clamp(3.4rem,8vw,7.6rem);font-weight:500;line-height:.91;letter-spacing:-.065em}
+    .engineering-hero__lead{max-width:580px;margin:0;color:rgba(255,255,255,.82);font-size:clamp(15px,1.5vw,19px);line-height:1.65}
+    .engineering-hero__actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:10px}
+    .engineering-section{width:min(calc(100% - 48px),1320px);margin-inline:auto;display:grid;gap:28px}
+    .engineering-section__heading{display:flex;justify-content:space-between;align-items:end;gap:24px}
+    .engineering-section__heading h2{margin:0;font-size:clamp(2rem,4vw,3.7rem);font-weight:500;line-height:1;letter-spacing:-.05em}
+    .engineering-section__heading p{max-width:420px;margin:0;color:#666;font-size:13px;line-height:1.7}
+    .engineering-tools-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+    .engineering-tool-card{position:relative;display:flex;flex-direction:column;justify-content:end;min-width:0;min-height:330px;aspect-ratio: .88 / 1;overflow:hidden;border-radius:22px;background:#222;color:#fff;text-decoration:none;isolation:isolate}
+    .engineering-tool-card img{position:absolute;z-index:-2;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;transition:transform .55s cubic-bezier(.2,.7,.2,1)}
+    .engineering-tool-card::before{position:absolute;z-index:-1;inset:0;content:"";background:linear-gradient(180deg,rgba(0,0,0,.04) 15%,rgba(0,0,0,.12) 42%,rgba(0,0,0,.82) 100%)}
+    .engineering-tool-card__content{display:grid;gap:10px;padding:24px}
+    .engineering-tool-card__number{font-size:10px;letter-spacing:.16em;color:rgba(255,255,255,.78)}
+    .engineering-tool-card h3{margin:0;font-size:clamp(19px,2vw,25px);font-weight:500;line-height:1.12;letter-spacing:-.035em}
+    .engineering-tool-card p{margin:0;color:rgba(255,255,255,.78);font-size:12px;line-height:1.55}
+    .engineering-tool-card__link{display:flex;align-items:center;gap:8px;margin-top:4px;font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase}
+    .engineering-tool-card__link span{transition:transform .25s ease}
+    .engineering-tool-card:hover img,.engineering-tool-card:focus-visible img{transform:scale(1.055)}
+    .engineering-tool-card:hover .engineering-tool-card__link span{transform:translateX(4px)}
+    .engineering-tool-card:focus-visible{outline:3px solid #17191b;outline-offset:4px}
+    .engineering-note{display:flex;justify-content:space-between;align-items:center;gap:28px;padding:clamp(28px,5vw,56px);background:#e8e8e5;border-radius:22px}
+    .engineering-note h2{margin:0 0 10px;font-size:clamp(22px,3vw,34px);font-weight:500;letter-spacing:-.04em}
+    .engineering-note p{max-width:680px;margin:0;color:#606060;font-size:13px;line-height:1.7}
+    .engineering-note__mark{flex:0 0 auto;font-size:11px;letter-spacing:.16em;color:#666;text-transform:uppercase}
+    @media(max-width:1050px){.engineering-tools-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.engineering-tool-card{min-height:360px;aspect-ratio:1.25/1}}
+    @media(max-width:640px){.engineering-hero{min-height:560px;padding-top:120px}.engineering-hero::before{background-position:58% center}.engineering-hero::after{background:linear-gradient(90deg,rgba(8,10,12,.78),rgba(8,10,12,.24)),linear-gradient(0deg,rgba(8,10,12,.72),transparent 70%)}.engineering-section{width:calc(100% - 36px)}.engineering-section__heading{align-items:start;flex-direction:column;gap:12px}.engineering-tools-grid{grid-template-columns:1fr;gap:14px}.engineering-tool-card{min-height:340px;aspect-ratio:1.18/1;border-radius:18px}.engineering-tool-card__content{padding:22px}.engineering-note{align-items:start;flex-direction:column;border-radius:18px}}
+    @media(prefers-reduced-motion:reduce){.engineering-tool-card img,.engineering-tool-card__link span{transition:none}}
+  </style>
+</head>
+<body class="scheme-light experience-page engineering-page">
+<!-- OURANOS:HEADER -->
+<main class="engineering-shell">
+  <section class="engineering-hero" aria-labelledby="engineering-title">
+    <div class="engineering-hero__copy">
+      <p class="engineering-hero__eyebrow">OURANOS / ENGINEERING TOOLS</p>
+      <h1 id="engineering-title">Precision begins with the right fit.</h1>
+      <p class="engineering-hero__lead">Explore wheel specifications, calculate fitment changes and compare configurations with the OURANOS engineering toolkit.</p>
+      <div class="engineering-hero__actions">
+        <p-button href="#engineering-toolkit" variant="primary">Explore the tools</p-button>
+        <p-button href="/contact/" variant="secondary">Engineering enquiry</p-button>
+      </div>
+    </div>
+  </section>
+  <section class="engineering-section" id="engineering-toolkit" aria-labelledby="engineering-toolkit-title">
+    <div class="engineering-section__heading">
+      <div>
+        <p-text size="xs" color="contrast-medium">01 / TOOLKIT</p-text>
+        <p-heading id="engineering-toolkit-title" tag="h2" size="xl">Choose your tool.</p-heading>
+      </div>
+      <p>Eight focused tools for wheel selection, dimensions, compatibility and engineering reference.</p>
+    </div>
+    <div class="engineering-tools-grid">
+      <a class="engineering-tool-card" id="vehicle-fitment-finder" href="/engineering-tools/#vehicle-fitment-finder" aria-label="Vehicle Fitment Finder">
+        <img src="https://images.unsplash.com/photo-1654832172411-3ef359b2c108?auto=format&amp;fit=crop&amp;w=1200&amp;q=85" alt="Performance car wheel and brake assembly" loading="eager">
+        <div class="engineering-tool-card__content"><span class="engineering-tool-card__number">01 / VEHICLE SELECTION</span><h3>Vehicle Fitment Finder</h3><p>Find vehicle-specific wheel specifications and fitment references.</p><span class="engineering-tool-card__link">Explore tool <span aria-hidden="true">↗</span></span></div>
+      </a>
+      <a class="engineering-tool-card" id="offset-calculator" href="/engineering-tools/#offset-calculator" aria-label="Offset Calculator">
+        <img src="https://images.unsplash.com/photo-1670443987416-d372e177691c?auto=format&amp;fit=crop&amp;w=1200&amp;q=85" alt="Gold multi-spoke performance wheel" loading="lazy">
+        <div class="engineering-tool-card__content"><span class="engineering-tool-card__number">02 / POSITION &amp; CLEARANCE</span><h3>Offset Calculator</h3><p>Compare inner clearance and outer wheel position changes.</p><span class="engineering-tool-card__link">Explore tool <span aria-hidden="true">↗</span></span></div>
+      </a>
+      <a class="engineering-tool-card" id="wheel-size-calculator" href="/engineering-tools/#wheel-size-calculator" aria-label="Wheel Size Calculator">
+        <img src="https://artkawheels.com.au/cdn/shop/files/ART00771.jpg?v=1745903083" alt="Precision-machined forged alloy wheel close-up" loading="lazy">
+        <div class="engineering-tool-card__content"><span class="engineering-tool-card__number">03 / WHEEL DIMENSIONS</span><h3>Wheel Size Calculator</h3><p>Convert wheel diameter and width between common units.</p><span class="engineering-tool-card__link">Explore tool <span aria-hidden="true">↗</span></span></div>
+      </a>
+      <a class="engineering-tool-card" id="tire-size-calculator" href="/engineering-tools/#tire-size-calculator" aria-label="Tire Size Calculator">
+        <img src="https://boodmo.com/media/images/articles/f10139a.jpg" alt="Close-up of tyre tread and sidewall" loading="lazy">
+        <div class="engineering-tool-card__content"><span class="engineering-tool-card__number">04 / TYRE DIMENSIONS</span><h3>Tire Size Calculator</h3><p>Compare sidewall height, overall diameter and circumference.</p><span class="engineering-tool-card__link">Explore tool <span aria-hidden="true">↗</span></span></div>
+      </a>
+      <a class="engineering-tool-card" id="pcd-center-bore" href="/engineering-tools/#pcd-center-bore" aria-label="PCD and Center Bore Finder">
+        <img src="https://jr-wheels.com/zdjecia/2025/02/20/902/11/Q24034.jpg" alt="Multi-spoke alloy wheel hub and bolt pattern" loading="lazy">
+        <div class="engineering-tool-card__content"><span class="engineering-tool-card__number">05 / HUB SPECIFICATIONS</span><h3>PCD &amp; Center Bore Finder</h3><p>Look up bolt patterns, centre bores and hub specifications.</p><span class="engineering-tool-card__link">Explore tool <span aria-hidden="true">↗</span></span></div>
+      </a>
+      <a class="engineering-tool-card" id="wheel-comparison" href="/engineering-tools/#wheel-comparison" aria-label="Wheel Comparison">
+        <img src="https://www.koya.com.au/media/imagegallery/album/k/f/kf144-satin-black-koya-wheels--7.jpg" alt="Satin gold forged wheel shown against a dark studio background" loading="lazy">
+        <div class="engineering-tool-card__content"><span class="engineering-tool-card__number">06 / CONFIGURATION COMPARISON</span><h3>Wheel Comparison</h3><p>Compare two wheel setups side by side before selecting.</p><span class="engineering-tool-card__link">Explore tool <span aria-hidden="true">↗</span></span></div>
+      </a>
+      <a class="engineering-tool-card" id="brake-clearance-checker" href="/engineering-tools/#brake-clearance-checker" aria-label="Brake Clearance Checker">
+        <img src="https://revivalsportscars.com/wp-content/uploads/2012/05/McLaren-MP4-12C-2012-orange-front-wheel-and-brake-caliper-detail.jpg" alt="Performance brake caliper behind a multi-spoke alloy wheel" loading="lazy">
+        <div class="engineering-tool-card__content"><span class="engineering-tool-card__number">07 / BRAKE COMPATIBILITY</span><h3>Brake Clearance Checker</h3><p>Review radial and axial clearance against verified engineering data.</p><span class="engineering-tool-card__link">Explore tool <span aria-hidden="true">↗</span></span></div>
+      </a>
+      <a class="engineering-tool-card" id="load-rating-reference" href="/engineering-tools/#load-rating-reference" aria-label="Load Rating Reference">
+        <img src="https://cdn.shopify.com/s/files/1/0448/1407/4011/files/V903_Gloss_Dark_Anthracite_10_2000x.jpg?v=1740164364" alt="Dark anthracite performance alloy wheel" loading="lazy">
+        <div class="engineering-tool-card__content"><span class="engineering-tool-card__number">08 / LOAD &amp; CAPACITY</span><h3>Load Rating Reference</h3><p>Reference wheel load ratings and vehicle axle-load requirements.</p><span class="engineering-tool-card__link">Explore tool <span aria-hidden="true">↗</span></span></div>
+      </a>
+    </div>
+  </section>
+  <section class="engineering-section">
+    <div class="engineering-note">
+      <div><h2>Need a verified engineering assessment?</h2><p>For vehicle-specific brake clearance, modified suspension or custom wheel specifications, submit your configuration for review by the OURANOS team.</p></div>
+      <p-button href="/contact/" variant="primary">Request engineering review</p-button>
+    </div>
+  </section>
+</main>
+<!-- OURANOS:FOOTER -->
+</body>
+</html>
