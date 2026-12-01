@@ -58,6 +58,17 @@ export async function bbsAdminRequest(request: Request, env: BbsEnv): Promise<Re
       const rows = await env.DB.prepare("SELECT p.*, (SELECT COUNT(*) FROM bbs_catalog_variants v WHERE v.product_id=p.id) AS variant_count, (SELECT COUNT(*) FROM bbs_catalog_images i WHERE i.product_id=p.id) AS image_count, (SELECT COUNT(*) FROM bbs_catalog_fitments f WHERE f.product_id=p.id) AS fitment_count FROM bbs_catalog_products p ORDER BY p.updated_at DESC LIMIT 200").all();
       return json({ products: rows.results || [] });
     }
+    const detail = path.match(/^\\/api\\/admin\\/bbs\\/products\\/([a-f0-9-]+)$/i);
+    if (detail && request.method === 'GET') {
+      const [product, variants, images, fitments] = await Promise.all([
+        env.DB.prepare("SELECT * FROM bbs_catalog_products WHERE id=?").bind(detail[1]).first(),
+        env.DB.prepare("SELECT * FROM bbs_catalog_variants WHERE product_id=? ORDER BY diameter_in,width_in").bind(detail[1]).all(),
+        env.DB.prepare("SELECT * FROM bbs_catalog_images WHERE product_id=? ORDER BY sort_order").bind(detail[1]).all(),
+        env.DB.prepare("SELECT * FROM bbs_catalog_fitments WHERE product_id=? ORDER BY vehicle_make,vehicle_model").bind(detail[1]).all()
+      ]);
+      if (!product) return json({ error: 'BBS_PRODUCT_NOT_FOUND' }, 404);
+      return json({ product, variants: variants.results || [], images: images.results || [], fitments: fitments.results || [] });
+    }
     if (path === '/api/admin/bbs/import' && request.method === 'POST') {
       const body = await request.json() as { source_url?: unknown; products?: Array<Record<string, unknown>> };
       const sourceUrl = officialUrl(body.source_url);
@@ -137,7 +148,7 @@ export async function bbsAdminRequest(request: Request, env: BbsEnv): Promise<Re
       if (!['licensed','approved_for_use','rejected'].includes(decision)) return json({ error: 'INVALID_RIGHTS_DECISION' }, 400);
       const publicImageUrl = officialUrl(body.public_image_url);
       if (['licensed','approved_for_use'].includes(decision) && !publicImageUrl) return json({ error: 'OFFICIAL_PUBLIC_IMAGE_URL_REQUIRED' }, 400);
-      await env.DB.prepare("UPDATE bbs_catalog_images SET rights_status=?, public_image_url=?, WHERE id=?").bind(decision, publicImageUrl || null, imageReview[1]).run();
+      await env.DB.prepare("UPDATE bbs_catalog_images SET rights_status=?, public_image_url=? WHERE id=?").bind(decision, publicImageUrl || null, imageReview[1]).run();
       return json({ ok: true });
     }
     return json({ error: 'NOT_FOUND' }, 404);
