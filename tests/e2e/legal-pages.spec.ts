@@ -11,8 +11,8 @@ test('legal pages load with the shared OURANOS shell and legal footer links', as
   for (const [path, heading] of pages) {
     await page.goto(path, { waitUntil: 'domcontentloaded' });
     await expect(page.locator('main')).toBeVisible();
-    await expect(page.locator('main p-heading').first()).toContainText(heading);
-    await expect(page.locator('.ouranos-header')).toHaveCount(1);
+    await expect(page.locator('main h1, main p-heading').first()).toContainText(heading);
+    await expect(page.locator('header[aria-label="OURANOS site header"]')).toHaveCount(1);
     await expect(page.locator('footer')).toContainText('Products & Services');
     await expect(page.locator('footer a[href="/privacy-policy/"]')).toHaveCount(1);
     await expect(page.locator('footer a[href="/cookie-policy/"]')).toHaveCount(1);
