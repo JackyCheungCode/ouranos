@@ -34,6 +34,9 @@ test('Vehicle Fitment Finder retrieves global-market OEM data and matches OURANO
   await mockFinder(page);
   await page.goto('/vehicle-fitment-finder/');
   await expect(page).toHaveTitle('OURANOS | Vehicle Fitment Finder');
+  await expect(page.locator('.ouranos-header')).toBeVisible();
+  await expect(page.locator('#nav-drilldown')).toBeAttached();
+  await expect(page.locator('footer.grid-template')).toBeAttached();
   await expect(page.locator('#vf-market')).toHaveValue('usdm');
   await choose(page, '#vf-market', 'eudm');
   await choose(page, '#vf-market', 'usdm');
@@ -73,4 +76,47 @@ test('VIN decoding is optional and restricted to the US market', async ({ page }
   await page.locator('#vf-vin').fill('WP0AB2A99SS123456');
   await page.locator('#vf-vin-decode').click();
   await expect(page.locator('#vf-vin-status')).toContainText('intended for supported US-market vehicles');
+});
+
+
+test('manual OEM fallback remains usable when Wheel-Size credentials are not configured', async ({ page }) => {
+  await page.route('**/api/wheel-size/**', async (route) => route.fulfill({
+    status: 503, contentType: 'application/json',
+    body: JSON.stringify({ error: 'WHEEL_SIZE_NOT_CONFIGURED', message: 'Wheel Size API credentials are not configured on this Worker.' })
+  }));
+  await page.route('**/api/products?*', async (route) => route.fulfill({
+    status: 200, contentType: 'application/json', body: JSON.stringify({
+      products: [{ id: 'ouranos-forged-01', product_name: 'OURANOS Forged One', model: 'F01', product_type: 'Forged', specs: [
+        { id: 'front', diameter_in: 20, width_in: 8.5, pcd_holes: 5, pcd_mm: 130, offset_mm: 50, center_bore_mm: 71.6, axle_position: 'front' },
+        { id: 'rear', diameter_in: 21, width_in: 11.5, pcd_holes: 5, pcd_mm: 130, offset_mm: 45, center_bore_mm: 71.6, axle_position: 'rear' }
+      ] }],
+      pagination: { page: 1, limit: 100, total: 1, pages: 1 }
+    })
+  }));
+  await page.route('**/api/fitment-requests', async (route) => route.fulfill({
+    status: 201, contentType: 'application/json', body: JSON.stringify({ ok: true, reference: 'VF-MANUAL01' })
+  }));
+  await page.goto('/vehicle-fitment-finder/');
+  await expect(page.locator('#vf-manual-entry')).toHaveAttribute('open', '');
+  await page.locator('[name="make"]').fill('Porsche');
+  await page.locator('[name="model"]').fill('911');
+  await page.locator('[name="year"]').fill('2025');
+  await page.locator('[name="variant"]').fill('Carrera GTS');
+  await page.locator('[name="front_diameter"]').fill('20');
+  await page.locator('[name="front_width"]').fill('8.5');
+  await page.locator('[name="front_offset"]').fill('50');
+  await page.locator('[name="rear_diameter"]').fill('21');
+  await page.locator('[name="rear_width"]').fill('11.5');
+  await page.locator('[name="rear_offset"]').fill('45');
+  await page.locator('[name="pcd"]').fill('5x130');
+  await page.locator('[name="bore"]').fill('71.6');
+  await page.getByRole('button', { name: 'Use these specifications and compare OURANOS products' }).click();
+  await expect(page.locator('#vf-products')).toContainText('OURANOS Forged One');
+  await page.getByRole('button', { name: 'Select for fitment report' }).click();
+  await expect(page.locator('#vf-report-content')).toContainText('CUSTOMER-SUPPLIED OEM SPECIFICATIONS');
+  await page.locator('[name="name"]').fill('Test Customer');
+  await page.locator('[name="email"]').fill('customer@example.com');
+  await page.locator('[name="consent"]').check();
+  await page.getByRole('button', { name: 'Submit engineering enquiry' }).click();
+  await expect(page.locator('#vf-enquiry-status')).toContainText('VF-MANUAL01');
 });
