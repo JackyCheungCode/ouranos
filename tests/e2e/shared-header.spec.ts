@@ -144,3 +144,35 @@ test('shared Home header remains usable on mobile with a single-row action group
   await expect(header.locator('#ouranos-search')).toHaveCount(0);
   await expect(header.locator('#ouranos-theme-toggle')).toHaveCount(0);
 });
+
+
+test('Wheels navigation opens an image-led collection mega menu', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto('/', { waitUntil: 'domcontentloaded' });
+  const trigger = page.locator('#ouranos-wheels-trigger');
+  const menu = page.locator('#ouranos-wheels-mega-menu');
+  await expect(trigger).toBeVisible();
+  await trigger.click();
+  await expect(trigger).toHaveAttribute('aria-expanded', 'true');
+  await expect(menu).toBeVisible();
+  await expect(menu.locator('.ouranos-wheel-menu-card')).toHaveCount(4);
+  await expect(menu.locator('a[href="/forged-wheels/collection/"]')).toContainText('Forged Collection');
+  await expect(menu.locator('a[href="/cast-wheel-collection/"]')).toContainText('Cast Collection');
+  await expect(menu.locator('img')).toHaveCount(4);
+  await expect(menu.locator('img').first()).toHaveAttribute('loading', 'lazy');
+  await page.keyboard.press('Escape');
+  await expect(menu).toBeHidden();
+  await expect(trigger).toHaveAttribute('aria-expanded', 'false');
+});
+
+test('Wheels mega menu remains within the viewport on mobile', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('/', { waitUntil: 'domcontentloaded' });
+  await page.locator('#ouranos-wheels-trigger').click();
+  const menu = page.locator('#ouranos-wheels-mega-menu');
+  await expect(menu).toBeVisible();
+  await expect(menu.locator('.ouranos-wheel-menu-card')).toHaveCount(4);
+  const bounds = await menu.boundingBox();
+  expect(bounds).not.toBeNull();
+  expect(bounds!.width).toBeLessThanOrEqual(390);
+});
