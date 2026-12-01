@@ -655,7 +655,7 @@ body.forged-collection-page {
   .forged-collection-hero__inner p-display { font-size: clamp(3.4rem, 14vw, 5.4rem); }
   .forged-collection-hero__foot { flex-direction: column; gap: 8px; }
   .forged-collection-section-heading { grid-template-columns: 1fr; gap: 16px; }
-  .forged-products-grid { grid-template-columns: 1fr; gap: 18px; }
+  .forged-products-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
   .forged-product-card__visual { aspect-ratio: 1.12 / 1; }
   .forged-customisation-item { padding: 22px 14px; }
   .forged-product-card__body { padding: 20px; }
