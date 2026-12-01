@@ -103,21 +103,26 @@ test('sidebar exposes About Ouranos and Support links as first-level destination
   );
   await expect(drilldown.locator('p-drilldown-item[label="Support"]')).toHaveCount(0);
   await expect(drilldown.locator('p-drilldown-item[label="OURANOS"]')).toHaveCount(0);
-  await expect(drilldown.locator('p-drilldown-item[identifier="ouranos-wheels"] .nav-wheel-grid > a.nav-wheel-card')).toHaveCount(4);
+  await expect(drilldown.locator('p-drilldown-item[identifier="ouranos-wheels"] .nav-wheel-grid > a.nav-wheel-card')).toHaveCount(3);
   const wheelCards = drilldown.locator('p-drilldown-item[identifier="ouranos-wheels"] .nav-wheel-grid > a.nav-wheel-card');
-  await expect(wheelCards.locator('img')).toHaveCount(4);
+  await expect(wheelCards.locator('img')).toHaveCount(3);
   const wheelGrid = drilldown.locator('p-drilldown-item[identifier="ouranos-wheels"] .nav-wheel-grid');
   await expect(wheelGrid).toHaveCSS('display', 'grid');
   await expect(wheelGrid).toHaveCSS('background-color', 'rgb(240, 240, 242)');
   await expect(wheelGrid).toHaveCSS('grid-template-columns', 'minmax(0px, 1fr)');
-  for (let index = 0; index < 4; index += 1) {
+  for (let index = 0; index < 3; index += 1) {
     await expect(wheelCards.nth(index)).toHaveCSS('background-color', 'rgb(255, 255, 255)');
     await expect(wheelCards.nth(index)).toHaveCSS('border-radius', '24px');
     await expect(wheelCards.nth(index)).toHaveCSS('aspect-ratio', '1.78 / 1');
     await expect(wheelCards.nth(index).locator('img')).toHaveCSS('z-index', '0');
     await expect(wheelCards.nth(index)).toHaveAttribute('data-category');
   }
-  await expect(drilldown.locator('p-drilldown-item[identifier="ouranos-wheels"] a[href="/forged-wheels/collection/"]')).toContainText('Forged Collection');
+  const forgedCollection = drilldown.locator(':scope > p-drilldown-item[identifier="forged-collection"]');
+  await expect(forgedCollection).toHaveCount(1);
+  await expect(forgedCollection).toHaveAttribute('label', 'Forged Collection');
+  await expect(forgedCollection.locator('a[href="/forged-wheels/by-application/"]')).toContainText('By Application');
+  await expect(forgedCollection.locator('a[href="/forged-wheels/by-construction/"]')).toContainText('By Construction');
+  await expect(forgedCollection.locator('a[href="/forged-wheels/by-style/"]')).toContainText('By Style');
   await expect(drilldown.locator('p-drilldown-item[identifier="ouranos-wheels"] a[href="/cast-wheel-collection/"]')).toContainText('Cast Collection');
 
 
