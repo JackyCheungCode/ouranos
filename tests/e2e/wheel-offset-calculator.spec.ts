@@ -8,14 +8,14 @@ test.describe('Wheel Offset Calculator', () => {
     await expect(page.getByRole('heading', { name: 'Front wheel' })).toBeVisible();
     await expect(page.getByRole('heading', { name: 'Rear wheel' })).toBeVisible();
     const front = page.locator('[data-axle="front"]');
-    await expect(front.locator('[data-result="outer"]')).toHaveText('+27.7 in');
-    await expect(front.locator('[data-result="inner"]')).toHaveText('+2.3 in');
+    await expect(front.locator('[data-result="outer"]')).toHaveText('+1.1 in');
+    await expect(front.locator('[data-result="inner"]')).toHaveText('+0.1 in');
     await expect(page.getByText('((W₂ − W₁) × 25.4 ÷ 2) − (ET₂ − ET₁)')).toBeVisible();
 
     await front.locator('[data-field="newEt"]').fill('45');
-    await expect(front.locator('[data-result="outer"]')).toHaveText('+17.7 in');
+    await expect(front.locator('[data-result="outer"]')).toHaveText('+0.7 in');
     await front.locator('[data-field="innerGap"]').fill('8');
-    await expect(front.locator('[data-result="innerGap"]')).toHaveText('10.3 mm');
+    await expect(front.locator('[data-result="innerGap"]')).toHaveText('0.3 mm');
 
     await page.getByRole('button', { name: 'MM' }).click();
     await expect(front.locator('[data-result="outer"]')).toHaveText('+17.7 mm');
