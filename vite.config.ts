@@ -197,7 +197,7 @@ function sharedLayoutPartials() {
         );
       }
 
-      if (context.filename.includes(`${sep}terms-of-use${sep}`) || context.filename.includes(`${sep}cookie-policy${sep}`)) {
+      if (context.filename.includes(`${sep}terms-of-use${sep}`) || context.filename.includes(`${sep}cookie-policy${sep}`) || context.filename.includes(`${sep}privacy-policy${sep}`)) {
         const pageStart = transformed.indexOf('<main class="legal-shell">');
         const pageEnd = transformed.indexOf('</main>', pageStart);
         if (pageStart >= 0 && pageEnd >= 0) {
