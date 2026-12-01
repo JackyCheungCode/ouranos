@@ -130,6 +130,18 @@
   #nav-drilldown a.nav-wheel-card span{top:18px;left:18px}
   #nav-drilldown a.nav-wheel-card::before{bottom:15px;left:17px}
 }
+/* Mobile submenu uses a grey panel with white product cards. */
+@media(max-width:767px){
+  #nav-drilldown p-drilldown-item[identifier="ouranos-wheels"]{
+    background:#f0f0f2 !important;
+  }
+  #nav-drilldown p-drilldown-item[identifier="ouranos-wheels"] .nav-wheel-grid{
+    background:#f0f0f2;
+  }
+  #nav-drilldown a.nav-wheel-card{
+    background:#fff;
+  }
+}
 @media(prefers-reduced-motion:reduce){
   #nav-drilldown a.nav-wheel-card img{transition:none}
 }
