@@ -100,8 +100,11 @@ function compareAxle(productSpecs, vehicleSpec, position) {
     const pcd=wheelPcd&&vehiclePcd?wheelPcd.holes===vehiclePcd.holes&&Math.abs(wheelPcd.pcd-vehiclePcd.pcd)<0.15:null;
     const bore=spec.center_bore_mm!=null&&vehicleSpec.bore!=null?Number(spec.center_bore_mm)>=Number(vehicleSpec.bore)-0.1:null;
     const diameter=spec.diameter_in!=null&&vehicleSpec.diameter!=null?Number(spec.diameter_in)>=Number(vehicleSpec.diameter):null;
+    const offsetDelta=spec.offset_mm!=null&&vehicleSpec.offset!=null?Number(spec.offset_mm)-Number(vehicleSpec.offset):null;
+    const widthDelta=spec.width_in!=null&&vehicleSpec.width!=null?Number(spec.width_in)-Number(vehicleSpec.width):null;
+    const diameterDelta=spec.diameter_in!=null&&vehicleSpec.diameter!=null?Number(spec.diameter_in)-Number(vehicleSpec.diameter):null;
     const hardFail=pcd===false||bore===false;
-    return {spec,pcd,bore,diameter,hardFail};
+    return {spec,pcd,bore,diameter,offsetDelta,widthDelta,diameterDelta,hardFail};
   });
   const viable=checks.filter((item)=>!item.hardFail);
   if(!viable.length)return {state:'incompatible',reason:position.toUpperCase()+' PCD or centre bore conflicts with the vehicle.',checks:checks[0]};
@@ -114,10 +117,11 @@ function evaluateProduct(product) {
   if(!specs.length)return {status:'insufficient',label:'DATA INCOMPLETE',reason:'No active wheel specifications are published.'};
   const front=compareAxle(specs,state.oem[0]?.front||{},'front');
   const rear=compareAxle(specs,state.oem[0]?.rear||{},'rear');
-  if(front.state==='incompatible'||rear.state==='incompatible')return {status:'incompatible',label:'NOT COMPATIBLE',reason:[front.reason,rear.reason].filter(Boolean).join(' ')};
-  if(front.state==='missing'||rear.state==='missing')return {status:'insufficient',label:'DATA INCOMPLETE',reason:[front.reason,rear.reason].filter(Boolean).join(' ')};
-  if(front.state!=='mounting_match'||rear.state!=='mounting_match')return {status:'review',label:'ENGINEERING REVIEW',reason:'Mounting data is incomplete. Engineering confirmation is required.'};
-  return {status:'review',label:'ENGINEERING REVIEW REQUIRED',reason:'PCD and centre bore match the available vehicle reference. Brake, suspension, fender, tyre and load checks remain outstanding.',front:front.spec,rear:rear.spec};
+  const checks={front:front.checks||null,rear:rear.checks||null};
+  if(front.state==='incompatible'||rear.state==='incompatible')return {status:'incompatible',label:'NOT COMPATIBLE',reason:[front.reason,rear.reason].filter(Boolean).join(' '),checks};
+  if(front.state==='missing'||rear.state==='missing')return {status:'insufficient',label:'DATA INCOMPLETE',reason:[front.reason,rear.reason].filter(Boolean).join(' '),checks};
+  if(front.state!=='mounting_match'||rear.state!=='mounting_match')return {status:'review',label:'ENGINEERING REVIEW',reason:'Mounting data is incomplete. Engineering confirmation is required.',front:front.spec,rear:rear.spec,checks};
+  return {status:'review',label:'ENGINEERING REVIEW REQUIRED',reason:'PCD and centre bore match the available vehicle reference. Offset, wheel width and diameter require vehicle-specific engineering review; brake, suspension, fender, tyre and load checks remain outstanding.',front:front.spec,rear:rear.spec,checks};
 }
 function renderProducts() {
   const root=$('#vf-products');root.replaceChildren();
@@ -133,7 +137,8 @@ function renderProducts() {
     const heading=document.createElement('h3');heading.textContent=product.product_name||product.model||'OURANOS wheel';
     const desc=document.createElement('p');desc.textContent=product.summary||product.description||'OURANOS wheel specification';
     const details=document.createElement('div');details.className='vf-product__specs';
-    details.textContent=result.front&&result.rear?'Front: '+result.front.width_in+'J × '+result.front.diameter_in+' in · ET '+result.front.offset_mm+' / Rear: '+result.rear.width_in+'J × '+result.rear.diameter_in+' in · ET '+result.rear.offset_mm:result.reason;
+    const axleSummary=(name,spec,check,factory)=>spec?name+': '+spec.width_in+'J × '+spec.diameter_in+' in · ET '+spec.offset_mm+' (OEM '+(factory.width??'—')+'J × '+(factory.diameter??'—')+' in · ET '+(factory.offset??'—')+', ΔET '+(check?.offsetDelta==null?'—':(check.offsetDelta>0?'+':'')+check.offsetDelta)+' mm)':'';
+    details.textContent=[axleSummary('Front',result.front,result.checks?.front,state.oem[0]?.front||{}),axleSummary('Rear',result.rear,result.checks?.rear,state.oem[0]?.rear||{}),result.reason].filter(Boolean).join(' | ');
     const choose=document.createElement('button');choose.className='vf-button vf-button--primary';choose.type='button';choose.textContent='Select for fitment report';
     choose.addEventListener('click',()=>selectProduct(product,result));
     body.append(tag,heading,desc,details,choose);card.append(image,body);root.append(card);
