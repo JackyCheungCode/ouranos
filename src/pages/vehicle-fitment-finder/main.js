@@ -25,34 +25,7 @@ async function api(path, params={}) {
   return data;
 }
 async function setSelect(element, items, placeholder) {
-  if (element.localName === 'p-select') {
-    await Promise.all(['p-select', 'p-select-option'].map((tag) => customElements.whenDefined(tag)));
-    const fragment = document.createDocumentFragment();
-    const empty = document.createElement('p-select-option');
-    empty.value = '';
-    empty.textContent = placeholder;
-    fragment.append(empty);
-    items.forEach((item) => {
-      const option = document.createElement('p-select-option');
-      option.value = String(slug(item));
-      const logo = typeof item === 'object' ? first(item.logo, item.logo_url, item.image, item.image_url, item.icon) : '';
-      if (logo && /^https?:\/\//i.test(String(logo))) {
-        const image = document.createElement('img');
-        image.src = String(logo);
-        image.alt = '';
-        image.loading = 'lazy';
-        image.className = 'vf-make-logo';
-        image.referrerPolicy = 'no-referrer';
-        option.append(image);
-      }
-      option.append(document.createTextNode(label(item)));
-      fragment.append(option);
-    });
-    element.replaceChildren(fragment);
-    element.value = '';
-    element.setAttribute('value', '');
-    return;
-  }
+
   const options = [new Option(placeholder,'')];
   items.forEach((item)=>options.push(new Option(label(item),String(slug(item)))));
   element.replaceChildren(...options);
