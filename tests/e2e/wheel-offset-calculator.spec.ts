@@ -21,7 +21,7 @@ test.describe('Wheel Offset Calculator', () => {
     await expect(front.locator('[data-result="outer"]')).toHaveText('+17.7 mm');
     await expect(front.locator('[data-field="newWidth"]')).toHaveValue('228.6');
     await page.getByRole('button', { name: 'Reset example values' }).click();
-    await expect(front.locator('[data-result="outer"]')).toHaveText('+27.7 in');
+    await expect(front.locator('[data-result="outer"]')).toHaveText('+1.1 in');
   });
 
   test('explains that calculated geometry does not guarantee physical fitment', async ({ page }) => {
