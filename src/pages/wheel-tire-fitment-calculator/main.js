@@ -179,7 +179,10 @@ function renderAxle(axle, data) {
 function syncQuickSize(axle, side) {
   const prefix = 'wt-' + axle + '-' + side + '-';
   const width = number(prefix + 'width'), aspect = number(prefix + 'aspect'), rim = number(prefix + 'rim');
-  if (width != null && aspect != null && rim != null) setValue(prefix + 'size', width + '/' + aspect + 'R' + rim);
+  if (width != null && aspect != null && rim != null) {
+    const nextSize = width + '/' + aspect + 'R' + rim;
+    if (String(controlValue($('#' + prefix + 'size')) ?? '') !== nextSize) setValue(prefix + 'size', nextSize);
+  }
 }
 function recalculate() {
   for (const axle of ['front', 'rear']) for (const side of ['oem', 'new']) syncQuickSize(axle, side);
