@@ -199,25 +199,25 @@ function downloadReport() {
 async function loadMakes() {
   status('LOADING MANUFACTURERS');enable($('#vf-make'),false);
   try{state.makes=list(await api('makes'));await setSelect($('#vf-make'),state.makes,'Select manufacturer');enable($('#vf-make'),true);status('SELECT A MANUFACTURER','success');}
-  catch(error){status('VEHICLE DATA UNAVAILABLE','error');$('#vf-message').textContent='Vehicle specifications are temporarily unavailable. Please try again later.';$('#vf-message').dataset.state='error';}
+  catch{status('VEHICLE DATA UNAVAILABLE','error');$('#vf-message').textContent='Vehicle specifications are temporarily unavailable. Please try again later.';$('#vf-message').dataset.state='error';}
 }
 async function loadModels() {
   const make=$('#vf-make').value;await Promise.all([setSelect($('#vf-model'),[],'Select model'),setSelect($('#vf-year'),[],'Select year'),setSelect($('#vf-variant'),[],'Select exact modification')]);resetVehicleResults();if(!make)return;
   status('LOADING MODELS');
   try{state.models=list(await api('models',{make}));await setSelect($('#vf-model'),state.models,'Select model');enable($('#vf-model'),true);status('SELECT A MODEL','success');}
-  catch(error){status('MODEL DATA UNAVAILABLE','error');$('#vf-message').textContent='Vehicle models are temporarily unavailable. Please try again later.';$('#vf-message').dataset.state='error';}
+  catch{status('MODEL DATA UNAVAILABLE','error');$('#vf-message').textContent='Vehicle models are temporarily unavailable. Please try again later.';$('#vf-message').dataset.state='error';}
 }
 async function loadYears() {
   const make=$('#vf-make').value,model=$('#vf-model').value;await Promise.all([setSelect($('#vf-year'),[],'Select year'),setSelect($('#vf-variant'),[],'Select exact modification')]);resetVehicleResults();if(!make||!model)return;
   status('LOADING YEARS');
   try{state.years=list(await api('years',{make,model}));await setSelect($('#vf-year'),state.years,'Select year');enable($('#vf-year'),true);status('SELECT A MODEL YEAR','success');}
-  catch(error){status('VEHICLE YEAR DATA UNAVAILABLE','error');$('#vf-message').textContent='Vehicle year information is temporarily unavailable. Please try again later.';$('#vf-message').dataset.state='error';}
+  catch{status('VEHICLE YEAR DATA UNAVAILABLE','error');$('#vf-message').textContent='Vehicle year information is temporarily unavailable. Please try again later.';$('#vf-message').dataset.state='error';}
 }
 async function loadVariants() {
   const make=$('#vf-make').value,model=$('#vf-model').value,year=$('#vf-year').value;await setSelect($('#vf-variant'),[],'Select exact modification');resetVehicleResults();if(!make||!model||!year)return;
   status('LOADING GENERATIONS & MODIFICATIONS');
   try{state.variants=list(await api('modifications',{make,model,year}));await setSelect($('#vf-variant'),state.variants,'Select exact modification');enable($('#vf-variant'),true);status('SELECT EXACT MODIFICATION','success');}
-  catch(error){status('VEHICLE MODIFICATION DATA UNAVAILABLE','error');$('#vf-message').textContent='Vehicle modification details are temporarily unavailable. Please try again later.';$('#vf-message').dataset.state='error';}
+  catch{status('VEHICLE MODIFICATION DATA UNAVAILABLE','error');$('#vf-message').textContent='Vehicle modification details are temporarily unavailable. Please try again later.';$('#vf-message').dataset.state='error';}
 }
 async function loadVehicle() {
   const make=$('#vf-make').value,model=$('#vf-model').value,year=$('#vf-year').value,variant=$('#vf-variant').value;
@@ -236,7 +236,7 @@ async function loadVehicle() {
     $('#vf-message').textContent='Vehicle data retrieved. Checking the published OURANOS wheel catalogue…';$('#vf-message').dataset.state='success';
     if(!state.products.length)await loadProducts();
     renderProducts();
-  }catch(error){status('FACTORY DATA UNAVAILABLE','error');$('#vf-message').textContent='Factory wheel specifications could not be retrieved for this vehicle. Please review your selection or try again later.';$('#vf-message').dataset.state='error';$('#vf-oem').hidden=true;}
+  }catch{status('FACTORY DATA UNAVAILABLE','error');$('#vf-message').textContent='Factory wheel specifications could not be retrieved for this vehicle. Please review your selection or try again later.';$('#vf-message').dataset.state='error';$('#vf-oem').hidden=true;}
 }
 async function decodeVin() {
   const vin=$('#vf-vin').value.trim().toUpperCase();
@@ -260,7 +260,7 @@ async function decodeVin() {
     const variant=trimName?match(state.variants,trimName):null;
     if(variant){$('#vf-variant').value=String(slug(variant));await loadVehicle();$('#vf-vin-status').textContent='VIN decoded. Review the selected modification and OEM data before proceeding.';}
     else $('#vf-vin-status').textContent='VIN decoded as '+[yearName,makeName,modelName,trimName].filter(Boolean).join(' ')+'. Confirm the exact generation / modification manually.';
-  }catch(error){$('#vf-vin-status').textContent='VIN identification is temporarily unavailable. Please select your vehicle manually.';}
+  }catch{$('#vf-vin-status').textContent='VIN identification is temporarily unavailable. Please select your vehicle manually.';}
   finally{button.disabled=false;}
 }
 $('#vf-market').addEventListener('change',async()=>{state.market=$('#vf-market').value;resetVehicleResults();await Promise.all([setSelect($('#vf-make'),[],'Select manufacturer'),setSelect($('#vf-model'),[],'Select model'),setSelect($('#vf-year'),[],'Select year'),setSelect($('#vf-variant'),[],'Select exact modification')]);await loadMakes();});
