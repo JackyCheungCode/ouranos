@@ -1,11 +1,5 @@
 import { verifyAdminAccess, type AdminEnv } from './admin-products';
 
-interface Statement {
-  bind(...values: unknown[]): Statement;
-  first<T = Record<string, unknown>>(): Promise<T | null>;
-  all<T = Record<string, unknown>>(): Promise<{ results?: T[]; success: boolean }>;
-  run<T = Record<string, unknown>>(): Promise<{ results?: T[]; success: boolean }>;
-}
 type BbsEnv = AdminEnv;
 function json(data: unknown, status = 200): Response {
   return new Response(JSON.stringify(data), {
