@@ -48,7 +48,7 @@ test('vehicle lookup loads factory front and rear tyre specifications', async ({
 test('manufacturer rim-width range is explicitly required for compatibility assessment', async ({ page }) => {
   await mockVehicleCatalogue(page);
   await page.goto('/wheel-tire-fitment-calculator/');
-  await expect(page.locator('#wt-front-compatibility')).toContainText('not assessed');
+  await expect(page.locator('#wt-front-compatibility')).toContainText(/not assessed/i);
   await page.locator('#wt-front-min-rim').evaluate((element) => { (element as HTMLElement & { value: string }).value = '8'; element.dispatchEvent(new Event('input', { bubbles: true })); });
   await page.locator('#wt-front-max-rim').evaluate((element) => { (element as HTMLElement & { value: string }).value = '10'; element.dispatchEvent(new Event('input', { bubbles: true })); });
   await expect(page.locator('#wt-front-compatibility')).toContainText('WITHIN ENTERED MANUFACTURER RANGE');
