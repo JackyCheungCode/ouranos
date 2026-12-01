@@ -110,8 +110,11 @@ test('sidebar exposes About Ouranos and Support links as first-level destination
   await expect(wheelGrid).toHaveCSS('display', 'grid');
   await expect(wheelGrid).toHaveCSS('grid-template-columns', /^(\\d+px)$/);
   for (let index = 0; index < 4; index += 1) {
-    await expect(wheelCards.nth(index)).toHaveCSS('height', '164px');
+    await expect(wheelCards.nth(index)).toHaveCSS('background-color', 'rgb(240, 240, 242)');
+    await expect(wheelCards.nth(index)).toHaveCSS('border-radius', '24px');
+    await expect(wheelCards.nth(index)).toHaveCSS('aspect-ratio', '1.78 / 1');
     await expect(wheelCards.nth(index).locator('img')).toHaveCSS('z-index', '0');
+    await expect(wheelCards.nth(index)).toHaveAttribute('data-category');
   }
   await expect(drilldown.locator('p-drilldown-item[identifier="ouranos-wheels"] a[href="/forged-wheels/collection/"]')).toContainText('Forged Collection');
   await expect(drilldown.locator('p-drilldown-item[identifier="ouranos-wheels"] a[href="/cast-wheel-collection/"]')).toContainText('Cast Collection');
