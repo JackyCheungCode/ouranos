@@ -147,7 +147,7 @@ export function SiteNavigationDrawer({ open, onOpenChange }: SiteNavigationDrawe
     >
       <DrawerHeader>
         <DrawerHeaderTitle
-          action={<Button appearance="subtle" aria-label="Close navigation">Close</Button_PLACEHOLDER>onClick={() => onOpenChange(false)} />}
+          action={<Button appearance="subtle" aria-label="Close navigation" onClick={() => onOpenChange(false)}>Close</Button>}
         >
           OURANOS
         </DrawerHeaderTitle>
