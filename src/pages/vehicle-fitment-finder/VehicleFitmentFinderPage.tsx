@@ -6,6 +6,7 @@ import './vehicle-fitment-finder.css';
 
 export function VehicleFitmentFinderPage() {
   useEffect(() => {
+    // @ts-expect-error The legacy fitment engine remains JavaScript and is mounted after the React DOM is ready.
     void import('./main.js');
   }, []);
 
