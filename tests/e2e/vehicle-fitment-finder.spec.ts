@@ -47,7 +47,7 @@ test('Vehicle Fitment Finder retrieves global-market OEM data and matches OURANO
   await expect(page.locator('#vf-oem')).toBeVisible();
   await expect(page.locator('#vf-vehicle-title')).toContainText('2025 Porsche 911 Carrera GTS');
   await expect(page.locator('#vf-products')).toContainText('OURANOS Forged One');
-  await expect(page.locator('#vf-products')).toContainText('MOUNTING SPECIFICATION MATCH');
+  await expect(page.locator('#vf-products')).toContainText('ENGINEERING REVIEW REQUIRED');
   await page.getByRole('button', { name: 'Select for fitment report' }).click();
   await expect(page.locator('#vf-report-section')).toBeVisible();
   await expect(page.locator('#vf-report-content')).toContainText('ENGINEERING REVIEW REQUIRED');
@@ -64,7 +64,7 @@ test('Finder does not display fitment conclusions when vehicle API is unavailabl
     body: JSON.stringify({ error: 'WHEEL_SIZE_NOT_CONFIGURED', message: 'Vehicle data is temporarily unavailable.' })
   }));
   await page.goto('/vehicle-fitment-finder/');
-  await expect(page.locator('#vf-api-status')).toHaveText('VEHICLE DATA UNAVAILABLE');
+  await expect(page.locator('#vf-api-status')).toHaveText('LIVE VEHICLE DATA UNAVAILABLE');
   await expect(page.locator('#vf-message')).toContainText('Vehicle data is temporarily unavailable.');
 });
 
