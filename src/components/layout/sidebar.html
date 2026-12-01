@@ -57,7 +57,7 @@
 /* Porsche-inspired image cards: equal landscape tiles with a fixed 164px height. */
 #nav-drilldown .nav-wheel-grid{
   display:grid;
-  grid-template-columns:repeat(2,minmax(0,1fr));
+  grid-template-columns:minmax(0,1fr);
   gap:12px;
   width:100%;
   margin:8px 0 16px;
@@ -113,11 +113,6 @@
 #nav-drilldown a.nav-wheel-card:hover img,
 #nav-drilldown a.nav-wheel-card:focus-visible img{transform:scale(1.045)}
 #nav-drilldown a.nav-wheel-card:focus-visible{outline:2px solid #fff;outline-offset:-4px}
-@media(max-width:360px){
-  #nav-drilldown .nav-wheel-grid{gap:8px}
-  #nav-drilldown a.nav-wheel-card{height:148px}
-  #nav-drilldown a.nav-wheel-card span{right:9px;bottom:10px;left:9px;font-size:12px}
-}
 @media(prefers-reduced-motion:reduce){
   #nav-drilldown a.nav-wheel-card img{transition:none}
 }
