@@ -11,6 +11,7 @@ import { NewsUpdatesPage } from '../../pages/brand/NewsUpdatesPage';
 import { ContactPage } from '../../pages/contact/ContactPage';
 import { AboutUsPage } from '../../pages/brand/AboutUsPage';
 import { EngineeringToolsPage } from '../../pages/engineering-tools/EngineeringToolsPage';
+import { VehicleFitmentFinderPage } from '../../pages/vehicle-fitment-finder/VehicleFitmentFinderPage';
 import '../../design-system/styles/fluent-compat.css';
 
 const headerMount = document.getElementById('ouranos-react-header-root');
@@ -25,7 +26,9 @@ if (footerMount) {
   createRoot(footerMount).render(<FluentProvider theme={ouranosTheme}><SiteFooter /></FluentProvider>);
 }
 if (pageMount) {
-  const page = currentPath === '/engineering-tools'
+  const page = currentPath === '/vehicle-fitment-finder'
+    ? <VehicleFitmentFinderPage />
+    : currentPath === '/engineering-tools'
     ? <EngineeringToolsPage />
     : currentPath === '/about-us'
     ? <AboutUsPage />
