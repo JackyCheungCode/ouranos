@@ -109,17 +109,7 @@ function updateUnits() {
     button.setAttribute('aria-pressed', String(active));
   });
   $$('.width-unit').forEach((element) => element.textContent = displayUnit);
-  $$('.offset-axle').forEach((card) => {
-    $$('[data-field$="Width"]', card).forEach((input) => {
-      const data = input.value.trim();
-      if (data === '') return;
-      const converted = displayUnit === 'in' ? Number(data) / MM_PER_INCH : Number(data) * MM_PER_INCH;
-      input.value = String(Number(converted.toFixed(3)));
-    });
-  });
-  $$('.offset-axle').forEach(renderAxle);
-  const front = renderAxle($('[data-axle="front"]'));
-  if (front) renderDiagram(front.data, front.result);
+
 }
 
 function recalculate() {
