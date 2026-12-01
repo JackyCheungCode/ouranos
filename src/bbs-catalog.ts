@@ -1,4 +1,4 @@
-import { verifyAdminAccess } from './admin-products';
+import { verifyAdminAccess, type AdminEnv } from './admin-products';
 
 interface Statement {
   bind(...values: unknown[]): Statement;
@@ -6,13 +6,7 @@ interface Statement {
   all<T = Record<string, unknown>>(): Promise<{ results?: T[]; success: boolean }>;
   run<T = Record<string, unknown>>(): Promise<{ results?: T[]; success: boolean }>;
 }
-interface BbsEnv {
-  DB: { prepare(query: string): Statement };
-  MODELS_BUCKET?: { put(key: string, value: Uint8Array, options?: unknown): Promise<unknown> };
-  ACCESS_TEAM_DOMAIN?: string;
-  ACCESS_AUD?: string;
-  ADMIN_ALLOWED_EMAILS?: string;
-}
+type BbsEnv = AdminEnv;
 function json(data: unknown, status = 200): Response {
   return new Response(JSON.stringify(data), {
     status,
