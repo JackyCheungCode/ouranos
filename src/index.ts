@@ -308,6 +308,80 @@ async function createWheelInquiry(request: Request, env: Env): Promise<Response>
 }
 
 
+async function createVehicleFitmentRequest(request: Request, env: Env): Promise<Response> {
+  if (request.method !== 'POST') return json({ error: 'METHOD_NOT_ALLOWED' }, 405);
+  let body: Record<string, unknown>;
+  try { body = (await request.json()) as Record<string, unknown>; }
+  catch { return json({ error: 'INVALID_JSON' }, 400); }
+  const field = (source: Record<string, unknown>, key: string, max = 500) =>
+    typeof source[key] === 'string' ? String(source[key]).trim().slice(0, max) : '';
+  if (field(body, 'website', 200)) return json({ ok: true }, 202);
+  const customer = body.customer && typeof body.customer === 'object' ? body.customer as Record<string, unknown> : {};
+  const vehicle = body.vehicle && typeof body.vehicle === 'object' ? body.vehicle as Record<string, unknown> : {};
+  const assessment = body.assessment && typeof body.assessment === 'object' ? body.assessment as Record<string, unknown> : {};
+  const productId = field(body, 'product_id', 80);
+  const name = field(customer, 'name', 120);
+  const email = field(customer, 'email', 254).toLowerCase();
+  const phone = field(customer, 'phone', 40);
+  const company = field(customer, 'company', 160);
+  const market = field(body, 'market', 12).toLowerCase();
+  const notes = field(body, 'notes', 2000);
+  const allowedMarkets = new Set(['usdm','cdm','mxndm','ladm','eudm','rus','jdm','chdm','skdm','sam','medm','nadm','sadm','audm']);
+  if (!name || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) ||
+      !allowedMarkets.has(market) || !productId || body.consent !== true ||
+      !field(vehicle, 'title', 300) || !field(assessment, 'label', 100)) {
+    return json({ error: 'INVALID_FITMENT_REQUEST', message: 'Provide your name, a valid email, vehicle, selected OURANOS product and consent.' }, 400);
+  }
+  const product = await env.DB.prepare(
+    "SELECT id, product_name FROM products WHERE id = ? AND publication_status = 'published' LIMIT 1",
+  ).bind(productId).first<{ id: string; product_name: string }>();
+  if (!product) return json({ error: 'PRODUCT_NOT_AVAILABLE', message: 'The selected OURANOS product is no longer available. Refresh the catalogue and try again.' }, 404);
+  const payloads = {
+    vehicle: JSON.stringify(vehicle),
+    assessment: JSON.stringify(assessment),
+    wheelSpecs: JSON.stringify(Array.isArray(body.wheel_specs) ? body.wheel_specs.slice(0, 100) : []),
+    report: JSON.stringify(body.report && typeof body.report === 'object' ? body.report : {}),
+  };
+  if (Object.values(payloads).some((value) => value.length > 24000))
+    return json({ error: 'FITMENT_REPORT_TOO_LARGE', message: 'The fitment report exceeds the allowed size.' }, 413);
+  const reference = 'VF-' + crypto.randomUUID().slice(0, 8).toUpperCase();
+  try {
+    await env.DB.prepare(
+      'INSERT INTO vehicle_fitment_requests (id, reference, customer_name, customer_email, customer_phone, customer_company, market_code, vehicle_json, product_id, product_name, assessment_json, wheel_specs_json, report_json, notes, consent_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, CURRENT_TIMESTAMP)',
+    ).bind(
+      crypto.randomUUID(), reference, name, email, phone || null, company || null, market,
+      payloads.vehicle, product.id, product.product_name, payloads.assessment,
+      payloads.wheelSpecs, payloads.report, notes || null,
+    ).run();
+    return json({ ok: true, reference }, 201);
+  } catch {
+    return json({ error: 'FITMENT_REQUEST_STORAGE_FAILED', message: 'Your enquiry could not be stored. Please try again.' }, 503);
+  }
+}
+
+async function adminVehicleFitmentRequests(request: Request, env: Env): Promise<Response> {
+  if (request.method !== 'GET') return json({ error: 'METHOD_NOT_ALLOWED' }, 405);
+  const access = await verifyAdminAccess(request, env);
+  if (!access.ok) return json({ error: access.error }, access.status);
+  const url = new URL(request.url);
+  const limit = Math.min(100, Math.max(1, Math.floor(Number(url.searchParams.get('limit')) || 50)));
+  const offset = Math.max(0, Math.floor(Number(url.searchParams.get('offset')) || 0));
+  try {
+    const rows = await env.DB.prepare(
+      'SELECT reference, customer_name, customer_email, customer_phone, customer_company, market_code, vehicle_json, product_id, product_name, assessment_json, notes, status, created_at FROM vehicle_fitment_requests ORDER BY created_at DESC LIMIT ? OFFSET ?',
+    ).bind(limit, offset).all<Record<string, unknown>>();
+    const requests = (rows.results || []).map((row) => {
+      const parse = (value: unknown) => {
+        try { return JSON.parse(String(value || '{}')); } catch { return {}; }
+      };
+      return { ...row, vehicle: parse(row.vehicle_json), assessment: parse(row.assessment_json) };
+    });
+    return json({ requests, pagination: { limit, offset, count: requests.length } });
+  } catch {
+    return json({ error: 'FITMENT_REQUESTS_UNAVAILABLE' }, 503);
+  }
+}
+
 async function createManufacturingRequest(request: Request, env: Env): Promise<Response> {
   if (request.method !== 'POST') return json({ error: 'METHOD_NOT_ALLOWED' }, 405);
   let body: Record<string, unknown>;
@@ -1397,7 +1471,7 @@ const handler = {
   },
   async fetch(request: Request, env: Env) {
     const url = new URL(request.url);
-    if (url.pathname.startsWith('/api/admin/'))
+    if (url.pathname === '/api/admin/fitment-requests') return adminVehicleFitmentRequests(request, env);\n    if (url.pathname.startsWith('/api/admin/'))
       return adminProductsRequest(request, env, () => indexPublishedProducts(env));
     if (url.pathname === '/api/products' || url.pathname.startsWith('/api/products/'))
       return publicProductsRequest(request, env);
@@ -1410,6 +1484,7 @@ const handler = {
       if (!access.ok) return json({ error: access.error }, access.status);
     }
     if (url.pathname === '/api/wheel-inquiries') return createWheelInquiry(request, env);
+    if (url.pathname === '/api/fitment-requests') return createVehicleFitmentRequest(request, env);
     if (url.pathname === '/api/manufacturing-requests') return createManufacturingRequest(request, env);
     if (url.pathname === '/api/privacy-requests') return createPrivacyRequest(request, env);
     if (url.pathname === '/api/ai/chat') return aiAssistantRequest(request, env);

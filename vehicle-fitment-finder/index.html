@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en" class="scheme-light bg-canvas">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Find OURANOS forged wheels for your exact vehicle, compare factory specifications and request an engineering fitment review.">
+  <title>OURANOS | Vehicle Fitment Finder</title>
+  <link rel="stylesheet" href="/src/pages/vehicle-fitment-finder/style.css">
+</head>
+<body class="scheme-light vehicle-finder-page">
+  <!-- OURANOS:HEADER -->
+  <main class="vf-shell">
+    <section class="vf-hero">
+      <div class="vf-hero__copy">
+        <p class="vf-eyebrow">OURANOS / ENGINEERING TOOLS</p>
+        <h1>Find the right wheel for your vehicle.</h1>
+        <p>Start with your exact vehicle. Compare factory specifications with published OURANOS wheel options, then request an engineering review where required.</p>
+        <a class="vf-primary-link" href="#vehicle-selector">Find your fitment <span aria-hidden="true">↘</span></a>
+      </div>
+      <div class="vf-hero__image" role="img" aria-label="Performance wheel and brake assembly"></div>
+    </section>
+
+    <section class="vf-section" id="vehicle-selector">
+      <div class="vf-heading">
+        <span>01 / VEHICLE IDENTIFICATION</span>
+        <h2>Which vehicle are you fitting?</h2>
+        <p>Select the market and exact vehicle specification. VIN decoding is optional and is currently supported through the US NHTSA service.</p>
+      </div>
+      <div class="vf-panel">
+        <div class="vf-panel__top">
+          <div><span class="vf-kicker">VEHICLE LOOKUP</span><h3>Select your vehicle</h3></div>
+          <span id="vf-api-status" class="vf-status" role="status" aria-live="polite">CONNECTING TO VEHICLE DATA</span>
+        </div>
+        <div class="vf-fields vf-fields--four">
+          <label>Market <select id="vf-market" required></select></label>
+          <label>Manufacturer <select id="vf-make" disabled><option value="">Select manufacturer</option></select></label>
+          <label>Model <select id="vf-model" disabled><option value="">Select model</option></select></label>
+          <label>Model year <select id="vf-year" disabled><option value="">Select year</option></select></label>
+          <label class="vf-fields__wide">Generation / modification <select id="vf-variant" disabled><option value="">Select exact generation or modification</option></select></label>
+        </div>
+        <details class="vf-vin">
+          <summary>Identify by VIN (optional)</summary>
+          <p>VIN decoding provides an identification suggestion only. It does not confirm wheel compatibility. The NHTSA decoder is intended for supported US-market vehicles.</p>
+          <div class="vf-vin__row"><input id="vf-vin" type="text" minlength="17" maxlength="17" autocomplete="off" autocapitalize="characters" placeholder="Enter 17-character VIN"><button id="vf-vin-decode" class="vf-button vf-button--secondary" type="button">Decode VIN</button></div>
+          <small id="vf-vin-status" role="status" aria-live="polite">Manual vehicle selection remains available.</small>
+        </details>
+        <div id="vf-message" class="vf-message" role="status" aria-live="polite">Select a market, manufacturer, model, year and exact modification to retrieve factory wheel data.</div>
+        <div id="vf-oem" class="vf-oem" hidden>
+          <div class="vf-results-head"><div><span class="vf-kicker">FACTORY REFERENCE</span><h3 id="vf-vehicle-title">Selected vehicle</h3></div><span id="vf-oem-count"></span></div>
+          <div id="vf-oem-grid" class="vf-oem-grid"></div>
+          <p class="vf-footnote">Factory specifications are reference data. They are not OURANOS product fitment approval.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="vf-section vf-products-section">
+      <div class="vf-heading">
+        <span>02 / OURANOS PRODUCT MATCHING</span>
+        <h2>Explore compatible OURANOS options.</h2>
+        <p>Results are limited to published OURANOS products with active wheel specifications. Mounting parameters are screened against available factory data; brake, suspension and body clearance still require product-specific evidence.</p>
+      </div>
+      <div id="vf-products-state" class="vf-message">Select your exact vehicle to check the published OURANOS catalogue.</div>
+      <div id="vf-products" class="vf-products" aria-live="polite"></div>
+    </section>
+
+    <section id="vf-report-section" class="vf-section vf-report-section" hidden>
+      <div class="vf-heading">
+        <span>03 / FITMENT REPORT</span>
+        <h2>Your fitment assessment.</h2>
+        <p>Review the vehicle, selected OURANOS wheel specification, checks and outstanding engineering conditions.</p>
+      </div>
+      <div class="vf-report">
+        <div id="vf-report-content"></div>
+        <div class="vf-report-actions">
+          <button id="vf-download" class="vf-button vf-button--secondary" type="button">Download report</button>
+          <button id="vf-print" class="vf-button vf-button--secondary" type="button">Print report</button>
+        </div>
+      </div>
+      <div class="vf-panel vf-enquiry">
+        <div><span class="vf-kicker">ENGINEERING ENQUIRY</span><h3>Request a fitment review</h3><p>Send the selected vehicle and wheel specification to OURANOS. Our team can review the details and confirm what additional evidence is required.</p></div>
+        <form id="vf-enquiry-form">
+          <div class="vf-fields vf-fields--two">
+            <label>Full name <input name="name" maxlength="120" autocomplete="name" required></label>
+            <label>Email address <input name="email" type="email" maxlength="254" autocomplete="email" required></label>
+            <label>Phone / WhatsApp <input name="phone" maxlength="40" autocomplete="tel"></label>
+            <label>Company (optional) <input name="company" maxlength="160" autocomplete="organization"></label>
+            <label class="vf-fields__wide">Additional vehicle or installation details <textarea name="notes" rows="3" maxlength="2000" placeholder="Brake package, suspension, spacers, tyre choice or other modifications"></textarea></label>
+          </div>
+          <label class="vf-consent"><input type="checkbox" name="consent" required> I agree that OURANOS may use these details to respond to this fitment enquiry.</label>
+          <input class="vf-honeypot" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+          <button class="vf-button vf-button--primary" type="submit">Submit engineering enquiry</button>
+          <p id="vf-enquiry-status" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+
+    <section class="vf-section vf-method">
+      <div class="vf-heading"><span>04 / HOW WE ASSESS FITMENT</span><h2>Specification is the start. Engineering is the confirmation.</h2></div>
+      <div class="vf-method-grid">
+        <article><b>01</b><h3>Mounting</h3><p>PCD and centre-bore compatibility, with fastener details confirmed separately.</p></article>
+        <article><b>02</b><h3>Wheel geometry</h3><p>Diameter, width and offset are compared with available vehicle reference data.</p></article>
+        <article><b>03</b><h3>Load & tyre</h3><p>Load rating and tyre compatibility must be confirmed for the exact vehicle.</p></article>
+        <article><b>04</b><h3>Clearance</h3><p>Brake caliper, spoke, barrel, suspension and fender clearance require adequate evidence.</p></article>
+      </div>
+      <p class="vf-disclaimer">A catalogue specification match is not a guarantee of physical fitment or road legality. Final approval depends on the exact vehicle configuration, wheel profile, brake package, tyre, load and applicable local requirements.</p>
+    </section>
+  </main>
+  <!-- OURANOS:FOOTER -->
+  <script type="module" src="/src/pages/vehicle-fitment-finder/main.js"></script>
+</body>
+</html>
