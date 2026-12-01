@@ -139,3 +139,12 @@ The `/cookie-policy/` route now has a dedicated React page at `src/pages/legal/C
 The route uses a dedicated PDS-free stylesheet copied from the legal page layout baseline. The Vite transform replaces the legacy `main.legal-shell` body with a React mount point and bypasses PDS template partial and loader injection for this route. The React mount selects the page by normalized pathname. The legacy shared layout/banner and AI assistant contracts remain unchanged.
 
 The Cookie Policy migration is implemented but not accepted until the latest branch commit passes CI/build and preview deployment, followed by browser visual, responsive, link and keyboard checks. Other public routes and Admin Panel remain on their existing implementations.
+
+
+## Privacy Policy and Data Privacy Request React migration — 2026-12-02
+
+The `/privacy-policy/` route now renders `PrivacyPolicyPage.tsx` with Fluent UI v9 Text, Link and Button components. Its nine policy sections, original copy, effective date, legal links and SEO document metadata are retained. The old legal PDS runtime and page script are no longer required on this route.
+
+The `/privacy-request/` route now renders `PrivacyRequestPage.tsx` using native Fluent UI v9 Field, Input, Select, Textarea, Checkbox, Button and MessageBar components. The React form preserves the existing `POST /api/privacy-requests` contract and field names (`full_name`, `email`, `country`, `request_type`, `details`, `acknowledgement`, `website` honeypot), request type values, validation requirements, success reference, error messaging and D1 persistence endpoint. The Worker handler and D1 schema are unchanged.
+
+Both routes retain their HTML URL, title, description and shared React header/footer. Their page body is mounted into the same React legal-page root, and Vite skips legacy PDS partial/loader injection. The legal-page E2E checks were updated to target the React shared shell and native Fluent UI privacy form. These migrations are implemented; final acceptance depends on CI/build/preview and browser E2E results.
