@@ -3,7 +3,7 @@ export interface TireDimensions extends TireSizeInput { sidewall: number; diamet
 export interface TireComparison { diameterDelta: number; diameterDeltaPercent: number; circumferenceDelta: number; sidewallDelta: number; actualSpeed: number; groundClearanceDelta: number }
 
 export function parseTireSize(value: string): TireSizeInput | null {
-  const match = String(value || '').trim().toUpperCase().replace(/\s+/g, '').match(/^(\d{3})\/(\d{2,3})(?:ZR|R)(\d{2}(?:\.\d+)?)$/);
+  const match = String(value || '').trim().toUpperCase().replace(/\s+/g, '').match(/^(\d{3})\/(\d{2,3})(?:ZR|R)(\d{2})(?:[A-Z0-9./-]*)?$/);
   if (!match) return null;
   const result = { width: Number(match[1]), aspect: Number(match[2]), rim: Number(match[3]) };
   return isValidTireSize(result) ? result : null;

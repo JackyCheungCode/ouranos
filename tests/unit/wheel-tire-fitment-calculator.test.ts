@@ -5,6 +5,7 @@ describe('Wheel & Tire Fitment calculations', () => {
   it('parses standard metric tyre sizes', () => {
     expect(parseTireSize('245/40R19')).toEqual({ width: 245, aspect: 40, rim: 19 });
     expect(parseTireSize('305/30 ZR21')).toEqual({ width: 305, aspect: 30, rim: 21 });
+    expect(parseTireSize('305/30R21 104Y XL')).toEqual({ width: 305, aspect: 30, rim: 21 });
     expect(parseTireSize('invalid')).toBeNull();
   });
   it('calculates tyre dimensions using millimetres internally', () => {

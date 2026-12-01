@@ -1,6 +1,6 @@
 import './style.css';
 import { getActiveVehicle } from '../../features/vehicle-fitment/vehicle-context.js';
-import { calculateTireDimensions, compareTireSizes, calculateWheelPositionChange, calculateTyreSectionPositionChange, evaluateRimWidth } from '../../features/wheel-tire-fitment/calculations';
+import { parseTireSize, calculateTireDimensions, compareTireSizes, calculateWheelPositionChange, calculateTyreSectionPositionChange, evaluateRimWidth } from '../../features/wheel-tire-fitment/calculations';
 
 const $ = (selector) => document.querySelector(selector);
 const state = { market: 'usdm', makes: [], models: [], years: [], modifications: [], configs: [], activeConfig: null, unit: 'metric', vehicle: null };
@@ -49,9 +49,9 @@ function parseFactoryConfigs(records) {
   }).sort((a, b) => Number(b.isFactory) - Number(a.isFactory));
 }
 function applyTyre(idPrefix, raw) {
-  const match = String(raw || '').trim().toUpperCase().replace(/\s+/g, '').match(/^(\d{3})\/(\d{2,3})(?:ZR|R)(\d{2}(?:\.\d+)?)$/);
-  if (!match) return false;
-  setValue(idPrefix + 'width', Number(match[1])); setValue(idPrefix + 'aspect', Number(match[2])); setValue(idPrefix + 'rim', Number(match[3]));
+  const size = parseTireSize(raw);
+  if (!size) return false;
+  setValue(idPrefix + 'width', size.width); setValue(idPrefix + 'aspect', size.aspect); setValue(idPrefix + 'rim', size.rim);
   return true;
 }
 function applyConfig(config) {
