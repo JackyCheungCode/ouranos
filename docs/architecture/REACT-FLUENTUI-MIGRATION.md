@@ -71,3 +71,18 @@ The repository's current CI installs dependencies with `npm install --legacy-pee
 - No backend rewrite or database migration solely to support React.
 - No unapproved visual redesign of the shared site shell.
 - No deletion of existing pages before their replacement routes pass acceptance.
+
+
+## Mandatory Fluent UI v9 design governance
+
+OURANOS selected Fluent UI React Components v9 specifically for its native controls and design conventions. This is a mandatory implementation requirement: Fluent UI v9 is the authoritative component system for all migrated React pages, not merely a provider/theme dependency.
+
+- Use native Fluent UI v9 components for standard controls and interaction patterns wherever available.
+- Do not create parallel OURANOS primitives that duplicate Fluent buttons, fields, inputs, selects, checkboxes, radios, switches, dialogs, menus, tabs, tooltips, notifications, tables or other available controls.
+- Follow Fluent UI component interaction contracts, keyboard behavior, focus management, accessibility semantics, supported sizes/appearances and state behavior.
+- Use Fluent UI theme tokens and supported styling APIs (including Griffel/makeStyles). CSS is for page layout, responsive composition, imagery and bespoke non-control brand surfaces, not for imitating native controls.
+- Preserve OURANOS brand identity through theme tokens, typography, imagery and layout while retaining Fluent UI's native component behavior.
+- Complex domain interfaces (fitment finder, configurator, calculators) must compose Fluent UI native controls.
+- PDS may remain on legacy pages during migration only. New React routes must not add PDS controls or wrappers. Remove PDS after route-level regression gates pass.
+
+The detailed mandatory checklist and exception policy are maintained in [FLUENT-UI-V9-DESIGN-GOVERNANCE.md](./FLUENT-UI-V9-DESIGN-GOVERNANCE.md). A route is not accepted as migrated until it passes that checklist, accessibility and functional regression tests, and SEO/content verification.
