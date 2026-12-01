@@ -35,3 +35,20 @@
 /* Manufacturer logos are shown inline in the searchable manufacturer menu. */
 .vf-fields p-select{width:100%;min-width:0}
 .vf-make-logo{width:42px;height:30px;object-fit:contain;flex:0 0 42px;margin-inline-end:10px;background:transparent}
+
+/* Premium vehicle-specification cards aligned with the Porsche fitment guide. */
+.vf-oem-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.vf-oem-card{padding:0;overflow:hidden;border:1px solid #dedfdd;border-radius:14px;background:#fff;box-shadow:0 8px 28px rgba(18,22,24,.045)}
+.vf-oem-card__header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 18px;border-bottom:1px solid #e5e5e2;background:#fafaf9}
+.vf-oem-card__header h4{margin:0;color:#303436;font-size:11px;font-weight:600;letter-spacing:.08em}
+.vf-oem-card__type{display:inline-flex;align-items:center;min-height:25px;padding:0 9px;border-radius:3px;background:#e8eee9;color:#315b40;font-size:9px;font-weight:750;letter-spacing:.09em}
+.vf-oem-card__type[data-type=upgrade]{background:#f4efe4;color:#85652e}
+.vf-oem-card__type[data-type=other]{background:#ededeb;color:#626568}
+.vf-oem-card__axles{display:grid;grid-template-columns:1fr 1fr;gap:0}
+.vf-oem-card__axle{display:grid;align-content:start;gap:8px;min-width:0;padding:19px}
+.vf-oem-card__axle+ .vf-oem-card__axle{border-left:1px solid #e5e5e2}
+.vf-oem-card__axle>span{color:#777;font-size:9px;font-weight:700;letter-spacing:.14em}
+.vf-oem-card__axle>strong{color:#17191b;font-size:clamp(17px,2vw,22px);font-weight:550;letter-spacing:-.035em;line-height:1.2}
+.vf-oem-card__axle p{margin:0;color:#6b6f71;font-size:11px;line-height:1.5}
+.vf-oem-card__axle .vf-oem-card__geometry{padding-top:9px;border-top:1px solid #ececea;color:#45494b;font-size:10px}
+@media(max-width:600px){.vf-oem-grid{grid-template-columns:1fr}.vf-oem-card__axle{padding:15px 12px}.vf-oem-card__header{align-items:flex-start;flex-direction:column}}
