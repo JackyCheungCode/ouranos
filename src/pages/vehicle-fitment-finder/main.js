@@ -1,5 +1,3 @@
-import './style.css';
-
 const $ = (selector) => document.querySelector(selector);
 const state = { market: 'usdm', makes: [], models: [], years: [], variants: [], oem: [], vehicle: null, products: [], selected: null, report: null };
 const MARKETS = [
@@ -335,4 +333,4 @@ $('#vf-enquiry-form').addEventListener('submit',async(event)=>{
 });
 MARKETS.forEach(([name,code])=>$('#vf-market').add(new Option(name,code)));
 $('#vf-market').value=state.market;
-customElements.whenDefined('p-select').then(() => customElements.whenDefined('p-select-option')).then(loadMakes);
+loadMakes();
