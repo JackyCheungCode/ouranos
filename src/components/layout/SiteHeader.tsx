@@ -5,11 +5,12 @@ import { SiteNavigationDrawer } from './SiteNavigationDrawer';
 const useStyles = makeStyles({
   header: {
     position: 'absolute',
-    zIndex: 20,
+    zIndex: 1000,
+    isolation: 'isolate',
     insetInline: 0,
     top: 0,
     color: '#fff',
-    backgroundImage: 'linear-gradient(180deg, rgba(0,0,0,.34), transparent)',
+    backgroundImage: 'linear-gradient(180deg, rgb(0 0 0 / 48%) 0%, rgb(0 0 0 / 24%) 52%, transparent 100%)',
   },
   inner: {
     display: 'grid',
@@ -30,7 +31,8 @@ const useStyles = makeStyles({
   },
   brand: {
     display: 'block',
-    width: 'clamp(150px, 22vw, 260px)',
+    width: 'clamp(124px, 12vw, 168px)',
+    '@media (max-width: 600px)': { width: 'clamp(108px, 30vw, 132px)' },
     color: 'inherit',
     textDecorationLine: 'none',
     ':focus-visible': { outline: '2px solid #fff', outlineOffset: '4px' },
