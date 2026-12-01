@@ -130,3 +130,12 @@ The `/terms-of-use/` page now has a dedicated React implementation at `src/pages
 This route no longer requires PDS custom elements in its page body. PDS template partial injection remains globally configured pending migration of the other public pages and a deliberate dependency-removal phase. This route still needs preview build verification, browser visual review, link checks and keyboard/accessibility regression before acceptance.
 
 The Terms of Use entry now uses a dedicated stylesheet without PDS CSS imports, and its Vite HTML transform bypasses PDS component/font/icon partials and loader injection. This makes the route an isolated React + Fluent UI page while retaining its original SEO head and shared React shell. Other legacy routes continue using PDS until migrated.
+
+
+## Cookie Policy React migration — 2026-12-02
+
+The `/cookie-policy/` route now has a dedicated React page at `src/pages/legal/CookiePolicyPage.tsx`. It preserves the six policy sections, in-page navigation anchors, effective/updated dates, contact address and cross-links to Privacy Policy, Data Privacy Request and Contact. The route retains its existing HTML document title, description, language, URL and shared React header/footer.
+
+The route uses a dedicated PDS-free stylesheet copied from the legal page layout baseline. The Vite transform replaces the legacy `main.legal-shell` body with a React mount point and bypasses PDS template partial and loader injection for this route. The React mount selects the page by normalized pathname. The legacy shared layout/banner and AI assistant contracts remain unchanged.
+
+The Cookie Policy migration is implemented but not accepted until the latest branch commit passes CI/build and preview deployment, followed by browser visual, responsive, link and keyboard checks. Other public routes and Admin Panel remain on their existing implementations.
