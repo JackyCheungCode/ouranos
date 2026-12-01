@@ -1,0 +1,53 @@
+
+:root{--vf-ink:#17191b;--vf-muted:#686d70;--vf-line:#dedfdd;--vf-paper:#f4f4f2;--vf-panel:#fff;--vf-accent:#b49a70}
+.vehicle-finder-page{margin:0;background:var(--vf-paper);color:var(--vf-ink);overflow-x:clip}
+.vf-shell{width:100%;max-width:100%;padding-bottom:clamp(64px,8vw,112px)}
+.vf-hero{position:relative;isolation:isolate;display:flex;align-items:end;min-height:clamp(430px,52vw,650px);padding:clamp(100px,12vw,160px) max(22px,calc((100vw - 1280px)/2)) 72px;background:#111;color:#fff;overflow:hidden}
+.vf-hero:before{position:absolute;z-index:-2;inset:0;content:"";background:url("https://images.unsplash.com/photo-1654832172411-3ef359b2c108?auto=format&fit=crop&w=2200&q=85") center 58%/cover}
+.vf-hero:after{position:absolute;z-index:-1;inset:0;content:"";background:linear-gradient(90deg,rgba(5,7,9,.88),rgba(5,7,9,.35) 75%),linear-gradient(0deg,rgba(5,7,9,.5),transparent 60%)}
+.vf-hero__copy{max-width:720px;display:grid;gap:20px}.vf-eyebrow,.vf-heading>span,.vf-kicker{font-size:10px;letter-spacing:.16em;font-weight:650;color:var(--vf-muted)}
+.vf-eyebrow{color:#d4d4d1}.vf-hero h1{max-width:700px;margin:0;font-size:clamp(3rem,7.8vw,6.8rem);line-height:.94;letter-spacing:-.065em;font-weight:500}
+.vf-hero p:not(.vf-eyebrow){max-width:590px;color:#e0e0de;font-size:16px;line-height:1.7;margin:0}
+.vf-primary-link{display:inline-flex;align-items:center;gap:18px;color:#fff;text-decoration:none;border-bottom:1px solid #aaa;padding:0 0 12px;width:max-content;font-size:12px;letter-spacing:.1em;text-transform:uppercase}
+.vf-section{width:min(calc(100% - 44px),1240px);margin:clamp(64px,8vw,104px) auto 0;display:grid;gap:26px;min-width:0}
+.vf-heading{max-width:760px;display:grid;gap:12px}.vf-heading h2{font-size:clamp(2rem,4.5vw,3.7rem);line-height:1.02;letter-spacing:-.055em;font-weight:500;margin:0}.vf-heading p{max-width:680px;color:var(--vf-muted);font-size:14px;line-height:1.75;margin:0}
+.vf-panel,.vf-report{background:var(--vf-panel);border:1px solid var(--vf-line);border-radius:18px;padding:clamp(18px,3.4vw,36px);min-width:0}
+.vf-panel__top,.vf-results-head{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:24px}.vf-panel__top h3,.vf-results-head h3,.vf-enquiry h3{font-size:23px;letter-spacing:-.035em;font-weight:550;margin:7px 0 0}
+.vf-status{font-size:10px;letter-spacing:.1em;color:#777;text-align:right}.vf-status[data-state=success]{color:#267447}.vf-status[data-state=error]{color:#a33}
+.vf-fields{display:grid;gap:16px;min-width:0}.vf-fields--four{grid-template-columns:repeat(4,minmax(0,1fr))}.vf-fields--two{grid-template-columns:repeat(2,minmax(0,1fr))}.vf-fields__wide{grid-column:1/-1}
+.vf-fields label{display:grid;gap:8px;min-width:0;font-size:12px;color:#505458}
+.vf-fields input,.vf-fields select,.vf-fields textarea,.vf-vin input{box-sizing:border-box;width:100%;min-width:0;min-height:48px;padding:12px 13px;border:1px solid #d5d7d5;border-radius:9px;background:#fff;color:#17191b;font:inherit;font-size:14px}
+.vf-fields textarea{resize:vertical}.vf-fields input:focus,.vf-fields select:focus,.vf-fields textarea:focus,.vf-vin input:focus{outline:2px solid #9caaad;outline-offset:2px}
+.vf-vin{margin-top:22px;border-top:1px solid var(--vf-line);padding-top:18px}.vf-vin summary{cursor:pointer;font-size:13px;font-weight:600}.vf-vin p,.vf-vin small{display:block;color:var(--vf-muted);font-size:12px;line-height:1.6;margin:12px 0}.vf-vin__row{display:flex;gap:10px;max-width:620px}.vf-message{padding:18px;border-radius:10px;background:#f1f1ef;color:#666;font-size:13px;line-height:1.6;margin-top:22px}.vf-message[data-state=error]{background:#fbf0ee;color:#8b3d32}.vf-message[data-state=success]{background:#eef5ef;color:#2d6940}
+.vf-oem{margin-top:26px;border-top:1px solid var(--vf-line);padding-top:24px}.vf-results-head{margin-bottom:16px}.vf-results-head>span{font-size:10px;color:var(--vf-muted)}.vf-oem-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.vf-oem-card{border:1px solid var(--vf-line);border-radius:12px;padding:16px;display:grid;gap:9px}.vf-oem-card h4{font-size:11px;letter-spacing:.12em;margin:0;color:#777}.vf-oem-card strong{font-size:20px;font-weight:550;letter-spacing:-.03em}.vf-oem-card p{margin:0;color:#666;font-size:12px;line-height:1.5}.vf-footnote,.vf-disclaimer{color:#777;font-size:11px;line-height:1.7}
+.vf-products{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}.vf-product{background:#fff;border:1px solid var(--vf-line);border-radius:16px;overflow:hidden;min-width:0;display:flex;flex-direction:column}.vf-product img{width:100%;aspect-ratio:1.3/1;object-fit:cover;background:#ececea}.vf-product__body{padding:18px;display:grid;gap:10px;flex:1}.vf-product__body h3{font-size:19px;letter-spacing:-.03em;margin:0;font-weight:550}.vf-product__body p{font-size:12px;line-height:1.6;color:#686d70;margin:0}.vf-product__specs{display:grid;gap:5px;border-top:1px solid var(--vf-line);padding-top:10px;font-size:11px;color:#505458}.vf-tag{font-size:9px;letter-spacing:.1em;text-transform:uppercase;font-weight:700;color:#3f6d4d}.vf-tag[data-state=review]{color:#946b28}.vf-tag[data-state=bad]{color:#9c3d32}.vf-product__body button{margin-top:auto}
+.vf-button{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 18px;border:1px solid #25282a;border-radius:7px;background:transparent;color:#25282a;font-size:11px;letter-spacing:.07em;text-transform:uppercase;font-weight:650;cursor:pointer}.vf-button:disabled{opacity:.5;cursor:not-allowed}.vf-button--primary{background:#17191b;color:#fff}.vf-button--secondary{background:#fff}
+.vf-report{display:grid;gap:20px}.vf-report-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.vf-report-item{padding:14px;background:#f5f5f3;border-radius:9px;min-width:0}.vf-report-item span{display:block;color:#777;font-size:10px;letter-spacing:.08em;margin-bottom:7px}.vf-report-item strong{font-size:13px;font-weight:600;overflow-wrap:anywhere}.vf-report-actions{display:flex;flex-wrap:wrap;gap:10px;border-top:1px solid var(--vf-line);padding-top:16px}
+.vf-enquiry{display:grid;grid-template-columns:.8fr 1.2fr;gap:28px}.vf-enquiry>div p{font-size:13px;line-height:1.7;color:#6a6d6e}.vf-enquiry form{display:grid;gap:16px}.vf-consent{display:flex;gap:9px;align-items:flex-start;font-size:11px;line-height:1.6;color:#666}.vf-consent input{margin-top:2px}.vf-honeypot{position:absolute!important;left:-10000px!important;width:1px!important;height:1px!important;opacity:0!important}
+.vf-method-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}.vf-method-grid article{padding:20px;border:1px solid var(--vf-line);border-radius:12px;background:#fff}.vf-method-grid b{font-size:10px;color:#888;letter-spacing:.12em}.vf-method-grid h3{font-size:18px;margin:18px 0 8px;font-weight:550}.vf-method-grid p{font-size:12px;line-height:1.65;color:#6a6d6e;margin:0}
+@media(max-width:900px){.vf-fields--four{grid-template-columns:repeat(2,minmax(0,1fr))}.vf-products{grid-template-columns:repeat(2,minmax(0,1fr))}.vf-method-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.vf-enquiry{grid-template-columns:1fr}}
+@media(max-width:600px){.vf-hero{min-height:520px;padding:110px 22px 44px}.vf-section{width:calc(100% - 32px);margin-top:62px}.vf-panel,.vf-report{padding:17px;border-radius:14px}.vf-panel__top{align-items:flex-start;flex-direction:column}.vf-status{text-align:left}.vf-fields--four,.vf-fields--two,.vf-oem-grid,.vf-products,.vf-report-grid,.vf-method-grid{grid-template-columns:1fr}.vf-vin__row{flex-direction:column}.vf-button{width:100%}.vf-report-actions{display:grid}.vf-product img{aspect-ratio:1.55/1}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+
+
+/* Manufacturer logos are shown inline in the searchable manufacturer menu. */
+.vf-fields p-select{width:100%;min-width:0}
+.vf-make-logo{width:42px;height:30px;object-fit:contain;flex:0 0 42px;margin-inline-end:10px;background:transparent}
+
+/* Premium vehicle-specification cards aligned with the Porsche fitment guide. */
+.vf-oem-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.vf-oem-card{padding:0;overflow:hidden;border:1px solid #dedfdd;border-radius:14px;background:#fff;box-shadow:0 8px 28px rgba(18,22,24,.045)}
+.vf-oem-card__header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 18px;border-bottom:1px solid #e5e5e2;background:#fafaf9}
+.vf-oem-card__header h4{margin:0;color:#303436;font-size:11px;font-weight:600;letter-spacing:.08em}
+.vf-oem-card__type{display:inline-flex;align-items:center;min-height:25px;padding:0 9px;border-radius:3px;background:#e8eee9;color:#315b40;font-size:9px;font-weight:750;letter-spacing:.09em}
+.vf-oem-card__type[data-type=upgrade]{background:#f4efe4;color:#85652e}
+.vf-oem-card__type[data-type=other]{background:#ededeb;color:#626568}
+.vf-oem-card__axles{display:grid;grid-template-columns:1fr 1fr;gap:0}
+.vf-oem-card__axle{display:grid;align-content:start;gap:8px;min-width:0;padding:19px}
+.vf-oem-card__axle+ .vf-oem-card__axle{border-left:1px solid #e5e5e2}
+.vf-oem-card__axle>span{color:#777;font-size:9px;font-weight:700;letter-spacing:.14em}
+.vf-oem-card__axle>strong{color:#17191b;font-size:clamp(17px,2vw,22px);font-weight:550;letter-spacing:-.035em;line-height:1.2}
+.vf-oem-card__axle p{margin:0;color:#6b6f71;font-size:11px;line-height:1.5}
+.vf-oem-card__axle .vf-oem-card__geometry{padding-top:9px;border-top:1px solid #ececea;color:#45494b;font-size:10px}
+@media(max-width:600px){.vf-oem-grid{grid-template-columns:1fr}.vf-oem-card__axle{padding:15px 12px}.vf-oem-card__header{align-items:flex-start;flex-direction:column}}
