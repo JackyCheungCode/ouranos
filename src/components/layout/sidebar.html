@@ -130,16 +130,38 @@
   #nav-drilldown a.nav-wheel-card span{top:18px;left:18px}
   #nav-drilldown a.nav-wheel-card::before{bottom:15px;left:17px}
 }
-/* Mobile submenu uses a grey panel with white product cards. */
+/* Mobile submenu: full-bleed grey surface, with each card image covering its white tile. */
 @media(max-width:767px){
-  #nav-drilldown p-drilldown-item[identifier="ouranos-wheels"]{
+  #nav-drilldown{
+    width:100vw !important;
+    max-width:100vw !important;
+    margin-inline:calc(50% - 50vw) !important;
     background:#f0f0f2 !important;
+    --p-color-canvas:#f0f0f2;
+    --p-color-surface:#f0f0f2;
+  }
+  #nav-drilldown p-drilldown-item[identifier="ouranos-wheels"]{
+    width:100%;
+    background:#f0f0f2 !important;
+    --p-color-canvas:#f0f0f2;
+    --p-color-surface:#f0f0f2;
   }
   #nav-drilldown p-drilldown-item[identifier="ouranos-wheels"] .nav-wheel-grid{
-    background:#f0f0f2;
+    box-sizing:border-box;
+    width:100%;
+    background:#f0f0f2 !important;
   }
   #nav-drilldown a.nav-wheel-card{
-    background:#fff;
+    box-sizing:border-box;
+    background:#fff !important;
+  }
+  #nav-drilldown a.nav-wheel-card img{
+    inset:0 !important;
+    width:100% !important;
+    height:100% !important;
+    max-width:none !important;
+    object-fit:cover !important;
+    object-position:center !important;
   }
 }
 @media(prefers-reduced-motion:reduce){
