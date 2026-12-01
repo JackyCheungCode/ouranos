@@ -103,7 +103,7 @@ test('sidebar exposes About Ouranos and Support links as first-level destination
   await expect(drilldown.locator(':scope > p-drilldown-link a[href="/contact/"]')).toHaveCount(0);
   await expect(drilldown.locator('p-drilldown-item[label="Support"]')).toHaveCount(0);
   await expect(drilldown.locator('p-drilldown-item[label="OURANOS"]')).toHaveCount(0);
-  await expect(drilldown.locator('p-drilldown-item[identifier="ouranos-wheels"] .nav-wheel-grid > a.nav-wheel-card')).toHaveCount(3);
+  await expect(drilldown.locator('p-drilldown-item[identifier="ouranos-wheels"] .nav-wheel-grid > a.nav-wheel-card')).toHaveCount(4);
   const wheelCards = drilldown.locator('p-drilldown-item[identifier="ouranos-wheels"] .nav-wheel-grid > a.nav-wheel-card');
   await expect(wheelCards.locator('img')).toHaveCount(3);
   const wheelGrid = drilldown.locator('p-drilldown-item[identifier="ouranos-wheels"] .nav-wheel-grid');
@@ -124,6 +124,7 @@ test('sidebar exposes About Ouranos and Support links as first-level destination
   await expect(forgedCollection.locator('a[href="/forged-wheels/by-construction/"]')).toContainText('By Construction');
   await expect(forgedCollection.locator('a[href="/forged-wheels/by-style/"]')).toContainText('By Style');
   await expect(drilldown.locator('p-drilldown-item[identifier="ouranos-wheels"] a[href="/cast-wheel-collection/"]')).toContainText('Cast Collection');
+  await expect(drilldown.locator('p-drilldown-item[identifier="ouranos-wheels"] a[href="/fitment-guide/"]')).toContainText('Wheel Fitment Guide');
 
   const recommendations = drilldown.locator(':scope > p-drilldown-item[identifier="ouranos-recommendations"]');
   await expect(recommendations).toHaveCount(1);
