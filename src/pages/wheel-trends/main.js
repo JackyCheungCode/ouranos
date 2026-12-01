@@ -38,10 +38,24 @@ const hero = document.querySelector('.wheel-trends-hero');
 const heroImage = document.body.dataset.heroImage;
 if (hero && heroImage) hero.style.backgroundImage = 'linear-gradient(90deg,rgba(0,0,0,.56),rgba(0,0,0,.08)),url(\"' + heroImage + '\")';
 const filters = [...document.querySelectorAll('[data-filter]')];
+const resultLabel = document.querySelector('#wheel-trends-result-label');
+const resultCount = document.querySelector('#wheel-trends-result-count');
+const styleNames = { split:'SPLIT-SPOKE', multi:'MULTI-SPOKE', y:'Y-SPOKE', mesh:'MESH', concave:'DEEP CONCAVE', 'multi-piece':'MULTI-PIECE' };
+filters.forEach((button) => {
+  const key = button.dataset.filter;
+  const sample = key === 'all' ? references[0] : references.find((item) => item.style === key);
+  const image = button.querySelector('.wheel-trends-filter__image');
+  if (image && sample) image.style.backgroundImage = 'url("' + sample.image + '")';
+  const count = references.filter((item) => key === 'all' || item.style === key).length;
+  const countLabel = button.querySelector('.wheel-trends-filter__count');
+  if (countLabel) countLabel.textContent = String(count).padStart(2, '0') + ' REFERENCES';
+});
 
 function render(filter = 'all') {
   const items = filter === 'all' ? references : references.filter((item) => item.style === filter);
   grid.replaceChildren();
+  if (resultLabel) resultLabel.textContent = filter === 'all' ? 'ALL DESIGN REFERENCES' : (styleNames[filter] || filter.toUpperCase()) + ' REFERENCES';
+  if (resultCount) resultCount.textContent = String(items.length).padStart(2, '0') + ' BUILDS';
   items.forEach((item, index) => {
     const card = document.createElement('article');
     card.className = 'wheel-trends-card';
@@ -86,7 +100,19 @@ function render(filter = 'all') {
     });
     source.href = '/customize/?' + customisation.toString();
     source.textContent = 'Start OURANOS Customisation';
-    card.append(imageLink, meta, title, note, source);
+    const body = document.createElement('div');
+    body.className = 'wheel-trends-card__body';
+    const actions = document.createElement('div');
+    actions.className = 'wheel-trends-card__actions';
+    const sourceLabel = document.createElement('a');
+    sourceLabel.className = 'wheel-trends-card__source';
+    sourceLabel.href = item.source;
+    sourceLabel.target = '_blank';
+    sourceLabel.rel = 'noopener noreferrer';
+    sourceLabel.textContent = 'View original build';
+    actions.append(sourceLabel, source);
+    body.append(meta, title, note, actions);
+    card.append(imageLink, body);
     grid.append(card);
   });
 }
