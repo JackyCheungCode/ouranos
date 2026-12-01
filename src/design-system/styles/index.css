@@ -3,6 +3,28 @@
 @import '@porsche-design-system/components-react/tailwindcss';
 @import '../ouranos-foundation.css';
 
+/* Tailwind utilities map to semantic OURANOS brand tokens. */
+@theme inline {
+  --color-brand-ink: var(--ouranos-brand-ink);
+  --color-brand-graphite: var(--ouranos-brand-graphite);
+  --color-brand-steel: var(--ouranos-brand-steel);
+  --color-brand-silver: var(--ouranos-brand-silver);
+  --color-brand-porcelain: var(--ouranos-brand-porcelain);
+  --color-brand-paper: var(--ouranos-brand-paper);
+  --color-brand-accent: var(--ouranos-brand-accent);
+  --color-brand-accent-hover: var(--ouranos-brand-accent-hover);
+  --color-surface: var(--ouranos-surface);
+  --color-surface-subtle: var(--ouranos-surface-subtle);
+  --color-content: var(--ouranos-text);
+  --color-content-muted: var(--ouranos-text-muted);
+  --color-outline: var(--ouranos-border);
+  --font-display: var(--ouranos-font-display);
+  --font-body: var(--ouranos-font-body);
+  --font-mono: var(--ouranos-font-mono);
+  --radius-control: var(--ouranos-radius-control);
+  --radius-surface: var(--ouranos-radius-container);
+}
+
 /* Prevent unregistered PDS Web Components from flashing before hydration. */
 :not(:defined) {
   visibility: hidden;
