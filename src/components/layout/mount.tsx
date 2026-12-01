@@ -26,7 +26,7 @@ if (footerMount) {
 }
 
 const pageMount = document.getElementById('ouranos-react-page-root');
-if (pageMount && window.location.pathname.replace(/\\/+$/, '') === '/terms-of-use') {
+if (pageMount && window.location.pathname.replace(/\/+$/, '') === '/terms-of-use') {
   createRoot(pageMount).render(
     <FluentProvider theme={ouranosTheme}>
       <TermsOfUsePage />
