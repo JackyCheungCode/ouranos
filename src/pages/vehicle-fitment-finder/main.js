@@ -1,4 +1,9 @@
+import { createElement } from 'react';
+import { createRoot } from 'react-dom/client';
+import { Button } from '@fluentui/react-components';
+
 const $ = (selector) => document.querySelector(selector);
+const productActionRoots = [];
 const state = { market: 'usdm', makes: [], models: [], years: [], variants: [], oem: [], vehicle: null, products: [], selected: null, report: null };
 const MARKETS = [
   ['USA+ (USDM)','usdm'],['Canada (CDM)','cdm'],['Mexico (MXNDM)','mxndm'],['Central & South America (LADM)','ladm'],
@@ -200,7 +205,7 @@ function evaluateProduct(product) {
   return {status:'review',label:'ENGINEERING REVIEW REQUIRED',reason:'PCD and centre bore match the available vehicle reference. Offset, wheel width and diameter require vehicle-specific engineering review; brake, suspension, fender, tyre and load checks remain outstanding.',front:front.spec,rear:rear.spec,checks};
 }
 function renderProducts() {
-  const root=$('#vf-products');root.replaceChildren();
+  const root=$('#vf-products');productActionRoots.forEach((actionRoot)=>actionRoot.unmount());productActionRoots.length=0;root.replaceChildren();
   if(!state.oem.length){$('#vf-products-state').textContent='No usable factory wheel specifications were returned. No product compatibility conclusion can be made.';return;}
   const matches=state.products.map((product)=>({product,result:evaluateProduct(product)})).filter((item)=>item.result.status!=='incompatible');
   if(!matches.length){$('#vf-products-state').textContent='No published OURANOS products passed the available mounting checks. Contact OURANOS for an engineering assessment.';return;}
@@ -215,9 +220,10 @@ function renderProducts() {
     const details=document.createElement('div');details.className='vf-product__specs';
     const axleSummary=(name,spec,check,factory)=>spec?name+': '+spec.width_in+'J × '+spec.diameter_in+' in · ET '+spec.offset_mm+' (OEM '+(factory.width??'—')+'J × '+(factory.diameter??'—')+' in · ET '+(factory.offset??'—')+', PCD '+(check?.pcd===true?'PASS':check?.pcd===false?'FAIL':'—')+', CB '+(check?.bore===true?'PASS':check?.bore===false?'FAIL':'—')+', ΔW '+(check?.widthDelta==null?'—':(check.widthDelta>0?'+':'')+check.widthDelta)+', ΔD '+(check?.diameterDelta==null?'—':(check.diameterDelta>0?'+':'')+check.diameterDelta)+', ΔET '+(check?.offsetDelta==null?'—':(check.offsetDelta>0?'+':'')+check.offsetDelta)+' mm)':'';
     details.textContent=[axleSummary('Front',result.front,result.checks?.front,state.oem[0]?.front||{}),axleSummary('Rear',result.rear,result.checks?.rear,state.oem[0]?.rear||{}),result.reason].filter(Boolean).join(' | ');
-    const choose=document.createElement('button');choose.className='vf-button vf-button--primary';choose.type='button';choose.textContent='Select for fitment report';
-    choose.addEventListener('click',()=>selectProduct(product,result));
-    body.append(tag,heading,desc,details,choose);card.append(image,body);root.append(card);
+    const actionMount=document.createElement('div');
+    const actionRoot=createRoot(actionMount);productActionRoots.push(actionRoot);
+    actionRoot.render(createElement(Button,{appearance:'primary',onClick:()=>selectProduct(product,result)},'Select for fitment report'));
+    body.append(tag,heading,desc,details,actionMount);card.append(image,body);root.append(card);
   });
 }
 function selectProduct(product,result) {
