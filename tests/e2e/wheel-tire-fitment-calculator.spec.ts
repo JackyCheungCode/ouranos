@@ -33,9 +33,13 @@ test('calculator renders PDS controls, formulas and proportional tyre comparison
 test('vehicle lookup loads factory front and rear tyre specifications', async ({ page }) => {
   await mockVehicleCatalogue(page);
   await page.goto('/wheel-tire-fitment-calculator/');
+  await expect(page.locator('#wt-make')).toBeEnabled();
   await selectPds(page, '#wt-make', 'porsche');
+  await expect(page.locator('#wt-model')).toBeEnabled();
   await selectPds(page, '#wt-model', '911');
+  await expect(page.locator('#wt-year')).toBeEnabled();
   await selectPds(page, '#wt-year', '2025');
+  await expect(page.locator('#wt-modification')).toBeEnabled();
   await selectPds(page, '#wt-modification', 'carrera-gts');
   await expect(page.locator('#wt-vehicle-status')).toContainText('FACTORY REFERENCE LOADED');
   await expect(page.locator('#wt-front-oem-width')).toHaveAttribute('value', '245');
