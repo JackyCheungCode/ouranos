@@ -28,8 +28,11 @@ const validSetup = (data) => ['currentWidth', 'currentEt', 'newWidth', 'newEt'].
 });
 
 export function calculateOffset(data) {
-  const currentWidthMm = Number(data.currentWidth) * MM_PER_INCH;
-  const newWidthMm = Number(data.newWidth) * MM_PER_INCH;
+  // Width inputs are stored in the currently selected display unit.
+  // Convert inches to millimetres; millimetre inputs are already canonical.
+  const widthFactor = displayUnit === 'in' ? MM_PER_INCH : 1;
+  const currentWidthMm = Number(data.currentWidth) * widthFactor;
+  const newWidthMm = Number(data.newWidth) * widthFactor;
   const widthDeltaHalf = (newWidthMm - currentWidthMm) / 2;
   const etDelta = Number(data.newEt) - Number(data.currentEt);
   return {
