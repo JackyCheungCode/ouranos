@@ -4,6 +4,48 @@ if (header) {
   const navDrilldown = header.querySelector('#nav-drilldown');
   const navButton = header.querySelector('#nav-button');
   const categoryTabs = header.querySelector('#ouranos-category-tabs');
+  const wheelsTrigger = header.querySelector('#ouranos-wheels-trigger');
+  const wheelsMenu = header.querySelector('#ouranos-wheels-mega-menu');
+
+  if (wheelsTrigger && wheelsMenu) {
+    let closeTimer;
+    const setWheelsMenuOpen = (open) => {
+      window.clearTimeout(closeTimer);
+      wheelsMenu.hidden = !open;
+      wheelsTrigger.setAttribute('aria-expanded', String(open));
+      header.classList.toggle('has-wheels-menu-open', open);
+    };
+    const scheduleClose = () => {
+      window.clearTimeout(closeTimer);
+      closeTimer = window.setTimeout(() => setWheelsMenuOpen(false), 180);
+    };
+
+    wheelsTrigger.addEventListener('click', () => {
+      setWheelsMenuOpen(wheelsMenu.hidden);
+    });
+    wheelsTrigger.addEventListener('pointerenter', () => setWheelsMenuOpen(true));
+    wheelsMenu.addEventListener('pointerenter', () => window.clearTimeout(closeTimer));
+    wheelsTrigger.addEventListener('pointerleave', scheduleClose);
+    wheelsMenu.addEventListener('pointerleave', scheduleClose);
+    wheelsTrigger.addEventListener('focus', () => setWheelsMenuOpen(true));
+    wheelsMenu.addEventListener('focusout', (event) => {
+      if (!wheelsMenu.contains(event.relatedTarget) && event.relatedTarget !== wheelsTrigger) {
+        scheduleClose();
+      }
+    });
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape' && !wheelsMenu.hidden) {
+        setWheelsMenuOpen(false);
+        wheelsTrigger.focus();
+      }
+    });
+    document.addEventListener('pointerdown', (event) => {
+      if (!header.contains(event.target)) setWheelsMenuOpen(false);
+    });
+    wheelsMenu.querySelectorAll('a').forEach((link) => {
+      link.addEventListener('click', () => setWheelsMenuOpen(false));
+    });
+  }
 
   if (navDrilldown && navButton) {
     navButton.addEventListener('click', () => {
