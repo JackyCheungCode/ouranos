@@ -442,7 +442,7 @@
 }
 .model-card:hover,
 .model-card:focus-visible { background: #f6f6f4; border-color: #8d826d; }
-.model-card[aria-selected="true"] { background: #f3f2ef; border-color: #81755e; box-shadow: inset 2px 0 #81755e; }
+.model-card[aria-selected="true"] { background: #fff; border-color: #81755e; box-shadow: inset 2px 0 #81755e; }
 .model-card-index,
 .model-card-state { color: #82765e; }
 .model-card-copy small { color: #777e7f; }
