@@ -128,7 +128,7 @@ body.forged-taxonomy-page {
 .taxonomy-card-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 24px;
+  gap: 34px 20px;
 }
 .taxonomy-card {
   display: flex;
@@ -401,7 +401,7 @@ body.forged-taxonomy-page {
   .taxonomy-section-heading { grid-template-columns: 1fr; gap: 16px; }
   .taxonomy-section-heading__copy h2 { font-size: clamp(2.5rem, 10vw, 4rem); }
   .taxonomy-card-grid { grid-template-columns: 1fr; gap: 16px; }
-  .taxonomy-card__image { aspect-ratio: 1.25 / 1; }
+  .taxonomy-card__image { aspect-ratio: 1.4 / 1; }
   .taxonomy-card__body { min-height: auto; padding: 22px; }
   .taxonomy-feature { grid-template-columns: 1fr; }
   .taxonomy-feature__visual { min-height: 320px; }
