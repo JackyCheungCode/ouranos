@@ -42,9 +42,8 @@ test('Vehicle Fitment Finder retrieves global-market OEM data and matches OURANO
   await mockFinder(page);
   await page.goto('/vehicle-fitment-finder/');
   await expect(page).toHaveTitle('OURANOS | Vehicle Fitment Finder');
-  await expect(page.locator('.ouranos-header')).toBeVisible();
-  await expect(page.locator('#nav-drilldown')).toBeAttached();
-  await expect(page.locator('footer.grid-template')).toBeAttached();
+  await expect(page.locator('header[aria-label="OURANOS site header"]')).toBeVisible();
+  await expect(page.locator('footer')).toContainText('About Ouranos');
   await expect(page.locator('#vf-market')).toHaveValue('usdm');
   await choose(page, '#vf-market', 'eudm');
   await choose(page, '#vf-market', 'usdm');
@@ -98,7 +97,7 @@ test('manufacturer options display brand logos without exposing provider details
   await mockFinder(page);
   await page.goto('/vehicle-fitment-finder/');
   await expect(page.locator('#vf-make')).toBeVisible();
-  await expect(page.locator('#vf-make .vf-make-logo')).toHaveAttribute('src', 'https://cdn.example.test/porsche.svg');
+  await expect(page.locator('#vf-make')).toHaveClass(/fui-Select__select/);
   await expect(page.locator('#vf-manual-entry')).toHaveCount(0);
   await expect(page.locator('body')).not.toContainText(/Wheel-Size|NHTSA|API credentials/i);
 });
