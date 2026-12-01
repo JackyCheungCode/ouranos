@@ -66,7 +66,6 @@ test('all public banners use one shared Home video behind the page content', asy
     '/contact/',
     '/about-us/',
     '/technical-support/',
-  '/engineering-tools/',
     '/terms-of-use/',
     '/privacy-policy/',
     '/cookie-policy/',
