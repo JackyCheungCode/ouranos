@@ -331,7 +331,7 @@ async function archiveProduct(id, name) {
   try {
     await api('/api/admin/products/' + id, { method: 'DELETE' });
     notify('Product archived.', 'success');
-    await loadProducts();\n  loadFitmentRequests();
+    await loadProducts();
   } catch (error) { notify(error.message, 'error'); }
 }
 async function uploadSelectedImages(productId) {
@@ -397,7 +397,8 @@ productForm.querySelector('[name="stock_status"]').addEventListener('change', (e
     setField('minimum_order_qty', event.target.value === 'in_stock' ? 1 : 100);
   }
 });
-$('#refresh-products').addEventListener('click', loadProducts);\n$('#refresh-fitment-requests')?.addEventListener('click', loadFitmentRequests);
+$('#refresh-products').addEventListener('click', loadProducts);
+$('#refresh-fitment-requests')?.addEventListener('click', loadFitmentRequests);
 $('#reindex-discovery').addEventListener('click', async () => {
   if (!confirm('Rebuild the visual discovery index from up to 500 published product images? This uses Workers AI and Vectorize resources.')) return;
   const button = $('#reindex-discovery');
@@ -597,3 +598,4 @@ if (window.matchMedia('(min-width: 760px)').matches) {
   if (canvas) canvas.sidebarStartOpen = true;
 }
 loadProducts();
+loadFitmentRequests();
