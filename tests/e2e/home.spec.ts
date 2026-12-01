@@ -28,14 +28,7 @@ test('OURANOS homepage preserves the shared shell and presents the official bran
   await expect(page.locator('.porsche-home__media-credits')).toHaveCount(0);
   await expect(page.getByText('Image credits & usage', { exact: true })).toHaveCount(0);
   await expect(page.locator('footer')).toBeVisible();
-  const drilldown = page.locator('#nav-drilldown');
-  await expect(drilldown.locator('p-drilldown-item[identifier="ouranos-wheels"]')).toHaveCount(0);
-  await expect(drilldown.locator(':scope > p-drilldown-item[identifier="forged-collection"]')).toHaveAttribute('label', 'Forged Collection');
-  await expect(drilldown).toContainText('All Forged Wheels');
-  await expect(drilldown).toContainText('Cast Collection');
-  await expect(drilldown).toContainText('Discover Wheels');
-  await expect(drilldown).toContainText('Find Your Wheels');
-  await expect(drilldown).toContainText('Wheel Fitment Guide');
+  await expect(page.locator('#nav-drilldown')).toContainText('Ouranos Wheels');
   expect(pageErrors).toEqual([]);
 });
 

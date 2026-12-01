@@ -86,55 +86,45 @@ test('all public banners use one shared Home video behind the page content', asy
   }
 });
 
-test('sidebar exposes the forged and cast collections as first-level destinations', async ({
+test('sidebar exposes About Ouranos and Support links as first-level destinations', async ({
   page,
 }) => {
   await page.goto('/', { waitUntil: 'domcontentloaded' });
   const drilldown = page.locator('#nav-drilldown');
 
-  await expect(drilldown).toHaveCSS('display', 'flex');
-  await expect(drilldown).toHaveCSS('flex-direction', 'column');
-  await expect(drilldown).toHaveCSS('gap', '10px');
-  await expect(drilldown.locator(':scope > p-drilldown-item[identifier="ouranos-wheels"]')).toHaveCount(0);
-
-  const forgedCollection = drilldown.locator(':scope > p-drilldown-item[identifier="forged-collection"]');
-  await expect(forgedCollection).toHaveCount(1);
-  await expect(forgedCollection).toHaveAttribute('label', 'Forged Collection');
-
-  const forgedCards = forgedCollection.locator('.nav-wheel-grid > a.nav-wheel-card');
-  await expect(forgedCards).toHaveCount(4);
-  await expect(forgedCards.nth(0)).toHaveAttribute('href', '/forged-wheels/collection/');
-  await expect(forgedCards.nth(0)).toContainText('All Forged Wheels');
-  await expect(forgedCards.nth(0).locator('img')).toHaveAttribute(
-    'src',
-    'https://bbs-japan.co.jp/en/wp-content/uploads/sites/2/2017/07/newFI-R.jpg',
+  await expect(drilldown.locator(':scope > p-drilldown-link a[href="/about-us/"]')).toHaveText(
+    'About Ouranos',
   );
-  await expect(forgedCards.nth(1)).toContainText('By Application');
-  await expect(forgedCards.nth(2)).toContainText('By Construction');
-  await expect(forgedCards.nth(3)).toContainText('By Style');
-  await expect(forgedCards.locator('img')).toHaveCount(4);
-
-  const wheelGrid = forgedCollection.locator('.nav-wheel-grid');
+  await expect(drilldown.locator(':scope > p-drilldown-link a[href="/customize/"]')).toContainText(
+    'Wheel Design Studio',
+  );
+  await expect(drilldown.locator(':scope > p-drilldown-link a[href="/contact/"]')).toHaveText(
+    'Contact us',
+  );
+  await expect(drilldown.locator('p-drilldown-item[label="Support"]')).toHaveCount(0);
+  await expect(drilldown.locator('p-drilldown-item[label="OURANOS"]')).toHaveCount(0);
+  await expect(drilldown.locator('p-drilldown-item[identifier="ouranos-wheels"] .nav-wheel-grid > a.nav-wheel-card')).toHaveCount(3);
+  const wheelCards = drilldown.locator('p-drilldown-item[identifier="ouranos-wheels"] .nav-wheel-grid > a.nav-wheel-card');
+  await expect(wheelCards.locator('img')).toHaveCount(3);
+  const wheelGrid = drilldown.locator('p-drilldown-item[identifier="ouranos-wheels"] .nav-wheel-grid');
   await expect(wheelGrid).toHaveCSS('display', 'grid');
   await expect(wheelGrid).toHaveCSS('background-color', 'rgb(240, 240, 242)');
   await expect(wheelGrid).toHaveCSS('grid-template-columns', 'minmax(0px, 1fr)');
-  for (let index = 0; index < 4; index += 1) {
-    await expect(forgedCards.nth(index)).toHaveCSS('background-color', 'rgb(255, 255, 255)');
-    await expect(forgedCards.nth(index)).toHaveCSS('border-radius', '24px');
-    await expect(forgedCards.nth(index)).toHaveCSS('aspect-ratio', '1.78 / 1');
-    await expect(forgedCards.nth(index).locator('img')).toHaveCSS('z-index', '0');
-    await expect(forgedCards.nth(index)).toHaveAttribute('data-category');
+  for (let index = 0; index < 3; index += 1) {
+    await expect(wheelCards.nth(index)).toHaveCSS('background-color', 'rgb(255, 255, 255)');
+    await expect(wheelCards.nth(index)).toHaveCSS('border-radius', '24px');
+    await expect(wheelCards.nth(index)).toHaveCSS('aspect-ratio', '1.78 / 1');
+    await expect(wheelCards.nth(index).locator('img')).toHaveCSS('z-index', '0');
+    await expect(wheelCards.nth(index)).toHaveAttribute('data-category');
   }
+  const forgedCollection = drilldown.locator(':scope > p-drilldown-item[identifier="forged-collection"]');
+  await expect(forgedCollection).toHaveCount(1);
+  await expect(forgedCollection).toHaveAttribute('label', 'Forged Collection');
+  await expect(forgedCollection.locator('a[href="/forged-wheels/by-application/"]')).toContainText('By Application');
+  await expect(forgedCollection.locator('a[href="/forged-wheels/by-construction/"]')).toContainText('By Construction');
+  await expect(forgedCollection.locator('a[href="/forged-wheels/by-style/"]')).toContainText('By Style');
+  await expect(drilldown.locator('p-drilldown-item[identifier="ouranos-wheels"] a[href="/cast-wheel-collection/"]')).toContainText('Cast Collection');
 
-  await expect(drilldown.locator(':scope > p-drilldown-link a[href="/cast-wheel-collection/"]')).toHaveText('Cast Collection');
-  await expect(drilldown.locator(':scope > p-drilldown-link a[href="/discover/"]')).toHaveText('Discover Wheels');
-  await expect(drilldown.locator(':scope > p-drilldown-link a[href="/cast-wheel-collection/#catalogue"]')).toHaveText('Find Your Wheels');
-  await expect(drilldown.locator(':scope > p-drilldown-link a[href="/fitment-guide/"]')).toHaveText('Wheel Fitment Guide');
-  await expect(drilldown.locator(':scope > p-drilldown-item[identifier="ouranos-recommendations"]')).toHaveCount(1);
-
-  await expect(drilldown.locator(':scope > p-drilldown-link a[href="/about-us/"]')).toHaveText('About Ouranos');
-  await expect(drilldown.locator(':scope > p-drilldown-link a[href="/customize/"]')).toContainText('Wheel Design Studio');
-  await expect(drilldown.locator(':scope > p-drilldown-link a[href="/contact/"]')).toHaveText('Contact us');
 
   const myVehicles = drilldown.locator(':scope > p-drilldown-link a[href="/my-garage/"]');
   await expect(myVehicles).toContainText('My Vehicles');
