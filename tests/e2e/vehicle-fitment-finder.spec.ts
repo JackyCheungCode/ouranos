@@ -98,6 +98,7 @@ test('manufacturer options display brand logos without exposing provider details
   await page.goto('/vehicle-fitment-finder/');
   await expect(page.locator('#vf-make')).toBeVisible();
   await expect(page.locator('#vf-make')).toHaveClass(/fui-Select__select/);
+  await expect(page.locator('main.vf-shell p-select, main.vf-shell p-button, main.vf-shell p-text')).toHaveCount(0);
   await expect(page.locator('#vf-manual-entry')).toHaveCount(0);
   await expect(page.locator('body')).not.toContainText(/Wheel-Size|NHTSA|API credentials/i);
 });
