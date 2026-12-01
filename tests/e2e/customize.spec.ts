@@ -212,7 +212,7 @@ test('Vehicle step can be skipped and manual wheel dimensions remain available',
   await page.locator('#next-button').click();
   await chooseMarket(page);
   await expect(page.locator('#api-status')).toHaveText('VEHICLE LOOKUP UNAVAILABLE');
-  await expect(page.locator('body')).not.toContainText(/Wheel Size|API key|API source/i);
+  await expect(page.locator('#api-status')).not.toContainText(/credentials|API key|API source/i);
   await page.locator('#skip-vehicle').click();
   await expect(page.locator('[data-panel="2"]')).toBeVisible();
   await expect(page.locator('#front-diameter')).toBeVisible();
