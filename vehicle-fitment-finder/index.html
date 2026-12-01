@@ -24,25 +24,25 @@
       <div class="vf-heading">
         <span>01 / VEHICLE IDENTIFICATION</span>
         <h2>Which vehicle are you fitting?</h2>
-        <p>Select the market and exact vehicle specification. VIN decoding is optional and is currently supported through the US NHTSA service.</p>
+        <p>Select the market and exact vehicle specification. VIN identification is optional for supported US-market vehicles.</p>
       </div>
       <div class="vf-panel">
         <div class="vf-panel__top">
           <div><span class="vf-kicker">VEHICLE LOOKUP</span><h3>Select your vehicle</h3></div>
-          <span id="vf-api-status" class="vf-status" role="status" aria-live="polite">CONNECTING TO VEHICLE DATA</span>
+          <span id="vf-data-status" class="vf-status" role="status" aria-live="polite">LOADING VEHICLE DATA</span>
         </div>
         <div class="vf-fields vf-fields--four">
           <label>Market <select id="vf-market" required></select></label>
-          <label>Manufacturer <select id="vf-make" disabled><option value="">Select manufacturer</option></select></label>
+          <label>Manufacturer <p-select id="vf-make" name="make" label="Manufacturer" aria-label="Manufacturer" disabled><p-select-option value="">Select manufacturer</p-select-option></p-select></label>
           <label>Model <select id="vf-model" disabled><option value="">Select model</option></select></label>
           <label>Model year <select id="vf-year" disabled><option value="">Select year</option></select></label>
           <label class="vf-fields__wide">Generation / modification <select id="vf-variant" disabled><option value="">Select exact generation or modification</option></select></label>
         </div>
         <details class="vf-vin">
           <summary>Identify by VIN (optional)</summary>
-          <p>VIN decoding provides an identification suggestion only. It does not confirm wheel compatibility. The NHTSA decoder is intended for supported US-market vehicles.</p>
+          <p>VIN identification provides a suggestion only. It does not confirm wheel compatibility. Supported US-market vehicles only.</p>
           <div class="vf-vin__row"><input id="vf-vin" type="text" minlength="17" maxlength="17" autocomplete="off" autocapitalize="characters" placeholder="Enter 17-character VIN"><button id="vf-vin-decode" class="vf-button vf-button--secondary" type="button">Decode VIN</button></div>
-          <small id="vf-vin-status" role="status" aria-live="polite">Manual vehicle selection remains available.</small>
+          <small id="vf-vin-status" role="status" aria-live="polite">VIN identification is optional.</small>
         </details>
         <div id="vf-message" class="vf-message" role="status" aria-live="polite">Select a market, manufacturer, model, year and exact modification to retrieve factory wheel data.</div>
         <div id="vf-oem" class="vf-oem" hidden>
