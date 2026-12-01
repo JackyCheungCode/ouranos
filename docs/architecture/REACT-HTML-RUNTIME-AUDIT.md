@@ -1,0 +1,98 @@
+# React Migration — Verified HTML Runtime Audit
+
+Audit branch: `feature/ouranos-react-fluentui-migration`
+
+The repository tree contains 44 HTML files: 37 public route documents, one separate admin document, and six shared layout partials. The public HTML documents are still the actual page runtime. The existing React bootstrap is not mounted by these route documents.
+
+## Verified findings
+
+### React mount status
+
+A direct inspection of the following representative public routes found no `id="root"` mount point:
+
+- `/`
+- `/about-us/`
+- `/account/`
+- `/cast-wheel-collection/`
+- `/configure/`
+- `/contact/`
+- `/cookie-policy/`
+- `/customize/`
+- `/discover/`
+- `/engineering-tools/`
+- `/fitment-guide/`
+- `/forged-wheels/` and its taxonomy subroutes
+- `/forged-wheels/collection/`
+- `/my-garage/`
+- `/news-updates/`
+- `/privacy-policy/`
+- `/privacy-request/`
+- `/technical-support/`
+- `/terms-of-use/`
+- `/vehicle-fitment-finder/`
+- `/wheel-enquiry/`
+- `/wheel-offset-calculator/`
+- `/wheel-product/`
+- `/wheel-tire-fitment-calculator/`
+- `/wheel-trends/` and sampled vehicle detail routes
+
+This confirms that `src/main.tsx` is currently a bootstrap scaffold, not the site-wide application entry. The current page content and interactions are served by HTML documents and page-specific scripts.
+
+### Page runtime coupling
+
+Observed page script ownership includes:
+
+| Page family | Existing runtime |
+|---|---|
+| Brand/About | `src/pages/brand/main.js` |
+| Cast collection | `src/pages/cast-wheel-collection/main.js` |
+| Configure | `src/pages/configure/main.js` |
+| Customize | `src/pages/customize/main.js` |
+| Discover | `src/pages/discover/main.js` |
+| Fitment guide | `src/pages/fitment-guide/main.js` |
+| Forged taxonomy | `src/pages/forged-taxonomy/main.js` |
+| Forged collection | `src/pages/forged-wheel-collection/main.js` |
+| My Garage | `src/pages/my-garage/main.js` |
+| Legal | `src/pages/legal/main.js` |
+| Vehicle Fitment Finder | `src/pages/vehicle-fitment-finder/main.js` |
+| Wheel enquiry/product | `src/pages/wheel-experience/enquiry.js`, `product.js` |
+| Offset calculator | `src/pages/wheel-offset-calculator/main.js` |
+| Tire fitment calculator | `src/pages/wheel-tire-fitment-calculator/main.js` |
+| Wheel Trends | `src/pages/wheel-trends/main.js`, `vehicle.js` |
+
+Several routes intentionally have no page script and are content-only pages. They still need to be moved into the React route tree without losing their metadata or content.
+
+### PDS custom-element usage
+
+PDS elements are embedded directly in the page HTML, not only in React components. Confirmed examples:
+
+- Content primitives: `p-text`, `p-heading`, `p-display`
+- Actions/navigation: `p-button`, `p-button-pure`, `p-link-pure`
+- Form controls: `p-input-text`, `p-input-number`, `p-input-email`, `p-input-tel`, `p-textarea`, `p-select`, `p-select-option`, `p-checkbox`
+- Complex controls: `p-stepper-horizontal`, `p-stepper-horizontal-item`, `p-inline-notification`, `p-icon`
+
+The most interaction-heavy confirmed routes are Configure, Customize, Discover, Fitment Guide, Vehicle Fitment Finder, Wheel Enquiry, Wheel & Tire Fitment Calculator, and Privacy Request.
+
+### Migration implications
+
+1. This is a multi-page-to-React application migration, not a component-library swap.
+2. Each page's business logic must be separated from DOM querying and custom-element event contracts before it is moved into React.
+3. Content-only pages should be migrated early after the shared shell and route metadata framework are stable.
+4. Form-heavy and calculator pages should be migrated only after a typed component/form foundation and behavior fixtures exist.
+5. The existing HTML files must remain as controlled entry/redirect/SEO documents until the React route replacement is proven; deleting them prematurely would break Vite's current multi-page build and direct URLs.
+6. Do not remove PDS package imports until all PDS custom elements, partial injections, styles, tests, and admin-panel dependencies have replacements.
+
+## Recommended implementation order
+
+1. React app shell, route registry, metadata model, Ouranos theme and error boundaries.
+2. React Header, mega menu/sidebar, Footer and AI Assistant, with visual regression baselines.
+3. Content-only pages and legal pages.
+4. Product catalogue and vehicle trend pages.
+5. My Garage, account and enquiry flows.
+6. Fitment tools, configurator and calculators.
+7. Admin Panel.
+8. PDS dependency, loader, partial and asset removal; source and build-output scans.
+
+## Validation status
+
+This is a static source audit only. No npm install, typecheck, unit test, browser test, production build or Wrangler deployment was executed as part of this audit. Items above are findings, not claims of runtime verification.
