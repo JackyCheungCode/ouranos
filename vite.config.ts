@@ -184,7 +184,7 @@ function sharedLayoutPartials() {
         transformed = transformed.replace('<!-- OURANOS:HEADER -->', headerMarkup);
       } else if (!transformed.includes('class="ouranos-header"')) {
         transformed = transformed.replace(
-          /<body\\b[^>]*>/i,
+          /<body\b[^>]*>/i,
           (openingTag) => `${openingTag}\\n${headerMarkup}`,
         );
       }
@@ -199,7 +199,7 @@ function sharedLayoutPartials() {
       if (isHome && !transformed.includes('/src/components/layout/mount.tsx')) {
         transformed = transformed.replace(
           '</body>',
-          '<script type="module" src="/src/components/layout/mount.tsx"></script>\\n</body>',
+          '<script type="module" src="/src/components/layout/mount.tsx"></script>\n</body>',
         );
       }
 
