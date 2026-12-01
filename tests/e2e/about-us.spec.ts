@@ -38,7 +38,7 @@ test('News & Updates has a responsive OURANOS editorial landing page', async ({ 
     await expect(page.locator('main.news-shell')).toHaveCount(1);
     await expect(page.locator('#news-title')).toContainText('The latest from OURANOS.');
     await expect(page.locator('.news-empty')).toContainText('There are no published updates at this time.');
-    await expect(page.locator('.ouranos-header')).toHaveCount(1);
+    await expect(page.locator('header[aria-label="OURANOS site header"]')).toHaveCount(1);
     await expect(page.locator('footer')).toHaveCount(1);
     const hasOverflow = await page.evaluate(
       () => document.documentElement.scrollWidth > document.documentElement.clientWidth + 1,
