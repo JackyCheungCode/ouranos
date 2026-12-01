@@ -45,7 +45,7 @@ export function TermsOfUsePage() {
         <div className="legal-hero__inner">
           <Text className="legal-eyebrow">OURANOS / LEGAL</Text>
           <h1>Terms of Use.</h1>
-          <Text size={400}>The conditions that apply when you access this website, explore our wheel products or use our digital tools.</Text>
+          <Text className="legal-hero__description" size={400}>The conditions that apply when you access this website, explore our wheel products or use our digital tools.</Text>
           <p className="legal-meta">Effective date: 29 November 2026 · Last updated: 29 November 2026</p>
         </div>
       </header>
