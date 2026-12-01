@@ -192,8 +192,10 @@ function installManualEntry() {
         </div></section>
       </div>
       <div class="vf-fields vf-fields--two">
-        <label>PCD (bolt pattern) <input name="pcd" required pattern="[0-9]{1,2}\\s*[x×]\\s*[0-9.]{3,6}" placeholder="5x130"></label>
-        <label>Centre bore (mm) <input name="bore" type="number" min="30" max="150" step="0.1" required></label>
+        <label>Front PCD <input name="front_pcd" required pattern="[0-9]{1,2}\\s*[x×]\\s*[0-9.]{3,6}" placeholder="5x130"></label>
+        <label>Front centre bore (mm) <input name="front_bore" type="number" min="30" max="150" step="0.1" required></label>
+        <label>Rear PCD <input name="rear_pcd" required pattern="[0-9]{1,2}\\s*[x×]\\s*[0-9.]{3,6}" placeholder="5x130"></label>
+        <label>Rear centre bore (mm) <input name="rear_bore" type="number" min="30" max="150" step="0.1" required></label>
       </div>
       <p class="vf-manual-warning">Check both axles carefully. Incorrect input can produce misleading screening results. The final decision always requires OURANOS engineering review.</p>
       <button class="vf-button vf-button--primary" type="submit">Use these specifications and compare OURANOS products</button>
@@ -203,11 +205,12 @@ function installManualEntry() {
   $('#vf-manual-form').addEventListener('submit',async(event)=>{
     event.preventDefault();
     const form=event.currentTarget, v=Object.fromEntries(new FormData(form).entries());
-    const pcd=String(v.pcd).replace(/\s/g,'').replace('×','x');
-    if(!/^[0-9]{1,2}x[0-9.]{3,6}$/i.test(pcd)){ $('#vf-manual-status').textContent='Enter PCD in the format 5x130.'; return; }
-    const front={diameter:num(v.front_diameter),width:num(v.front_width),offset:num(v.front_offset),pcd,bore:num(v.bore)};
-    const rear={diameter:num(v.rear_diameter),width:num(v.rear_width),offset:num(v.rear_offset),pcd,bore:num(v.bore)};
-    if(!front.diameter||!front.width||!rear.diameter||!rear.width||!front.bore){ $('#vf-manual-status').textContent='Complete both axle dimensions, PCD and centre bore.'; return; }
+    const frontPcd=String(v.front_pcd).replace(/\\s/g,'').replace('×','x');
+    const rearPcd=String(v.rear_pcd).replace(/\\s/g,'').replace('×','x');
+    if(!/^[0-9]{1,2}x[0-9.]{3,6}$/i.test(frontPcd)||!/^[0-9]{1,2}x[0-9.]{3,6}$/i.test(rearPcd)){ $('#vf-manual-status').textContent='Enter front and rear PCD in the format 5x130.'; return; }
+    const front={diameter:num(v.front_diameter),width:num(v.front_width),offset:num(v.front_offset),pcd:frontPcd,bore:num(v.front_bore)};
+    const rear={diameter:num(v.rear_diameter),width:num(v.rear_width),offset:num(v.rear_offset),pcd:rearPcd,bore:num(v.rear_bore)};
+    if(!front.diameter||!front.width||!rear.diameter||!rear.width||!front.bore||!rear.bore){ $('#vf-manual-status').textContent='Complete both axle dimensions, PCD and centre bore.'; return; }
     state.vehicle={make:v.make.trim(),model:v.model.trim(),year:v.year.trim(),variant:v.variant.trim(),title:[v.year.trim(),v.make.trim(),v.model.trim(),v.variant.trim()].filter(Boolean).join(' ')};
     state.vehicleSource='manual';
     state.oem=[{type:'MANUAL',sourceLabel:'CUSTOMER-SUPPLIED',front,rear}];
