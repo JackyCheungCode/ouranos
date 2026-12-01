@@ -153,3 +153,8 @@ Both routes retain their HTML URL, title, description and shared React header/fo
 ## News & Updates React migration — 2026-12-02
 
 The `/news-updates/` route now renders `src/pages/brand/NewsUpdatesPage.tsx` using Fluent UI v9 Text and Button components. The original editorial copy, empty-state message, CTA destinations, document title and description remain. The existing page-specific hero and editorial CSS is retained; the former PDS page markup is replaced by a React mount point, and the route bypasses PDS partial/runtime injection. Shared React Header/Footer are retained. The responsive News E2E assertion now targets the React shared header. Acceptance remains pending the latest preview build/deployment and browser E2E validation.
+
+
+## Contact page React migration — 2026-12-02
+
+The `/contact/` route now renders `src/pages/contact/ContactPage.tsx` using Fluent UI v9 Text, Link and Button components. The existing contact channels, email/telephone/WhatsApp destinations, Chengdu address, business-hours text, location imagery and CTA routes are retained. The page uses a dedicated PDS-free stylesheet derived from the existing page CSS; only selectors targeting replaced PDS heading/text elements were adapted. The existing HTML title, description and URL remain, and the page body is replaced by a React mount point. Legacy PDS partial/runtime injection is skipped for the route while the React shared Header/Footer remain in place. Acceptance remains pending build, preview and browser responsive checks.
