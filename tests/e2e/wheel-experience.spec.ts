@@ -37,6 +37,8 @@ test('Fitment Engineering Report page is removed while technical support remains
   await expect(page).toHaveTitle('OURANOS | Performance Wheel Engineering & Manufacturing');
   await expect(page.locator('.report-access__levels')).toHaveCount(0);
   await expect(page.locator('#nav-drilldown a[href="/fitment-report/"]')).toHaveCount(0);
+  await page.goto('/technical-support/', { waitUntil: 'domcontentloaded' });
+  await expect(page).toHaveURL(/\/engineering-tools\//);
   await page.goto('/engineering-tools/', { waitUntil: 'domcontentloaded' });
   await expect(page).toHaveTitle('OURANOS | Engineering Tools');
   await expect(page.locator('.engineering-hero')).toBeVisible();
