@@ -166,17 +166,41 @@ function sharedLayoutPartials() {
           bannerMarkup +
           transformed.slice(bannerTagIndex + bannerOpeningTag.length);
       }
+      const isHome = context.filename === resolve(rootDir, 'index.html');
+      if (isHome) {
+        // First React vertical slice: mount Fluent UI header/footer on Home only.
+        // Preserve the existing AI assistant panel and its controller contract.
+        const headerStart = headerMarkup.indexOf('<header');
+        const headerEnd = headerMarkup.indexOf('</header>', headerStart);
+        const aiPanelStart = headerMarkup.indexOf('<aside id="ouranos-ai-panel"');
+        if (headerStart >= 0 && headerEnd >= 0) {
+          headerMarkup =
+            '<div id="ouranos-react-header-root"></div>' +
+            (aiPanelStart >= 0 ? headerMarkup.slice(aiPanelStart) : '');
+        }
+      }
+
       if (transformed.includes('<!-- OURANOS:HEADER -->')) {
         transformed = transformed.replace('<!-- OURANOS:HEADER -->', headerMarkup);
       } else if (!transformed.includes('class="ouranos-header"')) {
         transformed = transformed.replace(
-          /<body\b[^>]*>/i,
-          (openingTag) => `${openingTag}\n${headerMarkup}`,
+          /<body\\b[^>]*>/i,
+          (openingTag) => `${openingTag}\\n${headerMarkup}`,
         );
       }
 
       if (transformed.includes('<!-- OURANOS:FOOTER -->')) {
-        transformed = transformed.replace('<!-- OURANOS:FOOTER -->', readPartial('footer.html'));
+        transformed = transformed.replace(
+          '<!-- OURANOS:FOOTER -->',
+          isHome ? '<div id="ouranos-react-footer-root"></div>' : readPartial('footer.html'),
+        );
+      }
+
+      if (isHome && !transformed.includes('/src/components/layout/mount.tsx')) {
+        transformed = transformed.replace(
+          '</body>',
+          '<script type="module" src="/src/components/layout/mount.tsx"></script>\\n</body>',
+        );
       }
 
       // The Worker asset dev server does not reliably resolve a module script
