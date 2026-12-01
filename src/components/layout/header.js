@@ -9,6 +9,8 @@ if (header) {
 
   if (wheelsTrigger && wheelsMenu) {
     let closeTimer;
+    let openedByHover = false;
+    const canHover = window.matchMedia('(hover: hover) and (pointer: fine)');
     const setWheelsMenuOpen = (open) => {
       window.clearTimeout(closeTimer);
       wheelsMenu.hidden = !open;
@@ -17,19 +19,36 @@ if (header) {
     };
     const scheduleClose = () => {
       window.clearTimeout(closeTimer);
-      closeTimer = window.setTimeout(() => setWheelsMenuOpen(false), 180);
+      closeTimer = window.setTimeout(() => {
+        openedByHover = false;
+        setWheelsMenuOpen(false);
+      }, 180);
     };
 
     wheelsTrigger.addEventListener('click', () => {
-      // Pointer devices may already have opened the menu on pointerenter.
-      // A click should always leave it open; dismissal is handled by Escape/outside click.
+      // Pointer entry opens the desktop menu before the click event arrives.
+      if (canHover.matches && openedByHover) {
+        openedByHover = false;
+        setWheelsMenuOpen(true);
+        return;
+      }
+      setWheelsMenuOpen(wheelsMenu.hidden);
+    });
+    wheelsTrigger.addEventListener('pointerenter', () => {
+      if (!canHover.matches) return;
+      openedByHover = true;
       setWheelsMenuOpen(true);
     });
-    wheelsTrigger.addEventListener('pointerenter', () => setWheelsMenuOpen(true));
     wheelsMenu.addEventListener('pointerenter', () => window.clearTimeout(closeTimer));
-    wheelsTrigger.addEventListener('pointerleave', scheduleClose);
-    wheelsMenu.addEventListener('pointerleave', scheduleClose);
-    wheelsTrigger.addEventListener('focus', () => setWheelsMenuOpen(true));
+    wheelsTrigger.addEventListener('pointerleave', () => {
+      if (canHover.matches) scheduleClose();
+    });
+    wheelsMenu.addEventListener('pointerleave', () => {
+      if (canHover.matches) scheduleClose();
+    });
+    wheelsTrigger.addEventListener('focus', () => {
+      if (wheelsTrigger.matches(':focus-visible')) setWheelsMenuOpen(true);
+    });
     wheelsMenu.addEventListener('focusout', (event) => {
       if (!wheelsMenu.contains(event.relatedTarget) && event.relatedTarget !== wheelsTrigger) {
         scheduleClose();
