@@ -12,7 +12,10 @@ async function mockFinder(page: Page) {
     };
     await route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify(data[path] || { data: [] }) });
   });
-  await page.route('**/api/fitment-requests', async (route) => {\n    await route.fulfill({ status: 201, contentType: 'application/json', body: JSON.stringify({ ok: true, reference: 'VF-TEST1234' }) });\n  });\n  await page.route('**/api/products?*', async (route) => {
+  await page.route('**/api/fitment-requests', async (route) => {
+    await route.fulfill({ status: 201, contentType: 'application/json', body: JSON.stringify({ ok: true, reference: 'VF-TEST1234' }) });
+  });
+  await page.route('**/api/products?*', async (route) => {
     await route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({
       products: [{ id: 'ouranos-forged-01', product_name: 'OURANOS Forged One', model: 'F01', product_type: 'forged', summary: 'Forged wheel', image_url: '/images/wheel-placeholder.svg', specs: [
         { id: 'front', sku: 'F01-F', diameter_in: 20, width_in: 8.5, pcd_holes: 5, pcd_mm: 130, offset_mm: 50, center_bore_mm: 71.6, axle_position: 'front' },
@@ -44,7 +47,12 @@ test('Vehicle Fitment Finder retrieves global-market OEM data and matches OURANO
   await expect(page.locator('#vf-products')).toContainText('MOUNTING SPECIFICATION MATCH');
   await page.getByRole('button', { name: 'Select for fitment report' }).click();
   await expect(page.locator('#vf-report-section')).toBeVisible();
-  await expect(page.locator('#vf-report-content')).toContainText('ENGINEERING REVIEW REQUIRED');\n  await page.locator('[name="name"]').fill('Test Customer');\n  await page.locator('[name="email"]').fill('customer@example.com');\n  await page.locator('[name="consent"]').check();\n  await page.getByRole('button', { name: 'Submit engineering enquiry' }).click();\n  await expect(page.locator('#vf-enquiry-status')).toContainText('VF-TEST1234');
+  await expect(page.locator('#vf-report-content')).toContainText('ENGINEERING REVIEW REQUIRED');
+  await page.locator('[name="name"]').fill('Test Customer');
+  await page.locator('[name="email"]').fill('customer@example.com');
+  await page.locator('[name="consent"]').check();
+  await page.getByRole('button', { name: 'Submit engineering enquiry' }).click();
+  await expect(page.locator('#vf-enquiry-status')).toContainText('VF-TEST1234');
 });
 
 test('Finder does not display fitment conclusions when vehicle API is unavailable', async ({ page }) => {
