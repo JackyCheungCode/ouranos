@@ -197,7 +197,7 @@ function sharedLayoutPartials() {
         );
       }
 
-      if (context.filename.includes(`${sep}terms-of-use${sep}`) || context.filename.includes(`${sep}cookie-policy${sep}`) || context.filename.includes(`${sep}privacy-policy${sep}`) || context.filename.includes(`${sep}privacy-request${sep}`)) {
+      if (context.filename.includes(`${sep}terms-of-use${sep}`) || context.filename.includes(`${sep}cookie-policy${sep}`) || context.filename.includes(`${sep}privacy-policy${sep}`) || context.filename.includes(`${sep}privacy-request${sep}`) || context.filename.includes(`${sep}news-updates${sep}`)) {
         const pageStart = transformed.indexOf('<main class="legal-shell">');
         const pageEnd = transformed.indexOf('</main>', pageStart);
         if (pageStart >= 0 && pageEnd >= 0) {
@@ -263,7 +263,7 @@ function templatePartials() {
   return {
     name: 'pds-template-partials',
     transformIndexHtml(html: string, context: { filename: string }) {
-      const isLegalReactPage = context.filename.includes(`${sep}terms-of-use${sep}`) || context.filename.includes(`${sep}cookie-policy${sep}`) || context.filename.includes(`${sep}privacy-policy${sep}`);
+      const isLegalReactPage = context.filename.includes(`${sep}terms-of-use${sep}`) || context.filename.includes(`${sep}cookie-policy${sep}`) || context.filename.includes(`${sep}privacy-policy${sep}`) || context.filename.includes(`${sep}privacy-request${sep}`) || context.filename.includes(`${sep}news-updates${sep}`);
       if (isLegalReactPage) return html;
       const isHome = context.filename === resolve(rootDir, 'index.html');
       const isAdmin = context.filename.includes('/admin-panel/');
