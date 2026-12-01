@@ -1,0 +1,30 @@
+/* OURANOS baseline rules for the React + Fluent UI surface. */
+:root {
+  color-scheme: light;
+  --ouranos-content-max: 82.5rem;
+  --ouranos-content-gutter: clamp(1rem, 3vw, 3rem);
+  --ouranos-section-space: clamp(4rem, 7vw, 7rem);
+  --ouranos-radius-xs: 2px;
+  --ouranos-radius-sm: 2px;
+  --ouranos-radius-md: 2px;
+  --ouranos-radius-lg: 3px;
+  --ouranos-surface: #fff;
+  --ouranos-surface-subtle: #f5f6f6;
+  --ouranos-text: #111315;
+  --ouranos-text-muted: #50575c;
+  --ouranos-border: #d8dde0;
+  --ouranos-header-foreground: #fff;
+  --ouranos-focus-ring: #111315;
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { min-width: 320px; scroll-behavior: smooth; text-size-adjust: 100%; }
+body { min-width: 320px; margin: 0; color: var(--ouranos-text); background: var(--ouranos-surface); }
+img, video, canvas, svg { max-width: 100%; }
+a, button, input, select, textarea, [tabindex] { -webkit-tap-highlight-color: transparent; }
+:where(a, button, input, select, textarea, summary, [tabindex]):focus-visible { outline: 2px solid var(--ouranos-focus-ring); outline-offset: 3px; }
+.ouranos-container { width: min(calc(100% - 2 * var(--ouranos-content-gutter)), var(--ouranos-content-max)); margin-inline: auto; }
+.ouranos-section { padding-block: var(--ouranos-section-space); }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; scroll-behavior: auto !important; transition-duration: .01ms !important; }
+}
