@@ -3,7 +3,7 @@ import { getActiveVehicle } from '../../features/vehicle-fitment/vehicle-context
 import { parseTireSize, calculateTireDimensions, compareTireSizes, calculateWheelPositionChange, calculateTyreSectionPositionChange, evaluateRimWidth } from '../../features/wheel-tire-fitment/calculations';
 
 const $ = (selector) => document.querySelector(selector);
-const state = { market: 'usdm', makes: [], models: [], years: [], modifications: [], configs: [], activeConfig: null, unit: 'metric', vehicle: null };
+const state = { market: 'usdm', makes: [], models: [], years: [], modifications: [], configs: [], activeConfig: null, unit: 'metric', vehicle: null, isSyncingQuick: false };
 const list = (value) => Array.isArray(value) ? value : Array.isArray(value?.data) ? value.data : Array.isArray(value?.results) ? value.results : [];
 const label = (item) => typeof item === 'string' ? item : item?.name || item?.title || item?.label || item?.slug || item?.code || '';
 const slug = (item) => typeof item === 'string' ? item.toLowerCase().replace(/\s+/g, '-') : item?.slug || item?.id || item?.code || label(item).toLowerCase().replace(/\s+/g, '-');
@@ -181,7 +181,10 @@ function syncQuickSize(axle, side) {
   const width = number(prefix + 'width'), aspect = number(prefix + 'aspect'), rim = number(prefix + 'rim');
   if (width != null && aspect != null && rim != null) {
     const nextSize = width + '/' + aspect + 'R' + rim;
-    if (String(controlValue($('#' + prefix + 'size')) ?? '') !== nextSize) setValue(prefix + 'size', nextSize);
+    if (String(controlValue($('#' + prefix + 'size')) ?? '') !== nextSize) {
+      state.isSyncingQuick = true;
+      try { setValue(prefix + 'size', nextSize); } finally { state.isSyncingQuick = false; }
+    }
   }
 }
 function recalculate() {
@@ -210,6 +213,7 @@ function setupGarage() {
 document.querySelectorAll('p-input-number').forEach((element) => { element.addEventListener('input', recalculate); element.addEventListener('change', recalculate); });
 document.querySelectorAll('p-input-text.wt-size-shortcut').forEach((element) => {
   element.addEventListener('change', () => {
+    if (state.isSyncingQuick) return;
     const match = element.id.match(/^wt-(front|rear)-(oem|new)-size$/);
     const size = parseTireSize(String(controlValue(element) || ''));
     if (!match) return;
