@@ -167,9 +167,10 @@ function sharedLayoutPartials() {
           transformed.slice(bannerTagIndex + bannerOpeningTag.length);
       }
       const isHome = context.filename === resolve(rootDir, 'index.html');
-      if (isHome) {
-        // First React vertical slice: mount Fluent UI header/footer on Home only.
-        // Preserve the existing AI assistant panel and its controller contract.
+      const isReactShell = !isAdmin;
+      if (isReactShell) {
+        // Shared React shell rollout: public pages use Fluent UI Header/Drawer/Footer.
+        // Keep the existing AI assistant panel and its DOM controller contract.
         const headerStart = headerMarkup.indexOf('<header');
         const headerEnd = headerMarkup.indexOf('</header>', headerStart);
         const aiPanelStart = headerMarkup.indexOf('<aside id="ouranos-ai-panel"');
@@ -192,11 +193,11 @@ function sharedLayoutPartials() {
       if (transformed.includes('<!-- OURANOS:FOOTER -->')) {
         transformed = transformed.replace(
           '<!-- OURANOS:FOOTER -->',
-          isHome ? '<div id="ouranos-react-footer-root"></div>' : readPartial('footer.html'),
+          isReactShell ? '<div id="ouranos-react-footer-root"></div>' : readPartial('footer.html'),
         );
       }
 
-      if (isHome && !transformed.includes('/src/components/layout/mount.tsx')) {
+      if (isReactShell && !transformed.includes('/src/components/layout/mount.tsx')) {
         transformed = transformed.replace(
           '</body>',
           '<script type="module" src="/src/components/layout/mount.tsx"></script>\n</body>',
@@ -206,7 +207,7 @@ function sharedLayoutPartials() {
       // The Worker asset dev server does not reliably resolve a module script
       // injected late by an HTML transform. Inline the small shared controller
       // after stripping its CSS import, and add the stylesheet as a normal link.
-      if (!isHome && !transformed.includes('ouranos-header-controller-inline')) {
+      if (!isReactShell && !transformed.includes('ouranos-header-controller-inline')) {
         const controller = readPartial('header.js').replace(
           /^import ['"]\.\/header\.css['"];?\s*/m,
           '',
