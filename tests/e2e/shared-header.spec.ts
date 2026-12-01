@@ -66,6 +66,7 @@ test('all public banners use one shared Home video behind the page content', asy
     '/contact/',
     '/about-us/',
     '/technical-support/',
+  '/engineering-tools/',
     '/terms-of-use/',
     '/privacy-policy/',
     '/cookie-policy/',
@@ -140,6 +141,12 @@ test('sidebar exposes About Ouranos and Support links as first-level destination
   await expect(recommendations.locator('a[href="/wheel-trends/ford-mustang/"]')).toContainText('Ford Mustang');
   await expect(recommendations.locator('a[href="/wheel-trends/toyota-gr-supra/"]')).toContainText('Toyota GR Supra');
   await expect(recommendations.locator('a[href="/wheel-trends/tesla-model-3-model-y/"]')).toContainText('Tesla Model 3 / Model Y');
+  const engineeringTools = drilldown.locator(':scope > p-drilldown-item[identifier="engineering-tools"]');
+  await expect(engineeringTools).toHaveAttribute('label', 'Engineering Tools');
+  await expect(engineeringTools.locator('.nav-wheel-grid > a.nav-wheel-card')).toHaveCount(8);
+  await expect(engineeringTools.locator('a[href="/engineering-tools/#vehicle-fitment-finder"]')).toContainText('Vehicle Fitment Finder');
+  await expect(engineeringTools.locator('a[href="/engineering-tools/#brake-clearance-checker"]')).toContainText('Brake Clearance Checker');
+  await expect(drilldown.locator('a[href="/technical-support/"]')).toHaveCount(0);
   await expect(drilldown.locator('a[href="/fitment-report/"]')).toHaveCount(0);
   await expect(drilldown).not.toContainText('Fitment Engineering Report');
 
