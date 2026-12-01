@@ -14,37 +14,18 @@ const pageMount = document.getElementById('ouranos-react-page-root');
 const currentPath = window.location.pathname.replace(/\/+$/, '');
 
 if (headerMount) {
-  createRoot(headerMount).render(
-    <FluentProvider theme={ouranosTheme}>
-      <SiteHeader />
-    </FluentProvider>,
-  );
-} else if (pageMount && currentPath === '/privacy-policy') {
-  createRoot(pageMount).render(
-    <FluentProvider theme={ouranosTheme}>
-      <PrivacyPolicyPage />
-    </FluentProvider>,
-  );
+  createRoot(headerMount).render(<FluentProvider theme={ouranosTheme}><SiteHeader /></FluentProvider>);
 }
-
 if (footerMount) {
-  createRoot(footerMount).render(
-    <FluentProvider theme={ouranosTheme}>
-      <SiteFooter />
-    </FluentProvider>,
-  );
+  createRoot(footerMount).render(<FluentProvider theme={ouranosTheme}><SiteFooter /></FluentProvider>);
 }
-
-if (pageMount && currentPath === '/terms-of-use') {
-  createRoot(pageMount).render(
-    <FluentProvider theme={ouranosTheme}>
-      <TermsOfUsePage />
-    </FluentProvider>,
-  );
-} else if (pageMount && currentPath === '/cookie-policy') {
-  createRoot(pageMount).render(
-    <FluentProvider theme={ouranosTheme}>
-      <CookiePolicyPage />
-    </FluentProvider>,
-  );
+if (pageMount) {
+  const page = currentPath === '/terms-of-use'
+    ? <TermsOfUsePage />
+    : currentPath === '/cookie-policy'
+      ? <CookiePolicyPage />
+      : currentPath === '/privacy-policy'
+        ? <PrivacyPolicyPage />
+        : null;
+  if (page) createRoot(pageMount).render(<FluentProvider theme={ouranosTheme}>{page}</FluentProvider>);
 }
