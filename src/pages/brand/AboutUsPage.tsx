@@ -1,10 +1,11 @@
 import { Button, Text } from '@fluentui/react-components';
+import type { ReactNode } from 'react';
 
-const SectionLabel = ({ children }: { children: React.ReactNode }) =>
+const SectionLabel = ({ children }: { children: ReactNode }) =>
   <Text size={200} weight="semibold" className="about-section-label">{children}</Text>;
-const Heading = ({ children, id }: { children: React.ReactNode; id?: string }) =>
+const Heading = ({ children, id }: { children: ReactNode; id?: string }) =>
   <h2 id={id}>{children}</h2>;
-const Action = ({ href, children, primary = false }: { href: string; children: React.ReactNode; primary?: boolean }) =>
+const Action = ({ href, children, primary = false }: { href: string; children: ReactNode; primary?: boolean }) =>
   <Button as="a" href={href} appearance={primary ? 'primary' : 'secondary'}>{children}</Button>;
 
 const principles = [
@@ -72,8 +73,8 @@ export function AboutUsPage() {
     <section className="about-manufacturing about-container" id="our-products" aria-labelledby="manufacturing-title">
       <div className="about-section-heading"><div><SectionLabel>04 / MANUFACTURING CAPABILITIES</SectionLabel><Heading id="manufacturing-title">TWO MANUFACTURING ROUTES.<br/>ONE ENGINEERING MINDSET.</Heading></div><Text className="about-muted">Forged and cast wheels serve different applications, design priorities and production requirements. The right route is selected for the brief — not treated as a simple hierarchy.</Text></div>
       <div className="about-routes">
-        <article className="about-route"><div className="about-route__image about-route__image--forged" role="img" aria-label="Forged aluminum wheel blank during precision CNC machining"/></div><div className="about-route__body"><SectionLabel>01 / BESPOKE PROGRAMMES</SectionLabel><h3>FORGED</h3><Text>Individual specifications. Considered construction. A high degree of control over fitment and finish.</Text><ul><li>Wheel diameter and width</li><li>Offset, centre bore and PCD</li><li>Surface treatment and colour</li><li>Engraving and centre-cap details</li></ul><Action href="/forged-wheels/collection/">Explore forged collection</Action></div></article>
-        <article className="about-route"><div className="about-route__image about-route__image--cast" role="img" aria-label="Aluminium wheel low-pressure casting equipment"/></div><div className="about-route__body"><SectionLabel>02 / SCALABLE PROGRAMMES</SectionLabel><h3>CAST</h3><Text>Defined product specifications. Repeatable production requirements. Solutions for stock programmes and larger-volume supply.</Text><ul><li>Product range and specification planning</li><li>Batch and availability coordination</li><li>Finish and appearance requirements</li><li>OEM / ODM programme development</li></ul><Action href="/cast-wheel-collection/">Explore cast collection</Action></div></article>
+        <article className="about-route"><div className="about-route__image about-route__image--forged" role="img" aria-label="Forged aluminum wheel blank during precision CNC machining" /><div className="about-route__body"><SectionLabel>01 / BESPOKE PROGRAMMES</SectionLabel><h3>FORGED</h3><Text>Individual specifications. Considered construction. A high degree of control over fitment and finish.</Text><ul><li>Wheel diameter and width</li><li>Offset, centre bore and PCD</li><li>Surface treatment and colour</li><li>Engraving and centre-cap details</li></ul><Action href="/forged-wheels/collection/">Explore forged collection</Action></div></article>
+        <article className="about-route"><div className="about-route__image about-route__image--cast" role="img" aria-label="Aluminium wheel low-pressure casting equipment" /><div className="about-route__body"><SectionLabel>02 / SCALABLE PROGRAMMES</SectionLabel><h3>CAST</h3><Text>Defined product specifications. Repeatable production requirements. Solutions for stock programmes and larger-volume supply.</Text><ul><li>Product range and specification planning</li><li>Batch and availability coordination</li><li>Finish and appearance requirements</li><li>OEM / ODM programme development</li></ul><Action href="/cast-wheel-collection/">Explore cast collection</Action></div></article>
       </div><p className="about-image-note">Manufacturing photographs are illustrative references and do not represent OURANOS-owned facilities.</p>
     </section>
 
