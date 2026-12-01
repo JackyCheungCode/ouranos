@@ -58,7 +58,7 @@ export function attachFilterDrawer({
   });
   body.append(fields);
 
-  const footer = document.createElement('footer');
+  const footer = document.createElement('div');
   footer.className = 'ouranos-filter-drawer__footer';
   footer.innerHTML = `
     <button class="ouranos-filter-drawer__clear" type="button">Clear all</button>
