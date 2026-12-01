@@ -59,3 +59,15 @@ test('calculator has no horizontal page overflow at mobile width', async ({ page
   const sizes = await page.evaluate(() => ({ scroll: document.documentElement.scrollWidth, client: document.documentElement.clientWidth }));
   expect(sizes.scroll).toBeLessThanOrEqual(sizes.client);
 });
+
+test('quick tyre size entry parses and updates structured PDS inputs', async ({ page }) => {
+  await mockVehicleCatalogue(page);
+  await page.goto('/wheel-tire-fitment-calculator/');
+  await page.locator('#wt-front-new-size').evaluate((element) => {
+    (element as HTMLElement & { value: string }).value = '265/40R19 102Y';
+    element.dispatchEvent(new Event('change', { bubbles: true }));
+  });
+  await expect(page.locator('#wt-front-new-width')).toHaveAttribute('value', '265');
+  await expect(page.locator('#wt-front-new-aspect')).toHaveAttribute('value', '40');
+  await expect(page.locator('#wt-front-new-rim')).toHaveAttribute('value', '19');
+});

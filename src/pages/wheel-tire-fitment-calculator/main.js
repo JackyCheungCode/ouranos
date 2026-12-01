@@ -51,6 +51,7 @@ function parseFactoryConfigs(records) {
 function applyTyre(idPrefix, raw) {
   const size = parseTireSize(raw);
   if (!size) return false;
+  setValue(idPrefix.slice(0, -1) + '-size', String(raw || '').trim());
   setValue(idPrefix + 'width', size.width); setValue(idPrefix + 'aspect', size.aspect); setValue(idPrefix + 'rim', size.rim);
   return true;
 }
@@ -157,6 +158,8 @@ function renderAxle(axle, data) {
     ['SIDEWALL CHANGE', signed(c.sidewallDelta) + ' mm', 'Nominal sidewall height'],
     ['CIRCUMFERENCE', signed(c.circumferenceDelta) + ' mm', 'Theoretical rolling circumference'],
     ['SPEED AT ' + (number('wt-indicated-speed') || 100) + ' KM/H', format(c.actualSpeed) + ' km/h', 'Theoretical actual speed'],
+    ['SPEED DIFFERENCE', signed(c.actualSpeed - (number('wt-indicated-speed') || 100)) + ' km/h', 'Actual minus indicated'],
+    ['REVOLUTIONS / KM', format(data.replacement.revolutionsPerKm, 0), 'Theoretical unloaded revolutions'],
     ['GROUND CLEARANCE', signed(c.groundClearanceDelta) + ' mm', 'Geometric radius change'],
     ['TYRE OUTER POSITION', displayLength(data.tyrePosition.outerChange), 'Nominal section-width estimate'],
     ['WHEEL OUTER POSITION', displayLength(data.wheel.outerChange), 'Rim edge geometry'],
@@ -194,6 +197,17 @@ function setupGarage() {
   $('#wt-use-garage').addEventListener('click', useGarageVehicle);
 }
 document.querySelectorAll('p-input-number').forEach((element) => { element.addEventListener('input', recalculate); element.addEventListener('change', recalculate); });
+document.querySelectorAll('p-input-text.wt-size-shortcut').forEach((element) => {
+  element.addEventListener('change', () => {
+    const match = element.id.match(/^wt-(front|rear)-(oem|new)-size$/);
+    const size = parseTireSize(String(controlValue(element) || ''));
+    if (!match) return;
+    if (!size) { showMessage('Enter a tyre size such as 245/40R19. The size must include width, aspect ratio and rim diameter.', 'warning'); return; }
+    const prefix = 'wt-' + match[1] + '-' + match[2] + '-';
+    setValue(prefix + 'width', size.width); setValue(prefix + 'aspect', size.aspect); setValue(prefix + 'rim', size.rim);
+    recalculate();
+  });
+});
 $('#wt-market').addEventListener('change', async (event) => { state.market = event.detail?.value || $('#wt-market').value || 'usdm'; await loadMakes(); });
 $('#wt-make').addEventListener('change', loadModels);
 $('#wt-model').addEventListener('change', loadYears);
@@ -204,6 +218,7 @@ $('#wt-units').addEventListener('change', (event) => { state.unit = event.detail
 $('#wt-reset').addEventListener('click', () => {
   const defaults = { front: { 'oem-width':245,'oem-aspect':40,'oem-rim':19,'oem-wheel-width':8.5,'oem-et':50,'new-width':275,'new-aspect':35,'new-rim':20,'new-wheel-width':9.5,'new-et':35 }, rear: { 'oem-width':305,'oem-aspect':30,'oem-rim':21,'oem-wheel-width':11.5,'oem-et':45,'new-width':315,'new-aspect':30,'new-rim':21,'new-wheel-width':11.5,'new-et':45 } };
   Object.entries(defaults).forEach(([axle, fields]) => Object.entries(fields).forEach(([field, val]) => setValue('wt-' + axle + '-' + field, val)));
+  for (const [axle, side, size] of [['front','oem','245/40R19'],['front','new','275/35R20'],['rear','oem','305/30R21'],['rear','new','315/30R21']]) setValue('wt-' + axle + '-' + side + '-size', size);
   for (const axle of ['front','rear']) for (const field of ['min-rim','max-rim','inner-clearance','outer-clearance']) $('#' + 'wt-' + axle + '-' + field).value = '';
   setValue('wt-indicated-speed', 100); setValue('wt-units', 'metric'); state.unit = 'metric'; recalculate();
 });

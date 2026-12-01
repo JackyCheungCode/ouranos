@@ -50,11 +50,13 @@
           <div class="wt-setups">
             <section class="wt-setup wt-setup--oem"><div class="wt-setup__title"><span>01</span><div><p-heading tag="h4" size="md">OEM / Factory</p-heading><p-text size="xs" color="contrast-medium">Original tyre specification</p-text></div></div>
               <div class="wt-input-grid">
+                <p-input-text class="wt-size-shortcut" id="wt-front-oem-size" label="Quick size" placeholder="245/40R19" value="245/40R19"></p-input-text>
                 <p-input-number id="wt-front-oem-width" label="Section width (mm)" value="245" min="100" max="450" step="1"></p-input-number><p-input-number id="wt-front-oem-aspect" label="Aspect ratio (%)" value="40" min="20" max="100" step="1"></p-input-number><p-input-number id="wt-front-oem-rim" label="Rim diameter (in)" value="19" min="10" max="30" step="0.5"></p-input-number><p-input-number id="wt-front-oem-wheel-width" label="Wheel width (in)" value="8.5" min="4" max="16" step="0.5"></p-input-number><p-input-number id="wt-front-oem-et" label="Wheel offset (ET / mm)" value="50" min="-100" max="150" step="1"></p-input-number>
               </div>
             </section>
             <section class="wt-setup wt-setup--new"><div class="wt-setup__title"><span>02</span><div><p-heading tag="h4" size="md">NEW / Replacement</p-heading><p-text size="xs" color="contrast-medium">Proposed tyre and wheel</p-text></div></div>
               <div class="wt-input-grid">
+                <p-input-text class="wt-size-shortcut" id="wt-front-new-size" label="Quick size" placeholder="275/35R20" value="275/35R20"></p-input-text>
                 <p-input-number id="wt-front-new-width" label="Section width (mm)" value="275" min="100" max="450" step="1"></p-input-number><p-input-number id="wt-front-new-aspect" label="Aspect ratio (%)" value="35" min="20" max="100" step="1"></p-input-number><p-input-number id="wt-front-new-rim" label="Rim diameter (in)" value="20" min="10" max="30" step="0.5"></p-input-number><p-input-number id="wt-front-new-wheel-width" label="Wheel width (in)" value="9.5" min="4" max="16" step="0.5"></p-input-number><p-input-number id="wt-front-new-et" label="Wheel offset (ET / mm)" value="35" min="-100" max="150" step="1"></p-input-number>
               </div>
             </section>
@@ -88,11 +90,13 @@
           <div class="wt-setups">
             <section class="wt-setup wt-setup--oem"><div class="wt-setup__title"><span>01</span><div><p-heading tag="h4" size="md">OEM / Factory</p-heading><p-text size="xs" color="contrast-medium">Original tyre specification</p-text></div></div>
               <div class="wt-input-grid">
+                <p-input-text class="wt-size-shortcut" id="wt-rear-oem-size" label="Quick size" placeholder="305/30R21" value="305/30R21"></p-input-text>
                 <p-input-number id="wt-rear-oem-width" label="Section width (mm)" value="305" min="100" max="450" step="1"></p-input-number><p-input-number id="wt-rear-oem-aspect" label="Aspect ratio (%)" value="30" min="20" max="100" step="1"></p-input-number><p-input-number id="wt-rear-oem-rim" label="Rim diameter (in)" value="21" min="10" max="30" step="0.5"></p-input-number><p-input-number id="wt-rear-oem-wheel-width" label="Wheel width (in)" value="11.5" min="4" max="16" step="0.5"></p-input-number><p-input-number id="wt-rear-oem-et" label="Wheel offset (ET / mm)" value="45" min="-100" max="150" step="1"></p-input-number>
               </div>
             </section>
             <section class="wt-setup wt-setup--new"><div class="wt-setup__title"><span>02</span><div><p-heading tag="h4" size="md">NEW / Replacement</p-heading><p-text size="xs" color="contrast-medium">Proposed tyre and wheel</p-text></div></div>
               <div class="wt-input-grid">
+                <p-input-text class="wt-size-shortcut" id="wt-rear-new-size" label="Quick size" placeholder="315/30R21" value="315/30R21"></p-input-text>
                 <p-input-number id="wt-rear-new-width" label="Section width (mm)" value="315" min="100" max="450" step="1"></p-input-number><p-input-number id="wt-rear-new-aspect" label="Aspect ratio (%)" value="30" min="20" max="100" step="1"></p-input-number><p-input-number id="wt-rear-new-rim" label="Rim diameter (in)" value="21" min="10" max="30" step="0.5"></p-input-number><p-input-number id="wt-rear-new-wheel-width" label="Wheel width (in)" value="11.5" min="4" max="16" step="0.5"></p-input-number><p-input-number id="wt-rear-new-et" label="Wheel offset (ET / mm)" value="45" min="-100" max="150" step="1"></p-input-number>
               </div>
             </section>
@@ -114,7 +118,7 @@
       <div class="wt-formula-grid">
         <article><p-text size="xs" color="contrast-medium">01 / SIDEWALL HEIGHT</p-text><p-heading tag="h3" size="md">Tyre sidewall</p-heading><code>H = W × (AR ÷ 100)</code><p-text size="xs" color="contrast-medium">W = nominal section width in mm; AR = aspect ratio.</p-text></article>
         <article><p-text size="xs" color="contrast-medium">02 / OVERALL DIAMETER</p-text><p-heading tag="h3" size="md">Tyre diameter</p-heading><code>D = 2H + (R × 25.4)</code><p-text size="xs" color="contrast-medium">R = nominal rim diameter in inches; 25.4 mm per inch.</p-text></article>
-        <article><p-text size="xs" color="contrast-medium">03 / CIRCUMFERENCE</p-text><p-heading tag="h3" size="md">Rolling circumference</p-heading><code>C = π × D</code><p-text size="xs" color="contrast-medium">Theoretical circumference, not a measured loaded rolling radius.</p-text></article>
+        <article><p-text size="xs" color="contrast-medium">03 / CIRCUMFERENCE</p-text><p-heading tag="h3" size="md">Rolling circumference</p-heading><code>C = π × D<br>Revs/km = 1,000,000 ÷ C</code><p-text size="xs" color="contrast-medium">Theoretical circumference, not a measured loaded rolling radius.</p-text></article>
         <article><p-text size="xs" color="contrast-medium">04 / SPEEDOMETER</p-text><p-heading tag="h3" size="md">Theoretical actual speed</p-heading><code>V<sub>actual</sub> = V<sub>indicated</sub> × (D<sub>new</sub> ÷ D<sub>OEM</sub>)</code><p-text size="xs" color="contrast-medium">Assumes the OEM speedometer is accurate and ignores tyre growth, wear and slip.</p-text></article>
         <article><p-text size="xs" color="contrast-medium">05 / GROUND CLEARANCE</p-text><p-heading tag="h3" size="md">Ride-height change</p-heading><code>ΔG = (Dnew − DOEM) ÷ 2</code><p-text size="xs" color="contrast-medium">Geometric radius change; suspension and loaded tyre deflection are excluded.</p-text></article>
         <article><p-text size="xs" color="contrast-medium">06 / WHEEL POSITION</p-text><p-heading tag="h3" size="md">Wheel inner / outer movement</p-heading><code>Outer = (ΔWwheel ÷ 2) − ΔET<br>Inner = −[(ΔWwheel ÷ 2) + ΔET]</code><p-text size="xs" color="contrast-medium">Wheel width is converted to mm. Positive outer means further outward; positive inner means more inner clearance.</p-text></article>
