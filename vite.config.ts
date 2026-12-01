@@ -206,7 +206,7 @@ function sharedLayoutPartials() {
       // The Worker asset dev server does not reliably resolve a module script
       // injected late by an HTML transform. Inline the small shared controller
       // after stripping its CSS import, and add the stylesheet as a normal link.
-      if (!transformed.includes('ouranos-header-controller-inline')) {
+      if (!isHome && !transformed.includes('ouranos-header-controller-inline')) {
         const controller = readPartial('header.js').replace(
           /^import ['"]\.\/header\.css['"];?\s*/m,
           '',
