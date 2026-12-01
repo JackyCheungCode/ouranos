@@ -1,0 +1,25 @@
+import { FluentProvider } from '@fluentui/react-components';
+import { createRoot } from 'react-dom/client';
+import { ouranosTheme } from '../../design-system/theme';
+import { SiteFooter } from './SiteFooter';
+import { SiteHeader } from './SiteHeader';
+import '../../design-system/styles/index.css';
+
+const headerMount = document.getElementById('ouranos-react-header-root');
+const footerMount = document.getElementById('ouranos-react-footer-root');
+
+if (headerMount) {
+  createRoot(headerMount).render(
+    <FluentProvider theme={ouranosTheme}>
+      <SiteHeader />
+    </FluentProvider>,
+  );
+}
+
+if (footerMount) {
+  createRoot(footerMount).render(
+    <FluentProvider theme={ouranosTheme}>
+      <SiteFooter />
+    </FluentProvider>,
+  );
+}
