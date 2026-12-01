@@ -110,3 +110,14 @@ The Home HTML document now mounts two React islands: `SiteHeader` and `SiteFoote
 - The preview workflow for commit `6d0aceb` completed successfully. The follow-up Header sizing/alignment adjustment is commit `3078db9` and requires its own preview run before acceptance.
 
 Visual screenshot comparison and browser interaction testing have not yet been completed. Do not mark the shared shell visually accepted until desktop and mobile comparisons, keyboard navigation, Drawer dismissal, AI panel opening, and footer navigation are verified.
+
+
+## Public shared-shell rollout — 2026-12-02
+
+The React shared shell has been expanded from Home to all public HTML entries. The Vite transform now replaces each public page's shared header/footer mount points with React islands, injects the shared React mount module, and retains the legacy AI assistant panel/controller contract. Admin Panel remains excluded from the public shared shell.
+
+The legacy header controller is no longer injected on public pages. The shared `header.css` stylesheet is still injected because it also contains banner/video presentation rules used by legacy page bodies; it is not equivalent to the old Header controller. The page body continues to use existing PDS custom elements and PDS partial/loader injection, so PDS is not yet removable.
+
+Spot checks confirmed that `about-us/index.html`, `terms-of-use/index.html`, and `vehicle-fitment-finder/index.html` contain both shared header/footer markers. Their page bodies remain legacy HTML (104, 6, and 2 PDS custom-element openings respectively in the sampled source). Admin Panel is intentionally unchanged.
+
+This change is an all-public-pages shared-shell migration, not full React page migration. It still requires successful preview build/deploy and desktop/mobile browser regression before acceptance.
