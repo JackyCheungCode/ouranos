@@ -38,6 +38,8 @@ test('every public page uses the shared Home overlay header and OURANOS script l
     await expect(header.locator('#nav-button')).toHaveCSS('color', 'rgb(255, 255, 255)');
     await expect(header.locator('#ouranos-ai-open')).toHaveCSS('color', 'rgb(255, 255, 255)');
     await expect(header.locator('#ouranos-account')).toHaveCSS('color', 'rgb(255, 255, 255)');
+    await expect(header.locator('#ouranos-wheels-trigger')).toHaveCount(0);
+    await expect(header.locator('#ouranos-wheels-mega-menu')).toHaveCount(0);
     await expect(header.locator('#ouranos-language-trigger')).toHaveCount(0);
     await expect(header.locator('#ouranos-language-popover')).toHaveCount(0);
     await expect(page.locator('#ouranos-ai-open')).toBeVisible();
@@ -101,6 +103,23 @@ test('sidebar exposes About Ouranos and Support links as first-level destination
   );
   await expect(drilldown.locator('p-drilldown-item[label="Support"]')).toHaveCount(0);
   await expect(drilldown.locator('p-drilldown-item[label="OURANOS"]')).toHaveCount(0);
+  await expect(drilldown.locator('p-drilldown-item[identifier="ouranos-wheels"] .nav-wheel-grid > a.nav-wheel-card')).toHaveCount(4);
+  const wheelCards = drilldown.locator('p-drilldown-item[identifier="ouranos-wheels"] .nav-wheel-grid > a.nav-wheel-card');
+  await expect(wheelCards.locator('img')).toHaveCount(4);
+  const wheelGrid = drilldown.locator('p-drilldown-item[identifier="ouranos-wheels"] .nav-wheel-grid');
+  await expect(wheelGrid).toHaveCSS('display', 'grid');
+  await expect(wheelGrid).toHaveCSS('background-color', 'rgb(240, 240, 242)');
+  await expect(wheelGrid).toHaveCSS('grid-template-columns', 'minmax(0px, 1fr)');
+  for (let index = 0; index < 4; index += 1) {
+    await expect(wheelCards.nth(index)).toHaveCSS('background-color', 'rgb(255, 255, 255)');
+    await expect(wheelCards.nth(index)).toHaveCSS('border-radius', '24px');
+    await expect(wheelCards.nth(index)).toHaveCSS('aspect-ratio', '1.78 / 1');
+    await expect(wheelCards.nth(index).locator('img')).toHaveCSS('z-index', '0');
+    await expect(wheelCards.nth(index)).toHaveAttribute('data-category');
+  }
+  await expect(drilldown.locator('p-drilldown-item[identifier="ouranos-wheels"] a[href="/forged-wheels/collection/"]')).toContainText('Forged Collection');
+  await expect(drilldown.locator('p-drilldown-item[identifier="ouranos-wheels"] a[href="/cast-wheel-collection/"]')).toContainText('Cast Collection');
+
 
   const myVehicles = drilldown.locator(':scope > p-drilldown-link a[href="/my-garage/"]');
   await expect(myVehicles).toContainText('My Vehicles');
