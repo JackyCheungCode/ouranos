@@ -43,7 +43,7 @@ test('Fitment Engineering Report page is removed while technical support remains
   await expect(page).toHaveTitle('OURANOS | Engineering Tools');
   await expect(page.locator('.engineering-hero')).toBeVisible();
   await expect(page.locator('.engineering-tools-grid .engineering-tool-card')).toHaveCount(10);
-  await expect(page.locator('.engineering-tools-grid .engineering-tool-card img')).toHaveCount(9);
+  await expect(page.locator('.engineering-tools-grid .engineering-tool-card img')).toHaveCount(10);
   await expect(page.locator('.engineering-tools-grid .engineering-tool-card h3')).toHaveText([
     'Wheel Design Studio',
     'Vehicle Fitment Finder',
