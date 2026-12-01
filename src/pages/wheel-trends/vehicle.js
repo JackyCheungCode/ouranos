@@ -6,6 +6,10 @@ const make = body.dataset.vehicleMake || '';
 const model = body.dataset.vehicleModel || '';
 const imageUrl = body.dataset.heroImage || '';
 const grid = document.querySelector('#wheel-trends-grid');
+const filterNav = document.querySelector('#wheel-trends-filters');
+const resultLabel = document.querySelector('#wheel-trends-result-label');
+const resultCount = document.querySelector('#wheel-trends-result-count');
+const verifiedCount = document.querySelector('[data-verified-count]');
 const hero = document.querySelector('.wheel-trends-hero');
 
 if (hero && imageUrl) {
@@ -52,11 +56,9 @@ if (grid) {
   const countValue = document.createElement('strong');
   countValue.textContent = String(verifiedModels.length);
   const countLabel = document.createElement('span');
-  countLabel.textContent = ' distinct wheel models verified';
-  const target = document.createElement('span');
-  target.className = 'wheel-trends-count__target';
-  target.textContent = '/ 30 required';
-  count.append(countValue, countLabel, target);
+  countLabel.textContent = ' verified wheel models';
+  count.append(countValue, countLabel);
+  if (verifiedCount) verifiedCount.textContent = String(verifiedModels.length).padStart(2, '0');
   grid.before(count);
 
   if (verifiedModels.length === 0) {
@@ -66,7 +68,35 @@ if (grid) {
     grid.append(empty);
   }
 
-  for (const record of verifiedModels) {
+  const brands = [...new Set(verifiedModels.map((record) => record.sourceBrand))].sort((a, b) => a.localeCompare(b));
+  if (filterNav) {
+    for (const brandName of brands) {
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.className = 'wheel-trends-filter';
+      button.dataset.filterBrand = brandName;
+      button.setAttribute('aria-pressed', 'false');
+      const label = document.createElement('span');
+      label.className = 'wheel-trends-filter__label';
+      label.textContent = brandName;
+      button.append(label);
+      filterNav.append(button);
+    }
+  }
+
+  function renderRecords(filter = 'all') {
+    const visible = filter === 'all' ? verifiedModels : verifiedModels.filter((record) => record.sourceBrand === filter);
+    if (resultLabel) resultLabel.textContent = filter === 'all' ? 'ALL VERIFIED BUILDS' : filter.toUpperCase() + ' BUILDS';
+    if (resultCount) resultCount.textContent = String(visible.length).padStart(2, '0') + ' BUILDS';
+    grid.replaceChildren();
+    if (visible.length === 0) {
+      const empty = document.createElement('p');
+      empty.className = 'wheel-trends-empty';
+      empty.textContent = 'No qualifying individual build records have been verified for this vehicle group yet. Research candidates are intentionally excluded from recommendations.';
+      grid.append(empty);
+      return;
+    }
+    for (const record of visible) {
     const card = document.createElement('article');
     card.className = 'wheel-trends-card';
 
@@ -112,9 +142,30 @@ if (grid) {
     source.rel = 'noopener noreferrer';
     source.textContent = 'View original installation evidence';
 
-    card.append(imageLink, meta, title, fitment, note, source);
+    const body = document.createElement('div');
+    body.className = 'wheel-trends-card__body';
+    const actions = document.createElement('div');
+    actions.className = 'wheel-trends-card__actions';
+    actions.append(source);
+    body.append(meta, title, fitment, note, actions);
+    card.append(imageLink, body);
     grid.append(card);
+    }
   }
+
+  if (filterNav) {
+    filterNav.addEventListener('click', (event) => {
+      const button = event.target.closest('[data-filter-brand]');
+      if (!button) return;
+      filterNav.querySelectorAll('[data-filter-brand]').forEach((item) => {
+        const active = item === button;
+        item.classList.toggle('is-active', active);
+        item.setAttribute('aria-pressed', String(active));
+      });
+      renderRecords(button.dataset.filterBrand);
+    });
+  }
+  renderRecords();
 
   const disclaimer = document.querySelector('.wheel-trends-disclaimer');
   if (disclaimer) {
