@@ -1471,7 +1471,8 @@ const handler = {
   },
   async fetch(request: Request, env: Env) {
     const url = new URL(request.url);
-    if (url.pathname === '/api/admin/fitment-requests') return adminVehicleFitmentRequests(request, env);\n    if (url.pathname.startsWith('/api/admin/'))
+    if (url.pathname === '/api/admin/fitment-requests') return adminVehicleFitmentRequests(request, env);
+    if (url.pathname.startsWith('/api/admin/'))
       return adminProductsRequest(request, env, () => indexPublishedProducts(env));
     if (url.pathname === '/api/products' || url.pathname.startsWith('/api/products/'))
       return publicProductsRequest(request, env);
