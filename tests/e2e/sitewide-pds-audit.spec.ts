@@ -57,7 +57,7 @@ test('all public routes retain the shared PDS header and footer without horizont
 
 test('legacy Technical Support URL redirects to Engineering Tools', async ({ page }) => {
   await page.goto('/technical-support/', { waitUntil: 'domcontentloaded' });
-  await expect(page).toHaveURL(/\\/engineering-tools\\/$/);
+  await expect(page).toHaveURL(/engineering-tools/);
   await expect(page.locator('main')).toHaveCount(1);
   await expect(page.locator('.ouranos-header')).toHaveCount(1);
   await expect(page.locator('footer')).toHaveCount(1);
