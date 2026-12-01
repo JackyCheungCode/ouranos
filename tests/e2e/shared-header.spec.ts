@@ -146,7 +146,7 @@ test('sidebar exposes About Ouranos and Support links as first-level destination
   await expect(engineeringTools).toHaveAttribute('label', 'Engineering Tools');
   await expect(engineeringTools.locator('.nav-wheel-grid > a.nav-wheel-card')).toHaveCount(9);
   await expect(engineeringTools.locator('a[href="/customize/"]')).toContainText('Wheel Design Studio');
-  await expect(engineeringTools.locator('a[href="/engineering-tools/#vehicle-fitment-finder"]')).toContainText('Vehicle Fitment Finder');
+  await expect(engineeringTools.locator('a[href="/vehicle-fitment-finder/"]')).toContainText('Vehicle Fitment Finder');
   await expect(engineeringTools.locator('a[href="/engineering-tools/#brake-clearance-checker"]')).toContainText('Brake Clearance Checker');
   await expect(drilldown.locator('a[href="/technical-support/"]')).toHaveCount(0);
   await expect(drilldown.locator('a[href="/fitment-report/"]')).toHaveCount(0);
