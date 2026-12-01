@@ -198,7 +198,7 @@ function sharedLayoutPartials() {
       }
 
       if (context.filename.includes(`${sep}terms-of-use${sep}`) || context.filename.includes(`${sep}cookie-policy${sep}`) || context.filename.includes(`${sep}privacy-policy${sep}`) || context.filename.includes(`${sep}privacy-request${sep}`) || context.filename.includes(`${sep}news-updates${sep}`)) {
-        const pageStart = transformed.indexOf('<main class="legal-shell">');
+        const pageStart = transformed.indexOf(context.filename.includes(`${sep}news-updates${sep}`) ? '<main class="news-shell">' : '<main class="legal-shell">');
         const pageEnd = transformed.indexOf('</main>', pageStart);
         if (pageStart >= 0 && pageEnd >= 0) {
           transformed =
