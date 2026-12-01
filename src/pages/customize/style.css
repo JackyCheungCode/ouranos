@@ -358,3 +358,24 @@
     flex-direction: column;
   }
 }
+
+
+/* Studio visual QA fixes: keep dimension cards legible on the light configuration surface
+   and stack preview controls consistently across viewport sizes. */
+.customizer-page .axle-spec {
+  color-scheme: light;
+  background: #fff;
+  border-color: #d9dcd8;
+}
+.customizer-page .axle-heading {
+  color: #303638;
+}
+.customizer-page .axle-heading > span {
+  color: #796d55;
+}
+.customizer-page .axle-heading small {
+  color: #777e80;
+}
+.customizer-page .zoom-controls {
+  flex-direction: column;
+}
