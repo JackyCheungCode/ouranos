@@ -53,3 +53,12 @@
 .ouranos-tabs__tab:focus-visible, .ouranos-tabs__panel:focus-visible { outline: 2px solid var(--ouranos-focus-ring, #090b0d); outline-offset: 3px; }
 .ouranos-tabs__tab:disabled { opacity: .4; cursor: not-allowed; }
 .ouranos-tabs__panel { padding: 22px 0; }
+
+.ouranos-dialog { width: min(520px, calc(100% - 32px)); max-width: none; max-height: min(80vh, 720px); padding: 0; border: 0; color: var(--ouranos-text, #090b0d); background: var(--ouranos-surface, #fff); box-shadow: 0 24px 80px #0004; }
+.ouranos-dialog::backdrop { background: #090b0dcc; }
+.ouranos-dialog__content { position: relative; padding: 36px; }
+.ouranos-dialog__eyebrow { display: block; margin: 0 44px 16px 0; color: var(--ouranos-brand-accent, #b51624); font: 600 10px var(--ouranos-font-mono, monospace); letter-spacing: .1em; }
+.ouranos-dialog__title { margin: 0 44px 16px 0; font: 500 clamp(28px, 5vw, 38px)/1 var(--ouranos-font-display, Arial, sans-serif); text-transform: uppercase; }
+.ouranos-dialog__body { color: var(--ouranos-text-muted, #535b61); font-size: 13px; line-height: 1.65; }
+.ouranos-dialog__close { position: absolute; top: 20px; right: 20px; width: 36px; height: 36px; border: 1px solid var(--ouranos-border, #d9dcde); color: inherit; background: transparent; cursor: pointer; font-size: 22px; }
+.ouranos-dialog__close:focus-visible { outline: 2px solid var(--ouranos-focus-ring, #090b0d); outline-offset: 3px; }
